@@ -5,4 +5,7 @@ Date=2026-12-11
 Type=Custom
 
 [cards]
-13 C Skeleton Knight @FromSoftware / Bandai Namco
+1 C Leyndell Foot Soldier
+2 C Warhawk
+13 C Skeleton Knight
+54 C Lesser Runebear

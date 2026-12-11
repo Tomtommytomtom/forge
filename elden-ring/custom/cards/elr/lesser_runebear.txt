@@ -1,0 +1,6 @@
+Name:Lesser Runebear
+ManaCost:3 G
+Types:Creature Bear
+PT:4/3
+K:Trample
+Oracle:Trample

@@ -1,0 +1,105 @@
+{
+  "set": "elr",
+  "cards": {
+    "lesser-runebear": {
+      "script": "custom/cards/elr/lesser_runebear.txt",
+      "id": "87ba84e7-d1e6-51d3-ac6d-4a11120a656b",
+      "oracle_id": "eed14234-46fa-5567-9412-008f87d284d0",
+      "collector_number": "54",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "3ee671095c9b28cc",
+      "fields": [
+        {
+          "name": "Lesser Runebear",
+          "mana_cost": "{3}{G}",
+          "type_line": "Creature — Bear",
+          "oracle_text": "Trample",
+          "power": "4",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Lesser Runebear": "5-4e7320e2"
+      }
+    },
+    "leyndell-foot-soldier": {
+      "script": "custom/cards/elr/leyndell_foot_soldier.txt",
+      "id": "aae87111-dc07-5c33-901e-3bc24d63933b",
+      "oracle_id": "4f38ae01-741a-5cb5-ae06-fd489683e0a8",
+      "collector_number": "1",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "e3f876f6e2e35c01",
+      "fields": [
+        {
+          "name": "Leyndell Foot Soldier",
+          "mana_cost": "{W}",
+          "type_line": "Creature — Human Soldier",
+          "oracle_text": "",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Leyndell Foot Soldier": "8-6c41fb20"
+      }
+    },
+    "skeleton-knight": {
+      "script": "custom/cards/elr/skeleton_knight.txt",
+      "id": "f0955fab-52dd-5ac5-bddf-8f80aa1903b9",
+      "oracle_id": "d4cdb8db-9c69-52b0-857d-452b04b4d4e1",
+      "collector_number": "13",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "e540558bd2f23b70",
+      "fields": [
+        {
+          "name": "Skeleton Knight",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Skeleton Knight",
+          "oracle_text": "Lives in Death {1}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {1}{B}. If you do, return it to the battlefield tapped.)",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Skeleton Knight": "8-ed3b4cce"
+      }
+    },
+    "warhawk": {
+      "script": "custom/cards/elr/warhawk.txt",
+      "id": "1236a5b2-9db8-5231-b492-81ea3eca2964",
+      "oracle_id": "fb7e2369-688a-566f-8216-291154fa83b9",
+      "collector_number": "2",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "237d2c0d48560613",
+      "fields": [
+        {
+          "name": "Warhawk",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Bird",
+          "oracle_text": "Flying",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Warhawk": "5-91095294"
+      }
+    }
+  }
+}

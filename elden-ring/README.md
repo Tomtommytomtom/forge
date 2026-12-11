@@ -16,5 +16,22 @@ Headless check that a deck loads and plays (AI vs AI):
     ./run-forge.sh sim -d "elden-ring/ELR Test - Skeleton Sacrifice.dck" "elden-ring/ELR Test - Skeleton Sacrifice.dck" -n 1
     ./run-forge.sh sim -d "elden-ring/ELR Test - Ayara Skeletons.dck" "elden-ring/ELR Test - Ayara Skeletons.dck" -f commander -n 1
 
+## Syncing with the design tool
+
+`sync.py` reads the tool's public API and keeps `sync-manifest.json`, which maps each tool card (slug, ids)
+to its Forge script and records the tool revision the script was written against.
+
+    ./sync.py status          # what changed in the tool since the last sync
+    ./sync.py add <slug>      # start tracking a card: script skeleton, image, edition entry
+    ./sync.py pull            # update tracked cards to the tool's current revision
+    ./sync.py show <slug>     # text changes a script still has to catch up with
+    ./sync.py done <slug>     # abilities reviewed for the pulled revision
+
+A revision that only touches art, notes or credits is a cosmetic change and is applied fully by `pull`.
+A revision that changes name, cost, types, text or P/T rewrites those lines of the script and flags the
+card as "needs script" until the ability lines (K:, T:, A:, S:, R:, SVar:) are checked and `done` is run.
+Cards whose text is only plain keywords are scripted completely by `add`. New subtypes are declared in the
+edition file automatically. Images are downloaded into `custom/pics/` and are not committed.
+
 Custom mechanics are scripted as ordinary triggers/abilities with a `Named$` tag
 (for example `Named$ LivesInDeath`) so other cards can refer to them without engine changes.

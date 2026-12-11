@@ -1,0 +1,427 @@
+#!/usr/bin/env python3
+"""Sync Elden Ring cards from the design tool into Forge custom content.
+
+The design tool is the source of truth for what a card says. This script keeps
+a manifest (sync-manifest.json) that maps every tool card to its Forge script
+and records the tool revision the script was last written against.
+
+Commands:
+  status            Compare the tool with the manifest. Changes nothing.
+  pull [slug ...]   Bring cards up to date (all known cards if no slug given):
+                    refresh images, rewrite the mechanical script lines (Name,
+                    ManaCost, Types, PT, Loyalty, Oracle), regenerate the
+                    edition file. Cards whose rules changed are flagged
+                    "needs script" until their abilities are reviewed.
+  add slug [...]    Start tracking cards that have no Forge script yet. Writes
+                    a script skeleton; keyword-only cards are complete at once.
+  done slug [...]   Mark the abilities of a card as reviewed for its pulled revision.
+  show slug         Print what changed in the tool since the script was reviewed.
+
+Only the Python standard library is used.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+API = os.environ.get("ELDEN_API", "https://elden.tomtommytom.com/api")
+SET_CODE = "elr"
+FORGE_CODE = "ELR"
+MANIFEST = os.path.join(HERE, "sync-manifest.json")
+CARDS_DIR = os.path.join(HERE, "custom", "cards", SET_CODE)
+PICS_DIR = os.path.join(HERE, "custom", "pics", FORGE_CODE)
+EDITION_FILE = os.path.join(HERE, "custom", "editions", "Elden Ring Set.txt")
+TYPE_LISTS = os.path.join(ROOT, "forge-gui", "res", "lists", "TypeLists.txt")
+
+RARITY = {"common": "C", "uncommon": "U", "rare": "R", "mythic": "M", "special": "S", "basic": "L"}
+HEADER_KEYS = ("Name", "ManaCost", "Types", "PT", "Loyalty", "Oracle")
+# Keywords that Forge understands as a plain "K:" line with no parameters.
+SIMPLE_KEYWORDS = {
+    "flying", "first strike", "double strike", "deathtouch", "defender", "flash", "haste",
+    "hexproof", "indestructible", "lifelink", "menace", "reach", "trample", "vigilance",
+}
+# The fields that decide whether a script must be looked at again.
+RULES_FIELDS = ("name", "mana_cost", "type_line", "oracle_text", "power", "toughness", "loyalty")
+
+
+# ---------------------------------------------------------------- tool side
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "forge-elden-sync"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return json.load(resp)
+
+
+def fetch_remote():
+    """All non-token cards of the set, keyed by slug."""
+    url = API + "/cards/search?q=" + urllib.parse.quote("set:" + SET_CODE)
+    cards = {}
+    while url:
+        page = fetch_json(url)
+        for card in page["data"]:
+            if card.get("layout") == "token":
+                continue
+            cards[card["custom"]["slug"]] = card
+        url = page.get("next_page") if page.get("has_more") else None
+    return cards
+
+
+def faces_of(card):
+    """One dict per face with the rules fields and the image link."""
+    faces = card.get("card_faces") or [card]
+    result = []
+    for face in faces:
+        entry = {key: (face.get(key) or "") for key in RULES_FIELDS}
+        entry["oracle_text"] = normalize_text(entry["oracle_text"])
+        entry["image"] = (face.get("image_uris") or card.get("image_uris") or {}).get("png", "")
+        result.append(entry)
+    return result
+
+
+def normalize_text(text):
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.replace("\r", "").split("\n")]
+    return "\n".join(line for line in lines if line)
+
+
+def rules_snapshot(card):
+    return [{key: face[key] for key in RULES_FIELDS} for face in faces_of(card)]
+
+
+def rules_hash(snapshot):
+    return hashlib.sha256(json.dumps(snapshot, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def image_version(url):
+    return urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("v", [""])[0]
+
+
+# --------------------------------------------------------------- forge side
+
+def forge_mana(cost):
+    symbols = re.findall(r"\{([^}]+)\}", cost or "")
+    if not symbols:
+        return "no cost"
+    return " ".join(symbol.replace("/", "") for symbol in symbols)
+
+
+def forge_types(type_line):
+    return " ".join(type_line.replace("—", " ").replace("//", " ").split())
+
+
+def forge_oracle(text):
+    return text.replace("\n", "\\n")
+
+
+def header_lines(face):
+    lines = {
+        "Name": face["name"],
+        "ManaCost": forge_mana(face["mana_cost"]),
+        "Types": forge_types(face["type_line"]),
+    }
+    if face["power"] != "" and face["toughness"] != "":
+        lines["PT"] = face["power"] + "/" + face["toughness"]
+    if face["loyalty"] != "":
+        lines["Loyalty"] = face["loyalty"]
+    lines["Oracle"] = forge_oracle(face["oracle_text"])
+    return lines
+
+
+def keyword_lines(face):
+    """K: lines if the whole text is plain keywords, else None."""
+    keywords = []
+    for line in face["oracle_text"].split("\n"):
+        for part in line.split(","):
+            part = part.strip()
+            if part.lower() not in SIMPLE_KEYWORDS:
+                return None
+            keywords.append("K:" + part.title())
+    return keywords
+
+
+def script_path(slug):
+    return os.path.join(CARDS_DIR, slug.replace("-", "_") + ".txt")
+
+
+def split_script(text):
+    """Split a script into one block of lines per face."""
+    blocks = [[]]
+    for line in text.splitlines():
+        if line.strip() == "ALTERNATE":
+            blocks.append([])
+        else:
+            blocks[-1].append(line)
+    return blocks
+
+
+def apply_headers(block, face):
+    """Rewrite the mechanical lines of one face, keep every other line as it is."""
+    wanted = header_lines(face)
+    body = [line for line in block if line.split(":", 1)[0] not in HEADER_KEYS and line.strip()]
+    out = [key + ":" + wanted[key] for key in ("Name", "ManaCost", "Types", "PT", "Loyalty") if key in wanted]
+    out += body
+    out.append("Oracle:" + wanted["Oracle"])
+    return out
+
+
+def write_script(slug, card, create):
+    """Create or refresh a script. Returns True if its abilities are complete."""
+    path = script_path(slug)
+    faces = faces_of(card)
+    complete = False
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as handle:
+            blocks = split_script(handle.read())
+        while len(blocks) < len(faces):
+            blocks.append([])
+    elif create:
+        blocks = []
+        complete = True
+        for face in faces:
+            keywords = keyword_lines(face) if face["oracle_text"] else []
+            if keywords is None:
+                complete = False
+                keywords = []
+            blocks.append(list(keywords))
+        if len(faces) > 1:
+            blocks[0].append("AlternateMode:DoubleFaced")
+    else:
+        return False
+    rendered = []
+    for block, face in zip(blocks, faces):
+        rendered.append("\n".join(apply_headers(block, face)))
+    os.makedirs(CARDS_DIR, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n\nALTERNATE\n\n".join(rendered) + "\n")
+    return complete
+
+
+def sync_images(slug, card, entry):
+    os.makedirs(PICS_DIR, exist_ok=True)
+    versions = entry.setdefault("images", {})
+    for face in faces_of(card):
+        if not face["image"]:
+            continue
+        target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
+        version = image_version(face["image"])
+        if os.path.exists(target) and versions.get(face["name"]) == version:
+            continue
+        req = urllib.request.Request(face["image"], headers={"User-Agent": "forge-elden-sync"})
+        with urllib.request.urlopen(req, timeout=120) as resp, open(target, "wb") as handle:
+            handle.write(resp.read())
+        versions[face["name"]] = version
+        print("  image  " + face["name"])
+
+
+def known_subtypes():
+    known = set()
+    with open(TYPE_LISTS, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if line and not line.startswith("["):
+                known.add(line.split(":")[0])
+    return known
+
+
+def type_section(type_line):
+    main = type_line.split("—")[0]
+    for word, section in (("Creature", "CreatureTypes"), ("Planeswalker", "WalkerTypes"),
+                          ("Land", "LandTypes"), ("Artifact", "ArtifactTypes"),
+                          ("Enchantment", "EnchantmentTypes"), ("Instant", "SpellTypes"),
+                          ("Sorcery", "SpellTypes")):
+        if word in main:
+            return section
+    return "CreatureTypes"
+
+
+def write_edition(manifest):
+    """The edition lists every tracked card; new subtypes are declared in the same file."""
+    known = known_subtypes()
+    custom_types = {}
+    rows = []
+    for slug, entry in manifest["cards"].items():
+        number = entry["collector_number"]
+        sort_key = (int(re.sub(r"\D", "", number) or 0), number)
+        rows.append((sort_key, "%s %s %s" % (number, RARITY.get(entry["rarity"], "S"), entry["fields"][0]["name"])))
+        for face in entry["fields"]:
+            if "—" not in face["type_line"]:
+                continue
+            for subtype in face["type_line"].split("—", 1)[1].split():
+                if subtype not in known:
+                    custom_types.setdefault(type_section(face["type_line"]), set()).add(subtype)
+    lines = ["[metadata]", "Code=" + FORGE_CODE, "Name=Elden Ring Set", "Date=2026-12-11", "Type=Custom", "", "[cards]"]
+    lines += [row for _, row in sorted(rows)]
+    for section in sorted(custom_types):
+        lines += ["", "[" + section + "]"]
+        lines += ["%s:%ss" % (name, name) for name in sorted(custom_types[section])]
+    os.makedirs(os.path.dirname(EDITION_FILE), exist_ok=True)
+    with open(EDITION_FILE, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines) + "\n")
+
+
+# ----------------------------------------------------------------- manifest
+
+def load_manifest():
+    if os.path.exists(MANIFEST):
+        with open(MANIFEST, encoding="utf-8") as handle:
+            return json.load(handle)
+    return {"set": SET_CODE, "cards": {}}
+
+
+def save_manifest(manifest):
+    manifest["cards"] = dict(sorted(manifest["cards"].items()))
+    with open(MANIFEST, "w", encoding="utf-8") as handle:
+        json.dump(manifest, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+
+
+def classify(entry, card):
+    """State of one tracked card compared with the tool."""
+    if card is None:
+        return "removed"
+    if card["custom"]["rev"] != entry["rev"]:
+        if rules_hash(rules_snapshot(card)) != entry["rules_hash"]:
+            return "rules changed"
+        return "cosmetic change"
+    if entry.get("needs_script"):
+        return "needs script"
+    return "in sync"
+
+
+def field_diff(old, new):
+    lines = []
+    for index in range(max(len(old), len(new))):
+        before = old[index] if index < len(old) else {}
+        after = new[index] if index < len(new) else {}
+        for key in RULES_FIELDS:
+            if before.get(key, "") != after.get(key, ""):
+                lines.append("  %s (face %d)" % (key, index + 1))
+                lines.append("    was: " + before.get(key, "").replace("\n", " / "))
+                lines.append("    now: " + after.get(key, "").replace("\n", " / "))
+    return lines
+
+
+def record(entry, card):
+    snapshot = rules_snapshot(card)
+    entry.update({
+        "id": card["id"],
+        "oracle_id": card["oracle_id"],
+        "collector_number": card["collector_number"],
+        "rarity": card["rarity"],
+        "status": card["custom"]["status"],
+        "rev": card["custom"]["rev"],
+        "rules_hash": rules_hash(snapshot),
+        "fields": snapshot,
+    })
+
+
+# ----------------------------------------------------------------- commands
+
+def cmd_status(manifest, remote, _args):
+    counts = {}
+    for slug in sorted(set(manifest["cards"]) | set(remote)):
+        entry = manifest["cards"].get(slug)
+        card = remote.get(slug)
+        state = "not in Forge" if entry is None else classify(entry, card)
+        counts[state] = counts.get(state, 0) + 1
+        if state in ("in sync", "not in Forge"):
+            continue
+        revs = "rev %s -> %s" % (entry["rev"], card["custom"]["rev"]) if card else ""
+        print("%-16s %-40s %s" % (state, slug, revs))
+        if state == "rules changed":
+            print("\n".join(field_diff(entry["fields"], rules_snapshot(card))))
+    untracked = sorted(set(remote) - set(manifest["cards"]))
+    if untracked:
+        print("not in Forge yet (%d): %s" % (len(untracked), ", ".join(untracked)))
+    print("summary: " + ", ".join("%d %s" % (count, state) for state, count in sorted(counts.items())))
+
+
+def cmd_pull(manifest, remote, args):
+    slugs = args or sorted(manifest["cards"])
+    for slug in slugs:
+        entry = manifest["cards"].get(slug)
+        card = remote.get(slug)
+        if entry is None:
+            sys.exit("%s is not tracked yet, use: sync.py add %s" % (slug, slug))
+        state = classify(entry, card)
+        if state == "removed":
+            print("removed in tool, kept in Forge: " + slug)
+            continue
+        if state == "rules changed":
+            entry.setdefault("reviewed_fields", entry["fields"])
+            entry["needs_script"] = True
+            print("rules changed  " + slug + "  rev %s -> %s" % (entry["rev"], card["custom"]["rev"]))
+            print("\n".join(field_diff(entry["fields"], rules_snapshot(card))))
+        elif state == "cosmetic change":
+            print("cosmetic       " + slug + "  rev %s -> %s" % (entry["rev"], card["custom"]["rev"]))
+        record(entry, card)
+        write_script(slug, card, create=False)
+        sync_images(slug, card, entry)
+    write_edition(manifest)
+
+
+def cmd_add(manifest, remote, args):
+    if not args:
+        sys.exit("usage: sync.py add slug [...]")
+    for slug in args:
+        card = remote.get(slug)
+        if card is None:
+            sys.exit("no such card in the tool: " + slug)
+        if slug in manifest["cards"]:
+            print("already tracked: " + slug)
+            continue
+        existed = os.path.exists(script_path(slug))
+        entry = {"script": os.path.relpath(script_path(slug), HERE)}
+        record(entry, card)
+        complete = write_script(slug, card, create=True)
+        entry["needs_script"] = not (existed or complete)
+        if entry["needs_script"]:
+            entry["reviewed_fields"] = []
+        manifest["cards"][slug] = entry
+        sync_images(slug, card, entry)
+        print("%-14s %s" % ("needs script" if entry["needs_script"] else "ready", slug))
+    write_edition(manifest)
+
+
+def cmd_done(manifest, _remote, args):
+    for slug in args:
+        entry = manifest["cards"].get(slug)
+        if entry is None:
+            sys.exit("not tracked: " + slug)
+        entry["needs_script"] = False
+        entry.pop("reviewed_fields", None)
+        print("reviewed at rev %s: %s" % (entry["rev"], slug))
+
+
+def cmd_show(manifest, _remote, args):
+    for slug in args:
+        entry = manifest["cards"].get(slug)
+        if entry is None:
+            sys.exit("not tracked: " + slug)
+        if not entry.get("needs_script"):
+            print(slug + ": script is reviewed for rev %s" % entry["rev"])
+            continue
+        print(slug + ": abilities need review, text since the last reviewed script:")
+        print("\n".join(field_diff(entry.get("reviewed_fields", []), entry["fields"])))
+
+
+COMMANDS = {"status": cmd_status, "pull": cmd_pull, "add": cmd_add, "done": cmd_done, "show": cmd_show}
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        sys.exit(__doc__)
+    command = sys.argv[1]
+    manifest = load_manifest()
+    remote = fetch_remote() if command in ("status", "pull", "add") else {}
+    COMMANDS[command](manifest, remote, sys.argv[2:])
+    if command != "status" and command != "show":
+        save_manifest(manifest)
+
+
+if __name__ == "__main__":
+    main()

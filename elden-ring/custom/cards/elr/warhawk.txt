@@ -1,0 +1,6 @@
+Name:Warhawk
+ManaCost:1 W
+Types:Creature Bird
+PT:2/1
+K:Flying
+Oracle:Flying
