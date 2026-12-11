@@ -59,7 +59,7 @@ Type=Custom
 53 U Glintblade Phalanx
 54 C Lesser Runebear
 55 U Mausoleum Knight
-56 C Mohg, Lord of Blood
+56 M Mohg, Lord of Blood
 57 R Raya Lucaria
 58 U Sir Ansbach, Pureblood Knight
 59 U Sorceress Sellen

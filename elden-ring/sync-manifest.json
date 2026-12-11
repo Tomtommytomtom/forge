@@ -1052,9 +1052,9 @@
       "id": "f31720c9-4a7f-5166-b8fc-099f4b3dab02",
       "oracle_id": "7d173357-64e6-52ae-9ada-cf0b509e5555",
       "collector_number": "56",
-      "rarity": "common",
+      "rarity": "mythic",
       "status": "draft",
-      "rev": 6,
+      "rev": 7,
       "rules_hash": "2eed75756c0fc5f4",
       "fields": [
         {
@@ -1069,7 +1069,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Mohg, Lord of Blood": "6"
+        "Mohg, Lord of Blood": "7"
       }
     },
     "mohgs-great-rune": {
