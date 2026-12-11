@@ -173,7 +173,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "7"
+        "Carian Knight": "7-1e276910"
       }
     },
     "carian-phalanx": {
@@ -183,7 +183,7 @@
       "collector_number": "48",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 6,
+      "rev": 7,
       "rules_hash": "0ca6d1780c9c593a",
       "fields": [
         {
@@ -198,7 +198,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Phalanx": "6-b7c44809"
+        "Carian Phalanx": "7"
       }
     },
     "carian-piercer": {
@@ -424,7 +424,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Glintblade": "5"
+        "Glintblade": "5-6d8e2797"
       }
     },
     "glintblade-phalanx": {
@@ -474,7 +474,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Glintstone Sorcerer": "7"
+        "Glintstone Sorcerer": "7-00cf3cca"
       }
     },
     "godfrey-first-elden-lord": {
@@ -794,7 +794,7 @@
       "collector_number": "7",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
+      "rev": 7,
       "rules_hash": "3eb5ca84d5ca9b5e",
       "fields": [
         {
@@ -809,7 +809,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Magic Glintblade": "6-22b6d473"
+        "Magic Glintblade": "7"
       }
     },
     "malenia-blade-of-miquella": {
