@@ -158,14 +158,14 @@
       "collector_number": "47",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "753f6e305fb46544",
+      "rev": 7,
+      "rules_hash": "c92f312536279961",
       "fields": [
         {
           "name": "Carian Knight",
           "mana_cost": "{1}{W}{U}",
           "type_line": "Creature",
-          "oracle_text": "Carian Knight gets +1/+1 for each aura attached to it\nAura Spells you cast cost {1} less to cast",
+          "oracle_text": "Carian Knight gets +1/+1 for each Aura attached to it.\nAura spells you cast cost {1} less to cast.",
           "power": "1",
           "toughness": "1",
           "loyalty": ""
@@ -173,7 +173,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "6-a39b9daf"
+        "Carian Knight": "7"
       }
     },
     "carian-phalanx": {
@@ -409,14 +409,14 @@
       "collector_number": "52",
       "rarity": "common",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "e77606f8f7d50a30",
+      "rev": 5,
+      "rules_hash": "a214421f59d8311b",
       "fields": [
         {
           "name": "Glintblade",
           "mana_cost": "",
           "type_line": "Token Enchantment — Aura Glintblade",
-          "oracle_text": "Enchant Creature you control\nEnchanted Creature gets +1/+0\nSacrifice this Enchantment: Glintblade deals 1 Damage to target attacking or blocking creature",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0.\nSacrifice this enchantment: Glintblade deals 1 damage to target attacking or blocking creature.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -424,7 +424,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Glintblade": "4-6379424b"
+        "Glintblade": "5"
       }
     },
     "glintblade-phalanx": {
@@ -459,14 +459,14 @@
       "collector_number": "9",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "4a2d5a8b6c3955c0",
+      "rev": 7,
+      "rules_hash": "19b757b93dd26578",
       "fields": [
         {
           "name": "Glintstone Sorcerer",
           "mana_cost": "{1}{U}",
           "type_line": "Creature — Human Wizard",
-          "oracle_text": "Whenever you cast an instant or sorcery spell, Glintstone Sorcerer gets +1/+0 until end of turn.\nWhenever you cast your second spell each turn, draw a card",
+          "oracle_text": "Whenever you cast an instant or sorcery spell, Glintstone Sorcerer gets +1/+0 until end of turn.\nWhenever you cast your second spell each turn, draw a card.",
           "power": "1",
           "toughness": "3",
           "loyalty": ""
@@ -474,7 +474,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Glintstone Sorcerer": "6-4f2cc67c"
+        "Glintstone Sorcerer": "7"
       }
     },
     "godfrey-first-elden-lord": {
@@ -954,14 +954,14 @@
       "collector_number": "11",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "f3642298ddfbb044",
+      "rev": 7,
+      "rules_hash": "d77540f6925a035c",
       "fields": [
         {
           "name": "Mimic Tear",
           "mana_cost": "{3}{U}",
           "type_line": "Creature — Mimic",
-          "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it isnt legendary.",
+          "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it isn't legendary.",
           "power": "0",
           "toughness": "0",
           "loyalty": ""
@@ -969,7 +969,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Mimic Tear": "6-db641bf9"
+        "Mimic Tear": "7"
       }
     },
     "miquella-the-kind": {
@@ -1054,14 +1054,14 @@
       "collector_number": "56",
       "rarity": "common",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "84d2eb39b4d785df",
+      "rev": 6,
+      "rules_hash": "2eed75756c0fc5f4",
       "fields": [
         {
           "name": "Mohg, Lord of Blood",
           "mana_cost": "{3}{B}{B}{R}",
           "type_line": "Legendary Creature — Demigod",
-          "oracle_text": "When Mohg, Lord of Blood enters, create three Blood Tokens\nWhenever you sacrifice a blood, each opponent takes 2 damage and you gain 2 life, if this is the second time this ability triggers each turn, draw a card, if its the third time put three +1/+1 counters on Mogh and a flying counter",
+          "oracle_text": "When Mohg, Lord of Blood enters, create three Blood tokens.\nWhenever you sacrifice a Blood token, each opponent takes 2 damage and you gain 2 life. If this is the second time this ability triggers each turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -1069,7 +1069,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Mohg, Lord of Blood": "5-82856409"
+        "Mohg, Lord of Blood": "6"
       }
     },
     "mohgs-great-rune": {
@@ -1549,14 +1549,14 @@
       "collector_number": "5",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "080e8e5c84f70190",
+      "rev": 7,
+      "rules_hash": "63dc03e2ecf12563",
       "fields": [
         {
           "name": "Govern Grace",
           "mana_cost": "{1}{W}",
           "type_line": "Instant",
-          "oracle_text": "Exile target creature. If it had no counters on it, return it to the battlefield with a +1/+1 counter under it's owners control",
+          "oracle_text": "Exile target creature. If it had no counters on it, return it to the battlefield with a +1/+1 counter on it under its owner's control.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -1564,7 +1564,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Govern Grace": "6-14f2748c"
+        "Govern Grace": "7"
       }
     },
     "the-battle-of-aeonia": {

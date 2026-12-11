@@ -5,4 +5,4 @@ A:SP$ ChangeZone | ValidTgts$ Creature | Origin$ Battlefield | Destination$ Exil
 SVar:DBBlink:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | ConditionDefined$ Targeted | ConditionPresent$ Card.!HasCounters | ConditionCompare$ GE1 | SubAbility$ DBReturn
 SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | WithCountersType$ P1P1 | WithCountersAmount$ 1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-Oracle:Exile target creature. If it had no counters on it, return it to the battlefield with a +1/+1 counter under it's owners control
+Oracle:Exile target creature. If it had no counters on it, return it to the battlefield with a +1/+1 counter on it under its owner's control.

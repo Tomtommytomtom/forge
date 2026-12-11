@@ -7,4 +7,4 @@ SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1
 T:Mode$ SpellCast | ValidCard$ Card.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigDraw | TriggerDescription$ Whenever you cast your second spell each turn, draw a card.
 SVar:TrigDraw:DB$ Draw | NumCards$ 1
 SVar:BuffedBy:Instant,Sorcery
-Oracle:Whenever you cast an instant or sorcery spell, Glintstone Sorcerer gets +1/+0 until end of turn.\nWhenever you cast your second spell each turn, draw a card
+Oracle:Whenever you cast an instant or sorcery spell, Glintstone Sorcerer gets +1/+0 until end of turn.\nWhenever you cast your second spell each turn, draw a card.

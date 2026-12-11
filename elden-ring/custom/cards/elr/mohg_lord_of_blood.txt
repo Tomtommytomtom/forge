@@ -12,4 +12,4 @@ SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$
 SVar:DBFlying:DB$ PutCounter | Defined$ Self | CounterType$ Flying | CounterNum$ 1 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ3
 SVar:Resolved:Count$ResolvedThisTurn
 DeckHas:Ability$Token|Sacrifice|LifeGain|Counters & Type$Blood
-Oracle:When Mohg, Lord of Blood enters, create three Blood Tokens\nWhenever you sacrifice a blood, each opponent takes 2 damage and you gain 2 life, if this is the second time this ability triggers each turn, draw a card, if its the third time put three +1/+1 counters on Mogh and a flying counter
+Oracle:When Mohg, Lord of Blood enters, create three Blood tokens.\nWhenever you sacrifice a Blood token, each opponent takes 2 damage and you gain 2 life. If this is the second time this ability triggers each turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.
