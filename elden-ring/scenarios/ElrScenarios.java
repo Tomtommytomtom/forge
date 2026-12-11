@@ -409,6 +409,16 @@ public class ElrScenarios extends AITest {
         resolveAll();
         eq("3 damage", 3, cur(w).getDamage());
     }
+    void sc_flame_of_frenzy_6() {
+        Card w = bf("Colossal Dreadmaw", opp);
+        p.loseLife(2, false, false, null);
+        Card c = hand("The Flame of Frenzy", p);
+        SpellAbility sa = spellOf(c, p, w);
+        sa.addDividedAllocation(w, 6);
+        check("cast", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("6 damage with Frenzy", 0, count("Colossal Dreadmaw", ZoneType.Battlefield));
+    }
 
     void sc_retaliation() {
         Card bear = bf("Runeclaw Bear", p);

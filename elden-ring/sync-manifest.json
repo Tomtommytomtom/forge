@@ -1599,14 +1599,14 @@
       "collector_number": "17",
       "rarity": "common",
       "status": "testing",
-      "rev": 6,
-      "rules_hash": "83f76ac1772ff799",
+      "rev": 7,
+      "rules_hash": "c120d40e05d7ba21",
       "fields": [
         {
           "name": "The Flame of Frenzy",
           "mana_cost": "{3}{R}",
           "type_line": "Sorcery",
-          "oracle_text": "The Flame of Frenzy deals 3 damage divided as you choose among one, two, or three targets.\nFrenzy — If you lost 2 or more life this turn, it deals 4 damage divided this way instead.\nMadness {1}{R}",
+          "oracle_text": "The Flame of Frenzy deals 3 damage divided as you choose among one, two, or three targets.\nFrenzy — If you lost 2 or more life this turn, it deals 6 damage divided this way instead.\nMadness {1}{R}",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -1614,7 +1614,7 @@
       ],
       "needs_script": false,
       "images": {
-        "The Flame of Frenzy": "6-3dad8513"
+        "The Flame of Frenzy": "7"
       }
     },
     "the-shattering": {

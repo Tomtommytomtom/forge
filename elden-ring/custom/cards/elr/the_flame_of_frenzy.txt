@@ -1,8 +1,8 @@
 Name:The Flame of Frenzy
 ManaCost:3 R
 Types:Sorcery
-A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target to distribute damage to | NumDmg$ X | TargetMin$ 1 | TargetMax$ 3 | DividedAsYouChoose$ X | SpellDescription$ CARDNAME deals 3 damage divided as you choose among one, two, or three targets. Frenzy — If you lost 2 or more life this turn, it deals 4 damage divided this way instead.
-SVar:X:Count$Compare Y GE2.4.3
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any target to distribute damage to | NumDmg$ X | TargetMin$ 1 | TargetMax$ 3 | DividedAsYouChoose$ X | SpellDescription$ CARDNAME deals 3 damage divided as you choose among one, two, or three targets. Frenzy — If you lost 2 or more life this turn, it deals 6 damage divided this way instead.
+SVar:X:Count$Compare Y GE2.6.3
 SVar:Y:Count$LifeYouLostThisTurn
 K:Madness:1 R
-Oracle:The Flame of Frenzy deals 3 damage divided as you choose among one, two, or three targets.\nFrenzy — If you lost 2 or more life this turn, it deals 4 damage divided this way instead.\nMadness {1}{R}
+Oracle:The Flame of Frenzy deals 3 damage divided as you choose among one, two, or three targets.\nFrenzy — If you lost 2 or more life this turn, it deals 6 damage divided this way instead.\nMadness {1}{R}
