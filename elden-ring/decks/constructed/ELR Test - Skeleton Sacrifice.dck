@@ -1,0 +1,18 @@
+[metadata]
+Name=ELR Test - Skeleton Sacrifice
+Description=Mono-black test deck for Elden Ring custom cards. Sacrifice outlets and discard to exercise Lives in Death.
+Deck Type=constructed
+
+[Main]
+4 Skeleton Knight|ELR
+4 Reassembling Skeleton
+4 Viscera Seer
+4 Carrion Feeder
+4 Village Rites
+4 Blood Artist
+4 Zulaport Cutthroat
+3 Vampire of the Dire Moon
+3 Gravecrawler
+2 Read the Bones
+2 Go for the Throat
+22 Swamp
