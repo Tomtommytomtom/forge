@@ -14,7 +14,8 @@ if [ "${1:-}" = "--rebuild" ]; then REBUILD=1; shift; fi
 if [ "$REBUILD" = 1 ] || [ ! -d "$DESKTOP/target/classes" ]; then
   # launch4j (Windows .exe wrapper) cannot run on Apple Silicon, so stop at "compile".
   mvn -B -q -DskipTests -Dcheckstyle.skip install -pl forge-gui -am
-  mvn -B -q -DskipTests -Dcheckstyle.skip compile -pl forge-gui-desktop
+  # -am: the parent pom uses ${revision}, so the desktop module only resolves inside the reactor
+  mvn -B -q -DskipTests -Dcheckstyle.skip compile -pl forge-gui-desktop -am
   rm -f "$CP_FILE"
 fi
 if [ ! -f "$CP_FILE" ]; then
