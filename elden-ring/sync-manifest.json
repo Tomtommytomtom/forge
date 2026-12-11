@@ -158,13 +158,13 @@
       "collector_number": "47",
       "rarity": "common",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "c92f312536279961",
+      "rev": 8,
+      "rules_hash": "e47a78a199bac742",
       "fields": [
         {
           "name": "Carian Knight",
           "mana_cost": "{1}{W}{U}",
-          "type_line": "Creature",
+          "type_line": "Creature — Human Knight",
           "oracle_text": "Carian Knight gets +1/+1 for each Aura attached to it.\nAura spells you cast cost {1} less to cast.",
           "power": "1",
           "toughness": "1",
@@ -173,7 +173,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "7-1e276910"
+        "Carian Knight": "8"
       }
     },
     "carian-phalanx": {
