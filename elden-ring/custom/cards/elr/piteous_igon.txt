@@ -12,9 +12,9 @@ ALTERNATE
 
 Name:Igon, True Drake Warrior
 ManaCost:no cost
+Colors:red
 Types:Legendary Creature Spirit Warrior Archer
 PT:2/2
-Colors:red
 K:First Strike
 K:Trample
 S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ CARDNAME attacks each combat if able.

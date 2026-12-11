@@ -15,8 +15,8 @@ ALTERNATE
 
 Name:Sellen, Seed of a Star
 ManaCost:no cost
+Colors:blue
 Types:Legendary Artifact Creature Horror
 PT:0/4
-Colors:blue
 A:AB$ Mana | Cost$ T | Produced$ U | Amount$ 2 | RestrictValid$ Spell.nonCreature,Activated | SpellDescription$ Add {U}{U}. Spend this mana only to cast noncreature spells or activate abilities.
 Oracle:{T}: Add {U}{U}. Spend this mana only to cast noncreature spells or activate abilities.

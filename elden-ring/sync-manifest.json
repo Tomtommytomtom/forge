@@ -484,14 +484,14 @@
       "collector_number": "44",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 11,
-      "rules_hash": "573a3eaf01c6d875",
+      "rev": 12,
+      "rules_hash": "25fef5209247e80f",
       "fields": [
         {
           "name": "Godfrey, First Elden Lord",
           "mana_cost": "{2}{R}{W}",
           "type_line": "Legendary Creature — Demigod Warrior",
-          "oracle_text": "Trample, vigilance\nWhenever Godfrey attacks, you may sacrifice a Cat. When you do, transform Godfrey.",
+          "oracle_text": "Trample, vigilance\nWhen Godfrey enters, create Serosh, a legendary 3/3 green Cat Spirit creature token.\nWhenever Godfrey attacks, you may sacrifice a Cat. When you do, transform Godfrey.",
           "power": "5",
           "toughness": "5",
           "loyalty": ""
@@ -508,8 +508,8 @@
       ],
       "needs_script": false,
       "images": {
-        "Godfrey, First Elden Lord": "11-9beec572",
-        "Hoarah Loux, Warrior": "11-47d70c10"
+        "Godfrey, First Elden Lord": "12",
+        "Hoarah Loux, Warrior": "12"
       }
     },
     "godricks-great-rune": {

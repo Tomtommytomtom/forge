@@ -4,22 +4,24 @@ Types:Legendary Creature Demigod Warrior
 PT:5/5
 K:Trample
 K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSerosh | TriggerDescription$ When NICKNAME enters, create Serosh, a legendary 3/3 green Cat Spirit creature token.
+SVar:TrigSerosh:DB$ Token | TokenAmount$ 1 | TokenScript$ serosh | TokenOwner$ You
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever NICKNAME attacks, you may sacrifice a Cat. When you do, transform NICKNAME.
 SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Cat | SacMessage$ Cat | Optional$ True | RememberSacrificed$ True | SubAbility$ DBImmediateTrigger
 SVar:DBImmediateTrigger:DB$ ImmediateTrigger | Execute$ DBTransform | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup | TriggerDescription$ When you do, transform NICKNAME.
 SVar:DBTransform:DB$ SetState | Defined$ Self | Mode$ Transform
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 AlternateMode:DoubleFaced
-DeckHints:Type$Cat
-Oracle:Trample, vigilance\nWhenever Godfrey attacks, you may sacrifice a Cat. When you do, transform Godfrey.
+DeckHas:Ability$Token|Sacrifice
+Oracle:Trample, vigilance\nWhen Godfrey enters, create Serosh, a legendary 3/3 green Cat Spirit creature token.\nWhenever Godfrey attacks, you may sacrifice a Cat. When you do, transform Godfrey.
 
 ALTERNATE
 
 Name:Hoarah Loux, Warrior
 ManaCost:no cost
+Colors:red,green
 Types:Legendary Creature Human Warrior
 PT:8/8
-Colors:red,white
 K:Trample
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFight | TriggerDescription$ Whenever NICKNAME attacks, he fights up to one target creature defending player controls. Excess damage NICKNAME deals to that creature this way is dealt to that creature's controller instead.
 SVar:TrigFight:DB$ DealDamage | ValidTgts$ Creature.DefenderCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature defending player controls | NumDmg$ X | ExcessDamage$ TargetedController | SubAbility$ DBDamageBack

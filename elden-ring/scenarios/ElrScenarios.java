@@ -200,7 +200,7 @@ public class ElrScenarios extends AITest {
             }
         }
         eq("ELR cards in database", 67, cards);
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock"}) {
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -696,8 +696,10 @@ public class ElrScenarios extends AITest {
         log();
     }
     void sc_c_godfrey() {
-        Card gf = bf("Godfrey, First Elden Lord", p);
-        bf("Savannah Lions", p);
+        Card gf = enter("Godfrey, First Elden Lord", p);
+        cur(gf).setSickness(false);
+        Card serosh = find("Serosh", ZoneType.Battlefield);
+        check("Godfrey enters with Serosh", serosh != null && pt(serosh).equals("3/3") && serosh.getType().isLegendary() && serosh.getType().hasCreatureType("Cat") && serosh.getColor().hasGreen(), "" + serosh);
         combat();
         System.out.println("    Godfrey after attack: " + cur(gf).getName() + ", Lions on battlefield " + count("Savannah Lions", ZoneType.Battlefield) + ", opp life " + opp.getLife());
         log();

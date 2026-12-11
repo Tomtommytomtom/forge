@@ -39,8 +39,8 @@ edition file automatically. Images are downloaded into `custom/pics/` and are no
 
 Tokens that are cards in the tool (Glintblade) are tracked like cards: `./sync.py add glintblade` writes
 `custom/tokens/elr/glintblade.txt`, downloads the picture and lists the token in the edition file.
-Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper) have hand-written scripts in the same
-folder (`w_1_1_wolf_spirit.txt`, `c_1_1_fingercreeper_cantblock.txt`); their new subtypes are picked up
+Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper, Serosh) have hand-written scripts in the same
+folder (`w_1_1_wolf_spirit.txt`, `c_1_1_fingercreeper_cantblock.txt`, `serosh.txt`); their new subtypes are picked up
 for the edition file as well. Blood and Treasure use Forge's own token scripts.
 
 Custom mechanics are scripted as ordinary triggers/abilities with a `Named$` tag

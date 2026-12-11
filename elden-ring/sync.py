@@ -92,6 +92,7 @@ def faces_of(card):
         entry["oracle_text"] = normalize_text(entry["oracle_text"])
         entry["image"] = (face.get("image_uris") or card.get("image_uris") or {}).get("png", "")
         entry["colors"] = face.get("colors") or card.get("colors") or []
+        entry["indicator"] = face.get("color_indicator") or []
         result.append(entry)
     return result
 
@@ -140,6 +141,9 @@ def header_lines(face, token=False):
         lines["Types"] = " ".join(word for word in lines["Types"].split() if word != "Token")
         if face.get("colors"):
             lines["Colors"] = ",".join(COLOR_NAMES[color] for color in face["colors"])
+    elif face.get("indicator"):
+        # a face without a mana cost (the back of a transforming card) gets its color from the indicator
+        lines["Colors"] = ",".join(COLOR_NAMES[color] for color in face["indicator"])
     if face["power"] != "" and face["toughness"] != "":
         lines["PT"] = face["power"] + "/" + face["toughness"]
     if face["loyalty"] != "":
@@ -182,7 +186,7 @@ def split_script(text):
 def apply_headers(block, face, token=False):
     """Rewrite the mechanical lines of one face, keep every other line as it is."""
     wanted = header_lines(face, token)
-    keys = TOKEN_HEADER_KEYS if token else HEADER_KEYS
+    keys = TOKEN_HEADER_KEYS
     body = [line for line in block if line.split(":", 1)[0] not in keys and line.strip()]
     out = [key + ":" + wanted[key] for key in ("Name", "ManaCost", "Colors", "Types", "PT", "Loyalty") if key in wanted]
     out += body

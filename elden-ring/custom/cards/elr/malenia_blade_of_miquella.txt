@@ -17,9 +17,9 @@ ALTERNATE
 
 Name:Malenia, Goddess of Rot
 ManaCost:no cost
+Colors:black,green
 Types:Legendary Creature Demigod God
 PT:5/5
-Colors:green,white
 K:Flying
 K:Lifelink
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRot | TriggerDescription$ When CARDNAME enters, put a -1/-1 counter on each other creature.

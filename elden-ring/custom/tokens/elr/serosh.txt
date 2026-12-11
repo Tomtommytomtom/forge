@@ -1,0 +1,6 @@
+Name:Serosh
+ManaCost:no cost
+Colors:green
+Types:Legendary Creature Cat Spirit
+PT:3/3
+Oracle:
