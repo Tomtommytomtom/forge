@@ -1,0 +1,10 @@
+Name:Slumbering Albinauric
+ManaCost:2
+Types:Creature Albinauric
+PT:0/3
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigTreasure | TriggerDescription$ When CARDNAME dies, create a tapped Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenTapped$ True
+DeckHas:Ability$Token|Sacrifice & Type$Treasure
+Oracle:Slumbering Albinauric enters tapped.\nWhen Slumbering Albinauric dies, create a tapped Treasure token.

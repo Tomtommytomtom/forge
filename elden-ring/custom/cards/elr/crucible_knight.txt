@@ -1,0 +1,11 @@
+Name:Crucible Knight
+ManaCost:3 G G
+Types:Creature Human Knight
+PT:5/5
+K:Vigilance
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigCharm | TriggerDescription$ At the beginning of combat on your turn, ABILITY
+SVar:TrigCharm:DB$ Charm | Choices$ DBHorns,DBWings,DBTail
+SVar:DBHorns:DB$ Pump | Defined$ Self | NumAtt$ +3 | KW$ Trample | SpellDescription$ Horns — CARDNAME gets +3/+0 and gains trample until end of turn.
+SVar:DBWings:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1 | KW$ Flying | SpellDescription$ Wings — CARDNAME gets +1/+1 and gains flying until end of turn.
+SVar:DBTail:DB$ Fight | Defined$ Self | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control | SpellDescription$ Tail — CARDNAME fights up to one target creature you don't control.
+Oracle:Vigilance\nAt the beginning of combat on your turn, choose one —\n• Horns — Crucible Knight gets +3/+0 and gains trample until end of turn.\n• Wings — Crucible Knight gets +1/+1 and gains flying until end of turn.\n• Tail — Crucible Knight fights up to one target creature you don't control.

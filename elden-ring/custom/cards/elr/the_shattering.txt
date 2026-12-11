@@ -1,0 +1,14 @@
+Name:The Shattering
+ManaCost:1 W B R
+Types:Enchantment Saga
+K:Chapter:3:DBSac,DBChoose,DBEffect
+SVar:DBSac:DB$ Sacrifice | Defined$ Player | SacValid$ Permanent.nonLand | SacMessage$ nonland permanent | SubAbility$ DBDraw | SpellDescription$ Each player sacrifices a nonland permanent. Draw a card.
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:DBChoose:DB$ ChooseCard | Defined$ Player | Amount$ 1 | Choices$ Creature | ControlledByPlayer$ Chooser | Mandatory$ True | SubAbility$ DBPutCounter | SpellDescription$ Each player chooses a creature they control. Put two +1/+1 counters on each creature chosen this way.
+SVar:DBPutCounter:DB$ PutCounterAll | ValidCards$ Creature.ChosenCard | CounterType$ P1P1 | CounterNum$ 2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+SVar:DBEffect:DB$ Effect | Duration$ UntilYourNextTurn | StaticAbilities$ STMustAttack,STFirstStrike | SpellDescription$ Until your next turn, creatures attack each combat if able and creatures you control gain first strike.
+SVar:STMustAttack:Mode$ MustAttack | ValidCreature$ Creature | Description$ Until your next turn, creatures attack each combat if able.
+SVar:STFirstStrike:Mode$ Continuous | Affected$ Creature.YouCtrl | AffectedZone$ Battlefield | AddKeyword$ First Strike | Description$ Until your next turn, creatures you control have first strike.
+DeckHas:Ability$Sacrifice|Counters
+Oracle:I — Each player sacrifices a nonland permanent. Draw a card.\nII — Each player chooses a creature they control. Put two +1/+1 counters on each creature chosen this way.\nIII — Until your next turn, creatures attack each combat if able and creatures you control gain first strike.

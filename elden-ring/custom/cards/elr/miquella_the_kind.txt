@@ -1,0 +1,7 @@
+Name:Miquella of the Haligtree
+ManaCost:1 G W
+Types:Legendary Creature Demigod
+PT:0/4
+R:Event$ AddCounter | ActiveZones$ Battlefield | ValidObject$ You,Permanent.YouCtrl | Optional$ True | Prevent$ True | Description$ If one or more counters would be put on you or a permanent you control, you may have none of them be put on you or that permanent instead.
+A:AB$ Pump | Cost$ 1 B T | ValidTgts$ Creature | KW$ HIDDEN CARDNAME can't attack or block. | IsCurse$ True | Duration$ UntilYourNextTurn | StackDescription$ SpellDescription | SpellDescription$ Target creature can't attack or block until your next turn.
+Oracle:If one or more counters would be put on you or a permanent you control, you may have none of them be put on you or that permanent instead.\n{1}{B}, {T}: Target creature can't attack or block until your next turn.

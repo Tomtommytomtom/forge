@@ -1,0 +1,8 @@
+Name:Howl of Shabriri
+ManaCost:1 R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ +3 | NumDef$ -1 | SubAbility$ DBTrample | SpellDescription$ Target creature gets +3/-1 until end of turn.
+SVar:DBTrample:DB$ Pump | Defined$ Targeted | KW$ Trample | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2 | StackDescription$ SpellDescription | SpellDescription$ Frenzy — If you lost 2 or more life this turn, that creature also gains trample until end of turn.
+SVar:X:Count$LifeYouLostThisTurn
+K:Madness:R
+Oracle:Target creature gets +3/-1 until end of turn.\nFrenzy — If you lost 2 or more life this turn, that creature also gains trample until end of turn.\nMadness {R}

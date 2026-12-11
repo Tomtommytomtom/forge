@@ -1,0 +1,12 @@
+Name:Starscourge Radahn
+ManaCost:3 R G
+Types:Legendary Creature Demigod Warrior
+PT:4/4
+K:Haste
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self+!wasCast | Execute$ TrigDamageAll | TriggerDescription$ When CARDNAME enters, if it wasn't cast, it deals 3 damage to each other creature.
+SVar:TrigDamageAll:DB$ DamageAll | ValidCards$ Creature.Other | NumDmg$ 3 | ValidDescription$ each other creature.
+T:Mode$ DamageDoneOnce | ValidTarget$ Card.Self | DamageAmount$ GE2 | TriggerZones$ Battlefield | Execute$ TrigBlink | TriggerDescription$ Whenever CARDNAME is dealt 2 or more damage, exile it, then return it to the battlefield under its owner's control.
+SVar:TrigBlink:DB$ ChangeZone | Defined$ Self | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Haste\nWhen Starscourge Radahn enters, if it wasn't cast, it deals 3 damage to each other creature.\nWhenever Starscourge Radahn is dealt 2 or more damage, exile it, then return it to the battlefield under its owner's control.

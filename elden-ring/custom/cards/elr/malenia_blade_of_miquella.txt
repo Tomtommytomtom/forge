@@ -1,0 +1,30 @@
+Name:Malenia, Blade of Miquella
+ManaCost:G W
+Types:Legendary Creature Demigod Warrior
+PT:2/2
+K:Double Strike
+K:Haste
+K:Lifelink
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ At the beginning of your end step, put a -1/-1 counter on NICKNAME.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+toughnessLE0 | Execute$ TrigReturn | TriggerDescription$ When NICKNAME dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.
+SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ True
+AlternateMode:DoubleFaced
+DeckHas:Ability$Counters|LifeGain
+Oracle:Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia.\nWhen Malenia dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.
+
+ALTERNATE
+
+Name:Malenia, Goddess of Rot
+ManaCost:no cost
+Types:Legendary Creature Demigod God
+PT:5/5
+Colors:green,white
+K:Flying
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRot | TriggerDescription$ When CARDNAME enters, put a -1/-1 counter on each other creature.
+SVar:TrigRot:DB$ PutCounterAll | ValidCards$ Creature.Other | CounterType$ M1M1 | CounterNum$ 1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigProliferate | TriggerDescription$ Whenever CARDNAME attacks, proliferate twice.
+SVar:TrigProliferate:DB$ Proliferate | Amount$ 2
+SVar:HasAttackEffect:TRUE
+Oracle:Flying, lifelink\nWhen Malenia, Goddess of Rot enters, put a -1/-1 counter on each other creature.\nWhenever Malenia, Goddess of Rot attacks, proliferate twice.

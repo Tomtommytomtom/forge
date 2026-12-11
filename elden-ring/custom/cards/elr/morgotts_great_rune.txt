@@ -1,0 +1,5 @@
+Name:Morgott's Great Rune
+ManaCost:1 W
+Types:Legendary Artifact
+A:AB$ PreventDamage | Cost$ T | ValidTgts$ Any | Amount$ 2 | SpellDescription$ Prevent the next 2 damage that would be dealt to any target this turn.
+Oracle:{T}: Prevent the next 2 damage that would be dealt to any target this turn.

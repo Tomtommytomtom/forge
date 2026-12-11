@@ -1,0 +1,10 @@
+Name:Uchigatana
+ManaCost:1 R
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ First Strike | Description$ Equipped creature has first strike.
+T:Mode$ DamageDone | ValidSource$ Creature.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ Whenever equipped creature deals combat damage to a player, create a Blood token.
+SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+A:AB$ Pump | Cost$ 1 | Defined$ Equipped | NumAtt$ +1 | NumDef$ -1 | PrecostDesc$ Seppuku — | SpellDescription$ Equipped creature gets +1/-1 until end of turn.
+K:Equip:2
+DeckHas:Ability$Token & Type$Blood
+Oracle:Equipped creature has first strike.\nWhenever equipped creature deals combat damage to a player, create a Blood token.\nSeppuku — {1}: Equipped creature gets +1/-1 until end of turn.\nEquip {2}

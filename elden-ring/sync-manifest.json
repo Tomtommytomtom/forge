@@ -1,6 +1,642 @@
 {
   "set": "elr",
   "cards": {
+    "alexander-warrior-jar": {
+      "script": "custom/cards/elr/alexander_warrior_jar.txt",
+      "id": "0c0aee27-468c-54bb-9141-37142072cb80",
+      "oracle_id": "7b7b370d-ebff-5d8e-b0df-aa06bea03ab2",
+      "collector_number": "29",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "c1dd38ed35de01a7",
+      "fields": [
+        {
+          "name": "Alexander, Warrior Jar",
+          "mana_cost": "{1}{R}{G}",
+          "type_line": "Legendary Artifact Creature — Warrior",
+          "oracle_text": "Whenever Alexander, Warrior Jar attacks, target creature defending player controls blocks it this combat if able.\nWhenever Alexander deals combat damage to a player, draw a card.\nWhenever a creature dealt damage by Alexander this turn dies, put a +1/+1 counter on Alexander.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Alexander, Warrior Jar": "7-761e7c84"
+      }
+    },
+    "astrologer-class": {
+      "script": "custom/cards/elr/astrologer_class.txt",
+      "id": "2f38fef9-d466-579a-a52c-d58a5ccb6105",
+      "oracle_id": "334ece50-f1d2-5ff6-a5ae-26533b288bb7",
+      "collector_number": "32",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "9f094255dd7d45d6",
+      "fields": [
+        {
+          "name": "Astrologer Class",
+          "mana_cost": "{U}",
+          "type_line": "Enchantment — Class",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhenever you cast your second spell each turn, scry 2.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{4}{U}: Level 3\nWhenever you cast your second spell each turn, if it's an instant or sorcery spell, copy it. You may choose new targets for the copy.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Astrologer Class": "6-7172149c"
+      }
+    },
+    "bandit-class": {
+      "script": "custom/cards/elr/bandit_class.txt",
+      "id": "1ebd45a6-29c3-522e-9c74-633e67c27cd6",
+      "oracle_id": "65a6b282-a25e-5ff1-89de-5d61b578803b",
+      "collector_number": "33",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "18c92cc52fbb9969",
+      "fields": [
+        {
+          "name": "Bandit Class",
+          "mana_cost": "{B}",
+          "type_line": "Enchantment — Class",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control deals combat damage to a player, that player loses 1 life.\n{2}{B}: Level 2\nWhen this Class becomes level 2, return target creature card from your graveyard to your hand.\n{3}{B}: Level 3\nAt the beginning of your end step, each opponent who lost life this turn loses 2 life.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Bandit Class": "5-8f124bcc"
+      }
+    },
+    "black-flame": {
+      "script": "custom/cards/elr/black_flame.txt",
+      "id": "902bc4d4-91f9-5963-a9e4-4f61239dc2bc",
+      "oracle_id": "42ab6423-ffbf-575a-8e47-efbe43d79cde",
+      "collector_number": "15",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "8291650245a384f6",
+      "fields": [
+        {
+          "name": "Black Flame",
+          "mana_cost": "{2}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets -2/-2 until end of turn. Put a -1/-1 counter on it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Black Flame": "5-04fb2b50"
+      }
+    },
+    "black-knife-conspirator": {
+      "script": "custom/cards/elr/black_knife_conspirator.txt",
+      "id": "bcfc22ef-a696-5864-839d-c7eed3702c71",
+      "oracle_id": "b33004ad-e9d1-5508-8608-00d619db313b",
+      "collector_number": "27",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "8994e0fb74ec7fb6",
+      "fields": [
+        {
+          "name": "Black Knife Conspirator",
+          "mana_cost": "{1}{U}{B}",
+          "type_line": "Creature — Numen Assassin",
+          "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, surveil X, where X is the number of creatures that dealt combat damage to that player this combat. If X is two or more, draw a card.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Black Knife Conspirator": "5-0fb6136f"
+      }
+    },
+    "carian-greatsword": {
+      "script": "custom/cards/elr/carian_greatsword.txt",
+      "id": "fdf9b7b3-3e83-5a67-a434-27c6be311b55",
+      "oracle_id": "cd6e4b20-1006-56a5-b361-0f445f252873",
+      "collector_number": "46",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "ee0742d31b4fc4af",
+      "fields": [
+        {
+          "name": "Carian Greatsword",
+          "mana_cost": "{2}{W}",
+          "type_line": "Enchantment — Aura",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{1}{W}, {T}: Tap up to two target creatures.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Greatsword": "5-74f85645"
+      }
+    },
+    "carian-knight": {
+      "script": "custom/cards/elr/carian_knight.txt",
+      "id": "302af653-3cd0-58b8-984f-80cc0517a60e",
+      "oracle_id": "7ccf1fc2-e8e6-511d-a6fc-471ae27d92ce",
+      "collector_number": "47",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "753f6e305fb46544",
+      "fields": [
+        {
+          "name": "Carian Knight",
+          "mana_cost": "{1}{W}{U}",
+          "type_line": "Creature",
+          "oracle_text": "Carian Knight gets +1/+1 for each aura attached to it\nAura Spells you cast cost {1} less to cast",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Knight": "6-a39b9daf"
+      }
+    },
+    "carian-phalanx": {
+      "script": "custom/cards/elr/carian_phalanx.txt",
+      "id": "bb2fc5f0-be50-512e-ab9f-84b9aacf29c7",
+      "oracle_id": "326d9b8c-0cba-5958-b21d-3a8951befc07",
+      "collector_number": "48",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "0ca6d1780c9c593a",
+      "fields": [
+        {
+          "name": "Carian Phalanx",
+          "mana_cost": "{2}{W}{U}",
+          "type_line": "Sorcery",
+          "oracle_text": "Create three Glintblade Aura tokens attached to target creature you control.\nScry 2.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Phalanx": "6-b7c44809"
+      }
+    },
+    "carian-piercer": {
+      "script": "custom/cards/elr/carian_piercer.txt",
+      "id": "c5711efb-bda1-5726-a3e9-6f29af471a8e",
+      "oracle_id": "72564161-fe55-5576-b934-5a358224e88d",
+      "collector_number": "49",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "92e5ad7f0d85f001",
+      "fields": [
+        {
+          "name": "Carian Piercer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Enchantment — Aura",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{T}: This creature deals 2 damage to target blocking creature.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Piercer": "6-157ecd5d"
+      }
+    },
+    "carian-retaliation": {
+      "script": "custom/cards/elr/carian_retaliation.txt",
+      "id": "c70848c7-7882-5724-88e5-7a546b7cbbc5",
+      "oracle_id": "ffeaf96a-f21f-5435-958b-c3a4c9d4e5c4",
+      "collector_number": "12",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "f8478b6f8ff9051b",
+      "fields": [
+        {
+          "name": "Carian Retaliation",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, you may sacrifice an Aura you control.\nCounter target instant or sorcery spell unless its controller pays {2}. If an Aura was sacrificed this way, counter that spell instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Retaliation": "7-0cf68a75"
+      }
+    },
+    "carian-slicer": {
+      "script": "custom/cards/elr/carian_slicer.txt",
+      "id": "2351f72b-4dbd-5085-b356-4fa2e2cc34f5",
+      "oracle_id": "86363ff8-8d6f-5c8c-b076-ab8fe3b8e308",
+      "collector_number": "50",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "f2cc77448d743aa6",
+      "fields": [
+        {
+          "name": "Carian Slicer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Enchantment — Aura",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{T}: This creature deals 1 damage to target attacking or blocking creature.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Slicer": "6-0b49f2d6"
+      }
+    },
+    "crucible-knight": {
+      "script": "custom/cards/elr/crucible_knight.txt",
+      "id": "04d260dd-b973-558c-b048-756b285968f8",
+      "oracle_id": "f2d92864-40b6-5942-97e1-ad9cf1006bec",
+      "collector_number": "36",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "37aa6eac8fd973f3",
+      "fields": [
+        {
+          "name": "Crucible Knight",
+          "mana_cost": "{3}{G}{G}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Vigilance\nAt the beginning of combat on your turn, choose one —\n• Horns — Crucible Knight gets +3/+0 and gains trample until end of turn.\n• Wings — Crucible Knight gets +1/+1 and gains flying until end of turn.\n• Tail — Crucible Knight fights up to one target creature you don't control.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Crucible Knight": "7-6f392564"
+      }
+    },
+    "d-hunter-of-the-dead": {
+      "script": "custom/cards/elr/d_hunter_of_the_dead.txt",
+      "id": "fbe4f5e4-456f-550d-8ec9-6ebd8a5872bf",
+      "oracle_id": "918af8b3-7ef2-5368-b4f0-ca84d335e41e",
+      "collector_number": "51",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "9938438a7aa3a7ba",
+      "fields": [
+        {
+          "name": "D, Hunter of the Dead",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "First strike\nWhenever D, Hunter of the Dead attacks, for each opponent, exile up to one target creature card from that player's graveyard.\nWhenever a creature card leaves an opponent's graveyard, put a +1/+1 counter on D, Hunter of the Dead.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "D, Hunter of the Dead": "6-8930eadb"
+      }
+    },
+    "deathbird": {
+      "script": "custom/cards/elr/deathbird.txt",
+      "id": "bc27f0ef-0560-566b-80d6-53ec5ff077f8",
+      "oracle_id": "d68856a6-e6b9-5c23-b3b1-d01a4f35fc1f",
+      "collector_number": "23",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "2f52cd0ecee1aec2",
+      "fields": [
+        {
+          "name": "Deathbird",
+          "mana_cost": "{3}{B}",
+          "type_line": "Creature — Bird Skeleton",
+          "oracle_text": "Flying\nLives in Death—Pay 3 life. (At the beginning of your upkeep, if this card is in your graveyard, you may pay 3 life. If you do, return it to the battlefield tapped.)",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Deathbird": "6-9bca61af"
+      }
+    },
+    "dung-eater-scourge-upon-the-living": {
+      "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
+      "id": "7f29c6ce-f2c5-5b13-86d8-7310068793d3",
+      "oracle_id": "b6cf6ed2-e463-59be-ac43-e7e7cc2139cb",
+      "collector_number": "61",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "d0e31ca21f2fe16c",
+      "fields": [
+        {
+          "name": "Dung Eater, Scourge upon the Living",
+          "mana_cost": "{B}{B}{B}{B}",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "Deathtouch\nIf a nontoken creature an opponent controls would die, exile it instead. When you do, put a seedbed counter on Dung Eater.\nNontoken creatures your opponents control enter with an additional -1/-1 counter on them for each seedbed counter on Dung Eater.",
+          "power": "2",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Dung Eater, Scourge upon the Living": "3-b137b035"
+      }
+    },
+    "erdtree-burial-watchdog": {
+      "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
+      "id": "180f63ea-2424-5e0b-b5c0-ccb857694885",
+      "oracle_id": "abfc38dd-cce3-5cbd-8092-f0f510830985",
+      "collector_number": "30",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "e6c52558e76e5ed1",
+      "fields": [
+        {
+          "name": "Fia, Deathbed Companion",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Legendary Creature — Human Cleric",
+          "oracle_text": "Whenever one or more creature cards leave a graveyard, each opponent loses 1 life and you gain 1 life.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Fia, Deathbed Companion": "8-cd6dc43a"
+      }
+    },
+    "glintblade": {
+      "script": "custom/tokens/elr/glintblade.txt",
+      "token": true,
+      "id": "e586f408-e202-5f2e-a4da-eb0b21cb3cee",
+      "oracle_id": "e8d2773f-643d-50af-b3fd-042dd8eb0f30",
+      "collector_number": "52",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "e77606f8f7d50a30",
+      "fields": [
+        {
+          "name": "Glintblade",
+          "mana_cost": "",
+          "type_line": "Token Enchantment — Aura Glintblade",
+          "oracle_text": "Enchant Creature you control\nEnchanted Creature gets +1/+0\nSacrifice this Enchantment: Glintblade deals 1 Damage to target attacking or blocking creature",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Glintblade": "4-6379424b"
+      }
+    },
+    "glintblade-phalanx": {
+      "script": "custom/cards/elr/glintblade_phalanx.txt",
+      "id": "9a09faa0-d08c-5679-8120-9f1ddb2767cb",
+      "oracle_id": "ccc6043e-8ad1-5122-af66-a5ebadbee542",
+      "collector_number": "53",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 10,
+      "rules_hash": "3f697ea2911fbf15",
+      "fields": [
+        {
+          "name": "Glintblade Phalanx",
+          "mana_cost": "{2}{W}",
+          "type_line": "Enchantment",
+          "oracle_text": "When Glintblade Phalanx enters, scry 1.\nWhenever you scry, create a Glintblade Aura token attached to target creature you control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Glintblade Phalanx": "10-73ecc071"
+      }
+    },
+    "glintstone-sorcerer": {
+      "script": "custom/cards/elr/glintstone_sorcerer.txt",
+      "id": "60d53ab1-c0ab-551f-ab6c-18c405469029",
+      "oracle_id": "04537b52-6247-55fb-938d-06cb4b900b94",
+      "collector_number": "9",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "4a2d5a8b6c3955c0",
+      "fields": [
+        {
+          "name": "Glintstone Sorcerer",
+          "mana_cost": "{1}{U}",
+          "type_line": "Creature — Human Wizard",
+          "oracle_text": "Whenever you cast an instant or sorcery spell, Glintstone Sorcerer gets +1/+0 until end of turn.\nWhenever you cast your second spell each turn, draw a card",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Glintstone Sorcerer": "6-4f2cc67c"
+      }
+    },
+    "godfrey-first-elden-lord": {
+      "script": "custom/cards/elr/godfrey_first_elden_lord.txt",
+      "id": "70ce2b62-d2c8-5483-bfa0-1aa12253ff07",
+      "oracle_id": "cc0a2624-8552-5e71-a393-61f4da011e88",
+      "collector_number": "44",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 11,
+      "rules_hash": "573a3eaf01c6d875",
+      "fields": [
+        {
+          "name": "Godfrey, First Elden Lord",
+          "mana_cost": "{2}{R}{W}",
+          "type_line": "Legendary Creature — Demigod Warrior",
+          "oracle_text": "Trample, vigilance\nWhenever Godfrey attacks, you may sacrifice a Cat. When you do, transform Godfrey.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        },
+        {
+          "name": "Hoarah Loux, Warrior",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "Trample\nWhenever Hoarah Loux attacks, he fights up to one target creature defending player controls. Excess damage Hoarah Loux deals to that creature this way is dealt to that creature's controller instead.\nWhenever Hoarah Loux deals damage, double his power until end of turn.",
+          "power": "8",
+          "toughness": "8",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Godfrey, First Elden Lord": "11-9beec572",
+        "Hoarah Loux, Warrior": "11-47d70c10"
+      }
+    },
+    "godricks-great-rune": {
+      "script": "custom/cards/elr/godricks_great_rune.txt",
+      "id": "64a02ae0-56a1-5723-afd4-0d549794d306",
+      "oracle_id": "512998ec-9327-5268-b5f3-ab5870691811",
+      "collector_number": "68",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "f6b114ac1eb36132",
+      "fields": [
+        {
+          "name": "Godrick's Great Rune",
+          "mana_cost": "{2}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "Graft 3 (This artifact enters with three +1/+1 counters on it. Whenever a creature enters, you may move a +1/+1 counter from this artifact onto that creature.)\nWhenever a creature you control dies, put a +1/+1 counter on Godrick's Great Rune.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Godrick's Great Rune": "2-eb24a76b"
+      }
+    },
+    "golden-hippopotamus": {
+      "script": "custom/cards/elr/golden_hippopotamus.txt",
+      "id": "22947555-5b2c-5c2a-b1ca-80f262ef0315",
+      "oracle_id": "9b339755-8eae-59bd-bf76-f7fb07f1999a",
+      "collector_number": "25",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "65565db7dac1a79f",
+      "fields": [
+        {
+          "name": "Golden Hippopotamus",
+          "mana_cost": "{4}{G}",
+          "type_line": "Creature — Hippo",
+          "oracle_text": "Whenever this creature is dealt damage, put that many +1/+1 counters on it.\nAs long as this creature has a +1/+1 counter on it, it has trample.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Golden Hippopotamus": "5-7d6a8227"
+      }
+    },
+    "hero-class": {
+      "script": "custom/cards/elr/hero_class.txt",
+      "id": "b5b9c8c1-c064-5643-ae16-e5588f1ba82f",
+      "oracle_id": "33abecfa-6405-5d83-ad41-4f4f521f0282",
+      "collector_number": "37",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "80dbfe1d25d0e031",
+      "fields": [
+        {
+          "name": "Hero Class",
+          "mana_cost": "{1}{G}",
+          "type_line": "Enchantment — Class",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nCreatures you control get +1/+0.\n{2}{G}: Level 2\nAt the beginning of combat on your turn, target creature you control fights target creature you don't control if the creature you control has power 4 or greater.\n{3}{G}: Level 3\nWhenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Hero Class": "8-0f7387de"
+      }
+    },
+    "howl-of-shabriri": {
+      "script": "custom/cards/elr/howl_of_shabriri.txt",
+      "id": "2392c964-4b63-56ac-ace0-db4fa2a9f2f0",
+      "oracle_id": "8299a58e-2790-519e-aea0-2f03b10d1a69",
+      "collector_number": "18",
+      "rarity": "common",
+      "status": "testing",
+      "rev": 6,
+      "rules_hash": "563a7cb8d948fd94",
+      "fields": [
+        {
+          "name": "Howl of Shabriri",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets +3/-1 until end of turn.\nFrenzy — If you lost 2 or more life this turn, that creature also gains trample until end of turn.\nMadness {R}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Howl of Shabriri": "6-a090ea7f"
+      }
+    },
+    "inescapable-frenzy": {
+      "script": "custom/cards/elr/inescapable_frenzy.txt",
+      "id": "908f1c62-2634-5f8f-8900-4235f15b4ef4",
+      "oracle_id": "ff18a4cf-8126-5bb7-8b02-bd2b12323825",
+      "collector_number": "16",
+      "rarity": "common",
+      "status": "testing",
+      "rev": 6,
+      "rules_hash": "51b3ca7d6781d9a0",
+      "fields": [
+        {
+          "name": "Inescapable Frenzy",
+          "mana_cost": "{3}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets -3/-3 until end of turn.\nFrenzy — If you lost 2 or more life this turn, that creature gets -5/-5 until end of turn instead.\nMadness {1}{B}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Inescapable Frenzy": "6-fc161a2c"
+      }
+    },
     "lesser-runebear": {
       "script": "custom/cards/elr/lesser_runebear.txt",
       "id": "87ba84e7-d1e6-51d3-ac6d-4a11120a656b",
@@ -51,6 +687,751 @@
         "Leyndell Foot Soldier": "8-6c41fb20"
       }
     },
+    "leyndell-knight": {
+      "script": "custom/cards/elr/leyndell_knight.txt",
+      "id": "b1d4054b-270d-5784-99c0-15773dd9b0d8",
+      "oracle_id": "8ac3a400-4dcf-5fdb-a539-82834b9078c3",
+      "collector_number": "6",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "46b25a7356b1f52d",
+      "fields": [
+        {
+          "name": "Leyndell Knight",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Flash\nWhen Leyndell Knight enters, put a shield counter on another target creature you control.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Leyndell Knight": "4-33bb2eb9"
+      }
+    },
+    "leyndell-soldier": {
+      "script": "custom/cards/elr/leyndell_soldier.txt",
+      "id": "7b1c4190-eec3-5356-893a-cf1bd4218ae5",
+      "oracle_id": "2e261099-deaf-589b-9070-61a0da2d55d1",
+      "collector_number": "3",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "1ffce5c5f2c9e364",
+      "fields": [
+        {
+          "name": "Leyndell Soldier",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Soldier",
+          "oracle_text": "When Leyndell Soldier enters, put a +1/+1 counter on target creature you control.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Leyndell Soldier": "7-f7a7b155"
+      }
+    },
+    "living-jar-warrior": {
+      "script": "custom/cards/elr/living_jar_warrior.txt",
+      "id": "67eb4f20-f4cf-583b-a617-1a70240e196d",
+      "oracle_id": "0efeaaed-25c7-50bc-a3d5-6486879d8b44",
+      "collector_number": "20",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "006b75e7c19c8af4",
+      "fields": [
+        {
+          "name": "Living Jar Warrior",
+          "mana_cost": "{2}{G}",
+          "type_line": "Artifact Creature — Warrior",
+          "oracle_text": "When Living Jar Warrior enters or dies, put a +1/+1 counter on target creature you control.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Living Jar Warrior": "6-a2f4e4c3"
+      }
+    },
+    "lone-wolf-ashes": {
+      "script": "custom/cards/elr/lone_wolf_ashes.txt",
+      "id": "2dd9eadd-5060-5a0c-96c7-f2bcc90d70db",
+      "oracle_id": "75073496-ba74-58ed-a8de-63c4623949c7",
+      "collector_number": "22",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "5077ba9ebf6e5748",
+      "fields": [
+        {
+          "name": "Lone Wolf Ashes",
+          "mana_cost": "{2}{W}",
+          "type_line": "Sorcery",
+          "oracle_text": "Create three 1/1 white Wolf Spirit creature tokens.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Lone Wolf Ashes": "3-2a1652bc"
+      }
+    },
+    "magic-glintblade": {
+      "script": "custom/cards/elr/magic_glintblade.txt",
+      "id": "a66e897d-0821-58ea-b0f9-111f86e5ec95",
+      "oracle_id": "55025b87-e14c-598a-b5fd-78bd094db417",
+      "collector_number": "7",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "3eb5ca84d5ca9b5e",
+      "fields": [
+        {
+          "name": "Magic Glintblade",
+          "mana_cost": "{W}",
+          "type_line": "Instant",
+          "oracle_text": "Create a Glintblade Aura token attached to target creature you control.\nScry 1.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Magic Glintblade": "6-22b6d473"
+      }
+    },
+    "malenia-blade-of-miquella": {
+      "script": "custom/cards/elr/malenia_blade_of_miquella.txt",
+      "id": "d3929def-9b43-5754-80d9-f4e51258c393",
+      "oracle_id": "26b1e5ae-7977-5f2e-af4e-6cc5a5ada7f6",
+      "collector_number": "45",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 9,
+      "rules_hash": "22f8a8442cb68c8e",
+      "fields": [
+        {
+          "name": "Malenia, Blade of Miquella",
+          "mana_cost": "{G}{W}",
+          "type_line": "Legendary Creature — Demigod Warrior",
+          "oracle_text": "Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia.\nWhen Malenia dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        },
+        {
+          "name": "Malenia, Goddess of Rot",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Demigod God",
+          "oracle_text": "Flying, lifelink\nWhen Malenia, Goddess of Rot enters, put a -1/-1 counter on each other creature.\nWhenever Malenia, Goddess of Rot attacks, proliferate twice.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Malenia, Blade of Miquella": "9-9b8e8e87",
+        "Malenia, Goddess of Rot": "9-78768ee9"
+      }
+    },
+    "malenias-great-rune": {
+      "script": "custom/cards/elr/malenias_great_rune.txt",
+      "id": "fdce58e3-b224-5767-a687-4f19e22462cc",
+      "oracle_id": "574cdce0-fd6c-55f6-aca2-e04d3b792454",
+      "collector_number": "64",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "65147e5ae6bb58d2",
+      "fields": [
+        {
+          "name": "Malenia's Great Rune",
+          "mana_cost": "{1}{G}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "Creatures you control have trample.\nWhenever you're dealt damage, put that many charge counters on Malenia's Great Rune.\nWhenever a creature you control deals combat damage to a player, remove up to that many charge counters from Malenia's Great Rune. You gain that much life.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Malenia's Great Rune": "3-4c674551"
+      }
+    },
+    "mausoleum-knight": {
+      "script": "custom/cards/elr/mausoleum_knight.txt",
+      "id": "d2020466-5c25-52b5-b9cd-39f26f1cf3e0",
+      "oracle_id": "4e263d6c-e10d-520f-8938-afc5d472e98f",
+      "collector_number": "55",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "f2a1810908ec6643",
+      "fields": [
+        {
+          "name": "Mausoleum Knight",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Spirit Knight",
+          "oracle_text": "As long as you control a legendary creature, Mausoleum Knight has indestructible.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Mausoleum Knight": "6-96c2b725"
+      }
+    },
+    "metyr-mother-of-fingers": {
+      "script": "custom/cards/elr/metyr_mother_of_fingers.txt",
+      "id": "1dd7935f-9ed7-5dfa-af49-3e5d9bd1644a",
+      "oracle_id": "15476a08-94ba-51e3-b762-7dea50dd1c82",
+      "collector_number": "60",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "6c7c0a803bc3e6ad",
+      "fields": [
+        {
+          "name": "Metyr, Mother of Fingers",
+          "mana_cost": "{4}{U}{U}",
+          "type_line": "Legendary Creature — Horror",
+          "oracle_text": "Ward {2}\nWhen Metyr, Mother of Fingers enters, scry 2.\nWhenever you scry, create a 1/1 colorless Fingercreeper creature token with \"This creature can't block.\"\n{2}{U}, Sacrifice a Fingercreeper: Scry 1, then draw a card.",
+          "power": "4",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Metyr, Mother of Fingers": "4-fa78ab6f"
+      }
+    },
+    "midras-flame-of-frenzy": {
+      "script": "custom/cards/elr/midras_flame_of_frenzy.txt",
+      "id": "da1f8054-ee9b-5e6c-a90f-cca4ad87f79c",
+      "oracle_id": "941b351f-93f8-5415-a2cc-8f778f59f54d",
+      "collector_number": "41",
+      "rarity": "rare",
+      "status": "testing",
+      "rev": 5,
+      "rules_hash": "2bee25f3f5c7eda0",
+      "fields": [
+        {
+          "name": "Midra's Flame of Frenzy",
+          "mana_cost": "{2}{B}{R}",
+          "type_line": "Enchantment",
+          "oracle_text": "Whenever you discard a card, Midra's Flame of Frenzy deals 1 damage to any target and 1 damage to you.\nThe first time each turn you cast a spell for its madness cost, copy that spell. You may choose new targets for the copy.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Midra's Flame of Frenzy": "5-577e97fa"
+      }
+    },
+    "mimic-tear": {
+      "script": "custom/cards/elr/mimic_tear.txt",
+      "id": "e701d1e9-4a23-50a1-8def-f7c2e2817829",
+      "oracle_id": "b395cb0b-af59-5e8a-a935-ebffa506eb2c",
+      "collector_number": "11",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "f3642298ddfbb044",
+      "fields": [
+        {
+          "name": "Mimic Tear",
+          "mana_cost": "{3}{U}",
+          "type_line": "Creature — Mimic",
+          "oracle_text": "You may have this creature enter as a copy of any creature on the battlefield, except it isnt legendary.",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Mimic Tear": "6-db641bf9"
+      }
+    },
+    "miquella-the-kind": {
+      "script": "custom/cards/elr/miquella_the_kind.txt",
+      "id": "bfc3d2c8-d7a3-50ca-a3da-1267885d1b7e",
+      "oracle_id": "0e7931c7-ce5f-51bb-b37c-61041c792389",
+      "collector_number": "62",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "27725d58736f20f2",
+      "fields": [
+        {
+          "name": "Miquella of the Haligtree",
+          "mana_cost": "{1}{G}{W}",
+          "type_line": "Legendary Creature — Demigod",
+          "oracle_text": "If one or more counters would be put on you or a permanent you control, you may have none of them be put on you or that permanent instead.\n{1}{B}, {T}: Target creature can't attack or block until your next turn.",
+          "power": "0",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Miquella of the Haligtree": "3-59de1614"
+      }
+    },
+    "miquellas-great-rune": {
+      "script": "custom/cards/elr/miquellas_great_rune.txt",
+      "id": "3cf07fa5-28e3-55cd-9970-8138985cc508",
+      "oracle_id": "f207c6f2-0aea-5359-b8b3-13f546e21261",
+      "collector_number": "63",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "f81d0612e8dec7f4",
+      "fields": [
+        {
+          "name": "Miquella's Great Rune",
+          "mana_cost": "{2}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "{T}: Add {C}.\n{T}: Each player gains control of all permanents they own.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Miquella's Great Rune": "3-c3fc4913"
+      }
+    },
+    "miranda-sprout": {
+      "script": "custom/cards/elr/miranda_sprout.txt",
+      "id": "5864cc10-cc9f-5495-809f-934195480d5e",
+      "oracle_id": "90ebd6f8-adc9-5e93-8143-cd441df8fa94",
+      "collector_number": "19",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "e113109abd20a5c0",
+      "fields": [
+        {
+          "name": "Miranda Sprout",
+          "mana_cost": "{1}{G}",
+          "type_line": "Creature — Plant",
+          "oracle_text": "{T}: Add {G}.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Miranda Sprout": "5-d297c523"
+      }
+    },
+    "mohg-lord-of-blood": {
+      "script": "custom/cards/elr/mohg_lord_of_blood.txt",
+      "id": "f31720c9-4a7f-5166-b8fc-099f4b3dab02",
+      "oracle_id": "7d173357-64e6-52ae-9ada-cf0b509e5555",
+      "collector_number": "56",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "84d2eb39b4d785df",
+      "fields": [
+        {
+          "name": "Mohg, Lord of Blood",
+          "mana_cost": "{3}{B}{B}{R}",
+          "type_line": "Legendary Creature — Demigod",
+          "oracle_text": "When Mohg, Lord of Blood enters, create three Blood Tokens\nWhenever you sacrifice a blood, each opponent takes 2 damage and you gain 2 life, if this is the second time this ability triggers each turn, draw a card, if its the third time put three +1/+1 counters on Mogh and a flying counter",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Mohg, Lord of Blood": "5-82856409"
+      }
+    },
+    "mohgs-great-rune": {
+      "script": "custom/cards/elr/mohgs_great_rune.txt",
+      "id": "f772797d-a78c-504d-9f18-f3fbb55cbc3b",
+      "oracle_id": "f5447f5c-c9c3-5e20-bd88-f8c6eaa71d57",
+      "collector_number": "67",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "b94ba8078e94d9aa",
+      "fields": [
+        {
+          "name": "Mohg's Great Rune",
+          "mana_cost": "{1}{B}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "Whenever a creature an opponent controls dies, each opponent loses 1 life and you gain 1 life.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Mohg's Great Rune": "3-dfd5ecf1"
+      }
+    },
+    "moonrithyll-carian-knight": {
+      "script": "custom/cards/elr/moonrithyll_carian_knight.txt",
+      "id": "b7ad55ac-d543-51fe-b62c-ed0d4ab90d21",
+      "oracle_id": "c54a05e2-e584-505e-bdcf-e1536ecfee9c",
+      "collector_number": "26",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 14,
+      "rules_hash": "f1df0778afd85198",
+      "fields": [
+        {
+          "name": "Moonrithyll, Carian Knight",
+          "mana_cost": "{W}{U}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "When Moonrithyll, Carian Knight enters, create a Glintblade Aura token attached to it.\nWhenever you sacrifice an enchantment, untap Moonrithyll and put a +1/+1 counter on it.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Moonrithyll, Carian Knight": "14-4ee17f5f"
+      }
+    },
+    "morgotts-great-rune": {
+      "script": "custom/cards/elr/morgotts_great_rune.txt",
+      "id": "aa56263d-bbe1-5354-b2e0-faa6611c258c",
+      "oracle_id": "927b6f99-19dd-5137-aeba-d12135bad6d5",
+      "collector_number": "66",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "ae75714a7803df5d",
+      "fields": [
+        {
+          "name": "Morgott's Great Rune",
+          "mana_cost": "{1}{W}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "{T}: Prevent the next 2 damage that would be dealt to any target this turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Morgott's Great Rune": "2-adf2eea4"
+      }
+    },
+    "noble-page": {
+      "script": "custom/cards/elr/noble_page.txt",
+      "id": "7b46f0db-68e7-5f41-b8c5-c23234818a68",
+      "oracle_id": "3d0b5d29-6082-5202-be5a-80bc9cd47f3d",
+      "collector_number": "4",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "86381800d71e875d",
+      "fields": [
+        {
+          "name": "Noble Page",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Soldier",
+          "oracle_text": "{W}, {T}: Tap target creature.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Noble Page": "6-f9474206"
+      }
+    },
+    "noble-sorcerer": {
+      "script": "custom/cards/elr/noble_sorcerer.txt",
+      "id": "4a4c4d89-192f-5966-8f87-fa1f41e95338",
+      "oracle_id": "fde5b207-3992-5ab3-a59b-a3ad418ae203",
+      "collector_number": "8",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "a5aa9e39af1e7c95",
+      "fields": [
+        {
+          "name": "Noble Sorcerer",
+          "mana_cost": "{U}",
+          "type_line": "Creature — Human Noble Wizard",
+          "oracle_text": "{1}{U}, {T}: Target creature gets -2/-0 until end of turn.",
+          "power": "0",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Noble Sorcerer": "7-d73eb9ea"
+      }
+    },
+    "piteous-igon": {
+      "script": "custom/cards/elr/piteous_igon.txt",
+      "id": "eade3df5-c817-5ad5-b2f7-aa7e075803ab",
+      "oracle_id": "f84dc90c-9a8f-57b1-b4f9-c5669d36c2cd",
+      "collector_number": "35",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 12,
+      "rules_hash": "a65debde1beab681",
+      "fields": [
+        {
+          "name": "Piteous Igon",
+          "mana_cost": "{1}{R}",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "Piteous Igon can't block creatures with power 4 or greater.\nAt the beginning of combat on your turn, if an opponent controls a creature with power 4 or greater, transform Piteous Igon.",
+          "power": "0",
+          "toughness": "2",
+          "loyalty": ""
+        },
+        {
+          "name": "Igon, True Drake Warrior",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Spirit Warrior Archer",
+          "oracle_text": "First strike, trample\nIgon, True Drake Warrior attacks each combat if able.\nWhenever Igon attacks, he gets +X/+0 until end of turn, where X is the greatest toughness among creatures defending player controls.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Piteous Igon": "12-e3b15c4a",
+        "Igon, True Drake Warrior": "12-d510bfff"
+      }
+    },
+    "prophet-class": {
+      "script": "custom/cards/elr/prophet_class.txt",
+      "id": "972b0f0a-a70c-50f4-a75b-e58638e58d55",
+      "oracle_id": "58f69b78-945f-579e-b581-d70c9bf564de",
+      "collector_number": "31",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "3652f8d8099a0198",
+      "fields": [
+        {
+          "name": "Prophet Class",
+          "mana_cost": "{W}",
+          "type_line": "Enchantment — Class",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\n{T}: Prophet Class deals 1 damage to target attacking or blocking creature.\n{2}{W}: Level 2\n{T}: Put a shield counter on target creature you control that doesn't have a shield counter on it.\n{4}{W}: Level 3\n{T}: You gain 3 life and put a +1/+1 counter on target creature you control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Prophet Class": "7-ab766038"
+      }
+    },
+    "radahns-great-rune": {
+      "script": "custom/cards/elr/radahns_great_rune.txt",
+      "id": "270f5456-df89-5ce1-94c8-682f602b225f",
+      "oracle_id": "031ea2bc-fd6a-53af-b373-35a77eea0fec",
+      "collector_number": "65",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "ff9fb7d02cc94ec5",
+      "fields": [
+        {
+          "name": "Radahn's Great Rune",
+          "mana_cost": "{2}{R}",
+          "type_line": "Legendary Artifact",
+          "oracle_text": "Creatures you control have haste.\nThe first spell you cast each turn costs {1} less to cast.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Radahn's Great Rune": "3-60768dec"
+      }
+    },
+    "raya-lucaria": {
+      "script": "custom/cards/elr/raya_lucaria.txt",
+      "id": "4a96b044-9bc7-565a-b3e0-6523f97b68e4",
+      "oracle_id": "82ed333c-bca6-5956-aab5-04c05bd3b9d1",
+      "collector_number": "57",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "a3108e9136ec6753",
+      "fields": [
+        {
+          "name": "Raya Lucaria",
+          "mana_cost": "",
+          "type_line": "Legendary Land",
+          "oracle_text": "Other lands you control have “{T}: Scry 1.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Raya Lucaria": "5-cc0084b7"
+      }
+    },
+    "samurai-class": {
+      "script": "custom/cards/elr/samurai_class.txt",
+      "id": "c0b29b35-301d-5eea-93db-fd7246131610",
+      "oracle_id": "1b173799-2a68-5576-9bb3-b24f3b5dc359",
+      "collector_number": "34",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "a4a02a272277c309",
+      "fields": [
+        {
+          "name": "Samurai Class",
+          "mana_cost": "{R}",
+          "type_line": "Enchantment — Class",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control attacks alone, it gets +1/+0 and gains first strike until end of turn.\n{1}{R}: Level 2\nCreatures you control have haste.\n{3}{R}: Level 3\nWhenever a creature you control attacks alone, it gains double strike until end of turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Samurai Class": "5-7f88f744"
+      }
+    },
+    "sellian-sorcerer": {
+      "script": "custom/cards/elr/sellian_sorcerer.txt",
+      "id": "d91ef528-d825-5ec9-8e4b-a29dd560ca19",
+      "oracle_id": "f020bc13-9747-5ef1-bf42-96b17b0d4ad3",
+      "collector_number": "10",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "c5fa4047ef5100ac",
+      "fields": [
+        {
+          "name": "Sellian Sorcerer",
+          "mana_cost": "{2}{U}",
+          "type_line": "Creature — Human Assassin Wizard",
+          "oracle_text": "This creature can't be blocked.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Sellian Sorcerer": "5-ca60e80c"
+      }
+    },
+    "shabriri": {
+      "script": "custom/cards/elr/shabriri.txt",
+      "id": "ad8d52bd-bd57-5c88-a93c-80c84711658a",
+      "oracle_id": "3887a5e4-bbb1-5f25-bddc-55ad2908e4bb",
+      "collector_number": "42",
+      "rarity": "rare",
+      "status": "testing",
+      "rev": 7,
+      "rules_hash": "91e983e4412af390",
+      "fields": [
+        {
+          "name": "Shabriri, Most Reviled",
+          "mana_cost": "{2}{B}{R}",
+          "type_line": "Legendary Creature — Human Warlock",
+          "oracle_text": "Madness {B}{R}\nWhenever you cast a spell for its madness cost, goad up to one target creature an opponent controls.\nWhen Shabriri, Most Reviled dies, you may exile another target creature card in a graveyard that was put there from the battlefield this turn. If you do, return Shabriri, Most Reviled to the battlefield under your control as a copy of that card, except its name is Shabriri, Most Reviled, it's legendary in addition to its other types, and it has this ability.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Shabriri, Most Reviled": "7-ab719136"
+      }
+    },
+    "sir-ansbach-pureblood-knight": {
+      "script": "custom/cards/elr/sir_ansbach_pureblood_knight.txt",
+      "id": "884ea2ef-0e65-5b2f-9247-76a3a4f49e69",
+      "oracle_id": "567cd6dc-cef9-546d-a646-bac0247fc7b5",
+      "collector_number": "58",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "f434064d581b54aa",
+      "fields": [
+        {
+          "name": "Sir Ansbach, Pureblood Knight",
+          "mana_cost": "{B}{R}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "First strike\nWhen Sir Ansbach, Pureblood Knight enters or attacks, create a Blood token.\nWhenever you sacrifice one or more Blood tokens, up to one target creature gets -1/-1 until end of turn. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Sir Ansbach, Pureblood Knight": "7-08b20e46"
+      }
+    },
+    "skeletal-militiaman": {
+      "script": "custom/cards/elr/skeletal_militiaman.txt",
+      "id": "38744aed-2237-5096-8924-e48dea92a5e5",
+      "oracle_id": "9c836c53-535c-599a-9e5f-d6cb544d76a4",
+      "collector_number": "14",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "109b0455188c4444",
+      "fields": [
+        {
+          "name": "Skeletal Militiaman",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Skeleton Soldier",
+          "oracle_text": "Lives in Death {2}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {2}{B}. If you do, return it to the battlefield tapped.)",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Skeletal Militiaman": "5-27d80360"
+      }
+    },
     "skeleton-knight": {
       "script": "custom/cards/elr/skeleton_knight.txt",
       "id": "f0955fab-52dd-5ac5-bddf-8f80aa1903b9",
@@ -76,6 +1457,241 @@
         "Skeleton Knight": "8-ed3b4cce"
       }
     },
+    "slumbering-albinauric": {
+      "script": "custom/cards/elr/slumbering_albinauric.txt",
+      "id": "776e6a81-a8bd-5e06-aed0-065df653d3ff",
+      "oracle_id": "f8e157fc-dc8f-5005-9189-86066646d16a",
+      "collector_number": "21",
+      "rarity": "common",
+      "status": "testing",
+      "rev": 4,
+      "rules_hash": "6d91ac3108065ecf",
+      "fields": [
+        {
+          "name": "Slumbering Albinauric",
+          "mana_cost": "{2}",
+          "type_line": "Creature — Albinauric",
+          "oracle_text": "Slumbering Albinauric enters tapped.\nWhen Slumbering Albinauric dies, create a tapped Treasure token.",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Slumbering Albinauric": "4-1b776c58"
+      }
+    },
+    "sorceress-sellen": {
+      "script": "custom/cards/elr/sorceress_sellen.txt",
+      "id": "3479a284-571a-5ab1-9d63-9f7c5d3641ba",
+      "oracle_id": "ec1bb674-0b73-57f8-8d15-27ff70154949",
+      "collector_number": "59",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "31628d136c6e8b05",
+      "fields": [
+        {
+          "name": "Sorceress Sellen",
+          "mana_cost": "{1}{U}{U}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "Whenever you scry, put a quest counter on Sorceress Sellen. Then look at the top card of your library. You may cast that card.\nAt the beginning of your end step, if Sorceress Sellen has three or more quest counters on her, transform her.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        },
+        {
+          "name": "Sellen, Seed of a Star",
+          "mana_cost": "",
+          "type_line": "Legendary Artifact Creature — Horror",
+          "oracle_text": "{T}: Add {U}{U}. Spend this mana only to cast noncreature spells or activate abilities.",
+          "power": "0",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Sorceress Sellen": "8-4182bfcc",
+        "Sellen, Seed of a Star": "8-63b32e94"
+      }
+    },
+    "starscourge-radahn": {
+      "script": "custom/cards/elr/starscourge_radahn.txt",
+      "id": "2f1bb3d0-99ba-5e9f-906e-449b6ebde6a9",
+      "oracle_id": "dee62db3-0214-58ac-8d1f-ef727f05c2ad",
+      "collector_number": "43",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "06126abf700b4f07",
+      "fields": [
+        {
+          "name": "Starscourge Radahn",
+          "mana_cost": "{3}{R}{G}",
+          "type_line": "Legendary Creature — Demigod Warrior",
+          "oracle_text": "Haste\nWhen Starscourge Radahn enters, if it wasn't cast, it deals 3 damage to each other creature.\nWhenever Starscourge Radahn is dealt 2 or more damage, exile it, then return it to the battlefield under its owner's control.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Starscourge Radahn": "8-5d8e106d"
+      }
+    },
+    "strip-grace": {
+      "script": "custom/cards/elr/strip_grace.txt",
+      "id": "2e7e66dc-93ea-5db7-8f4b-788f2736221b",
+      "oracle_id": "8d1ef617-9f84-5b1d-b205-b18960a73c5d",
+      "collector_number": "5",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "080e8e5c84f70190",
+      "fields": [
+        {
+          "name": "Govern Grace",
+          "mana_cost": "{1}{W}",
+          "type_line": "Instant",
+          "oracle_text": "Exile target creature. If it had no counters on it, return it to the battlefield with a +1/+1 counter under it's owners control",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Govern Grace": "6-14f2748c"
+      }
+    },
+    "the-battle-of-aeonia": {
+      "script": "custom/cards/elr/the_battle_of_aeonia.txt",
+      "id": "ffa94dec-fda8-515b-ae75-5106c66d5090",
+      "oracle_id": "1d68d5aa-6b7f-5d20-b19b-5de23a063403",
+      "collector_number": "40",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "627fa5bf0db0dfee",
+      "fields": [
+        {
+          "name": "The Battle of Aeonia",
+          "mana_cost": "{1}{B}{R}{G}",
+          "type_line": "Enchantment — Saga",
+          "oracle_text": "I, II — Target creature you control fights up to one target creature you don't control.\nIII — Put a -1/-1 counter on each creature.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "The Battle of Aeonia": "5-6ae08613"
+      }
+    },
+    "the-flame-of-frenzy": {
+      "script": "custom/cards/elr/the_flame_of_frenzy.txt",
+      "id": "3e353a34-8c3d-508d-aed4-0acaedb646f7",
+      "oracle_id": "d9c0bd59-1916-5435-855e-a630f9af6cb2",
+      "collector_number": "17",
+      "rarity": "common",
+      "status": "testing",
+      "rev": 6,
+      "rules_hash": "83f76ac1772ff799",
+      "fields": [
+        {
+          "name": "The Flame of Frenzy",
+          "mana_cost": "{3}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "The Flame of Frenzy deals 3 damage divided as you choose among one, two, or three targets.\nFrenzy — If you lost 2 or more life this turn, it deals 4 damage divided this way instead.\nMadness {1}{R}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "The Flame of Frenzy": "6-3dad8513"
+      }
+    },
+    "the-shattering": {
+      "script": "custom/cards/elr/the_shattering.txt",
+      "id": "9bd870c1-2c8d-5260-9a03-3dac0683e3df",
+      "oracle_id": "60591410-ef82-5100-ac1b-d18b5eec7e70",
+      "collector_number": "38",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "0f42dfb1537585ca",
+      "fields": [
+        {
+          "name": "The Shattering",
+          "mana_cost": "{1}{W}{B}{R}",
+          "type_line": "Enchantment — Saga",
+          "oracle_text": "I — Each player sacrifices a nonland permanent. Draw a card.\nII — Each player chooses a creature they control. Put two +1/+1 counters on each creature chosen this way.\nIII — Until your next turn, creatures attack each combat if able and creatures you control gain first strike.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "The Shattering": "5-c9aadac7"
+      }
+    },
+    "the-vow-of-moon-and-erdtree": {
+      "script": "custom/cards/elr/the_vow_of_moon_and_erdtree.txt",
+      "id": "1768cebd-8d9b-5185-bfe1-b037553eef84",
+      "oracle_id": "1edbd26a-655e-510d-b40d-32373bac7944",
+      "collector_number": "39",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 7,
+      "rules_hash": "0c6ff296614919ff",
+      "fields": [
+        {
+          "name": "The Vow of Moon and Erdtree",
+          "mana_cost": "{1}{W}{U}{R}",
+          "type_line": "Enchantment — Saga",
+          "oracle_text": "I — Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.\nII — Return target instant or sorcery card from your graveyard to your hand.\nIII — Until end of turn, whenever you cast a noncreature spell, creatures you control get +1/+0 until end of turn. Untap them.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "The Vow of Moon and Erdtree": "7-673abada"
+      }
+    },
+    "uchigatana": {
+      "script": "custom/cards/elr/uchigatana.txt",
+      "id": "5867b3ef-6aea-523a-96f4-0d18f044850a",
+      "oracle_id": "e9307216-d94f-52b5-a770-66c7acc0b255",
+      "collector_number": "24",
+      "rarity": "uncommon",
+      "status": "testing",
+      "rev": 5,
+      "rules_hash": "f06a2344ced3eb96",
+      "fields": [
+        {
+          "name": "Uchigatana",
+          "mana_cost": "{1}{R}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Equipped creature has first strike.\nWhenever equipped creature deals combat damage to a player, create a Blood token.\nSeppuku — {1}: Equipped creature gets +1/-1 until end of turn.\nEquip {2}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Uchigatana": "5-7d924998"
+      }
+    },
     "warhawk": {
       "script": "custom/cards/elr/warhawk.txt",
       "id": "1236a5b2-9db8-5231-b492-81ea3eca2964",
@@ -99,6 +1715,31 @@
       "needs_script": false,
       "images": {
         "Warhawk": "5-91095294"
+      }
+    },
+    "white-mask-varre": {
+      "script": "custom/cards/elr/white_mask_varre.txt",
+      "id": "9546faf3-4e2e-5541-9e77-ee2b8b2cf6d3",
+      "oracle_id": "95c0d46e-511c-5220-927d-2875a45e79ad",
+      "collector_number": "28",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 6,
+      "rules_hash": "8d03ea1587f2dcf1",
+      "fields": [
+        {
+          "name": "White Mask Varré",
+          "mana_cost": "{1}{B}{R}",
+          "type_line": "Legendary Creature — Human Cleric",
+          "oracle_text": "Whenever an opponent loses life for the second time each turn, create a Blood token.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "White Mask Varré": "6-c4662b48"
       }
     }
   }

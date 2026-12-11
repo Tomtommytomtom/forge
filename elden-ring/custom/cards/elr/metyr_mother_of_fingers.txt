@@ -1,0 +1,13 @@
+Name:Metyr, Mother of Fingers
+ManaCost:4 U U
+Types:Legendary Creature Horror
+PT:4/5
+K:Ward:2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When CARDNAME enters, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you scry, create a 1/1 colorless Fingercreeper creature token with "This creature can't block."
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ c_1_1_fingercreeper_cantblock | TokenOwner$ You
+A:AB$ Scry | Cost$ 2 U Sac<1/Fingercreeper> | ScryNum$ 1 | SubAbility$ DBDraw | SpellDescription$ Scry 1, then draw a card.
+SVar:DBDraw:DB$ Draw | NumCards$ 1
+DeckHas:Ability$Token|Sacrifice
+Oracle:Ward {2}\nWhen Metyr, Mother of Fingers enters, scry 2.\nWhenever you scry, create a 1/1 colorless Fingercreeper creature token with "This creature can't block."\n{2}{U}, Sacrifice a Fingercreeper: Scry 1, then draw a card.

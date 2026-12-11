@@ -1,0 +1,7 @@
+Name:Black Flame
+ManaCost:2 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -2 | NumDef$ -2 | IsCurse$ True | SubAbility$ DBPutCounter | SpellDescription$ Target creature gets -2/-2 until end of turn. Put a -1/-1 counter on it.
+SVar:DBPutCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ M1M1 | CounterNum$ 1
+DeckHas:Ability$Counters
+Oracle:Target creature gets -2/-2 until end of turn. Put a -1/-1 counter on it.

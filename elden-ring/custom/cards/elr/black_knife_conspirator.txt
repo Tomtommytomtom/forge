@@ -1,0 +1,10 @@
+Name:Black Knife Conspirator
+ManaCost:1 U B
+Types:Creature Numen Assassin
+PT:2/3
+K:Menace
+T:Mode$ DamageDoneOnce | CombatDamage$ True | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | TriggerZones$ Battlefield | Execute$ TrigSurveil | TriggerDescription$ Whenever one or more creatures you control deal combat damage to a player, surveil X, where X is the number of creatures that dealt combat damage to that player this combat. If X is two or more, draw a card.
+SVar:TrigSurveil:DB$ Surveil | Amount$ X | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ GE2
+SVar:X:TriggerObjectsSources$Amount
+Oracle:Menace\nWhenever one or more creatures you control deal combat damage to a player, surveil X, where X is the number of creatures that dealt combat damage to that player this combat. If X is two or more, draw a card.

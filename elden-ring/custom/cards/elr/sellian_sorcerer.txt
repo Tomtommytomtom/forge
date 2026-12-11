@@ -1,0 +1,6 @@
+Name:Sellian Sorcerer
+ManaCost:2 U
+Types:Creature Human Assassin Wizard
+PT:2/2
+K:Unblockable
+Oracle:This creature can't be blocked.

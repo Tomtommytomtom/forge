@@ -1,0 +1,6 @@
+Name:Radahn's Great Rune
+ManaCost:2 R
+Types:Legendary Artifact
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddKeyword$ Haste | Description$ Creatures you control have haste.
+S:Mode$ ReduceCost | ValidCard$ Card | Type$ Spell | Activator$ You | OnlyFirstSpell$ True | Amount$ 1 | Description$ The first spell you cast each turn costs {1} less to cast.
+Oracle:Creatures you control have haste.\nThe first spell you cast each turn costs {1} less to cast.

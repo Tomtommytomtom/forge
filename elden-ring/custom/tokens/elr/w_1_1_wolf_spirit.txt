@@ -1,0 +1,6 @@
+Name:Wolf Spirit Token
+ManaCost:no cost
+Colors:white
+Types:Creature Wolf Spirit
+PT:1/1
+Oracle:

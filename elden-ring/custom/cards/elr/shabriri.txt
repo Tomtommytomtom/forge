@@ -1,0 +1,18 @@
+Name:Shabriri, Most Reviled
+ManaCost:2 B R
+Types:Legendary Creature Human Warlock
+PT:3/3
+K:Madness:B R
+T:Mode$ SpellCast | ValidCard$ Card.madness | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGoad | TriggerDescription$ Whenever you cast a spell for its madness cost, goad up to one target creature an opponent controls.
+SVar:TrigGoad:DB$ Goad | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature an opponent controls
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ ShabExile | TriggerDescription$ When CARDNAME dies, you may exile another target creature card in a graveyard that was put there from the battlefield this turn. If you do, return CARDNAME to the battlefield under your control as a copy of that card, except its name is Shabriri, Most Reviled, it's legendary in addition to its other types, and it has this ability.
+SVar:ShabDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ ShabExile | TriggerDescription$ When CARDNAME dies, you may exile another target creature card in a graveyard that was put there from the battlefield this turn. If you do, return CARDNAME to the battlefield under your control as a copy of that card, except its name is Shabriri, Most Reviled, it's legendary in addition to its other types, and it has this ability.
+SVar:ShabExile:DB$ ChangeZone | Origin$ Graveyard | Destination$ Exile | TgtZone$ Graveyard | ValidTgts$ Creature.Other+ThisTurnEnteredFrom_Battlefield | TgtPrompt$ Select another target creature card in a graveyard that was put there from the battlefield this turn | Optional$ True | RememberChanged$ True | SubAbility$ ShabEffect
+SVar:ShabEffect:DB$ Effect | RememberObjects$ TriggeredNewCardLKICopy | ImprintCards$ Remembered | ReplacementEffects$ ShabEnter | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ ShabReturn
+SVar:ShabEnter:Event$ Moved | ValidCard$ Card.IsRemembered | Destination$ Battlefield | ReplaceWith$ ShabCopy | Layer$ Copy | ReplacementResult$ Updated | Description$ EFFECTSOURCE returns to the battlefield as a copy of the exiled card, except its name is Shabriri, Most Reviled, it's legendary in addition to its other types, and it has its last ability.
+SVar:ShabCopy:DB$ Clone | Defined$ Imprinted | CloneTarget$ ReplacedCard | NewName$ Shabriri, Most Reviled | AddTypes$ Legendary | AddTriggers$ ShabDies | AddSVars$ ShabDies,ShabExile,ShabEffect,ShabEnter,ShabCopy,ShabEffectDone,ShabReturn,ShabCleanup | SubAbility$ ShabEffectDone
+SVar:ShabEffectDone:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:ShabReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ ShabCleanup
+SVar:ShabCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHints:Ability$Discard
+Oracle:Madness {B}{R}\nWhenever you cast a spell for its madness cost, goad up to one target creature an opponent controls.\nWhen Shabriri, Most Reviled dies, you may exile another target creature card in a graveyard that was put there from the battlefield this turn. If you do, return Shabriri, Most Reviled to the battlefield under your control as a copy of that card, except its name is Shabriri, Most Reviled, it's legendary in addition to its other types, and it has this ability.

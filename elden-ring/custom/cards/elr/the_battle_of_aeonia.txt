@@ -1,0 +1,9 @@
+Name:The Battle of Aeonia
+ManaCost:1 B R G
+Types:Enchantment Saga
+K:Chapter:3:DBFight,DBFight,DBRot
+SVar:DBFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | AILogic$ Fight | SubAbility$ DBFight2 | SpellDescription$ Target creature you control fights up to one target creature you don't control.
+SVar:DBFight2:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
+SVar:DBRot:DB$ PutCounterAll | ValidCards$ Creature | CounterType$ M1M1 | CounterNum$ 1 | SpellDescription$ Put a -1/-1 counter on each creature.
+DeckHas:Ability$Counters
+Oracle:I, II — Target creature you control fights up to one target creature you don't control.\nIII — Put a -1/-1 counter on each creature.

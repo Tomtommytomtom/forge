@@ -1,0 +1,10 @@
+Name:Midra's Flame of Frenzy
+ManaCost:2 B R
+Types:Enchantment
+T:Mode$ Discarded | ValidCard$ Card.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you discard a card, CARDNAME deals 1 damage to any target and 1 damage to you.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1 | SubAbility$ DBDamageYou
+SVar:DBDamageYou:DB$ DealDamage | Defined$ You | NumDmg$ 1
+T:Mode$ SpellCast | ValidCard$ Card.madness | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigCopy | TriggerDescription$ The first time each turn you cast a spell for its madness cost, copy that spell. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+DeckHints:Ability$Discard & Keyword$Madness
+Oracle:Whenever you discard a card, Midra's Flame of Frenzy deals 1 damage to any target and 1 damage to you.\nThe first time each turn you cast a spell for its madness cost, copy that spell. You may choose new targets for the copy.

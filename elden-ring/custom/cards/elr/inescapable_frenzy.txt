@@ -1,0 +1,8 @@
+Name:Inescapable Frenzy
+ManaCost:3 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -Y | NumDef$ -Y | IsCurse$ True | SpellDescription$ Target creature gets -3/-3 until end of turn. Frenzy — If you lost 2 or more life this turn, that creature gets -5/-5 until end of turn instead.
+SVar:Y:Count$Compare X GE2.5.3
+SVar:X:Count$LifeYouLostThisTurn
+K:Madness:1 B
+Oracle:Target creature gets -3/-3 until end of turn.\nFrenzy — If you lost 2 or more life this turn, that creature gets -5/-5 until end of turn instead.\nMadness {1}{B}

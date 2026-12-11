@@ -14,6 +14,9 @@ Commands:
                     "needs script" until their abilities are reviewed.
   add slug [...]    Start tracking cards that have no Forge script yet. Writes
                     a script skeleton; keyword-only cards are complete at once.
+                    Tokens of the set are tracked the same way: their scripts go
+                    to custom/tokens/elr/<slug>.txt and are used by cards through
+                    "TokenScript$ <slug>".
   done slug [...]   Mark the abilities of a card as reviewed for its pulled revision.
   show slug         Print what changed in the tool since the script was reviewed.
 
@@ -35,11 +38,18 @@ FORGE_CODE = "ELR"
 MANIFEST = os.path.join(HERE, "sync-manifest.json")
 CARDS_DIR = os.path.join(HERE, "custom", "cards", SET_CODE)
 PICS_DIR = os.path.join(HERE, "custom", "pics", FORGE_CODE)
+TOKENS_DIR = os.path.join(HERE, "custom", "tokens", SET_CODE)
+TOKEN_PICS_DIR = os.path.join(HERE, "custom", "tokenpics", FORGE_CODE)
 EDITION_FILE = os.path.join(HERE, "custom", "editions", "Elden Ring Set.txt")
 TYPE_LISTS = os.path.join(ROOT, "forge-gui", "res", "lists", "TypeLists.txt")
 
 RARITY = {"common": "C", "uncommon": "U", "rare": "R", "mythic": "M", "special": "S", "basic": "L"}
 HEADER_KEYS = ("Name", "ManaCost", "Types", "PT", "Loyalty", "Oracle")
+TOKEN_HEADER_KEYS = HEADER_KEYS + ("Colors",)
+COLOR_NAMES = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
+# Words of a type line that are never subtypes.
+MAIN_TYPES = {"Token", "Legendary", "Basic", "Snow", "World", "Artifact", "Battle", "Creature", "Enchantment",
+              "Instant", "Kindred", "Land", "Planeswalker", "Sorcery"}
 # Keywords that Forge understands as a plain "K:" line with no parameters.
 SIMPLE_KEYWORDS = {
     "flying", "first strike", "double strike", "deathtouch", "defender", "flash", "haste",
@@ -57,15 +67,17 @@ def fetch_json(url):
         return json.load(resp)
 
 
+def is_token(card):
+    return card.get("layout") == "token"
+
+
 def fetch_remote():
-    """All non-token cards of the set, keyed by slug."""
+    """All cards and tokens of the set, keyed by slug."""
     url = API + "/cards/search?q=" + urllib.parse.quote("set:" + SET_CODE)
     cards = {}
     while url:
         page = fetch_json(url)
         for card in page["data"]:
-            if card.get("layout") == "token":
-                continue
             cards[card["custom"]["slug"]] = card
         url = page.get("next_page") if page.get("has_more") else None
     return cards
@@ -79,6 +91,7 @@ def faces_of(card):
         entry = {key: (face.get(key) or "") for key in RULES_FIELDS}
         entry["oracle_text"] = normalize_text(entry["oracle_text"])
         entry["image"] = (face.get("image_uris") or card.get("image_uris") or {}).get("png", "")
+        entry["colors"] = face.get("colors") or card.get("colors") or []
         result.append(entry)
     return result
 
@@ -117,12 +130,16 @@ def forge_oracle(text):
     return text.replace("\n", "\\n")
 
 
-def header_lines(face):
+def header_lines(face, token=False):
     lines = {
         "Name": face["name"],
         "ManaCost": forge_mana(face["mana_cost"]),
         "Types": forge_types(face["type_line"]),
     }
+    if token:
+        lines["Types"] = " ".join(word for word in lines["Types"].split() if word != "Token")
+        if face.get("colors"):
+            lines["Colors"] = ",".join(COLOR_NAMES[color] for color in face["colors"])
     if face["power"] != "" and face["toughness"] != "":
         lines["PT"] = face["power"] + "/" + face["toughness"]
     if face["loyalty"] != "":
@@ -143,8 +160,12 @@ def keyword_lines(face):
     return keywords
 
 
-def script_path(slug):
-    return os.path.join(CARDS_DIR, slug.replace("-", "_") + ".txt")
+def script_name(slug):
+    return slug.replace("-", "_")
+
+
+def script_path(slug, token=False):
+    return os.path.join(TOKENS_DIR if token else CARDS_DIR, script_name(slug) + ".txt")
 
 
 def split_script(text):
@@ -158,11 +179,12 @@ def split_script(text):
     return blocks
 
 
-def apply_headers(block, face):
+def apply_headers(block, face, token=False):
     """Rewrite the mechanical lines of one face, keep every other line as it is."""
-    wanted = header_lines(face)
-    body = [line for line in block if line.split(":", 1)[0] not in HEADER_KEYS and line.strip()]
-    out = [key + ":" + wanted[key] for key in ("Name", "ManaCost", "Types", "PT", "Loyalty") if key in wanted]
+    wanted = header_lines(face, token)
+    keys = TOKEN_HEADER_KEYS if token else HEADER_KEYS
+    body = [line for line in block if line.split(":", 1)[0] not in keys and line.strip()]
+    out = [key + ":" + wanted[key] for key in ("Name", "ManaCost", "Colors", "Types", "PT", "Loyalty") if key in wanted]
     out += body
     out.append("Oracle:" + wanted["Oracle"])
     return out
@@ -170,7 +192,8 @@ def apply_headers(block, face):
 
 def write_script(slug, card, create):
     """Create or refresh a script. Returns True if its abilities are complete."""
-    path = script_path(slug)
+    token = is_token(card)
+    path = script_path(slug, token)
     faces = faces_of(card)
     complete = False
     if os.path.exists(path):
@@ -193,20 +216,25 @@ def write_script(slug, card, create):
         return False
     rendered = []
     for block, face in zip(blocks, faces):
-        rendered.append("\n".join(apply_headers(block, face)))
-    os.makedirs(CARDS_DIR, exist_ok=True)
+        rendered.append("\n".join(apply_headers(block, face, token)))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("\n\nALTERNATE\n\n".join(rendered) + "\n")
     return complete
 
 
 def sync_images(slug, card, entry):
-    os.makedirs(PICS_DIR, exist_ok=True)
+    token = is_token(card)
+    os.makedirs(TOKEN_PICS_DIR if token else PICS_DIR, exist_ok=True)
     versions = entry.setdefault("images", {})
     for face in faces_of(card):
         if not face["image"]:
             continue
-        target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
+        if token:
+            # Forge looks token pictures up as <collector number>_<token script>
+            target = os.path.join(TOKEN_PICS_DIR, card["collector_number"] + "_" + script_name(slug) + ".png")
+        else:
+            target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
         version = image_version(face["image"])
         if os.path.exists(target) and versions.get(face["name"]) == version:
             continue
@@ -243,18 +271,35 @@ def write_edition(manifest):
     known = known_subtypes()
     custom_types = {}
     rows = []
+    token_rows = []
     for slug, entry in manifest["cards"].items():
         number = entry["collector_number"]
         sort_key = (int(re.sub(r"\D", "", number) or 0), number)
-        rows.append((sort_key, "%s %s %s" % (number, RARITY.get(entry["rarity"], "S"), entry["fields"][0]["name"])))
+        if entry.get("token"):
+            token_rows.append((sort_key, "%s %s" % (number, script_name(slug))))
+        else:
+            rows.append((sort_key, "%s %s %s" % (number, RARITY.get(entry["rarity"], "S"), entry["fields"][0]["name"])))
         for face in entry["fields"]:
             if "—" not in face["type_line"]:
                 continue
             for subtype in face["type_line"].split("—", 1)[1].split():
                 if subtype not in known:
                     custom_types.setdefault(type_section(face["type_line"]), set()).add(subtype)
+    # Token scripts written by hand (tokens the tool has no card for) can bring new subtypes too.
+    if os.path.isdir(TOKENS_DIR):
+        for name in sorted(os.listdir(TOKENS_DIR)):
+            with open(os.path.join(TOKENS_DIR, name), encoding="utf-8") as handle:
+                types = [line[6:].split() for line in handle if line.startswith("Types:")]
+            for words in types:
+                section = type_section(" ".join(word for word in words if word in MAIN_TYPES))
+                for word in words:
+                    if word not in MAIN_TYPES and word not in known:
+                        custom_types.setdefault(section, set()).add(word)
     lines = ["[metadata]", "Code=" + FORGE_CODE, "Name=Elden Ring Set", "Date=2026-12-11", "Type=Custom", "", "[cards]"]
     lines += [row for _, row in sorted(rows)]
+    if token_rows:
+        lines += ["", "[tokens]"]
+        lines += [row for _, row in sorted(token_rows)]
     for section in sorted(custom_types):
         lines += ["", "[" + section + "]"]
         lines += ["%s:%ss" % (name, name) for name in sorted(custom_types[section])]
@@ -307,6 +352,8 @@ def field_diff(old, new):
 
 def record(entry, card):
     snapshot = rules_snapshot(card)
+    if is_token(card):
+        entry["token"] = True
     entry.update({
         "id": card["id"],
         "oracle_id": card["oracle_id"],
@@ -374,8 +421,9 @@ def cmd_add(manifest, remote, args):
         if slug in manifest["cards"]:
             print("already tracked: " + slug)
             continue
-        existed = os.path.exists(script_path(slug))
-        entry = {"script": os.path.relpath(script_path(slug), HERE)}
+        path = script_path(slug, is_token(card))
+        existed = os.path.exists(path)
+        entry = {"script": os.path.relpath(path, HERE)}
         record(entry, card)
         complete = write_script(slug, card, create=True)
         entry["needs_script"] = not (existed or complete)

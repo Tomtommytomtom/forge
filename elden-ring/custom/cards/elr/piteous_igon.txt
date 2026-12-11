@@ -1,0 +1,25 @@
+Name:Piteous Igon
+ManaCost:1 R
+Types:Legendary Creature Human Warrior
+PT:0/2
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.powerGE4 | ValidBlocker$ Creature.Self | Description$ CARDNAME can't block creatures with power 4 or greater.
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Creature.OppCtrl+powerGE4 | Execute$ TrigTransform | TriggerDescription$ At the beginning of combat on your turn, if an opponent controls a creature with power 4 or greater, transform CARDNAME.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Piteous Igon can't block creatures with power 4 or greater.\nAt the beginning of combat on your turn, if an opponent controls a creature with power 4 or greater, transform Piteous Igon.
+
+ALTERNATE
+
+Name:Igon, True Drake Warrior
+ManaCost:no cost
+Types:Legendary Creature Spirit Warrior Archer
+PT:2/2
+Colors:red
+K:First Strike
+K:Trample
+S:Mode$ MustAttack | ValidCreature$ Card.Self | Description$ CARDNAME attacks each combat if able.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigPump | TriggerDescription$ Whenever NICKNAME attacks, he gets +X/+0 until end of turn, where X is the greatest toughness among creatures defending player controls.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +X
+SVar:X:Count$Valid Creature.DefenderCtrl$GreatestCardToughness
+SVar:HasAttackEffect:TRUE
+Oracle:First strike, trample\nIgon, True Drake Warrior attacks each combat if able.\nWhenever Igon attacks, he gets +X/+0 until end of turn, where X is the greatest toughness among creatures defending player controls.

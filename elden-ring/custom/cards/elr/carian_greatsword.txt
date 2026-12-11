@@ -1,0 +1,8 @@
+Name:Carian Greatsword
+ManaCost:2 W
+Types:Enchantment Aura
+K:Enchant:Creature.YouCtrl:creature you control
+SVar:AttachAILogic:Pump
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddAbility$ TapTwo | Description$ Enchanted creature gets +1/+0 and has "{1}{W}, {T}: Tap up to two target creatures."
+SVar:TapTwo:AB$ Tap | Cost$ 1 W T | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 2 | TgtPrompt$ Select up to two target creatures | SpellDescription$ Tap up to two target creatures.
+Oracle:Enchant creature you control\nEnchanted creature gets +1/+0 and has “{1}{W}, {T}: Tap up to two target creatures.”

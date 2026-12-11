@@ -1,0 +1,12 @@
+Name:Astrologer Class
+ManaCost:U
+Types:Enchantment Class
+T:Mode$ SpellCast | ValidCard$ Card.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigScry | TriggerDescription$ Whenever you cast your second spell each turn, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+K:Class:2:2 U:AddTrigger$ TriggerClassLevel
+SVar:TriggerClassLevel:Mode$ ClassLevelGained | ClassLevel$ 2 | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ When this Class becomes level 2, draw two cards.
+SVar:TrigDraw:DB$ Draw | NumCards$ 2
+K:Class:3:4 U:AddTrigger$ TriggerCopy
+SVar:TriggerCopy:Mode$ SpellCast | ValidCard$ Instant.YouCtrl,Sorcery.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigCopy | Secondary$ True | TriggerDescription$ Whenever you cast your second spell each turn, if it's an instant or sorcery spell, copy it. You may choose new targets for the copy.
+SVar:TrigCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | MayChooseTarget$ True
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhenever you cast your second spell each turn, scry 2.\n{2}{U}: Level 2\nWhen this Class becomes level 2, draw two cards.\n{4}{U}: Level 3\nWhenever you cast your second spell each turn, if it's an instant or sorcery spell, copy it. You may choose new targets for the copy.

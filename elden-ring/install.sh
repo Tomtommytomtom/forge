@@ -22,6 +22,7 @@ for f in "$HERE"/custom/editions/*.txt; do
   link "$f" "$USER_DIR/custom/editions/$(basename "$f")"
 done
 link "$HERE/custom/pics/ELR" "$CACHE_DIR/pics/cards/ELR"
+[ -d "$HERE/custom/tokenpics/ELR" ] && link "$HERE/custom/tokenpics/ELR" "$CACHE_DIR/pics/tokens/ELR"
 link "$HERE/decks/constructed" "$USER_DIR/decks/constructed/elden-ring"
 link "$HERE/decks/commander" "$USER_DIR/decks/commander/elden-ring"
 

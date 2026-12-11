@@ -1,0 +1,11 @@
+Name:Samurai Class
+ManaCost:R
+Types:Enchantment Class
+T:Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever a creature you control attacks alone, it gets +1/+0 and gains first strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ TriggeredAttackerLKICopy | NumAtt$ +1 | KW$ First Strike
+K:Class:2:1 R:AddStaticAbility$ SHaste
+SVar:SHaste:Mode$ Continuous | Affected$ Creature.YouCtrl | AddKeyword$ Haste | Secondary$ True | Description$ Creatures you control have haste.
+K:Class:3:3 R:AddTrigger$ TriggerDoubleStrike
+SVar:TriggerDoubleStrike:Mode$ Attacks | ValidCard$ Creature.YouCtrl | Alone$ True | TriggerZones$ Battlefield | Execute$ TrigDoubleStrike | Secondary$ True | TriggerDescription$ Whenever a creature you control attacks alone, it gains double strike until end of turn.
+SVar:TrigDoubleStrike:DB$ Pump | Defined$ TriggeredAttackerLKICopy | KW$ Double Strike
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control attacks alone, it gets +1/+0 and gains first strike until end of turn.\n{1}{R}: Level 2\nCreatures you control have haste.\n{3}{R}: Level 3\nWhenever a creature you control attacks alone, it gains double strike until end of turn.

@@ -1,0 +1,6 @@
+Name:Noble Sorcerer
+ManaCost:U
+Types:Creature Human Noble Wizard
+PT:0/1
+A:AB$ Pump | Cost$ 1 U T | ValidTgts$ Creature | NumAtt$ -2 | IsCurse$ True | SpellDescription$ Target creature gets -2/-0 until end of turn.
+Oracle:{1}{U}, {T}: Target creature gets -2/-0 until end of turn.

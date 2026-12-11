@@ -1,0 +1,22 @@
+Name:Sorceress Sellen
+ManaCost:1 U U
+Types:Legendary Creature Human Wizard
+PT:2/2
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigQuest | TriggerDescription$ Whenever you scry, put a quest counter on CARDNAME. Then look at the top card of your library. You may cast that card.
+SVar:TrigQuest:DB$ PutCounter | Defined$ Self | CounterType$ QUEST | CounterNum$ 1 | SubAbility$ DBPeek
+SVar:DBPeek:DB$ PeekAndReveal | NoReveal$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Defined$ TopOfLibrary | ValidSA$ Spell | Optional$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE3_QUEST | Execute$ TrigTransform | TriggerDescription$ At the beginning of your end step, if CARDNAME has three or more quest counters on her, transform her.
+SVar:TrigTransform:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Whenever you scry, put a quest counter on Sorceress Sellen. Then look at the top card of your library. You may cast that card.\nAt the beginning of your end step, if Sorceress Sellen has three or more quest counters on her, transform her.
+
+ALTERNATE
+
+Name:Sellen, Seed of a Star
+ManaCost:no cost
+Types:Legendary Artifact Creature Horror
+PT:0/4
+Colors:blue
+A:AB$ Mana | Cost$ T | Produced$ U | Amount$ 2 | RestrictValid$ Spell.nonCreature,Activated | SpellDescription$ Add {U}{U}. Spend this mana only to cast noncreature spells or activate abilities.
+Oracle:{T}: Add {U}{U}. Spend this mana only to cast noncreature spells or activate abilities.

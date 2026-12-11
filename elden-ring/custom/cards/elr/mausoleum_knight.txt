@@ -1,0 +1,7 @@
+Name:Mausoleum Knight
+ManaCost:2 W
+Types:Creature Spirit Knight
+PT:3/2
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Indestructible | IsPresent$ Creature.Legendary+YouCtrl | Description$ As long as you control a legendary creature, CARDNAME has indestructible.
+DeckHints:Type$Legendary
+Oracle:As long as you control a legendary creature, Mausoleum Knight has indestructible.

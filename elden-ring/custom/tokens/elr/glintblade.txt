@@ -1,0 +1,8 @@
+Name:Glintblade
+ManaCost:no cost
+Types:Enchantment Aura Glintblade
+K:Enchant:Creature.YouCtrl:creature you control
+SVar:AttachAILogic:Pump
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | Description$ Enchanted creature gets +1/+0.
+A:AB$ DealDamage | Cost$ Sac<1/CARDNAME/this enchantment> | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ 1 | SpellDescription$ CARDNAME deals 1 damage to target attacking or blocking creature.
+Oracle:Enchant Creature you control\nEnchanted Creature gets +1/+0\nSacrifice this Enchantment: Glintblade deals 1 Damage to target attacking or blocking creature

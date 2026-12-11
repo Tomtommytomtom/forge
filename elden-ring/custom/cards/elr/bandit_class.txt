@@ -1,0 +1,12 @@
+Name:Bandit Class
+ManaCost:B
+Types:Enchantment Class
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigLoseLife | TriggerDescription$ Whenever a creature you control deals combat damage to a player, that player loses 1 life.
+SVar:TrigLoseLife:DB$ LoseLife | Defined$ TriggeredTarget | LifeAmount$ 1
+K:Class:2:2 B:AddTrigger$ TriggerClassLevel
+SVar:TriggerClassLevel:Mode$ ClassLevelGained | ClassLevel$ 2 | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigReturn | Secondary$ True | TriggerDescription$ When this Class becomes level 2, return target creature card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Creature.YouOwn | TgtPrompt$ Select target creature card in your graveyard
+K:Class:3:3 B:AddTrigger$ TriggerEndStep
+SVar:TriggerEndStep:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDrain | Secondary$ True | TriggerDescription$ At the beginning of your end step, each opponent who lost life this turn loses 2 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent+LostLifeThisTurn | LifeAmount$ 2
+Oracle:(Gain the next level as a sorcery to add its ability.)\nWhenever a creature you control deals combat damage to a player, that player loses 1 life.\n{2}{B}: Level 2\nWhen this Class becomes level 2, return target creature card from your graveyard to your hand.\n{3}{B}: Level 3\nAt the beginning of your end step, each opponent who lost life this turn loses 2 life.

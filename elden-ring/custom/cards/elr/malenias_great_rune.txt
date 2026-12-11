@@ -1,0 +1,14 @@
+Name:Malenia's Great Rune
+ManaCost:1 G
+Types:Legendary Artifact
+S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddKeyword$ Trample | Description$ Creatures you control have trample.
+T:Mode$ DamageDoneOnce | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigCharge | TriggerDescription$ Whenever you're dealt damage, put that many charge counters on CARDNAME.
+SVar:TrigCharge:DB$ PutCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ X
+SVar:X:TriggerCount$DamageAmount
+T:Mode$ DamageDone | ValidSource$ Creature.YouCtrl | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigRemove | TriggerDescription$ Whenever a creature you control deals combat damage to a player, remove up to that many charge counters from CARDNAME. You gain that much life.
+SVar:TrigRemove:DB$ RemoveCounter | Defined$ Self | CounterType$ CHARGE | CounterNum$ X | UpTo$ True | RememberAmount$ True | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ Z | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:Z:Count$RememberedNumber
+DeckHas:Ability$LifeGain
+Oracle:Creatures you control have trample.\nWhenever you're dealt damage, put that many charge counters on Malenia's Great Rune.\nWhenever a creature you control deals combat damage to a player, remove up to that many charge counters from Malenia's Great Rune. You gain that much life.

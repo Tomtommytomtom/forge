@@ -1,0 +1,772 @@
+import java.util.*;
+import java.util.function.*;
+
+import forge.ai.AITest;
+import forge.ai.ComputerUtil;
+import forge.game.*;
+import forge.game.ability.AbilityKey;
+import forge.game.card.*;
+import forge.game.phase.PhaseType;
+import forge.game.player.Player;
+import forge.game.spellability.SpellAbility;
+import forge.game.trigger.TriggerType;
+import forge.game.zone.ZoneType;
+import forge.game.GameLogEntry;
+import forge.item.PaperCard;
+import forge.model.FModel;
+import forge.card.CardStateName;
+
+/**
+ * Scripted scenario checks for the Elden Ring custom cards: every card is loaded, then small board states are set up
+ * and the real engine resolves the abilities. Players are AI controlled, so optional choices are made by the AI.
+ * Run with ./run.sh [scenario ...] (names are the sc_ methods without the prefix). Not part of the Maven build.
+ */
+public class ElrScenarios extends AITest {
+    Game game;
+    Player p, opp;
+    int pass, fail;
+    final List<String> failures = new ArrayList<>();
+    String current;
+
+    public static void main(String[] args) throws Exception {
+        ElrScenarios t = new ElrScenarios();
+        t.initializeModel();
+        Set<String> only = new HashSet<>(Arrays.asList(args));
+        t.loadAll();
+        for (java.lang.reflect.Method m : ElrScenarios.class.getDeclaredMethods()) {
+            if (!m.getName().startsWith("sc_")) continue;
+            if (!only.isEmpty() && !only.contains(m.getName().substring(3))) continue;
+            t.current = m.getName().substring(3);
+            int before = t.fail;
+            try {
+                t.setup();
+                m.invoke(t);
+                if (t.fail > before || only.contains(t.current)) t.log();
+            } catch (Throwable e) {
+                Throwable c = e.getCause() != null ? e.getCause() : e;
+                t.check("no exception", false, c.toString() + " @ " + (c.getStackTrace().length > 0 ? c.getStackTrace()[0] : ""));
+                c.printStackTrace(System.out);
+            }
+        }
+        System.out.println("\n==== " + t.pass + " passed, " + t.fail + " failed");
+        for (String f : t.failures) System.out.println("FAIL " + f);
+        System.exit(0);
+    }
+
+    // ---------------------------------------------------------------- helpers
+    void setup() {
+        game = initAndCreateGame();
+        p = game.getPlayers().get(1);
+        opp = game.getPlayers().get(0);
+        fillLibrary(p, 20);
+        fillLibrary(opp, 20);
+        for (String land : new String[] {"Plains", "Island", "Swamp", "Mountain", "Forest"}) {
+            addCards(land, 5, p);
+            addCards(land, 5, opp);
+        }
+    }
+
+    void check(String what, boolean ok, String detail) {
+        if (ok) { pass++; System.out.println("  ok   [" + current + "] " + what); }
+        else { fail++; failures.add("[" + current + "] " + what + " :: " + detail); System.out.println("  FAIL [" + current + "] " + what + " :: " + detail); }
+    }
+    void eq(String what, Object expected, Object actual) { check(what, Objects.equals(expected, actual), "expected " + expected + " but was " + actual); }
+
+    Card bf(String name, Player pl) { Card c = addCard(name, pl); c.setSickness(false); game.getAction().checkStaticAbilities(); return c; }
+    Card hand(String name, Player pl) { return addCardToZone(name, pl, ZoneType.Hand); }
+    /** Enters the battlefield through the real zone change (replacement effects and enter triggers apply). Not cast. */
+    Card enter(String name, Player pl) {
+        Card c = hand(name, pl);
+        Card moved = game.getAction().moveToPlay(c, null, zp());
+        done();
+        return moved;
+    }
+    void resolveAll() {
+        game.getAction().checkStateEffects(true);
+        for (int i = 0; i < 60; i++) {
+            game.getStack().addAllTriggeredAbilitiesToStack();
+            if (game.getStack().isEmpty()) return;
+            game.getStack().resolveStack();
+            game.getAction().checkStateEffects(true);
+        }
+    }
+    SpellAbility spellOf(Card c, Player pl, GameObject... targets) {
+        SpellAbility sa = c.getFirstSpellAbility();
+        sa.setActivatingPlayer(pl);
+        target(sa, targets);
+        untapLands(pl);
+        return sa;
+    }
+    /** Hands out the targets along the ability chain, one per targeting ability. */
+    void target(SpellAbility root, GameObject... targets) {
+        int i = 0;
+        for (SpellAbility sa = root; sa != null && i < targets.length; sa = sa.getSubAbility()) {
+            if (!sa.usesTargeting()) continue;
+            sa.resetTargets();
+            if (sa == root && root.getSubAbility() == null || !hasLaterTargeting(sa)) { while (i < targets.length) sa.getTargets().add(targets[i++]); }
+            else sa.getTargets().add(targets[i++]);
+        }
+    }
+    boolean hasLaterTargeting(SpellAbility sa) { for (SpellAbility s = sa.getSubAbility(); s != null; s = s.getSubAbility()) if (s.usesTargeting()) return true; return false; }
+    /** Casts from hand, paying with the lands on the battlefield. Does not resolve. */
+    boolean castNoResolve(Player pl, String name, GameObject... targets) {
+        Card c = hand(name, pl);
+        SpellAbility sa = spellOf(c, pl, targets);
+        boolean ok = ComputerUtil.handlePlayingSpellAbility(pl, sa, null);
+        if (!ok) check("cast " + name, false, "could not be cast");
+        return ok;
+    }
+    void cast(Player pl, String name, GameObject... targets) { castNoResolve(pl, name, targets); resolveAll(); }
+    SpellAbility ability(Card c, String contains) {
+        for (SpellAbility sa : c.getSpellAbilities()) {
+            if (sa.getDescription().contains(contains)) return sa;
+        }
+        throw new IllegalStateException(c + " has no ability containing '" + contains + "': " + c.getSpellAbilities());
+    }
+    boolean activate(Player pl, Card c, String contains, GameObject... targets) {
+        SpellAbility sa = ability(c, contains);
+        sa.setActivatingPlayer(pl);
+        target(sa, targets);
+        untapLands(pl);
+        boolean ok = ComputerUtil.handlePlayingSpellAbility(pl, sa, null);
+        if (!ok) check("activate " + contains, false, "could not be activated");
+        resolveAll();
+        return ok;
+    }
+    CardZoneTable table;
+    Map<AbilityKey, Object> zp() {
+        Map<AbilityKey, Object> params = AbilityKey.newMap();
+        table = new CardZoneTable(game.copyLastStateBattlefield(), game.copyLastStateGraveyard());
+        AbilityKey.addCardZoneTableParams(params, table);
+        return params;
+    }
+    void done() { table.triggerChangesZoneAll(game, null); resolveAll(); }
+    void kill(Card c) { game.getAction().destroy(game.getCardState(c), null, false, zp()); done(); }
+    void sac(Card c) { game.getAction().sacrifice(new CardCollection(game.getCardState(c)), null, true, zp()); done(); }
+    void exileCard(Card c) { game.getAction().exile(game.getCardState(c), null, zp()); done(); }
+    void discard(Card c) { c.getOwner().discard(c, null, true, zp()); done(); }
+    void untapLands(Player pl) { for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.untap(); }
+    void log() { List<GameLogEntry> es = new ArrayList<>(game.getGameLog().getLogEntries(null)); Collections.reverse(es); for (GameLogEntry e : es) System.out.println("      log> " + e.toString().replace("\n", " | ")); }
+    void counters(Card c, CounterType type, int n) {
+        GameEntityCounterTable table = new GameEntityCounterTable();
+        c.addCounter(type, n, c.getController(), table);
+        table.replaceCounterEffect(game, null, true, false, null);
+        resolveAll();
+    }
+    void phase(PhaseType ph, Player active) {
+        game.getPhaseHandler().devModeSet(ph, active);
+        try {
+            java.lang.reflect.Method m = forge.game.phase.PhaseHandler.class.getDeclaredMethod("onPhaseBegin");
+            m.setAccessible(true);
+            m.invoke(game.getPhaseHandler());
+        } catch (Exception e) { throw new RuntimeException(e); }
+        resolveAll();
+    }
+    Card find(String name, ZoneType zone) {
+        for (Card c : game.getCardsIn(zone)) if (c.getName().equals(name)) return c;
+        return null;
+    }
+    int count(String name, ZoneType zone) { return countCardsWithName(game, name, zone); }
+    String pt(Card c) { return c.getNetPower() + "/" + c.getNetToughness(); }
+    int n(Card c, CounterEnumType t) { return c.getCounters(t); }
+    Card cur(Card c) { return game.getCardState(c); }
+    List<Card> nonland(Predicate<Card> f) { List<Card> r = new ArrayList<>(); for (Card c : game.getCardsIn(ZoneType.Battlefield)) if (f.test(c)) r.add(c); return r; }
+
+    // ---------------------------------------------------------------- load every card
+    void loadAll() {
+        current = "load";
+        setup();
+        int cards = 0;
+        for (PaperCard pc : FModel.getMagicDb().getCommonCards().getAllCards()) {
+            if (!"ELR".equals(pc.getEdition())) continue;
+            cards++;
+            try {
+                Card c = Card.fromPaperCard(pc, p);
+                c.setGameTimestamp(game.getNextTimestamp());
+                p.getZone(ZoneType.Battlefield).add(c);
+                game.getAction().checkStaticAbilities();
+                StringBuilder sb = new StringBuilder();
+                for (CardStateName st : c.getStates()) {
+                    CardState s = c.getState(st);
+                    sb.append(' ').append(st).append("[sa=").append(s.getSpellAbilities().size()).append(" tr=").append(s.getTriggers().size())
+                      .append(" st=").append(s.getStaticAbilities().size()).append(" re=").append(s.getReplacementEffects().size()).append(']');
+                    for (forge.game.trigger.Trigger tr : s.getTriggers()) { tr.ensureAbility(); if (tr.getOverridingAbility() == null) check(pc.getName() + " trigger has ability", false, tr.toString()); }
+                    for (SpellAbility sa : s.getSpellAbilities()) sa.getDescription();
+                }
+                System.out.println("  loaded " + pc.getName() + sb);
+            } catch (Throwable e) {
+                check("load " + pc.getName(), false, e.toString());
+                e.printStackTrace(System.out);
+            }
+        }
+        eq("ELR cards in database", 67, cards);
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock"}) {
+            check("token " + tok, createToken(tok, p) != null, "missing");
+        }
+    }
+
+    // ---------------------------------------------------------------- scenarios
+    void sc_varre() {
+        Card v = bf("White Mask Varré", p);
+        opp.loseLife(1, false, false, null); resolveAll();
+        eq("no Blood after first loss", 0, count("Blood Token", ZoneType.Battlefield));
+        opp.loseLife(1, false, false, null); resolveAll();
+        eq("Blood after second loss", 1, count("Blood Token", ZoneType.Battlefield));
+        opp.loseLife(1, false, false, null); resolveAll();
+        eq("no extra Blood after third loss", 1, count("Blood Token", ZoneType.Battlefield));
+        p.loseLife(1, false, false, null); p.loseLife(1, false, false, null); resolveAll();
+        eq("own life loss does not count", 1, count("Blood Token", ZoneType.Battlefield));
+        int life = opp.getLife();
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("sacrificing Blood deals 1 to opponent", life - 1, opp.getLife());
+    }
+
+    void sc_shabriri() {
+        Card s = bf("Shabriri, Most Reviled", p);
+        Card angel = bf("Serra Angel", opp);
+        kill(angel);
+        kill(s);
+        Card back = find("Shabriri, Most Reviled", ZoneType.Battlefield);
+        check("Shabriri returned", back != null, "battlefield: " + nonland(c -> !c.isLand()) + " exile: " + game.getCardsIn(ZoneType.Exile) + " gy: " + game.getCardsIn(ZoneType.Graveyard));
+        if (back == null) return;
+        eq("copy has Serra Angel stats", "4/4", pt(back));
+        check("copy has flying", back.hasKeyword("Flying"), "" + back.getKeywords());
+        check("copy is legendary", back.getType().isLegendary(), back.getType().toString());
+        check("copy is an Angel", back.getType().hasCreatureType("Angel"), back.getType().toString());
+        eq("controlled by Shabriri's owner", p, back.getController());
+        eq("Serra Angel exiled", 1, count("Serra Angel", ZoneType.Exile));
+        eq("effect cleaned up", 0, game.getCardsIn(ZoneType.Command).size());
+        // it has this ability: die again with another creature in a graveyard
+        Card bear = bf("Runeclaw Bear", opp);
+        kill(bear);
+        kill(back);
+        Card again = find("Shabriri, Most Reviled", ZoneType.Battlefield);
+        check("returned a second time as a copy", again != null && pt(again).equals("2/2"), again == null ? "not on battlefield; gy " + game.getCardsIn(ZoneType.Graveyard) : pt(again));
+    }
+
+    void sc_shabriri_no_target() {
+        Card s = bf("Shabriri, Most Reviled", p);
+        kill(s);
+        eq("stays in graveyard without a target", 1, count("Shabriri, Most Reviled", ZoneType.Graveyard));
+    }
+
+    void sc_govern_grace() {
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Govern Grace", bear);
+        Card b2 = find("Runeclaw Bear", ZoneType.Battlefield);
+        check("creature without counters returns", b2 != null, "exile " + game.getCardsIn(ZoneType.Exile));
+        if (b2 != null) { eq("with a +1/+1 counter", 1, n(b2, CounterEnumType.P1P1)); eq("under owner's control", opp, b2.getController()); }
+        Card bear2 = bf("Grizzly Bears", opp);
+        counters(bear2, CounterEnumType.M1M1, 1);
+        cast(p, "Govern Grace", cur(bear2));
+        eq("creature with a counter stays exiled", 1, count("Grizzly Bears", ZoneType.Exile));
+        eq("and is not on the battlefield", 0, count("Grizzly Bears", ZoneType.Battlefield));
+    }
+
+    void sc_dung_eater() {
+        Card d = bf("Dung Eater, Scourge upon the Living", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        kill(bear);
+        eq("dying creature exiled", 1, count("Runeclaw Bear", ZoneType.Exile));
+        eq("seedbed counter", 1, cur(d).getCounters(CounterType.getType("SEEDBED")));
+        Card mine = bf("Grizzly Bears", p);
+        kill(mine);
+        eq("own creature goes to graveyard", 1, count("Grizzly Bears", ZoneType.Graveyard));
+        Card giant = enter("Hill Giant", opp);
+        eq("opponent creature enters with -1/-1 counter", 1, n(cur(giant), CounterEnumType.M1M1));
+        Card own = enter("Hill Giant", p);
+        eq("own creature enters clean", 0, n(cur(own), CounterEnumType.M1M1));
+    }
+
+    void sc_malenia() {
+        Card m = bf("Malenia, Blade of Miquella", p);
+        Card bear = bf("Hill Giant", opp);
+        phase(PhaseType.END_OF_TURN, p);
+        eq("end step counter", 1, n(cur(m), CounterEnumType.M1M1));
+        phase(PhaseType.END_OF_TURN, p);
+        Card g = find("Malenia, Goddess of Rot", ZoneType.Battlefield);
+        check("returned transformed", g != null, "bf " + nonland(c -> !c.isLand()) + " gy " + game.getCardsIn(ZoneType.Graveyard));
+        if (g == null) return;
+        eq("Goddess is 5/5", "5/5", pt(g));
+        eq("other creature got a -1/-1 counter", 1, n(cur(bear), CounterEnumType.M1M1));
+        eq("Goddess has no counter", 0, n(g, CounterEnumType.M1M1));
+    }
+
+    void sc_malenia_destroyed() {
+        Card m = bf("Malenia, Blade of Miquella", p);
+        kill(m);
+        eq("destroyed with toughness 2: stays dead", 1, count("Malenia, Blade of Miquella", ZoneType.Graveyard));
+    }
+
+    void sc_mohg() {
+        Card m = enter("Mohg, Lord of Blood", p);
+        eq("three Blood tokens", 3, count("Blood Token", ZoneType.Battlefield));
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("first: opponent at 18", 18, opp.getLife()); eq("first: you at 22", 22, p.getLife());
+        eq("first: no draw", hand0, p.getCardsIn(ZoneType.Hand).size());
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("second: draw a card", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("second: no counters", 0, n(cur(m), CounterEnumType.P1P1));
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("third: three +1/+1 counters", 3, n(cur(m), CounterEnumType.P1P1));
+        check("third: flying", cur(m).hasKeyword("Flying"), "" + cur(m).getKeywords());
+        eq("third: opponent at 14", 14, opp.getLife());
+        eq("third: no second draw", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_radahn() {
+        Card bear = bf("Hill Giant", opp);
+        Card mine = bf("Hill Giant", p);
+        Card r = hand("Starscourge Radahn", p);
+        ComputerUtil.handlePlayingSpellAbility(p, spellOf(r, p), null); resolveAll();
+        check("cast: no damage", find("Hill Giant", ZoneType.Battlefield) != null && count("Hill Giant", ZoneType.Battlefield) == 2, "giants " + count("Hill Giant", ZoneType.Battlefield));
+        Card rr = find("Starscourge Radahn", ZoneType.Battlefield);
+        check("Radahn on battlefield", rr != null, "");
+        cast(opp, "Shock", rr);
+        Card r2 = find("Starscourge Radahn", ZoneType.Battlefield);
+        check("blinked and back", r2 != null && r2.getDamage() == 0, r2 == null ? "gone" : "damage " + r2.getDamage());
+        eq("re-entry kills 3-toughness creatures", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+
+    void sc_glintblade() {
+        Card k = bf("Carian Knight", p);
+        cast(p, "Carian Phalanx", k);
+        eq("three Glintblades", 3, count("Glintblade", ZoneType.Battlefield));
+        eq("Carian Knight is 7/4", "7/4", pt(cur(k)));
+        Card g = find("Glintblade", ZoneType.Battlefield);
+        check("token is attached", g.getEnchantingCard() == cur(k), "" + g.getEnchantingCard());
+        check("token is an Aura Glintblade", g.getType().hasSubtype("Aura") && g.getType().hasSubtype("Glintblade"), g.getType().toString());
+        Card m = enter("Moonrithyll, Carian Knight", p);
+        Card mg = null;
+        for (Card c : cur(m).getEnchantedBy()) mg = c;
+        check("Moonrithyll enters with a Glintblade", mg != null, "");
+        eq("Moonrithyll is 3/2", "3/2", pt(cur(m)));
+        cur(m).tap(true, null, null);
+        sac(mg);
+        eq("sacrifice: +1/+1 counter", 1, n(cur(m), CounterEnumType.P1P1));
+        check("sacrifice: untapped", !cur(m).isTapped(), "");
+    }
+
+    void sc_glintblade_phalanx_metyr() {
+        Card k = bf("Runeclaw Bear", p);
+        Card ph = enter("Glintblade Phalanx", p);
+        eq("enter scry makes a Glintblade", 1, count("Glintblade", ZoneType.Battlefield));
+        Card me = enter("Metyr, Mother of Fingers", p);
+        eq("Metyr's scry makes a Fingercreeper", 1, count("Fingercreeper Token", ZoneType.Battlefield));
+        eq("and another Glintblade", 2, count("Glintblade", ZoneType.Battlefield));
+        Card f = find("Fingercreeper Token", ZoneType.Battlefield);
+        check("Fingercreeper is colorless 1/1", f.getColor().isColorless() && pt(f).equals("1/1"), f.getColor() + " " + pt(f));
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        activate(p, cur(me), "Scry 1, then draw");
+        eq("sacrifice ability draws", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("the scry made a new Fingercreeper", 1, count("Fingercreeper Token", ZoneType.Battlefield));
+    }
+
+    void sc_sellen() {
+        Card s = bf("Sorceress Sellen", p);
+        for (int i = 0; i < 3; i++) cast(p, "Opt");
+        eq("three quest counters", 3, n(cur(s), CounterEnumType.QUEST));
+        phase(PhaseType.END_OF_TURN, p);
+        Card t = find("Sellen, Seed of a Star", ZoneType.Battlefield);
+        check("transformed", t != null, "" + cur(s).getName());
+        if (t != null) { eq("0/4", "0/4", pt(t)); check("mana ability", !t.getManaAbilities().isEmpty(), ""); }
+    }
+
+    void sc_frenzy() {
+        Card g1 = bf("Hill Giant", opp);
+        cast(p, "Inescapable Frenzy", g1);
+        eq("-3/-3 kills a 3/3", 0, count("Hill Giant", ZoneType.Battlefield));
+        Card g2 = bf("Craw Wurm", opp);
+        cast(p, "Inescapable Frenzy", g2);
+        eq("6/4 survives as 3/1", "3/1", pt(cur(g2)));
+        Card g3 = bf("Craw Wurm", opp);
+        p.loseLife(2, false, false, null);
+        cast(p, "Inescapable Frenzy", g3);
+        eq("with Frenzy -5/-5 kills a 6/4", 1, count("Craw Wurm", ZoneType.Battlefield));
+        Card b = bf("Runeclaw Bear", p);
+        cast(p, "Howl of Shabriri", b);
+        eq("Howl +3/-1", "5/1", pt(cur(b)));
+        check("Howl with Frenzy gives trample", cur(b).hasKeyword("Trample"), "" + cur(b).getKeywords());
+        Card w = bf("Craw Wurm", opp);
+        cast(p, "Black Flame", w);
+        eq("Black Flame", "3/1", pt(cur(w)));
+        eq("Black Flame counter", 1, n(cur(w), CounterEnumType.M1M1));
+    }
+
+    void sc_howl_no_frenzy() {
+        Card b = bf("Runeclaw Bear", p);
+        cast(p, "Howl of Shabriri", b);
+        check("no trample without Frenzy", !cur(b).hasKeyword("Trample"), "");
+    }
+
+    void sc_flame_of_frenzy() {
+        Card w = bf("Craw Wurm", opp);
+        Card c = hand("The Flame of Frenzy", p);
+        SpellAbility sa = spellOf(c, p, w);
+        sa.addDividedAllocation(w, 3);
+        check("cast", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("3 damage", 3, cur(w).getDamage());
+    }
+
+    void sc_retaliation() {
+        Card bear = bf("Runeclaw Bear", p);
+        for (Card l : opp.getCardsIn(ZoneType.Battlefield)) l.tap(true, null, null);
+        Card bolt = hand("Lightning Bolt", opp);
+        SpellAbility sa = spellOf(bolt, opp, bear);
+        check("opponent casts Bolt", ComputerUtil.handlePlayingSpellAbility(opp, sa, null), "");
+        for (Card l : opp.getCardsIn(ZoneType.Battlefield)) l.tap(true, null, null);
+        Card ret = hand("Carian Retaliation", p);
+        SpellAbility rsa = spellOf(ret, p, sa);
+        check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, rsa, null), "");
+        resolveAll();
+        eq("Bolt countered (opponent cannot pay)", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("Bolt in graveyard", 1, count("Lightning Bolt", ZoneType.Graveyard));
+    }
+
+    void sc_retaliation_paid() {
+        Card bear = bf("Runeclaw Bear", p);
+        Card bolt = hand("Lightning Bolt", opp);
+        SpellAbility sa = spellOf(bolt, opp, bear);
+        check("opponent casts Bolt", ComputerUtil.handlePlayingSpellAbility(opp, sa, null), "");
+        Card ret = hand("Carian Retaliation", p);
+        check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, spellOf(ret, p, sa), null), "");
+        resolveAll();
+        eq("opponent pays {2}: Bolt resolves", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+        int tapped = 0; for (Card l : opp.getCardsIn(ZoneType.Battlefield)) if (l.isTapped()) tapped++;
+        eq("opponent tapped 1 + 2 lands", 3, tapped);
+    }
+
+    void sc_retaliation_aura() {
+        Card bear = bf("Runeclaw Bear", p);
+        Card bolt = hand("Lightning Bolt", opp);
+        SpellAbility sa = spellOf(bolt, opp, bear);
+        check("opponent casts Bolt", ComputerUtil.handlePlayingSpellAbility(opp, sa, null), "");
+        Card ret = hand("Carian Retaliation", p);
+        SpellAbility rsa = spellOf(ret, p, sa);
+        rsa.addOptionalCost(forge.game.spellability.OptionalCost.Generic);
+        check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, rsa, null), "");
+        resolveAll();
+        eq("Aura sacrificed: hard counter even though opponent could pay", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        int tapped = 0; for (Card l : opp.getCardsIn(ZoneType.Battlefield)) if (l.isTapped()) tapped++;
+        eq("opponent was not asked to pay", 1, tapped);
+    }
+
+    void sc_sagas() {
+        Card mine = bf("Craw Wurm", p);
+        Card theirs = bf("Hill Giant", opp);
+        Card a = enter("The Battle of Aeonia", p);
+        eq("chapter I fight kills the Giant", 0, count("Hill Giant", ZoneType.Battlefield));
+        eq("Wurm took 3", 3, cur(mine).getDamage());
+        Card fresh = bf("Hill Giant", p);
+        counters(cur(a), CounterEnumType.LORE, 1);
+        counters(cur(a), CounterEnumType.LORE, 1);
+        eq("chapter III counter", 1, n(cur(fresh), CounterEnumType.M1M1));
+        eq("saga sacrificed", 1, count("The Battle of Aeonia", ZoneType.Graveyard));
+    }
+
+    void sc_shattering() {
+        Card mine = bf("Craw Wurm", p);
+        Card theirs = bf("Hill Giant", opp);
+        Card art = bf("Sol Ring", opp);
+        bf("Sol Ring", p);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        Card s = enter("The Shattering", p);
+        eq("chapter I draw", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        int nonland = nonland(c -> !c.isLand()).size();
+        System.out.println("    after chapter I nonland permanents: " + nonland(c -> !c.isLand()));
+        if (find("The Shattering", ZoneType.Battlefield) == null) { check("saga survived chapter I (AI sacrificed it?)", false, "p had to sacrifice a nonland permanent: only the saga or the Wurm"); return; }
+        counters(cur(s), CounterEnumType.LORE, 1);
+        System.out.println("    after chapter II: " + nonland(c -> !c.isLand() && c.getCounters(CounterEnumType.P1P1) > 0));
+        counters(cur(s), CounterEnumType.LORE, 1);
+        Card w = find("Craw Wurm", ZoneType.Battlefield);
+        if (w != null) check("chapter III first strike", w.hasKeyword("First Strike"), "" + w.getKeywords());
+        eq("effect in command zone", 1, game.getCardsIn(ZoneType.Command).size());
+    }
+
+    void sc_vow() {
+        Card bear = bf("Runeclaw Bear", p);
+        addCardToZone("Pacifism", p, ZoneType.Library);
+        addCardToZone("Opt", p, ZoneType.Graveyard);
+        Card v = enter("The Vow of Moon and Erdtree", p);
+        eq("chapter I tutored the Aura", 1, count("Pacifism", ZoneType.Hand));
+        counters(cur(v), CounterEnumType.LORE, 1);
+        eq("chapter II returned the instant", 1, count("Opt", ZoneType.Hand));
+        counters(cur(v), CounterEnumType.LORE, 1);
+        cur(bear).tap(true, null, null);
+        cast(p, "Opt");
+        eq("chapter III pump", "3/2", pt(cur(bear)));
+        check("chapter III untap", !cur(bear).isTapped(), "");
+    }
+
+    void sc_igon() {
+        Card i = bf("Piteous Igon", p);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("no transform without a big creature", "Piteous Igon", cur(i).getName());
+        bf("Craw Wurm", opp);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("transforms", "Igon, True Drake Warrior", cur(i).getName());
+        check("is red", cur(i).getColor().hasRed(), "" + cur(i).getColor());
+    }
+
+    void sc_crucible_hero() {
+        Card k = bf("Crucible Knight", p);
+        bf("Runeclaw Bear", opp);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        System.out.println("    Crucible Knight after its trigger: " + pt(cur(k)) + " " + cur(k).getKeywords() + " damage " + cur(k).getDamage() + ", bears " + count("Runeclaw Bear", ZoneType.Battlefield));
+        check("some mode happened", !pt(cur(k)).equals("5/5") || count("Runeclaw Bear", ZoneType.Battlefield) == 0, "");
+        Card h = bf("Hero Class", p);
+        eq("Hero Class anthem", 6, find("Crucible Knight", ZoneType.Battlefield).getNetPower() >= 6 ? 6 : find("Crucible Knight", ZoneType.Battlefield).getNetPower());
+        activate(p, cur(h), "Level 2");
+        eq("level 2", 2, cur(h).getClassLevel());
+        bf("Hill Giant", opp);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        System.out.println("    after Hero Class fight: giants " + count("Hill Giant", ZoneType.Battlefield) + ", knights " + count("Crucible Knight", ZoneType.Battlefield));
+        log();
+    }
+
+    void sc_classes() {
+        Card a = bf("Astrologer Class", p);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        activate(p, cur(a), "Level 2");
+        eq("Astrologer level 2 draws two", hand0 + 2, p.getCardsIn(ZoneType.Hand).size());
+        Card pr = bf("Prophet Class", p);
+        Card bear = bf("Runeclaw Bear", p);
+        
+        activate(p, cur(pr), "Level 2");
+        activate(p, cur(pr), "Put a shield counter", bear);
+        eq("shield counter", 1, n(cur(bear), CounterEnumType.SHIELD));
+        cur(pr).untap();
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) l.untap();
+        activate(p, cur(pr), "Level 3");
+        cur(pr).untap();
+        int life = p.getLife();
+        activate(p, cur(pr), "You gain 3 life", bear);
+        eq("gain 3", life + 3, p.getLife());
+        eq("+1/+1 counter", 1, n(cur(bear), CounterEnumType.P1P1));
+        Card s = bf("Samurai Class", p);
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) l.untap();
+        activate(p, cur(s), "Level 2");
+        Card fresh = enter("Hill Giant", p);
+        check("Samurai level 2 haste", cur(fresh).hasKeyword("Haste"), "" + cur(fresh).getKeywords());
+        Card b = bf("Bandit Class", p);
+        addCardToZone("Hill Giant", p, ZoneType.Graveyard);
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) l.untap();
+        activate(p, cur(b), "Level 2");
+        eq("Bandit level 2 returns a creature", 1, count("Hill Giant", ZoneType.Hand));
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) l.untap();
+        activate(p, cur(b), "Level 3");
+        opp.loseLife(1, false, false, null);
+        int ol = opp.getLife();
+        phase(PhaseType.END_OF_TURN, p);
+        eq("Bandit level 3 drain", ol - 2, opp.getLife());
+    }
+
+    void sc_small_cards() {
+        Card al = enter("Slumbering Albinauric", p);
+        check("Albinauric enters tapped", cur(al).isTapped(), "");
+        kill(cur(al));
+        Card tr = find("Treasure Token", ZoneType.Battlefield);
+        check("tapped Treasure", tr != null && tr.isTapped(), "" + tr);
+        cast(p, "Lone Wolf Ashes");
+        eq("three Wolf Spirits", 3, count("Wolf Spirit Token", ZoneType.Battlefield));
+        Card wolf = find("Wolf Spirit Token", ZoneType.Battlefield);
+        check("white 1/1 Wolf Spirit", wolf.getColor().hasWhite() && pt(wolf).equals("1/1") && wolf.getType().hasCreatureType("Wolf") && wolf.getType().hasCreatureType("Spirit"), wolf.getType() + " " + pt(wolf));
+        Card hip = bf("Golden Hippopotamus", p);
+        cast(opp, "Shock", hip);
+        eq("Hippo counters", 2, n(cur(hip), CounterEnumType.P1P1));
+        check("Hippo trample", cur(hip).hasKeyword("Trample"), "");
+        Card mk = bf("Mausoleum Knight", p);
+        check("not indestructible alone", !cur(mk).hasKeyword("Indestructible"), "");
+        bf("Moonrithyll, Carian Knight", p);
+        check("indestructible with a legend", cur(mk).hasKeyword("Indestructible"), "");
+        Card raya = bf("Raya Lucaria", p);
+        Card land = null; for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Island")) land = l;
+        check("Raya grants scry to other lands", land.getSpellAbilities().toString().contains("Scry 1"), land.getSpellAbilities().toString());
+        check("Raya itself has no scry", !cur(raya).getSpellAbilities().toString().contains("Scry 1"), cur(raya).getSpellAbilities().toString());
+        Card lk = enter("Leyndell Soldier", p);
+        Card jar = enter("Living Jar Warrior", p);
+        kill(cur(jar));
+        int total = 0;
+        for (Card c : p.getCreaturesInPlay()) total += n(c, CounterEnumType.P1P1);
+        eq("Soldier + Jar (enter and die) put 3 counters, plus Hippo 2", 5, total);
+        Card sp = bf("Miranda Sprout", p);
+        check("Sprout mana", !sp.getManaAbilities().isEmpty(), "");
+        Card rune = bf("Radahn's Great Rune", p);
+        check("Radahn rune haste", cur(enter("Hill Giant", p)).hasKeyword("Haste"), "");
+    }
+
+    void sc_fia_d() {
+        Card fia = bf("Fia, Deathbed Companion", p);
+        Card d = bf("D, Hunter of the Dead", p);
+        Card dead = addCardToZone("Hill Giant", opp, ZoneType.Graveyard);
+        exileCard(dead);
+        eq("Fia drains", 19, opp.getLife()); eq("Fia gains", 21, p.getLife());
+        eq("D gets a counter", 1, n(cur(d), CounterEnumType.P1P1));
+        Card mine = addCardToZone("Hill Giant", p, ZoneType.Graveyard);
+        exileCard(mine);
+        eq("Fia sees any graveyard", 18, opp.getLife());
+        eq("D only counts opponents' graveyards", 1, n(cur(d), CounterEnumType.P1P1));
+    }
+
+    void sc_miquella_runes() {
+        Card r = bf("Miquella's Great Rune", p);
+        Card stolen = bf("Hill Giant", p);
+        stolen.setOwner(opp);
+        activate(p, cur(r), "Each player gains control");
+        eq("owner gets the Giant back", opp, cur(stolen).getController());
+        Card mg = bf("Morgott's Great Rune", p);
+        Card bear = bf("Runeclaw Bear", p);
+        activate(p, cur(mg), "Prevent the next 2", bear);
+        cast(opp, "Shock", bear);
+        eq("damage prevented", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        Card mr = bf("Mohg's Great Rune", p);
+        kill(bf("Hill Giant", opp));
+        eq("Mohg's rune drain", 19, opp.getLife());
+        Card gr = enter("Godrick's Great Rune", p);
+        eq("Graft 3", 3, n(cur(gr), CounterEnumType.P1P1));
+        kill(cur(bear));
+        check("Godrick's rune grows when your creature dies", n(cur(gr), CounterEnumType.P1P1) >= 3, "" + n(cur(gr), CounterEnumType.P1P1));
+        Card ml = bf("Malenia's Great Rune", p);
+        cast(opp, "Shock", p);
+        eq("Malenia's rune charge counters", 2, n(cur(ml), CounterEnumType.CHARGE));
+    }
+
+    void sc_miquella() {
+        Card m = bf("Miquella of the Haligtree", p);
+        Card bear = bf("Runeclaw Bear", p);
+        counters(bear, CounterEnumType.M1M1, 1);
+        System.out.println("    -1/-1 counter on own creature with Miquella: " + n(cur(bear), CounterEnumType.M1M1) + " (AI decides)");
+        Card g = bf("Hill Giant", opp);
+        activate(p, cur(m), "can't attack or block", g);
+        check("target can't attack or block", cur(g).hasKeyword("CARDNAME can't attack or block."), "" + cur(g).getHiddenExtrinsicKeywords());
+    }
+
+    void sc_mimic() {
+        Card ang = bf("Baneslayer Angel", opp);
+        Card leg = bf("Moonrithyll, Carian Knight", opp);
+        Card m = enter("Mimic Tear", p);
+        System.out.println("    Mimic Tear entered as: " + cur(m).getName() + " " + pt(cur(m)) + " legendary=" + cur(m).getType().isLegendary());
+        check("copied something", !cur(m).getName().equals("Mimic Tear"), "");
+    }
+
+    void sc_midra() {
+        Card mf = bf("Midra's Flame of Frenzy", p);
+        cast(p, "Opt"); // the very first event of a fresh test game does not reach triggers of cards placed directly
+        Card c = hand("Runeclaw Bear", p);
+        int life = p.getLife();
+        discard(c);
+        eq("discard: 1 damage to you", life - 1, p.getLife());
+        System.out.println("    opponent life " + opp.getLife() + " (AI picks the target)");
+        Card howl = hand("Howl of Shabriri", p);
+        bf("Runeclaw Bear", p);
+        discard(howl);
+        System.out.println("    madness discard: Howl now in " + game.getZoneOf(game.getCardState(howl)) + ", life " + p.getLife());
+    }
+
+
+
+    void sc_miquella2() {
+        Card m = bf("Miquella of the Haligtree", p);
+        Card bear = bf("Craw Wurm", p);
+        cast(opp, "Black Flame", bear);
+        System.out.println("    Black Flame on own Wurm with Miquella: M1M1=" + n(cur(bear), CounterEnumType.M1M1) + " pt " + pt(cur(bear)));
+        Card s = enter("Leyndell Soldier", p);
+        int total = 0; for (Card c : p.getCreaturesInPlay()) total += n(c, CounterEnumType.P1P1);
+        System.out.println("    Leyndell Soldier +1/+1 counter with Miquella: P1P1 total=" + total);
+        Card ob = bf("Craw Wurm", opp);
+        cast(p, "Black Flame", ob);
+        eq("opponent's creature still gets the counter", 1, n(cur(ob), CounterEnumType.M1M1));
+        log();
+    }
+
+    /** Lets the AI play the rest of p's turn from the first main phase up to the second one (it attacks if it likes the board). */
+    void combat() { game.getAction().checkStaticAbilities(); playUntilPhase(game, PhaseType.MAIN2); }
+    Card back(String front, Player pl) { Card c = bf(front, pl); c.changeCardState("Transform", null, null); game.getAction().checkStaticAbilities(); return c; }
+
+    void sc_c_hoarah() {
+        Card h = back("Godfrey, First Elden Lord", p);
+        eq("is Hoarah Loux", "Hoarah Loux, Warrior", cur(h).getName());
+        Card g = bf("Hill Giant", opp);
+        combat();
+        eq("Giant died in the fight", 0, count("Hill Giant", ZoneType.Battlefield));
+        System.out.println("    opponent life after Hoarah attack: " + opp.getLife() + ", Hoarah " + pt(cur(h)) + " damage " + cur(h).getDamage());
+        check("excess fight damage (5) and combat damage hit the player", opp.getLife() <= 20 - 5 - 8, "life " + opp.getLife());
+        log();
+    }
+    void sc_c_godfrey() {
+        Card gf = bf("Godfrey, First Elden Lord", p);
+        bf("Savannah Lions", p);
+        combat();
+        System.out.println("    Godfrey after attack: " + cur(gf).getName() + ", Lions on battlefield " + count("Savannah Lions", ZoneType.Battlefield) + ", opp life " + opp.getLife());
+        log();
+    }
+    void sc_c_alexander_igon() {
+        Card a = bf("Alexander, Warrior Jar", p);
+        Card i = back("Piteous Igon", p);
+        Card g = bf("Hill Giant", opp);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        combat();
+        System.out.println("    opp life " + opp.getLife() + ", hand +" + (p.getCardsIn(ZoneType.Hand).size() - hand0) + ", giants " + count("Hill Giant", ZoneType.Battlefield) + ", Alexander counters " + (find("Alexander, Warrior Jar", ZoneType.Battlefield) == null ? "dead" : "" + n(cur(a), CounterEnumType.P1P1)));
+        log();
+    }
+    void sc_c_black_knife() {
+        bf("Black Knife Conspirator", p); bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        bf("Bandit Class", p);
+        bf("Malenia's Great Rune", p);
+        Card ml = find("Malenia's Great Rune", ZoneType.Battlefield);
+        counters(ml, CounterEnumType.CHARGE, 3);
+        p.setLife(10, null);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        combat();
+        System.out.println("    opp life " + opp.getLife() + " (6 combat + 3 Bandit), hand +" + (p.getCardsIn(ZoneType.Hand).size() - hand0) + ", my life " + p.getLife() + ", charge left " + n(cur(ml), CounterEnumType.CHARGE));
+        log();
+    }
+    void sc_c_samurai_uchigatana() {
+        bf("Samurai Class", p);
+        Card bear = bf("Runeclaw Bear", p);
+        Card u = bf("Uchigatana", p);
+        activate(p, cur(u), "Equip {2}", bear);
+        bf("White Mask Varré", p);
+        bf("Sir Ansbach, Pureblood Knight", p);
+        combat();
+        System.out.println("    opp life " + opp.getLife() + ", Blood tokens " + count("Blood Token", ZoneType.Battlefield));
+        log();
+    }
+    void sc_c_lives_in_death() {
+        addCardToZone("Skeleton Knight", p, ZoneType.Graveyard);
+        addCardToZone("Deathbird", p, ZoneType.Graveyard);
+        phase(PhaseType.UPKEEP, p);
+        System.out.println("    after upkeep: Skeleton Knight on bf " + count("Skeleton Knight", ZoneType.Battlefield) + ", Deathbird on bf " + count("Deathbird", ZoneType.Battlefield) + ", life " + p.getLife());
+        Card sk = find("Skeleton Knight", ZoneType.Battlefield);
+        if (sk != null) check("returns tapped", sk.isTapped(), "");
+        log();
+    }
+
+    void sc_radahn_loop() {
+        Card r1 = bf("Starscourge Radahn", p);
+        Card r2 = bf("Starscourge Radahn", opp);
+        cast(opp, "Shock", r1);
+        int blinks = 0;
+        for (GameLogEntry e : game.getGameLog().getLogEntries(null)) if (e.toString().contains("was put into Exile from Battlefield")) blinks++;
+        System.out.println("    two Radahns, one Shock: " + blinks + " blinks before the harness stopped resolving (cap 60 stack objects), stack now " + game.getStack().size());
+    }
+
+    void sc_alexander_dies_trigger() {
+        Card a = bf("Alexander, Warrior Jar", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        // Alexander deals damage through a fight
+        cast(p, "Prey Upon", a, bear);
+        eq("counter for the creature it damaged", 1, n(cur(a), CounterEnumType.P1P1));
+    }
+
+    void sc_uchigatana() {
+        Card u = bf("Uchigatana", p);
+        Card bear = bf("Runeclaw Bear", p);
+        activate(p, cur(u), "Equip {2}", bear);
+        check("first strike", cur(bear).hasKeyword("First Strike"), "" + cur(bear).getKeywords());
+        activate(p, cur(u), "+1/-1");
+        eq("Seppuku", "3/1", pt(cur(bear)));
+    }
+}

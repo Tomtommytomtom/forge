@@ -1,0 +1,8 @@
+Name:Godrick's Great Rune
+ManaCost:2
+Types:Legendary Artifact
+K:Graft:3
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ Whenever a creature you control dies, put a +1/+1 counter on CARDNAME.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+DeckHas:Ability$Counters
+Oracle:Graft 3 (This artifact enters with three +1/+1 counters on it. Whenever a creature enters, you may move a +1/+1 counter from this artifact onto that creature.)\nWhenever a creature you control dies, put a +1/+1 counter on Godrick's Great Rune.

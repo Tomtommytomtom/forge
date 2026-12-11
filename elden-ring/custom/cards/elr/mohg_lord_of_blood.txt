@@ -1,0 +1,15 @@
+Name:Mohg, Lord of Blood
+ManaCost:3 B B R
+Types:Legendary Creature Demigod
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlood | TriggerDescription$ When CARDNAME enters, create three Blood tokens.
+SVar:TrigBlood:DB$ Token | TokenAmount$ 3 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+T:Mode$ Sacrificed | ValidCard$ Blood.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you sacrifice a Blood, CARDNAME deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on NICKNAME.
+SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ2 | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 3 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ3 | SubAbility$ DBFlying
+SVar:DBFlying:DB$ PutCounter | Defined$ Self | CounterType$ Flying | CounterNum$ 1 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ3
+SVar:Resolved:Count$ResolvedThisTurn
+DeckHas:Ability$Token|Sacrifice|LifeGain|Counters & Type$Blood
+Oracle:When Mohg, Lord of Blood enters, create three Blood Tokens\nWhenever you sacrifice a blood, each opponent takes 2 damage and you gain 2 life, if this is the second time this ability triggers each turn, draw a card, if its the third time put three +1/+1 counters on Mogh and a flying counter

@@ -1,0 +1,11 @@
+Name:Prophet Class
+ManaCost:W
+Types:Enchantment Class
+A:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ 1 | SpellDescription$ CARDNAME deals 1 damage to target attacking or blocking creature.
+K:Class:2:2 W:AddAbility$ ShieldAbility
+SVar:ShieldAbility:AB$ PutCounter | Cost$ T | ValidTgts$ Creature.YouCtrl+counters_EQ0_SHIELD | TgtPrompt$ Select target creature you control that doesn't have a shield counter on it | CounterType$ SHIELD | CounterNum$ 1 | SpellDescription$ Put a shield counter on target creature you control that doesn't have a shield counter on it.
+K:Class:3:4 W:AddAbility$ BlessAbility
+SVar:BlessAbility:AB$ GainLife | Cost$ T | Defined$ You | LifeAmount$ 3 | SubAbility$ DBPutCounter | SpellDescription$ You gain 3 life and put a +1/+1 counter on target creature you control.
+SVar:DBPutCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ P1P1 | CounterNum$ 1
+DeckHas:Ability$Counters|LifeGain
+Oracle:(Gain the next level as a sorcery to add its ability.)\n{T}: Prophet Class deals 1 damage to target attacking or blocking creature.\n{2}{W}: Level 2\n{T}: Put a shield counter on target creature you control that doesn't have a shield counter on it.\n{4}{W}: Level 3\n{T}: You gain 3 life and put a +1/+1 counter on target creature you control.

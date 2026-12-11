@@ -1,0 +1,14 @@
+Name:Dung Eater, Scourge upon the Living
+ManaCost:B B B B
+Types:Legendary Creature Human Warrior
+PT:2/4
+K:Deathtouch
+R:Event$ Moved | ActiveZones$ Battlefield | Origin$ Battlefield | Destination$ Graveyard | ValidLKI$ Creature.!token+OppCtrl | ReplaceWith$ Exile | Description$ If a nontoken creature an opponent controls would die, exile it instead. When you do, put a seedbed counter on CARDNAME.
+SVar:Exile:DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Exile | Defined$ ReplacedCard | SubAbility$ DBImmediateTrigger
+SVar:DBImmediateTrigger:DB$ ImmediateTrigger | Execute$ TrigSeedbed | TriggerDescription$ When you do, put a seedbed counter on CARDNAME.
+SVar:TrigSeedbed:DB$ PutCounter | Defined$ Self | CounterType$ SEEDBED | CounterNum$ 1
+K:ETBReplacement:Other:AddExtraCounter:Mandatory:Battlefield:Creature.!token+OppCtrl
+SVar:AddExtraCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ M1M1 | CounterNum$ X | SpellDescription$ Nontoken creatures your opponents control enter with an additional -1/-1 counter on them for each seedbed counter on CARDNAME.
+SVar:X:Count$CardCounters.SEEDBED
+DeckHas:Ability$Counters
+Oracle:Deathtouch\nIf a nontoken creature an opponent controls would die, exile it instead. When you do, put a seedbed counter on Dung Eater.\nNontoken creatures your opponents control enter with an additional -1/-1 counter on them for each seedbed counter on Dung Eater.

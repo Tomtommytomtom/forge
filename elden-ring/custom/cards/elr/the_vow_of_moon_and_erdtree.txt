@@ -1,0 +1,12 @@
+Name:The Vow of Moon and Erdtree
+ManaCost:1 W U R
+Types:Enchantment Saga
+K:Chapter:3:DBSearch,DBReturn,DBEffect
+SVar:DBSearch:DB$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Aura,Equipment | ChangeTypeDesc$ Aura or Equipment | ChangeNum$ 1 | SpellDescription$ Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.
+SVar:DBReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | TgtZone$ Graveyard | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn | TgtPrompt$ Select target instant or sorcery card in your graveyard | SpellDescription$ Return target instant or sorcery card from your graveyard to your hand.
+SVar:DBEffect:DB$ Effect | Triggers$ TrigCast | SpellDescription$ Until end of turn, whenever you cast a noncreature spell, creatures you control get +1/+0 until end of turn. Untap them.
+SVar:TrigCast:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Command | Execute$ TrigPumpAll | TriggerDescription$ Whenever you cast a noncreature spell, creatures you control get +1/+0 until end of turn. Untap them.
+SVar:TrigPumpAll:DB$ PumpAll | ValidCards$ Creature.YouCtrl | NumAtt$ +1 | SubAbility$ DBUntapAll
+SVar:DBUntapAll:DB$ UntapAll | ValidCards$ Creature.YouCtrl
+DeckHints:Type$Aura|Equipment|Instant|Sorcery
+Oracle:I — Search your library for an Aura or Equipment card, reveal it, put it into your hand, then shuffle.\nII — Return target instant or sorcery card from your graveyard to your hand.\nIII — Until end of turn, whenever you cast a noncreature spell, creatures you control get +1/+0 until end of turn. Untap them.

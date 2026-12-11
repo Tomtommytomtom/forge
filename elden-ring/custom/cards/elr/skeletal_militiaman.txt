@@ -1,0 +1,9 @@
+Name:Skeletal Militiaman
+ManaCost:1 B
+Types:Creature Skeleton Soldier
+PT:2/2
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigLivesInDeath | TriggerDescription$ Lives in Death {2}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {2}{B}. If you do, return it to the battlefield tapped.)
+SVar:TrigLivesInDeath:AB$ ChangeZone | Named$ LivesInDeath | Cost$ 2 B | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+SVar:SacMe:2
+SVar:DiscardMe:2
+Oracle:Lives in Death {2}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {2}{B}. If you do, return it to the battlefield tapped.)
