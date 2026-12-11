@@ -585,6 +585,7 @@ public class ElrScenarios extends AITest {
         Card land = null; for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Island")) land = l;
         check("Raya grants scry to other lands", land.getSpellAbilities().toString().contains("Scry 1"), land.getSpellAbilities().toString());
         check("Raya itself has no scry", !cur(raya).getSpellAbilities().toString().contains("Scry 1"), cur(raya).getSpellAbilities().toString());
+        check("Raya taps for colorless", !cur(raya).getManaAbilities().isEmpty(), "");
         Card lk = enter("Leyndell Soldier", p);
         Card jar = enter("Living Jar Warrior", p);
         kill(cur(jar));
