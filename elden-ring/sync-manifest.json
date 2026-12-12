@@ -506,22 +506,22 @@
       "collector_number": "flame-chariot",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "8fe553ee84b658c4",
+      "rev": 3,
+      "rules_hash": "3fbd770357867fda",
       "fields": [
         {
           "name": "Flame Chariot",
           "mana_cost": "{1}{R}{R}",
           "type_line": "Artifact — Vehicle",
           "oracle_text": "Whenever Flame Chariot attacks, it deals 1 damage to each creature defending player controls.\nCrew 1",
-          "power": "",
-          "toughness": "",
+          "power": "3",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "images": {
-        "Flame Chariot": "2"
+        "Flame Chariot": "3"
       },
       "forge_number": "904"
     },

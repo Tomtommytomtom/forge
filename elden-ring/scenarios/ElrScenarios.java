@@ -615,7 +615,7 @@ public class ElrScenarios extends AITest {
     }
     void sc_c_chariot_igon() {
         Card c = bf("Flame Chariot", p);
-        System.out.println("    Flame Chariot printed P/T: " + c.getPaperCard().getRules().getPower() + "/" + c.getPaperCard().getRules().getToughness());
+        eq("Flame Chariot is a 3/2 Vehicle", "3/2", c.getPaperCard().getRules().getPower() + "/" + c.getPaperCard().getRules().getToughness());
         Card i = bf("Igon, Drake Warrior", p);
         Card g = bf("Hill Giant", opp);
         combat();

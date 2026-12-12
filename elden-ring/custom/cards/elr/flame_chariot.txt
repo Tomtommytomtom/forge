@@ -1,6 +1,7 @@
 Name:Flame Chariot
 ManaCost:1 R R
 Types:Artifact Vehicle
+PT:3/2
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever CARDNAME attacks, it deals 1 damage to each creature defending player controls.
 SVar:TrigDamage:DB$ DamageAll | ValidCards$ Creature.DefenderCtrl | NumDmg$ 1 | ValidDescription$ each creature defending player controls.
 K:Crew:1
