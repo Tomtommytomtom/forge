@@ -1,6 +1,6 @@
 Name:God-Devouring Serpent
 ManaCost:4 B B B
-Types:Legendary Creature Serpent Terror
+Types:Legendary Creature Serpent
 PT:4/4
 K:Devour:3
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMana | TriggerDescription$ When CARDNAME enters, add an amount of {B} equal to its power.

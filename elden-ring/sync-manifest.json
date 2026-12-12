@@ -612,13 +612,13 @@
       "collector_number": "god-devouring-serpent",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "578f9df1f526a391",
+      "rev": 3,
+      "rules_hash": "30ab6ef2a25b8dce",
       "fields": [
         {
           "name": "God-Devouring Serpent",
           "mana_cost": "{4}{B}{B}{B}",
-          "type_line": "Legendary Creature — Serpent Terror",
+          "type_line": "Legendary Creature — Serpent",
           "oracle_text": "Devour 3\nWhen God-Devouring Serpent enters, add an amount of {B} equal to its power.",
           "power": "4",
           "toughness": "4",
@@ -627,7 +627,7 @@
       ],
       "needs_script": false,
       "images": {
-        "God-Devouring Serpent": "2"
+        "God-Devouring Serpent": "3"
       },
       "forge_number": "905"
     },
@@ -832,13 +832,13 @@
       "collector_number": "lady-tanith",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "16da855363c8215d",
+      "rev": 3,
+      "rules_hash": "16b9b1b6777042b7",
       "fields": [
         {
           "name": "Lady Tanith",
           "mana_cost": "{2}{R}{B}",
-          "type_line": "Legendary Creature — Dancer",
+          "type_line": "Legendary Creature — Human Dancer",
           "oracle_text": "At the beginning of combat on your turn, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
           "power": "2",
           "toughness": "3",
@@ -847,7 +847,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Lady Tanith": "2"
+        "Lady Tanith": "3"
       },
       "forge_number": "907"
     },

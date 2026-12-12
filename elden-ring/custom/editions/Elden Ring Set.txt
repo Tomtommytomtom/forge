@@ -93,7 +93,6 @@ Dancer:Dancers
 Fingercreeper:Fingercreepers
 Mimic:Mimics
 Numen:Numens
-Terror:Terrors
 
 [EnchantmentTypes]
 Glintblade:Glintblades
