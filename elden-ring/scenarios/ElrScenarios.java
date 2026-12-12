@@ -536,6 +536,15 @@ public class ElrScenarios extends AITest {
         log();
     }
 
+    void sc_hero_small() {
+        Card h = bf("Hero Class", p);
+        activate(p, cur(h), "Level 2");
+        Card bear = bf("Runeclaw Bear", p);
+        Card g = bf("Hill Giant", opp);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("power 3 creature cannot be chosen: no fight", 0, cur(bear).getDamage() + cur(g).getDamage());
+    }
+
     void sc_classes() {
         Card a = bf("Astrologer Class", p);
         int hand0 = p.getCardsIn(ZoneType.Hand).size();

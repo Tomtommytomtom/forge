@@ -3,10 +3,10 @@ ManaCost:1 G
 Types:Enchantment Class
 S:Mode$ Continuous | Affected$ Creature.YouCtrl | AddPower$ 1 | Description$ Creatures you control get +1/+0.
 K:Class:2:2 G:AddTrigger$ TriggerFight
-SVar:TriggerFight:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFight | Secondary$ True | TriggerDescription$ At the beginning of combat on your turn, target creature you control fights target creature you don't control if the creature you control has power 4 or greater.
-SVar:TrigFight:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | AILogic$ Fight | SubAbility$ DBFight
-SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | ConditionDefined$ ParentTarget | ConditionPresent$ Card.powerGE4 | ConditionCompare$ GE1
+SVar:TriggerFight:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFight | Secondary$ True | TriggerDescription$ At the beginning of combat on your turn, target creature you control with power 4 or greater fights up to one target creature you don't control.
+SVar:TrigFight:DB$ Pump | ValidTgts$ Creature.YouCtrl+powerGE4 | TgtPrompt$ Select target creature you control with power 4 or greater | AILogic$ Fight | SubAbility$ DBFight
+SVar:DBFight:DB$ Fight | Defined$ ParentTarget | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature you don't control
 K:Class:3:3 G:AddTrigger$ TriggerDies
 SVar:TriggerDies:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.OppCtrl+DamagedByCreature.YouCtrl | PlayerTurn$ True | Phase$ BeginCombat->EndCombat | TriggerZones$ Battlefield | Execute$ TrigDraw | Secondary$ True | TriggerDescription$ Whenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.
 SVar:TrigDraw:DB$ Draw | NumCards$ 1
-Oracle:(Gain the next level as a sorcery to add its ability.)\nCreatures you control get +1/+0.\n{2}{G}: Level 2\nAt the beginning of combat on your turn, target creature you control fights target creature you don't control if the creature you control has power 4 or greater.\n{3}{G}: Level 3\nWhenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.
+Oracle:(Gain the next level as a sorcery to add its ability.)\nCreatures you control get +1/+0.\n{2}{G}: Level 2\nAt the beginning of combat on your turn, target creature you control with power 4 or greater fights up to one target creature you don't control.\n{3}{G}: Level 3\nWhenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.

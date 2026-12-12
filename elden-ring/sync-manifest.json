@@ -569,14 +569,14 @@
       "collector_number": "37",
       "rarity": "rare",
       "status": "draft",
-      "rev": 8,
-      "rules_hash": "80dbfe1d25d0e031",
+      "rev": 9,
+      "rules_hash": "1876d0fdae10a344",
       "fields": [
         {
           "name": "Hero Class",
           "mana_cost": "{1}{G}",
           "type_line": "Enchantment — Class",
-          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nCreatures you control get +1/+0.\n{2}{G}: Level 2\nAt the beginning of combat on your turn, target creature you control fights target creature you don't control if the creature you control has power 4 or greater.\n{3}{G}: Level 3\nWhenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.",
+          "oracle_text": "(Gain the next level as a sorcery to add its ability.)\nCreatures you control get +1/+0.\n{2}{G}: Level 2\nAt the beginning of combat on your turn, target creature you control with power 4 or greater fights up to one target creature you don't control.\n{3}{G}: Level 3\nWhenever a creature an opponent controls dies during your combat phase, if it was dealt damage by a creature you control this turn, draw a card.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -584,7 +584,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Hero Class": "8-0f7387de"
+        "Hero Class": "9"
       }
     },
     "howl-of-shabriri": {
