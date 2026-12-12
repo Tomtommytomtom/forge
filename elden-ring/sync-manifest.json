@@ -25,7 +25,7 @@
       "needs_script": false,
       "images": {
         "Abductor Virgin #2": "2",
-        "Abductor Virgin": "3"
+        "Abductor Virgin": "3-a51fb358"
       },
       "forge_number": "901"
     },
@@ -52,7 +52,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Adula's Moonblade": "4"
+        "Adula's Moonblade": "4-91302acf"
       },
       "forge_number": "918"
     },
@@ -105,7 +105,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Altar of Eiglay": "2"
+        "Altar of Eiglay": "2-2118af0f"
       },
       "forge_number": "914"
     },
@@ -236,7 +236,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Blasphemous Blade": "2"
+        "Blasphemous Blade": "2-def39e3a"
       },
       "forge_number": "902"
     },
@@ -263,7 +263,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Caria Manor": "2"
+        "Caria Manor": "2-7b141e77"
       },
       "forge_number": "922"
     },
@@ -473,7 +473,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Church of Vows": "2"
+        "Church of Vows": "2-8f67f064"
       },
       "forge_number": "923"
     },
@@ -552,7 +552,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Daedicar's Pleasure": "2"
+        "Daedicar's Pleasure": "2-bf6ee8f3"
       },
       "forge_number": "903"
     },
@@ -642,7 +642,7 @@
       "collector_number": "flame-chariot",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
+      "rev": 4,
       "rules_hash": "3fbd770357867fda",
       "fields": [
         {
@@ -657,7 +657,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Flame Chariot": "3"
+        "Flame Chariot": "4-44b28ec5"
       },
       "forge_number": "904"
     },
@@ -684,7 +684,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Gelmir's Fury": "2"
+        "Gelmir's Fury": "2-ae9e55ea"
       },
       "forge_number": "927"
     },
@@ -763,7 +763,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Glintstone Dragon Adula": "2-aa82e7ca"
+      },
       "forge_number": "925"
     },
     "glintstone-sorcerer": {
@@ -815,7 +817,7 @@
       ],
       "needs_script": false,
       "images": {
-        "God-Devouring Serpent": "3"
+        "God-Devouring Serpent": "3-d56cf490"
       },
       "forge_number": "905"
     },
@@ -956,7 +958,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Honored Guest of Volcano Manor": "2"
+        "Honored Guest of Volcano Manor": "2-1f9f778f"
       },
       "forge_number": "930"
     },
@@ -1047,14 +1049,14 @@
       "collector_number": "lady-tanith",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "16b9b1b6777042b7",
+      "rev": 4,
+      "rules_hash": "5bc559cf797342ba",
       "fields": [
         {
           "name": "Lady Tanith",
           "mana_cost": "{2}{R}{B}",
           "type_line": "Legendary Creature — Human Dancer",
-          "oracle_text": "At the beginning of combat on your turn, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+          "oracle_text": "At the beginning of combat on your turn, gain control of target creature an opponent controls with power less than or equal to Lady Tanith's power until end of turn. Untap that creature. It gains haste until end of turn.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -1062,7 +1064,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Lady Tanith": "3"
+        "Lady Tanith": "4"
       },
       "forge_number": "907"
     },
@@ -1088,7 +1090,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Lazuli Sorcerer": "3-3b24f441"
+      },
       "forge_number": "915"
     },
     "lesser-runebear": {
@@ -1270,7 +1274,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Loretta's Greatbow": "5"
+        "Loretta's Greatbow": "5-6facdf8c"
       },
       "forge_number": "919"
     },
@@ -1350,7 +1354,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Magma Shot": "2"
+        "Magma Shot": "2-9a51df65"
       },
       "forge_number": "926"
     },
@@ -1777,7 +1781,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Patches": "2"
+        "Patches": "2-6bba066c"
       },
       "forge_number": "909"
     },
@@ -1840,7 +1844,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Prison Town": "2"
+        "Prison Town": "2-53c20b16"
       },
       "forge_number": "929"
     },
@@ -1945,7 +1949,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Ranni's Dark Moon": "2-5e5c52a1"
+      },
       "forge_number": "920"
     },
     "raya-lucaria": {
@@ -1996,7 +2002,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Red Wolf of Radagon": "2-f0ff5d08"
+      },
       "forge_number": "916"
     },
     "royal-knight-loretta": {
@@ -2021,7 +2029,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Royal Knight Loretta": "5-0bac1181"
+      },
       "forge_number": "917"
     },
     "rykard-lord-of-blasphemy": {
@@ -2047,7 +2057,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Rykard, Lord of Blasphemy": "3"
+        "Rykard, Lord of Blasphemy": "3-d0d55244"
       },
       "forge_number": "910"
     },
@@ -2319,7 +2329,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Starlight": "5"
+        "Starlight": "5-e51c7b3a"
       },
       "forge_number": "921"
     },
@@ -2398,7 +2408,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Taker's Cameo": "2"
+        "Taker's Cameo": "2-24cb4de8"
       },
       "forge_number": "913"
     },
@@ -2514,7 +2524,7 @@
       "collector_number": "69",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "968306c2ef81e7b5",
       "fields": [
         {
@@ -2529,7 +2539,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Tibia Mariner": "2-13dcb9c6"
+        "Tibia Mariner": "3-142e02d5"
       }
     },
     "uchigatana": {
@@ -2581,7 +2591,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Volcano Manor": "2"
+        "Volcano Manor": "2-e6b78163"
       },
       "forge_number": "928"
     },
