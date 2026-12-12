@@ -2,8 +2,8 @@ Name:Adula's Moonblade
 ManaCost:1 U
 Types:Instant
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ tapXType<1/Creature> | Description$ As an additional cost to cast this spell, you may tap an untapped creature you control.
-A:SP$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBStun | StackDescription$ SpellDescription | SpellDescription$ Tap target creature and put a stun counter on it. If a creature was tapped this way, draw a card.
+A:SP$ Tap | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBStun | StackDescription$ SpellDescription | SpellDescription$ Tap target creature and put a stun counter on it. If this spell's additional cost was paid, draw a card.
 SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ STUN | CounterNum$ 1 | SubAbility$ DBDraw
 SVar:DBDraw:DB$ Draw | NumCards$ 1 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1
 SVar:X:Count$OptionalGenericCostPaid.1.0
-Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nTap target creature and put a stun counter on it. If a creature was tapped this way, draw a card.
+Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nTap target creature and put a stun counter on it. If this spell's additional cost was paid, draw a card.

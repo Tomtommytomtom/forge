@@ -37,21 +37,23 @@
       "collector_number": "adulas-moonblade",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "b05e08b2a32a78d5",
+      "rev": 4,
+      "rules_hash": "8164edc125b360d3",
       "fields": [
         {
           "name": "Adula's Moonblade",
           "mana_cost": "{1}{U}",
           "type_line": "Instant",
-          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nTap target creature and put a stun counter on it. If a creature was tapped this way, draw a card.",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nTap target creature and put a stun counter on it. If this spell's additional cost was paid, draw a card.",
           "power": "",
           "toughness": "",
           "loyalty": ""
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Adula's Moonblade": "4"
+      },
       "forge_number": "918"
     },
     "alexander-warrior-jar": {
