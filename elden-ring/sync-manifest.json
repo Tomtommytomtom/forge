@@ -213,6 +213,33 @@
       },
       "forge_number": "902"
     },
+    "caria-manor": {
+      "script": "custom/cards/elr/caria_manor.txt",
+      "pool": true,
+      "id": "f63c95e1-1f7b-50cb-a82d-1eb42e655e73",
+      "oracle_id": "df3db9bb-d9db-5a7b-92df-2facf3eebd14",
+      "collector_number": "caria-manor",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c7b3782a80024811",
+      "fields": [
+        {
+          "name": "Caria Manor",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "Caria Manor enters tapped.\nWhen Caria Manor enters, scry 1.\n{T}: Add {W} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Caria Manor": "2"
+      },
+      "forge_number": "922"
+    },
     "carian-greatsword": {
       "script": "custom/cards/elr/carian_greatsword.txt",
       "id": "fdf9b7b3-3e83-5a67-a434-27c6be311b55",
@@ -393,6 +420,33 @@
       "needs_script": false,
       "images": {},
       "forge_number": "913"
+    },
+    "church-of-vows": {
+      "script": "custom/cards/elr/church_of_vows.txt",
+      "pool": true,
+      "id": "68af1901-f2eb-5911-9f6f-19093522b6dc",
+      "oracle_id": "7d1cda4e-394e-5a15-917d-4ac049df5006",
+      "collector_number": "church-of-vows",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "8387dfb55ae69060",
+      "fields": [
+        {
+          "name": "Church of Vows",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As Church of Vows enters, you may reveal an instant or sorcery card from your hand. If you don't, it enters tapped.\n{T}: Add {W} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Church of Vows": "2"
+      },
+      "forge_number": "923"
     },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",

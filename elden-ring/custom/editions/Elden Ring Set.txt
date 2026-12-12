@@ -94,6 +94,8 @@ Type=Custom
 919 U Loretta's Greatbow
 920 R Ranni's Dark Moon
 921 C Starlight
+922 U Caria Manor
+923 R Church of Vows
 
 [tokens]
 52 glintblade
