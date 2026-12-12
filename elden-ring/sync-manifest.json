@@ -9,11 +9,11 @@
       "collector_number": "abductor-virgin-2",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "4d1fb13e50c294ef",
+      "rev": 3,
+      "rules_hash": "cb736114b139bb0e",
       "fields": [
         {
-          "name": "Abductor Virgin #2",
+          "name": "Abductor Virgin",
           "mana_cost": "{B}{B}",
           "type_line": "Artifact — Vehicle",
           "oracle_text": "Menace\n{2}{B}: Tap target creature. This Vehicle becomes an artifact creature until end of turn.\nWhenever this Vehicle deals combat damage to an opponent, gain control of each creature that was a target of its activated ability as that ability resolved this turn.",
@@ -24,7 +24,8 @@
       ],
       "needs_script": false,
       "images": {
-        "Abductor Virgin #2": "2"
+        "Abductor Virgin #2": "2",
+        "Abductor Virgin": "3"
       },
       "forge_number": "901"
     },

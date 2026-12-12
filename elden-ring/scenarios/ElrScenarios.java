@@ -593,7 +593,7 @@ public class ElrScenarios extends AITest {
         log();
     }
     void sc_abductor() {
-        Card a = bf("Abductor Virgin #2", p);
+        Card a = bf("Abductor Virgin", p);
         Card g = bf("Hill Giant", opp);
         check("is not a creature at rest", !cur(a).isCreature(), "");
         activate(p, cur(a), "Tap target creature", g);

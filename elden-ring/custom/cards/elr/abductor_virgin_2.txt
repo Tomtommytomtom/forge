@@ -1,4 +1,4 @@
-Name:Abductor Virgin #2
+Name:Abductor Virgin
 ManaCost:B B
 Types:Artifact Vehicle
 PT:3/2
