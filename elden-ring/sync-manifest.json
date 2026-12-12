@@ -933,6 +933,33 @@
       },
       "pool": false
     },
+    "honored-guest-of-volcano-manor": {
+      "script": "custom/cards/elr/honored_guest_of_volcano_manor.txt",
+      "pool": true,
+      "id": "33b91081-cfa8-5b8b-a29b-11fa086ccc84",
+      "oracle_id": "2075ea5d-31fb-567a-93df-74d7cdf42a0f",
+      "collector_number": "honored-guest-of-volcano-manor",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "df2a5a46dcc55b3a",
+      "fields": [
+        {
+          "name": "Honored Guest of Volcano Manor",
+          "mana_cost": "{2}{B}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "This creature can't attack or block alone.",
+          "power": "5",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Honored Guest of Volcano Manor": "2"
+      },
+      "forge_number": "930"
+    },
     "howl-of-shabriri": {
       "script": "custom/cards/elr/howl_of_shabriri.txt",
       "id": "2392c964-4b63-56ac-ace0-db4fa2a9f2f0",

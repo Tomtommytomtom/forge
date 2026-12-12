@@ -1,0 +1,7 @@
+Name:Honored Guest of Volcano Manor
+ManaCost:2 B
+Types:Creature Human Knight
+PT:5/4
+K:CARDNAME can't attack or block alone.
+SVar:SacMe:3
+Oracle:This creature can't attack or block alone.
