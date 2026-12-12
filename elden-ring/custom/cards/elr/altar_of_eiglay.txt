@@ -1,0 +1,5 @@
+Name:Altar of Eiglay
+ManaCost:2
+Types:Artifact
+A:AB$ PutCounter | Cost$ Sac<1/Creature> | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target creature.
+Oracle:Sacrifice a creature: Put a +1/+1 counter on target creature.

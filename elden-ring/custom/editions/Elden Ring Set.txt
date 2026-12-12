@@ -86,6 +86,7 @@ Type=Custom
 911 R Smithing Master Hewg
 912 C Prison Town Captive
 913 U Taker's Cameo
+914 U Altar of Eiglay
 
 [tokens]
 52 glintblade

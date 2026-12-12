@@ -55,6 +55,33 @@
       },
       "pool": false
     },
+    "altar-of-eiglay": {
+      "script": "custom/cards/elr/altar_of_eiglay.txt",
+      "pool": true,
+      "id": "3dfe6277-c5d7-529b-a267-11b5b52bb553",
+      "oracle_id": "8a4edd58-1007-5b21-835c-ad5c978eed4a",
+      "collector_number": "altar-of-eiglay",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "1e14a88fa0cf049f",
+      "fields": [
+        {
+          "name": "Altar of Eiglay",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "Sacrifice a creature: Put a +1/+1 counter on target creature.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Altar of Eiglay": "2"
+      },
+      "forge_number": "914"
+    },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
       "id": "2f38fef9-d466-579a-a52c-d58a5ccb6105",
