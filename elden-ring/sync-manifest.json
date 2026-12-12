@@ -29,6 +29,31 @@
       },
       "forge_number": "901"
     },
+    "adulas-moonblade": {
+      "script": "custom/cards/elr/adulas_moonblade.txt",
+      "pool": true,
+      "id": "c5da3cee-7c7f-5e19-9e88-8d09b2b6f5d1",
+      "oracle_id": "0a15e707-9bef-5be2-a140-4fde6bfdc575",
+      "collector_number": "adulas-moonblade",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "b05e08b2a32a78d5",
+      "fields": [
+        {
+          "name": "Adula's Moonblade",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nTap target creature and put a stun counter on it. If a creature was tapped this way, draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "918"
+    },
     "alexander-warrior-jar": {
       "script": "custom/cards/elr/alexander_warrior_jar.txt",
       "id": "0c0aee27-468c-54bb-9141-37142072cb80",
@@ -1083,6 +1108,31 @@
       },
       "pool": false
     },
+    "lorettas-greatbow": {
+      "script": "custom/cards/elr/lorettas_greatbow.txt",
+      "pool": true,
+      "id": "30899435-1b95-5dea-8616-6c688975b73d",
+      "oracle_id": "915712ca-8e9d-576d-b26c-58951839657e",
+      "collector_number": "lorettas-greatbow",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "da8bd1cac277a219",
+      "fields": [
+        {
+          "name": "Loretta's Greatbow",
+          "mana_cost": "{1}{W}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nLoretta's Greatbow deals 3 damage to target attacking or blocking creature. If a creature was tapped this way, instead Loretta's Greatbow deals 3 damage to target creature.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "919"
+    },
     "magic-glintblade": {
       "script": "custom/cards/elr/magic_glintblade.txt",
       "id": "a66e897d-0821-58ea-b0f9-111f86e5ec95",
@@ -1674,6 +1724,31 @@
       },
       "pool": false
     },
+    "rannis-dark-moon": {
+      "script": "custom/cards/elr/rannis_dark_moon.txt",
+      "pool": true,
+      "id": "87e41abe-0aa7-59d9-8d67-8ec5df78f353",
+      "oracle_id": "afcdee36-54c6-539b-992c-f0a5d71e45d3",
+      "collector_number": "rannis-dark-moon",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "7d26b821ed5ec91e",
+      "fields": [
+        {
+          "name": "Ranni's Dark Moon",
+          "mana_cost": "{2}{U}{U}",
+          "type_line": "Instant",
+          "oracle_text": "Counter target spell.\nTap up to one target creature and put two stun counters on it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "920"
+    },
     "raya-lucaria": {
       "script": "custom/cards/elr/raya_lucaria.txt",
       "id": "4a96b044-9bc7-565a-b3e0-6523f97b68e4",
@@ -2021,6 +2096,31 @@
         "Sellen, Seed of a Star": "8-63b32e94"
       },
       "pool": false
+    },
+    "starlight": {
+      "script": "custom/cards/elr/starlight.txt",
+      "pool": true,
+      "id": "79bc6bf5-8ff8-5a28-8f18-5efdc82a8d69",
+      "oracle_id": "fafc48b9-7697-5dba-b692-0157c27746da",
+      "collector_number": "starlight",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "46f8fbd1c7883ae0",
+      "fields": [
+        {
+          "name": "Starlight",
+          "mana_cost": "{U}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nScry 1. If a creature was tapped this way, scry 3 instead.\nDraw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "921"
     },
     "starscourge-radahn": {
       "script": "custom/cards/elr/starscourge_radahn.txt",

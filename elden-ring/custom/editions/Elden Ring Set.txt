@@ -90,6 +90,10 @@ Type=Custom
 915 C Lazuli Sorcerer
 916 U Red Wolf of Radagon
 917 R Royal Knight Loretta
+918 C Adula's Moonblade
+919 U Loretta's Greatbow
+920 R Ranni's Dark Moon
+921 C Starlight
 
 [tokens]
 52 glintblade
