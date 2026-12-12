@@ -7,8 +7,8 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/`, `decks/commander/` test decks; the six `ELR Test - ...` constructed decks together
-  contain every card of the set
+- `decks/constructed/` the two 60-card precons, `ELR Precon - Volcano Manor` and `ELR Precon - Raya Lucaria`;
+  `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
 `./install.sh` symlinks all of this into the local Forge user and cache folders and turns on
@@ -17,8 +17,7 @@ Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
 
 Headless check that a deck loads and plays (AI vs AI):
 
-    ./run-forge.sh sim -d "elden-ring/ELR Test - Skeleton Sacrifice.dck" "elden-ring/ELR Test - Skeleton Sacrifice.dck" -n 1
-    ./run-forge.sh sim -d "elden-ring/ELR Test - Ayara Skeletons.dck" "elden-ring/ELR Test - Ayara Skeletons.dck" -f commander -n 1
+    ./run-forge.sh sim -d "elden-ring/ELR Precon - Volcano Manor.dck" "elden-ring/ELR Precon - Raya Lucaria.dck" -n 1
 
 ## Syncing with the design tool
 
@@ -69,4 +68,4 @@ None. Every card uses Forge's existing scripting, so the Java sources match upst
 `scenarios/ElrScenarios.java` first loads every ELR card and token, then sets up small board states and lets
 the engine resolve them (Shabriri's return as a copy, Varré's second life loss, the Sagas, Class levels ...).
 Players are AI controlled, so "you may" choices are made by the AI. For whole games use the sim mode above
-with the `ELR Test - ...` decks.
+with the `ELR Precon - ...` decks.
