@@ -2,9 +2,9 @@ Name:White Mask Varré
 ManaCost:1 B R
 Types:Legendary Creature Human Cleric
 PT:2/3
-T:Mode$ LifeLost | ValidPlayer$ Player.Opponent | NthTime$ 2 | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ Whenever an opponent loses life for the second time each turn, create a Blood token.
+T:Mode$ LifeLost | ValidPlayer$ Player.Opponent+LostLifeThisTurn GE2 | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigBlood | TriggerDescription$ Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.
 SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
 T:Mode$ Sacrificed | ValidCard$ Blood.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you sacrifice a Blood token, CARDNAME deals 1 damage to each opponent.
 SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
 DeckHas:Ability$Token|Sacrifice & Type$Blood
-Oracle:Whenever an opponent loses life for the second time each turn, create a Blood token.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.
+Oracle:Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.

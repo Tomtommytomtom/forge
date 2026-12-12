@@ -207,18 +207,24 @@ public class ElrScenarios extends AITest {
 
     // ---------------------------------------------------------------- scenarios
     void sc_varre() {
-        Card v = bf("White Mask Varré", p);
+        Card v = bf("White Mask Varr\u00e9", p);
         opp.loseLife(1, false, false, null); resolveAll();
-        eq("no Blood after first loss", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("no Blood after losing 1 life", 0, count("Blood Token", ZoneType.Battlefield));
         opp.loseLife(1, false, false, null); resolveAll();
-        eq("Blood after second loss", 1, count("Blood Token", ZoneType.Battlefield));
-        opp.loseLife(1, false, false, null); resolveAll();
-        eq("no extra Blood after third loss", 1, count("Blood Token", ZoneType.Battlefield));
-        p.loseLife(1, false, false, null); p.loseLife(1, false, false, null); resolveAll();
+        eq("Blood once 2 life are lost this turn", 1, count("Blood Token", ZoneType.Battlefield));
+        opp.loseLife(3, false, false, null); resolveAll();
+        eq("only once each turn", 1, count("Blood Token", ZoneType.Battlefield));
+        p.loseLife(5, false, false, null); resolveAll();
         eq("own life loss does not count", 1, count("Blood Token", ZoneType.Battlefield));
         int life = opp.getLife();
         sac(find("Blood Token", ZoneType.Battlefield));
         eq("sacrificing Blood deals 1 to opponent", life - 1, opp.getLife());
+    }
+    void sc_varre_single_hit() {
+        bf("White Mask Varr\u00e9", p);
+        cast(p, "Opt"); // the very first event of a fresh test game does not reach triggers of cards placed directly
+        opp.loseLife(2, false, false, null); resolveAll();
+        eq("a single loss of 2 makes a Blood", 1, count("Blood Token", ZoneType.Battlefield));
     }
 
     void sc_shabriri() {

@@ -71,14 +71,6 @@ public class TriggerLifeLost extends Trigger {
             }
         }
 
-        // "for the second time each turn": compares with the number of times the player has lost life this turn
-        if (hasParam("NthTime")) {
-            final Object times = runParams.get(AbilityKey.Number);
-            if (!(times instanceof Integer) || (Integer) times != Integer.parseInt(getParam("NthTime"))) {
-                return false;
-            }
-        }
-
         if (hasParam("LifeAmount")) {
             final String fullParam = getParam("LifeAmount");
             final String operator = fullParam.substring(0, 2);

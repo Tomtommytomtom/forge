@@ -49,11 +49,7 @@ Frenzy is an ability word and is scripted per card (`Count$LifeYouLostThisTurn` 
 
 ## Engine changes
 
-Everything is scripted except one trigger condition:
-
-- `Mode$ LifeLost` triggers accept `NthTime$ <n>` ("loses life for the second time each turn", White Mask Varré).
-  `Player` counts the life-loss events of the turn (`forge-game`: `Player.java`, `TriggerLifeLost.java`,
-  `GameSnapshot.java`). Rebuild with `./run-forge.sh --rebuild` after pulling this.
+None. Every card uses Forge's existing scripting, so the Java sources match upstream.
 
 ## Checking cards
 

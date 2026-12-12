@@ -1724,14 +1724,14 @@
       "collector_number": "28",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "8d03ea1587f2dcf1",
+      "rev": 7,
+      "rules_hash": "26eeb75e95fcf25e",
       "fields": [
         {
           "name": "White Mask Varré",
           "mana_cost": "{1}{B}{R}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Whenever an opponent loses life for the second time each turn, create a Blood token.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.",
+          "oracle_text": "Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -1739,7 +1739,7 @@
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "6-c4662b48"
+        "White Mask Varré": "7"
       }
     }
   }

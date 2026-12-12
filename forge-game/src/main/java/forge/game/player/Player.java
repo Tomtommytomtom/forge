@@ -84,7 +84,6 @@ public class Player extends GameEntity implements Comparable<Player> {
     private int startingLife = 20;
     private int lifeStartedThisTurnWith = startingLife;
     private int lifeLostThisTurn;
-    private int lifeLostTimesThisTurn;
     private int lifeLostLastTurn;
     private int lifeGainedThisTurn;
     private int lifeGainedTimesThisTurn;
@@ -565,14 +564,12 @@ public class Player extends GameEntity implements Comparable<Player> {
 
         boolean firstLost = lifeLostThisTurn == 0;
         lifeLostThisTurn += toLose;
-        lifeLostTimesThisTurn++;
         // a chain of triggers that costs life ends by itself
         game.getStack().clearTriggerRepeats();
 
         final Map<AbilityKey, Object> runParams = AbilityKey.mapFromPlayer(this);
         runParams.put(AbilityKey.LifeAmount, toLose);
         runParams.put(AbilityKey.FirstTime, firstLost);
-        runParams.put(AbilityKey.Number, lifeLostTimesThisTurn);
         runParams.put(AbilityKey.SpellAbility, cause);
         game.getTriggerHandler().runTrigger(TriggerType.LifeLost, runParams, false);
 
@@ -2434,12 +2431,6 @@ public class Player extends GameEntity implements Comparable<Player> {
     public final void setLifeLostThisTurn(final int n) {
         lifeLostThisTurn = n;
     }
-    public final int getLifeLostTimesThisTurn() {
-        return lifeLostTimesThisTurn;
-    }
-    public final void setLifeLostTimesThisTurn(final int n) {
-        lifeLostTimesThisTurn = n;
-    }
 
     public final int getLifeLostLastTurn() {
         return lifeLostLastTurn;
@@ -2583,7 +2574,6 @@ public class Player extends GameEntity implements Comparable<Player> {
         setSpellsCastLastTurn(getSpellsCastThisTurn());
         setLifeLostLastTurn(getLifeLostThisTurn());
         setLifeLostThisTurn(0);
-        setLifeLostTimesThisTurn(0);
         setLifeGainedThisTurn(0);
         lifeGainedTimesThisTurn = 0;
         lifeGainedByTeamThisTurn = 0;
