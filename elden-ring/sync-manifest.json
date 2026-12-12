@@ -82,6 +82,33 @@
       },
       "pool": false
     },
+    "altar-of-eiglay": {
+      "script": "custom/cards/elr/altar_of_eiglay.txt",
+      "pool": true,
+      "id": "3dfe6277-c5d7-529b-a267-11b5b52bb553",
+      "oracle_id": "8a4edd58-1007-5b21-835c-ad5c978eed4a",
+      "collector_number": "altar-of-eiglay",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "1e14a88fa0cf049f",
+      "fields": [
+        {
+          "name": "Altar of Eiglay",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "Sacrifice a creature: Put a +1/+1 counter on target creature.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Altar of Eiglay": "2"
+      },
+      "forge_number": "914"
+    },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
       "id": "2f38fef9-d466-579a-a52c-d58a5ccb6105",
@@ -418,8 +445,10 @@
         }
       ],
       "needs_script": false,
-      "images": {},
-      "forge_number": "913"
+      "images": {
+        "Carian Troll Knight": "3-4b109d61"
+      },
+      "forge_number": "924"
     },
     "church-of-vows": {
       "script": "custom/cards/elr/church_of_vows.txt",
@@ -708,7 +737,7 @@
       ],
       "needs_script": false,
       "images": {},
-      "forge_number": "914"
+      "forge_number": "925"
     },
     "glintstone-sorcerer": {
       "script": "custom/cards/elr/glintstone_sorcerer.txt",
@@ -1239,7 +1268,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Magma Blade Man-Serpent": "3-36ded4e4"
+      },
       "forge_number": "908"
     },
     "malenia-blade-of-miquella": {
@@ -1727,7 +1758,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Prison Town Captive": "4-e5bc6575"
+      },
       "forge_number": "912"
     },
     "prophet-class": {
@@ -2233,6 +2266,33 @@
         "Govern Grace": "7-e69a1cd6"
       },
       "pool": false
+    },
+    "takers-cameo": {
+      "script": "custom/cards/elr/takers_cameo.txt",
+      "pool": true,
+      "id": "01099274-c327-5c77-9cc7-51a4af1768df",
+      "oracle_id": "07c22ef5-e3f2-5af4-b41b-17a5c7f452af",
+      "collector_number": "takers-cameo",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a8d72dafbf918964",
+      "fields": [
+        {
+          "name": "Taker's Cameo",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Whenever a creature dies, put a +1/+1 counter on equipped creature.\nWhenever equipped creature dies, attach Taker's Cameo to up to one target creature you control. Put a +1/+1 counter on that creature.\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Taker's Cameo": "2"
+      },
+      "forge_number": "913"
     },
     "the-battle-of-aeonia": {
       "script": "custom/cards/elr/the_battle_of_aeonia.txt",

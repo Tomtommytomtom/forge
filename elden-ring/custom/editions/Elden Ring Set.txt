@@ -85,8 +85,8 @@ Type=Custom
 910 M Rykard, Lord of Blasphemy
 911 R Smithing Master Hewg
 912 C Prison Town Captive
-913 U Carian Troll Knight
-914 R Glintstone Dragon Adula
+913 U Taker's Cameo
+914 U Altar of Eiglay
 915 C Lazuli Sorcerer
 916 U Red Wolf of Radagon
 917 R Royal Knight Loretta
@@ -96,6 +96,8 @@ Type=Custom
 921 C Starlight
 922 U Caria Manor
 923 R Church of Vows
+924 U Carian Troll Knight
+925 R Glintstone Dragon Adula
 
 [tokens]
 52 glintblade
