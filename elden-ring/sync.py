@@ -19,9 +19,13 @@ Commands:
                     "TokenScript$ <slug>".
   done slug [...]   Mark the abilities of a card as reviewed for its pulled revision.
   show slug         Print what changed in the tool since the script was reviewed.
+  skip slug reason  Record that a card is deliberately not implemented for now.
+                    It is listed as "skipped" instead of "not in Forge".
+  unskip slug       Remove that mark, so the card can be added.
 
 Only the Python standard library is used.
 """
+import datetime
 import hashlib
 import json
 import os
@@ -333,11 +337,12 @@ def load_manifest():
     if os.path.exists(MANIFEST):
         with open(MANIFEST, encoding="utf-8") as handle:
             return json.load(handle)
-    return {"set": SET_CODE, "cards": {}}
+    return {"set": SET_CODE, "cards": {}, "skipped": {}}
 
 
 def save_manifest(manifest):
     manifest["cards"] = dict(sorted(manifest["cards"].items()))
+    manifest["skipped"] = dict(sorted(manifest.get("skipped", {}).items()))
     with open(MANIFEST, "w", encoding="utf-8") as handle:
         json.dump(manifest, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
@@ -390,9 +395,23 @@ def record(entry, card):
 
 def cmd_status(manifest, remote, _args):
     counts = {}
-    for slug in sorted(set(manifest["cards"]) | set(remote)):
+    skipped = manifest.get("skipped", {})
+    for slug in sorted(set(manifest["cards"]) | set(remote) | set(skipped)):
         entry = manifest["cards"].get(slug)
         card = remote.get(slug)
+        if entry is None and slug in skipped:
+            counts["skipped"] = counts.get("skipped", 0) + 1
+            note = skipped[slug]
+            if card is None:
+                change = "  (no longer in the tool)"
+            elif card["custom"]["rev"] != note["rev"]:
+                changed = rules_hash(rules_snapshot(card)) != note["rules_hash"]
+                change = "  (%s in the tool since, rev %s -> %s)" % (
+                    "rules changed" if changed else "cosmetic change", note["rev"], card["custom"]["rev"])
+            else:
+                change = ""
+            print("%-16s %-40s %s%s" % ("skipped", slug, note["reason"], change))
+            continue
         state = "not in Forge" if entry is None else classify(entry, card)
         counts[state] = counts.get(state, 0) + 1
         if state in ("in sync", "not in Forge"):
@@ -401,7 +420,7 @@ def cmd_status(manifest, remote, _args):
         print("%-16s %-40s %s" % (state, slug, revs))
         if state == "rules changed":
             print("\n".join(field_diff(entry["fields"], rules_snapshot(card))))
-    untracked = sorted(set(remote) - set(manifest["cards"]))
+    untracked = sorted(set(remote) - set(manifest["cards"]) - set(skipped))
     if untracked:
         print("not in Forge yet (%d): %s" % (len(untracked), ", ".join(untracked)))
     print("summary: " + ", ".join("%d %s" % (count, state) for state, count in sorted(counts.items())))
@@ -441,6 +460,9 @@ def cmd_add(manifest, remote, args):
         if slug in manifest["cards"]:
             print("already tracked: " + slug)
             continue
+        if slug in manifest.get("skipped", {}):
+            sys.exit("%s is marked as skipped (%s), use: sync.py unskip %s" % (
+                slug, manifest["skipped"][slug]["reason"], slug))
         path = script_path(slug, is_token(card))
         existed = os.path.exists(path)
         entry = {"script": os.path.relpath(path, HERE)}
@@ -477,7 +499,33 @@ def cmd_show(manifest, _remote, args):
         print("\n".join(field_diff(entry.get("reviewed_fields", []), entry["fields"])))
 
 
-COMMANDS = {"status": cmd_status, "pull": cmd_pull, "add": cmd_add, "done": cmd_done, "show": cmd_show}
+def cmd_skip(manifest, remote, args):
+    if len(args) < 2:
+        sys.exit("usage: sync.py skip slug reason")
+    slug, reason = args[0], " ".join(args[1:])
+    card = remote.get(slug)
+    if card is None:
+        sys.exit("no such card in the tool: " + slug)
+    if slug in manifest["cards"]:
+        sys.exit("%s is already implemented; remove its script and manifest entry first" % slug)
+    manifest.setdefault("skipped", {})[slug] = {
+        "name": card["name"],
+        "reason": reason,
+        "date": datetime.date.today().isoformat(),
+        "rev": card["custom"]["rev"],
+        "rules_hash": rules_hash(rules_snapshot(card)),
+    }
+    print("skipped: %s (%s)" % (slug, reason))
+
+
+def cmd_unskip(manifest, _remote, args):
+    for slug in args:
+        if manifest.get("skipped", {}).pop(slug, None) is None:
+            sys.exit("not marked as skipped: " + slug)
+        print("no longer skipped: " + slug)
+
+
+COMMANDS = {"skip": cmd_skip, "unskip": cmd_unskip, "status": cmd_status, "pull": cmd_pull, "add": cmd_add, "done": cmd_done, "show": cmd_show}
 
 
 def main():
@@ -485,7 +533,7 @@ def main():
         sys.exit(__doc__)
     command = sys.argv[1]
     manifest = load_manifest()
-    remote = fetch_remote() if command in ("status", "pull", "add") else {}
+    remote = fetch_remote() if command in ("status", "pull", "add", "skip") else {}
     COMMANDS[command](manifest, remote, sys.argv[2:])
     if command != "status" and command != "show":
         save_manifest(manifest)

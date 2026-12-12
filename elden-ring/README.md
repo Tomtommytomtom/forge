@@ -30,6 +30,11 @@ to its Forge script and records the tool revision the script was written against
     ./sync.py pull            # update tracked cards to the tool's current revision
     ./sync.py show <slug>     # text changes a script still has to catch up with
     ./sync.py done <slug>     # abilities reviewed for the pulled revision
+    ./sync.py skip <slug> <reason>   # deliberately not implemented for now
+    ./sync.py unskip <slug>          # take that mark back
+
+A skipped card is listed as "skipped" with its reason instead of "not in Forge", and `status` says when the
+tool card has changed since it was skipped. `add` refuses a skipped card until `unskip`.
 
 A revision that only touches art, notes or credits is a cosmetic change and is applied fully by `pull`.
 A revision that changes name, cost, types, text or P/T rewrites those lines of the script and flags the

@@ -2080,5 +2080,14 @@
       },
       "pool": false
     }
+  },
+  "skipped": {
+    "miriel-all-things-conjoined": {
+      "name": "Miriel, All Things Conjoined",
+      "reason": "needs an engine extension (counter replaced by copy, 'isn't a copy'); Tom: skip for now",
+      "date": "2026-12-12",
+      "rev": 14,
+      "rules_hash": "25eb470806a5dab8"
+    }
   }
 }
