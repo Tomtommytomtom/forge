@@ -2,7 +2,7 @@ Name:Starlight
 ManaCost:U
 Types:Instant
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ tapXType<1/Creature> | Description$ As an additional cost to cast this spell, you may tap an untapped creature you control.
-A:SP$ Scry | ScryNum$ X | SubAbility$ DBDraw | StackDescription$ SpellDescription | SpellDescription$ Scry 1. If a creature was tapped this way, scry 3 instead. Draw a card.
+A:SP$ Scry | ScryNum$ X | SubAbility$ DBDraw | StackDescription$ SpellDescription | SpellDescription$ Scry 1. If this spell's additional cost was paid, scry 3 instead. Draw a card.
 SVar:DBDraw:DB$ Draw | NumCards$ 1
 SVar:X:Count$OptionalGenericCostPaid.3.1
-Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nScry 1. If a creature was tapped this way, scry 3 instead.\nDraw a card.
+Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nScry 1. If this spell's additional cost was paid, scry 3 instead.\nDraw a card.

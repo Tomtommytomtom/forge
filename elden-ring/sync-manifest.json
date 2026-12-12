@@ -1118,21 +1118,23 @@
       "collector_number": "lorettas-greatbow",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "da8bd1cac277a219",
+      "rev": 5,
+      "rules_hash": "96940bf7d61b621a",
       "fields": [
         {
           "name": "Loretta's Greatbow",
           "mana_cost": "{1}{W}",
           "type_line": "Instant",
-          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nLoretta's Greatbow deals 3 damage to target attacking or blocking creature. If a creature was tapped this way, instead Loretta's Greatbow deals 3 damage to target creature.",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nLoretta's Greatbow deals 3 damage to target attacking or blocking creature. If this spell's additional cost was paid, instead Loretta's Greatbow deals 3 damage to target creature.",
           "power": "",
           "toughness": "",
           "loyalty": ""
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Loretta's Greatbow": "5"
+      },
       "forge_number": "919"
     },
     "magic-glintblade": {
@@ -2107,21 +2109,23 @@
       "collector_number": "starlight",
       "rarity": "common",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "46f8fbd1c7883ae0",
+      "rev": 5,
+      "rules_hash": "9158ded4d04eba41",
       "fields": [
         {
           "name": "Starlight",
           "mana_cost": "{U}",
           "type_line": "Instant",
-          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nScry 1. If a creature was tapped this way, scry 3 instead.\nDraw a card.",
+          "oracle_text": "As an additional cost to cast this spell, you may tap an untapped creature you control.\nScry 1. If this spell's additional cost was paid, scry 3 instead.\nDraw a card.",
           "power": "",
           "toughness": "",
           "loyalty": ""
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Starlight": "5"
+      },
       "forge_number": "921"
     },
     "starscourge-radahn": {
