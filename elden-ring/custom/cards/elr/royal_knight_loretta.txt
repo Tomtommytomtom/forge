@@ -1,0 +1,10 @@
+Name:Royal Knight Loretta
+ManaCost:2 W U
+Types:Legendary Creature Spirit Knight
+PT:3/4
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ At the beginning of combat on your turn, create a Glintblade Aura token attached to target creature you control.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control
+T:Mode$ Sacrificed | ValidCard$ Aura.YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigScry | TriggerDescription$ Whenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.
+SVar:TrigScry:DB$ Scry | ScryNum$ 1
+DeckHas:Ability$Token|Sacrifice
+Oracle:At the beginning of combat on your turn, create a Glintblade Aura token attached to target creature you control.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.

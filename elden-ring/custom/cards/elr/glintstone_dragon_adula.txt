@@ -1,0 +1,13 @@
+Name:Glintstone Dragon Adula
+ManaCost:3 U U
+Types:Legendary Creature Dragon
+PT:4/4
+K:Flash
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When CARDNAME enters and whenever it attacks, scry 2.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigScry | Secondary$ True | TriggerDescription$ When CARDNAME enters and whenever it attacks, scry 2.
+SVar:TrigScry:DB$ Scry | ScryNum$ 2
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever you scry, tap target creature an opponent controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+SVar:HasAttackEffect:TRUE
+Oracle:Flash\nFlying\nWhen this creature enters and whenever it attacks, scry 2.\nWhenever you scry, tap target creature an opponent controls.

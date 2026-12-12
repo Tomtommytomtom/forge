@@ -342,6 +342,31 @@
       },
       "pool": false
     },
+    "carian-troll-knight": {
+      "script": "custom/cards/elr/carian_troll_knight.txt",
+      "pool": true,
+      "id": "7ad77c0e-7ce4-5cd5-a7c5-f4df7ff8bec5",
+      "oracle_id": "446058bb-c6a1-5c95-a2e2-9c45c388dc9b",
+      "collector_number": "carian-troll-knight",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "e2c564078b036c8f",
+      "fields": [
+        {
+          "name": "Carian Troll Knight",
+          "mana_cost": "{3}{W}",
+          "type_line": "Creature — Troll Knight",
+          "oracle_text": "Vigilance\nWhenever you scry, this creature gets +1/+1 until end of turn.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "913"
+    },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",
       "id": "04d260dd-b973-558c-b048-756b285968f8",
@@ -578,6 +603,31 @@
         "Glintblade Phalanx": "10-73ecc071"
       },
       "pool": false
+    },
+    "glintstone-dragon-adula": {
+      "script": "custom/cards/elr/glintstone_dragon_adula.txt",
+      "pool": true,
+      "id": "8ed3d447-1068-5004-a8c5-1f8ebb242874",
+      "oracle_id": "0014b032-802c-5600-9be2-1829ae21dc8b",
+      "collector_number": "glintstone-dragon-adula",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c48455da26d1eb85",
+      "fields": [
+        {
+          "name": "Glintstone Dragon Adula",
+          "mana_cost": "{3}{U}{U}",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flash\nFlying\nWhen this creature enters and whenever it attacks, scry 2.\nWhenever you scry, tap target creature an opponent controls.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "914"
     },
     "glintstone-sorcerer": {
       "script": "custom/cards/elr/glintstone_sorcerer.txt",
@@ -851,6 +901,31 @@
         "Lady Tanith": "3"
       },
       "forge_number": "907"
+    },
+    "lazuli-sorcerer": {
+      "script": "custom/cards/elr/lazuli_sorcerer.txt",
+      "pool": true,
+      "id": "6ac1b4e2-cbe4-5a45-87b5-25683c4d6e49",
+      "oracle_id": "4d66e57e-a527-5b14-8844-0478979f79cf",
+      "collector_number": "lazuli-sorcerer",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "f1380fdb9263560a",
+      "fields": [
+        {
+          "name": "Lazuli Sorcerer",
+          "mana_cost": "{1}{U}",
+          "type_line": "Creature — Human Wizard",
+          "oracle_text": "Whenever you cast your first noncreature spell each turn, scry 1.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "915"
     },
     "lesser-runebear": {
       "script": "custom/cards/elr/lesser_runebear.txt",
@@ -1624,6 +1699,56 @@
         "Raya Lucaria": "6-9b29fa8c"
       },
       "pool": false
+    },
+    "red-wolf-of-radagon": {
+      "script": "custom/cards/elr/red_wolf_of_radagon.txt",
+      "pool": true,
+      "id": "563e4069-d6e2-5171-83a4-a5e0fc60fe8a",
+      "oracle_id": "c7d47a68-a587-5170-b3c1-5caab4f9fe54",
+      "collector_number": "red-wolf-of-radagon",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "edf0ef0b72cc8146",
+      "fields": [
+        {
+          "name": "Red Wolf of Radagon",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Wolf",
+          "oracle_text": "Whenever this creature attacks, create a Glintblade Aura token attached to it.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "916"
+    },
+    "royal-knight-loretta": {
+      "script": "custom/cards/elr/royal_knight_loretta.txt",
+      "pool": true,
+      "id": "121ea25a-ee0b-5bb9-b067-2cd9198bbaee",
+      "oracle_id": "0988b3e1-a74c-5c46-b083-6cb03166729c",
+      "collector_number": "royal-knight-loretta",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "69e3681b110aaa24",
+      "fields": [
+        {
+          "name": "Royal Knight Loretta",
+          "mana_cost": "{2}{W}{U}",
+          "type_line": "Legendary Creature — Spirit Knight",
+          "oracle_text": "At the beginning of combat on your turn, create a Glintblade Aura token attached to target creature you control.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "917"
     },
     "rykard-lord-of-blasphemy": {
       "script": "custom/cards/elr/rykard_lord_of_blasphemy.txt",

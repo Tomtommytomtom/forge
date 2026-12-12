@@ -1,0 +1,9 @@
+Name:Red Wolf of Radagon
+ManaCost:2 W
+Types:Legendary Creature Wolf
+PT:3/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever CARDNAME attacks, create a Glintblade Aura token attached to it.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Token
+Oracle:Whenever this creature attacks, create a Glintblade Aura token attached to it.
