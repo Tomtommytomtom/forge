@@ -854,14 +854,14 @@
       "collector_number": "64",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "65147e5ae6bb58d2",
+      "rev": 4,
+      "rules_hash": "8495441c0183910f",
       "fields": [
         {
           "name": "Malenia's Great Rune",
           "mana_cost": "{1}{G}",
           "type_line": "Legendary Artifact",
-          "oracle_text": "Creatures you control have trample.\nWhenever you're dealt damage, put that many charge counters on Malenia's Great Rune.\nWhenever a creature you control deals combat damage to a player, remove up to that many charge counters from Malenia's Great Rune. You gain that much life.",
+          "oracle_text": "Creatures you control have trample.\nWhenever you're dealt damage, put that many charge counters on Malenia's Great Rune.\nWhenever a creature you control deals combat damage to a player, remove up to that many charge counters from Malenia's Great Rune. You gain 1 life for each counter removed this way.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -869,7 +869,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Malenia's Great Rune": "3-4c674551"
+        "Malenia's Great Rune": "4"
       }
     },
     "mausoleum-knight": {
