@@ -423,6 +423,33 @@
       },
       "pool": false
     },
+    "carian-sword-sorcerer": {
+      "script": "custom/cards/elr/carian_sword_sorcerer.txt",
+      "pool": true,
+      "id": "b8ca8086-d04a-5e62-a0a8-3dcd085f4ef8",
+      "oracle_id": "881a8042-1a8e-5600-adb8-57fd91d9ce26",
+      "collector_number": "carian-sword-sorcerer",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "941b5fcb08af3242",
+      "fields": [
+        {
+          "name": "Carian Sword Sorcerer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Knight Wizard",
+          "oracle_text": "Whenever you scry, create a Glintblade Aura token attached to this creature. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Carian Sword Sorcerer": "2"
+      },
+      "forge_number": "932"
+    },
     "carian-troll-knight": {
       "script": "custom/cards/elr/carian_troll_knight.txt",
       "pool": true,

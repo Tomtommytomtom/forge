@@ -104,6 +104,7 @@ Type=Custom
 929 U Prison Town
 930 U Honored Guest of Volcano Manor
 931 U Moongrum, Carian Knight
+932 U Carian Sword Sorcerer
 
 [tokens]
 52 glintblade

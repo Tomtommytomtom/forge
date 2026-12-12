@@ -1,0 +1,8 @@
+Name:Carian Sword Sorcerer
+ManaCost:1 W
+Types:Creature Human Knight Wizard
+PT:2/1
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigToken | TriggerDescription$ Whenever you scry, create a Glintblade Aura token attached to CARDNAME. This ability triggers only once each turn.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
+DeckHas:Ability$Token
+Oracle:Whenever you scry, create a Glintblade Aura token attached to this creature. This ability triggers only once each turn.
