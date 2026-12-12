@@ -298,24 +298,24 @@
       "id": "302af653-3cd0-58b8-984f-80cc0517a60e",
       "oracle_id": "7ccf1fc2-e8e6-511d-a6fc-471ae27d92ce",
       "collector_number": "47",
-      "rarity": "common",
+      "rarity": "uncommon",
       "status": "draft",
-      "rev": 8,
-      "rules_hash": "e47a78a199bac742",
+      "rev": 9,
+      "rules_hash": "5067745231329c27",
       "fields": [
         {
           "name": "Carian Knight",
-          "mana_cost": "{1}{W}{U}",
+          "mana_cost": "{U}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "Carian Knight gets +1/+1 for each Aura attached to it.\nAura spells you cast cost {1} less to cast.",
+          "oracle_text": "As long as this creature is enchanted, it can't be blocked.\nWhenever this creature deals combat damage to a player, scry 1.",
           "power": "1",
-          "toughness": "1",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "8-ee1d5465"
+        "Carian Knight": "9"
       },
       "pool": false
     },

@@ -51,7 +51,7 @@ Type=Custom
 44 M Godfrey, First Elden Lord
 45 M Malenia, Blade of Miquella
 46 U Carian Greatsword
-47 C Carian Knight
+47 U Carian Knight
 48 U Carian Phalanx
 49 U Carian Piercer
 50 C Carian Slicer
