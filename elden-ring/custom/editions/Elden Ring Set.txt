@@ -98,6 +98,8 @@ Type=Custom
 923 R Church of Vows
 924 U Carian Troll Knight
 925 R Glintstone Dragon Adula
+926 C Magma Shot
+927 U Gelmir's Fury
 
 [tokens]
 52 glintblade

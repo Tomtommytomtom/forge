@@ -1,0 +1,8 @@
+Name:Gelmir's Fury
+ManaCost:X R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any number of targets to distribute damage to | NumDmg$ X | TargetMin$ 0 | TargetMax$ MaxTgts | DividedAsYouChoose$ X | SpellDescription$ CARDNAME deals X damage divided as you choose among any number of targets.
+SVar:MaxTgts:PlayerCountPlayers$Amount/Plus.MaxPermanents
+SVar:MaxPermanents:Count$Valid Any
+SVar:X:Count$xPaid
+Oracle:Gelmir's Fury deals X damage divided as you choose among any number of targets.

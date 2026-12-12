@@ -661,6 +661,33 @@
       },
       "forge_number": "904"
     },
+    "gelmir-s-fury": {
+      "script": "custom/cards/elr/gelmir_s_fury.txt",
+      "pool": true,
+      "id": "b9294133-690d-58c0-9805-d4bf9d9f8162",
+      "oracle_id": "45f10ad5-0d4f-5ce6-9f4a-a5de6845f6ba",
+      "collector_number": "gelmir-s-fury",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "77c264ba1619da1e",
+      "fields": [
+        {
+          "name": "Gelmir's Fury",
+          "mana_cost": "{X}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Gelmir's Fury deals X damage divided as you choose among any number of targets.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Gelmir's Fury": "2"
+      },
+      "forge_number": "927"
+    },
     "glintblade": {
       "script": "custom/tokens/elr/glintblade.txt",
       "token": true,
@@ -1272,6 +1299,33 @@
         "Magma Blade Man-Serpent": "3-36ded4e4"
       },
       "forge_number": "908"
+    },
+    "magma-shot": {
+      "script": "custom/cards/elr/magma_shot.txt",
+      "pool": true,
+      "id": "2f0c5fae-d0cc-5776-8e7c-e3fa48150cd5",
+      "oracle_id": "bc997ecd-e556-544e-af3c-d51dc40b24a1",
+      "collector_number": "magma-shot",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "0ecb735808988a33",
+      "fields": [
+        {
+          "name": "Magma Shot",
+          "mana_cost": "{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Magma Shot deals 2 damage to target creature. If you cast this spell during your postcombat main phase, it deals 3 damage instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Magma Shot": "2"
+      },
+      "forge_number": "926"
     },
     "malenia-blade-of-miquella": {
       "script": "custom/cards/elr/malenia_blade_of_miquella.txt",
