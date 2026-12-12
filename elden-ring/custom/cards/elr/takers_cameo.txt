@@ -1,0 +1,10 @@
+Name:Taker's Cameo
+ManaCost:1
+Types:Artifact Equipment
+K:Equip:1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature | TriggerZones$ Battlefield | Execute$ TrigGainCounter | TriggerDescription$ Whenever a creature dies, put a +1/+1 counter on equipped creature.
+SVar:TrigGainCounter:DB$ PutCounter | Defined$ Equipped | CounterType$ P1P1 | CounterNum$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.EquippedBy | Execute$ TrigAttach | TriggerDescription$ Whenever equipped creature dies, attach CARDNAME to up to one target creature you control. Put a +1/+1 counter on that creature.
+SVar:TrigAttach:DB$ Attach | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select up to one target creature you control | TargetMin$ 0 | TargetMax$ 1 | SubAbility$ DBPutCounter
+SVar:DBPutCounter:DB$ PutCounter | Defined$ Targeted | CounterType$ P1P1 | CounterNum$ 1
+Oracle:Whenever a creature dies, put a +1/+1 counter on equipped creature.\nWhenever equipped creature dies, attach Taker's Cameo to up to one target creature you control. Put a +1/+1 counter on that creature.\nEquip {1}

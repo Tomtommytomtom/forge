@@ -85,6 +85,7 @@ Type=Custom
 910 M Rykard, Lord of Blasphemy
 911 R Smithing Master Hewg
 912 C Prison Town Captive
+913 U Taker's Cameo
 
 [tokens]
 52 glintblade

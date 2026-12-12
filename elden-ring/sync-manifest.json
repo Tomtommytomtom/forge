@@ -1953,6 +1953,33 @@
       },
       "pool": false
     },
+    "takers-cameo": {
+      "script": "custom/cards/elr/takers_cameo.txt",
+      "pool": true,
+      "id": "01099274-c327-5c77-9cc7-51a4af1768df",
+      "oracle_id": "07c22ef5-e3f2-5af4-b41b-17a5c7f452af",
+      "collector_number": "takers-cameo",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a8d72dafbf918964",
+      "fields": [
+        {
+          "name": "Taker's Cameo",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Whenever a creature dies, put a +1/+1 counter on equipped creature.\nWhenever equipped creature dies, attach Taker's Cameo to up to one target creature you control. Put a +1/+1 counter on that creature.\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Taker's Cameo": "2"
+      },
+      "forge_number": "913"
+    },
     "the-battle-of-aeonia": {
       "script": "custom/cards/elr/the_battle_of_aeonia.txt",
       "id": "ffa94dec-fda8-515b-ae75-5106c66d5090",
