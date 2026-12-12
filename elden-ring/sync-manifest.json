@@ -1654,6 +1654,33 @@
       },
       "pool": false
     },
+    "moongrum-carian-knight": {
+      "script": "custom/cards/elr/moongrum_carian_knight.txt",
+      "pool": true,
+      "id": "7eca1b28-a66f-5be5-9c6d-b7065eb3ff94",
+      "oracle_id": "504c1bdc-271c-57be-8c93-830521740107",
+      "collector_number": "moongrum-carian-knight",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "10bfb5e1cb4f0dff",
+      "fields": [
+        {
+          "name": "Moongrum, Carian Knight",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Whenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Moongrum, Carian Knight": "2"
+      },
+      "forge_number": "931"
+    },
     "moonrithyll-carian-knight": {
       "script": "custom/cards/elr/moonrithyll_carian_knight.txt",
       "id": "b7ad55ac-d543-51fe-b62c-ed0d4ab90d21",

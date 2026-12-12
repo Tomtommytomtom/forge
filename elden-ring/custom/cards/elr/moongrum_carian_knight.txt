@@ -1,0 +1,9 @@
+Name:Moongrum, Carian Knight
+ManaCost:1 U
+Types:Legendary Creature Human Knight
+PT:2/2
+T:Mode$ Sacrificed | ValidCard$ Aura.YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:EnchantMe:Once
+DeckHints:Type$Aura
+Oracle:Whenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.

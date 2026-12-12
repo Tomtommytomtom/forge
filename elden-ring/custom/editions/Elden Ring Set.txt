@@ -103,6 +103,7 @@ Type=Custom
 928 R Volcano Manor
 929 U Prison Town
 930 U Honored Guest of Volcano Manor
+931 U Moongrum, Carian Knight
 
 [tokens]
 52 glintblade
