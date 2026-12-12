@@ -1790,6 +1790,33 @@
       },
       "pool": false
     },
+    "prison-town": {
+      "script": "custom/cards/elr/prison_town.txt",
+      "pool": true,
+      "id": "5cd24824-0b70-5fc9-a6cb-2aa1475542df",
+      "oracle_id": "491feb67-ef22-54f0-ab6e-16ed02afcfff",
+      "collector_number": "prison-town",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "e75af6f08910eba2",
+      "fields": [
+        {
+          "name": "Prison Town",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "Prison Town enters tapped.\nWhen Prison Town enters, put a +1/+1 counter on up to one target creature you control.\n{T}: Add {B} or {R}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Prison Town": "2"
+      },
+      "forge_number": "929"
+    },
     "prison-town-captive": {
       "script": "custom/cards/elr/prison_town_captive.txt",
       "pool": true,
@@ -2503,6 +2530,33 @@
         "Uchigatana": "5-7d924998"
       },
       "pool": false
+    },
+    "volcano-manor": {
+      "script": "custom/cards/elr/volcano_manor.txt",
+      "pool": true,
+      "id": "776b32b6-ac76-5919-8c66-785259dd0535",
+      "oracle_id": "5c71600f-2d53-5971-9785-2c2bb2a0ed30",
+      "collector_number": "volcano-manor",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a23ce8bd1830c56e",
+      "fields": [
+        {
+          "name": "Volcano Manor",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As Volcano Manor enters, you may reveal a creature card from your hand. If you don't, it enters tapped.\n{T}: Add {B} or {R}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Volcano Manor": "2"
+      },
+      "forge_number": "928"
     },
     "warhawk": {
       "script": "custom/cards/elr/warhawk.txt",

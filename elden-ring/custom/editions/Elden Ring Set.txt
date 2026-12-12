@@ -100,6 +100,8 @@ Type=Custom
 925 R Glintstone Dragon Adula
 926 C Magma Shot
 927 U Gelmir's Fury
+928 R Volcano Manor
+929 U Prison Town
 
 [tokens]
 52 glintblade
