@@ -108,14 +108,14 @@
       "collector_number": "27",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "8994e0fb74ec7fb6",
+      "rev": 6,
+      "rules_hash": "ddcb0356339cf571",
       "fields": [
         {
           "name": "Black Knife Conspirator",
           "mana_cost": "{1}{U}{B}",
           "type_line": "Creature — Numen Assassin",
-          "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, surveil X, where X is the number of creatures that dealt combat damage to that player this combat. If X is two or more, draw a card.",
+          "oracle_text": "Menace\nWhenever one or more creatures you control deal combat damage to a player, surveil X, where X is the number of those creatures. If X is two or more, draw a card.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -123,7 +123,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Black Knife Conspirator": "5-0fb6136f"
+        "Black Knife Conspirator": "6"
       }
     },
     "carian-greatsword": {
