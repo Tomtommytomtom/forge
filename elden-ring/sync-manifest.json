@@ -1056,7 +1056,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Magma Blade Man-Serpent": "3-36ded4e4"
+      },
       "forge_number": "908"
     },
     "malenia-blade-of-miquella": {
@@ -1544,7 +1546,9 @@
         }
       ],
       "needs_script": false,
-      "images": {},
+      "images": {
+        "Prison Town Captive": "4-e5bc6575"
+      },
       "forge_number": "912"
     },
     "prophet-class": {
