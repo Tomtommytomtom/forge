@@ -199,8 +199,8 @@ public class ElrScenarios extends AITest {
                 e.printStackTrace(System.out);
             }
         }
-        eq("ELR cards in database", 67, cards);
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh"}) {
+        eq("ELR cards in database", 77, cards);
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "b_1_1_human_serpent"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -549,6 +549,85 @@ public class ElrScenarios extends AITest {
         Card g = bf("Hill Giant", opp);
         phase(PhaseType.COMBAT_BEGIN, p);
         eq("power 3 creature cannot be chosen: no fight", 0, cur(bear).getDamage() + cur(g).getDamage());
+    }
+
+    // ------------------------------------------------------------ pool cards (Volcano Manor and others)
+    void sc_tanith_daedicar() {
+        bf("Lady Tanith", p);
+        Card g = bf("Hill Giant", opp);
+        g.tap(true, null, null);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("Tanith takes the Giant", p, cur(g).getController());
+        check("untapped with haste", !cur(g).isTapped() && cur(g).hasKeyword("Haste"), cur(g).isTapped() + " " + cur(g).getKeywords());
+        phase(PhaseType.CLEANUP, p);
+        eq("back at end of turn", opp, cur(g).getController());
+        bf("Daedicar's Pleasure", p);
+        phase(PhaseType.UPKEEP, p);
+        eq("Daedicar: lose 1 life", 19, p.getLife());
+        Card t = find("Human Serpent Token", ZoneType.Battlefield);
+        check("Daedicar: black 1/1 Human Serpent", t != null && pt(t).equals("1/1") && t.getColor().hasBlack(), "" + t);
+    }
+    void sc_serpent_rykard() {
+        Card s = enter("God-Devouring Serpent", p);
+        int black = p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK);
+        System.out.println("    Serpent " + pt(cur(s)) + ", black mana in pool " + black);
+        eq("mana equal to power", cur(s).getNetPower(), black);
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        eq("Rykard grows with unspent black mana", (4 + black) + "/" + (4 + black), pt(cur(r)));
+    }
+    void sc_hewg() {
+        Card h = bf("Smithing Master Hewg", p);
+        Card split = bf("Bonesplitter", p);
+        Card bear = bf("Runeclaw Bear", p);
+        activate(p, cur(split), "Equip", bear);
+        activate(p, cur(h), "Put a charge counter", split);
+        activate(p, cur(h), "Put a charge counter", split);
+        eq("two charge counters", 2, n(cur(split), CounterEnumType.CHARGE));
+        eq("bear 2/2 + Bonesplitter + two counters", "6/4", pt(cur(bear)));
+        addCardToZone("Loxodon Warhammer", p, ZoneType.Library);
+        addCardToZone("Batterskull", p, ZoneType.Library);
+        activate(p, cur(h), "Search your library for an Equipment");
+        Card w = find("Loxodon Warhammer", ZoneType.Battlefield);
+        check("fetched mana value 3 (1 + 2 counters), not 5", w != null && find("Batterskull", ZoneType.Battlefield) == null, "bf " + nonland(c -> !c.isLand()));
+        if (w != null) check("attached to the same creature", w.getEquipping() == cur(bear), "" + w.getEquipping());
+        log();
+    }
+    void sc_abductor() {
+        Card a = bf("Abductor Virgin #2", p);
+        Card g = bf("Hill Giant", opp);
+        check("is not a creature at rest", !cur(a).isCreature(), "");
+        activate(p, cur(a), "Tap target creature", g);
+        check("Giant tapped, Vehicle is a 3/2 creature", cur(g).isTapped() && cur(a).isCreature() && pt(cur(a)).equals("3/2"), cur(g).isTapped() + " " + pt(cur(a)));
+        combat();
+        System.out.println("    after combat: opp life " + opp.getLife() + ", Giant controlled by " + cur(g).getController());
+        log();
+    }
+    void sc_c_blade_patches() {
+        Card b = bf("Blasphemous Blade", p);
+        Card bear = bf("Runeclaw Bear", p);
+        activate(p, cur(b), "Equip", bear);
+        check("lifelink", cur(bear).hasKeyword("Lifelink"), "");
+        bf("Patches", p);
+        untapLands(p);
+        combat();
+        System.out.println("    after combat: opp life " + opp.getLife() + ", my life " + p.getLife() + ", Patches tapped " + find("Patches", ZoneType.Battlefield).isTapped());
+        log();
+    }
+    void sc_c_chariot_igon() {
+        Card c = bf("Flame Chariot", p);
+        System.out.println("    Flame Chariot printed P/T: " + c.getPaperCard().getRules().getPower() + "/" + c.getPaperCard().getRules().getToughness());
+        Card i = bf("Igon, Drake Warrior", p);
+        Card g = bf("Hill Giant", opp);
+        combat();
+        untapLands(p);
+        SpellAbility boast = ability(cur(i), "deals damage to target creature");
+        boast.setActivatingPlayer(p);
+        System.out.println("    Igon boast can be played: " + boast.canPlay());
+        if (boast.canPlay() && find("Hill Giant", ZoneType.Battlefield) != null) {
+            activate(p, cur(i), "deals damage to target creature", cur(g));
+            eq("boast kills the Giant with its own power", 0, count("Hill Giant", ZoneType.Battlefield));
+        }
+        log();
     }
 
     void sc_classes() {

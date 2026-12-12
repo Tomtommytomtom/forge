@@ -72,15 +72,27 @@ Type=Custom
 66 R Morgott's Great Rune
 67 R Mohg's Great Rune
 68 R Godrick's Great Rune
+901 R Abductor Virgin #2
+902 R Blasphemous Blade
+903 U Daedicar's Pleasure
+904 C Flame Chariot
+905 M God-Devouring Serpent
+906 R Igon, Drake Warrior
+907 M Lady Tanith
+909 R Patches
+910 M Rykard, Lord of Blasphemy
+911 R Smithing Master Hewg
 
 [tokens]
 52 glintblade
 
 [CreatureTypes]
 Albinauric:Albinaurics
+Dancer:Dancers
 Fingercreeper:Fingercreepers
 Mimic:Mimics
 Numen:Numens
+Terror:Terrors
 
 [EnchantmentTypes]
 Glintblade:Glintblades

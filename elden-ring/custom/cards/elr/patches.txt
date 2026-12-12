@@ -1,0 +1,13 @@
+Name:Patches
+ManaCost:R B
+Types:Legendary Creature Human Rogue
+PT:1/1
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoose | TriggerDescription$ Whenever CARDNAME attacks, you may choose another target attacking creature you control. If you do, when that creature dies this turn, draw a card and create a Treasure token. Untap CARDNAME and remove him from combat.
+SVar:TrigChoose:DB$ Pump | ValidTgts$ Creature.attacking+Other+YouCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one other target attacking creature you control | SubAbility$ DBDelay
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ ChangesZone | RememberObjects$ Targeted | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.IsTriggerRemembered | ThisTurn$ True | Execute$ TrigDraw | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBUntap | TriggerDescription$ When that creature dies this turn, draw a card and create a Treasure token.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBTreasure
+SVar:DBTreasure:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+SVar:DBUntap:DB$ Untap | Defined$ Self | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromCombat | Defined$ Self | ConditionDefined$ Targeted | ConditionPresent$ Card | ConditionCompare$ GE1
+DeckHas:Ability$Token & Type$Treasure
+Oracle:Whenever Patches attacks, you may choose another target attacking creature you control. If you do, when that creature dies this turn, draw a card and create a Treasure token. Untap Patches and remove him from combat.

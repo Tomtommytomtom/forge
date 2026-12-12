@@ -34,6 +34,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 API = os.environ.get("ELDEN_API", "https://elden.tomtommytom.com/api")
 SET_CODE = "elr"
+POOL_CODE = "elden"  # cards of the design pool that are in no set yet
+POOL_FIRST_NUMBER = 901
 FORGE_CODE = "ELR"
 MANIFEST = os.path.join(HERE, "sync-manifest.json")
 CARDS_DIR = os.path.join(HERE, "custom", "cards", SET_CODE)
@@ -73,13 +75,15 @@ def is_token(card):
 
 def fetch_remote():
     """All cards and tokens of the set, keyed by slug."""
-    url = API + "/cards/search?q=" + urllib.parse.quote("set:" + SET_CODE)
     cards = {}
-    while url:
-        page = fetch_json(url)
-        for card in page["data"]:
-            cards[card["custom"]["slug"]] = card
-        url = page.get("next_page") if page.get("has_more") else None
+    # the pool first, so that a card which is also in the set is taken from the set
+    for code in (POOL_CODE, SET_CODE):
+        url = API + "/cards/search?q=" + urllib.parse.quote("set:" + code)
+        while url:
+            page = fetch_json(url)
+            for card in page["data"]:
+                cards[card["custom"]["slug"]] = card
+            url = page.get("next_page") if page.get("has_more") else None
     return cards
 
 
@@ -236,7 +240,8 @@ def sync_images(slug, card, entry):
             continue
         if token:
             # Forge looks token pictures up as <collector number>_<token script>
-            target = os.path.join(TOKEN_PICS_DIR, card["collector_number"] + "_" + script_name(slug) + ".png")
+            number = entry.get("forge_number") if entry.get("pool") else card["collector_number"]
+            target = os.path.join(TOKEN_PICS_DIR, number + "_" + script_name(slug) + ".png")
         else:
             target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
         version = image_version(face["image"])
@@ -276,8 +281,18 @@ def write_edition(manifest):
     custom_types = {}
     rows = []
     token_rows = []
+    # Pool cards have no collector number in the tool; they get a stable one from 901 on.
+    taken = {entry.get("forge_number") for entry in manifest["cards"].values()}
+    for slug in sorted(manifest["cards"]):
+        entry = manifest["cards"][slug]
+        if entry.get("pool") and not entry.get("forge_number"):
+            number = POOL_FIRST_NUMBER
+            while str(number) in taken:
+                number += 1
+            entry["forge_number"] = str(number)
+            taken.add(str(number))
     for slug, entry in manifest["cards"].items():
-        number = entry["collector_number"]
+        number = entry.get("forge_number") if entry.get("pool") else entry["collector_number"]
         sort_key = (int(re.sub(r"\D", "", number) or 0), number)
         if entry.get("token"):
             token_rows.append((sort_key, "%s %s" % (number, script_name(slug))))
@@ -358,6 +373,7 @@ def record(entry, card):
     snapshot = rules_snapshot(card)
     if is_token(card):
         entry["token"] = True
+    entry["pool"] = card.get("set") == POOL_CODE
     entry.update({
         "id": card["id"],
         "oracle_id": card["oracle_id"],

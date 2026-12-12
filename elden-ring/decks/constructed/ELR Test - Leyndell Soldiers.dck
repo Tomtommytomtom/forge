@@ -4,7 +4,9 @@ Description=Mono-white soldiers: counters, shield counters, Great Runes, Prophet
 Deck Type=constructed
 
 [Main]
-4 Leyndell Foot Soldier|ELR
+2 Leyndell Foot Soldier|ELR
+2 Smithing Master Hewg|ELR
+2 Bonesplitter
 4 Warhawk|ELR
 4 Leyndell Soldier|ELR
 3 Leyndell Knight|ELR
@@ -18,4 +20,4 @@ Deck Type=constructed
 2 Godrick's Great Rune|ELR
 1 Miquella's Great Rune|ELR
 2 Slumbering Albinauric|ELR
-22 Plains
+20 Plains

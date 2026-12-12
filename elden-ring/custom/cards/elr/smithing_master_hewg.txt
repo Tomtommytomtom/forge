@@ -1,0 +1,14 @@
+Name:Smithing Master Hewg
+ManaCost:2 W W
+Types:Legendary Creature Artificer
+PT:1/4
+A:AB$ PutCounter | Cost$ 1 | ValidTgts$ Equipment | TgtPrompt$ Select target Equipment | CounterType$ CHARGE | CounterNum$ 1 | SpellDescription$ Put a charge counter on target Equipment.
+S:Mode$ Continuous | Affected$ Creature.equipped | AddPower$ AffectedX | AddToughness$ AffectedX | Description$ Each equipped creature gets +1/+1 for each charge counter on Equipment attached to it.
+SVar:AffectedX:Count$Valid Equipment.Attached$CardCounters.CHARGE
+A:AB$ ChangeZone | Cost$ T Sac<1/Artifact> | SorcerySpeed$ True | Origin$ Library | Destination$ Battlefield | ChangeType$ Equipment.cmcLEX | ChangeTypeDesc$ Equipment card with mana value X or less | ChangeNum$ 1 | RememberChanged$ True | SubAbility$ DBAttach | SpellDescription$ Search your library for an Equipment card with mana value X or less, where X is the sacrificed artifact's mana value plus the number of charge counters on it, put it onto the battlefield, then shuffle. If the sacrificed artifact was attached to a creature, attach that Equipment to that creature. Activate only as a sorcery.
+SVar:DBAttach:DB$ Attach | Object$ Remembered | Choices$ Creature.YouCtrl | ChoiceTitle$ Choose the creature the sacrificed artifact was attached to | ConditionDefined$ Sacrificed | ConditionPresent$ Card.AttachedTo Creature | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Sacrificed$CardManaCost/Plus.Z
+SVar:Z:Sacrificed$CardCounters.CHARGE
+DeckHints:Type$Equipment
+Oracle:{1}: Put a charge counter on target Equipment.\nEach equipped creature gets +1/+1 for each charge counter on Equipment attached to it.\n{T}, Sacrifice an artifact: Search your library for an Equipment card with mana value X or less, where X is the sacrificed artifact's mana value plus the number of charge counters on it, put it onto the battlefield, then shuffle. If the sacrificed artifact was attached to a creature, attach that Equipment to that creature. Activate only as a sorcery.

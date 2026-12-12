@@ -1,0 +1,9 @@
+Name:God-Devouring Serpent
+ManaCost:4 B B B
+Types:Legendary Creature Serpent Terror
+PT:4/4
+K:Devour:3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMana | TriggerDescription$ When CARDNAME enters, add an amount of {B} equal to its power.
+SVar:TrigMana:DB$ Mana | Produced$ B | Amount$ X
+SVar:X:Count$CardPower
+Oracle:Devour 3\nWhen God-Devouring Serpent enters, add an amount of {B} equal to its power.

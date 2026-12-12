@@ -1,0 +1,14 @@
+Name:Rykard, Lord of Blasphemy
+ManaCost:2 R B
+Types:Legendary Creature Demigod Serpent
+PT:4/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever NICKNAME attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBMana
+SVar:DBMana:DB$ Mana | Produced$ B | Amount$ X | PersistentMana$ True | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:RememberedLKI$CardPower
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ Y | AddToughness$ Y | Description$ NICKNAME gets +1/+1 for each unspent black mana you have.
+SVar:Y:Count$ManaPool:black
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Sacrifice
+Oracle:Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.

@@ -1,0 +1,6 @@
+Name:Human Serpent Token
+ManaCost:no cost
+Colors:black
+Types:Creature Human Serpent
+PT:1/1
+Oracle:

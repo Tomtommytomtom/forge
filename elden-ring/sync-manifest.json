@@ -1,6 +1,33 @@
 {
   "set": "elr",
   "cards": {
+    "abductor-virgin-2": {
+      "script": "custom/cards/elr/abductor_virgin_2.txt",
+      "pool": true,
+      "id": "17e0515c-ff2a-51fc-8663-c73952cf5bd3",
+      "oracle_id": "5d8120dc-f68e-5c7a-8f10-d4f1a74e811b",
+      "collector_number": "abductor-virgin-2",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4d1fb13e50c294ef",
+      "fields": [
+        {
+          "name": "Abductor Virgin #2",
+          "mana_cost": "{B}{B}",
+          "type_line": "Artifact — Vehicle",
+          "oracle_text": "Menace\n{2}{B}: Tap target creature. This Vehicle becomes an artifact creature until end of turn.\nWhenever this Vehicle deals combat damage to an opponent, gain control of each creature that was a target of its activated ability as that ability resolved this turn.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Abductor Virgin #2": "2"
+      },
+      "forge_number": "901"
+    },
     "alexander-warrior-jar": {
       "script": "custom/cards/elr/alexander_warrior_jar.txt",
       "id": "0c0aee27-468c-54bb-9141-37142072cb80",
@@ -24,7 +51,8 @@
       "needs_script": false,
       "images": {
         "Alexander, Warrior Jar": "7-761e7c84"
-      }
+      },
+      "pool": false
     },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
@@ -49,7 +77,8 @@
       "needs_script": false,
       "images": {
         "Astrologer Class": "6-7172149c"
-      }
+      },
+      "pool": false
     },
     "bandit-class": {
       "script": "custom/cards/elr/bandit_class.txt",
@@ -74,7 +103,8 @@
       "needs_script": false,
       "images": {
         "Bandit Class": "5-8f124bcc"
-      }
+      },
+      "pool": false
     },
     "black-flame": {
       "script": "custom/cards/elr/black_flame.txt",
@@ -99,7 +129,8 @@
       "needs_script": false,
       "images": {
         "Black Flame": "5-04fb2b50"
-      }
+      },
+      "pool": false
     },
     "black-knife-conspirator": {
       "script": "custom/cards/elr/black_knife_conspirator.txt",
@@ -123,8 +154,36 @@
       ],
       "needs_script": false,
       "images": {
-        "Black Knife Conspirator": "6"
-      }
+        "Black Knife Conspirator": "6-461fb4b6"
+      },
+      "pool": false
+    },
+    "blasphemous-blade": {
+      "script": "custom/cards/elr/blasphemous_blade.txt",
+      "pool": true,
+      "id": "d80f9d47-8123-529e-b17c-9a3f6e3f4b66",
+      "oracle_id": "3072c163-62c1-5400-bb72-a24907934e99",
+      "collector_number": "blasphemous-blade",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "cd416e0778064e1e",
+      "fields": [
+        {
+          "name": "Blasphemous Blade",
+          "mana_cost": "{1}{R}{B}",
+          "type_line": "Legendary Artifact — Equipment",
+          "oracle_text": "Equipped creature has lifelink and \"Whenever this creature attacks, you may pay any amount of {B}. If you do, this creature deals that much damage to each opponent.\"\nEquip {5}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Blasphemous Blade": "2"
+      },
+      "forge_number": "902"
     },
     "carian-greatsword": {
       "script": "custom/cards/elr/carian_greatsword.txt",
@@ -149,7 +208,8 @@
       "needs_script": false,
       "images": {
         "Carian Greatsword": "5-74f85645"
-      }
+      },
+      "pool": false
     },
     "carian-knight": {
       "script": "custom/cards/elr/carian_knight.txt",
@@ -173,8 +233,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "8"
-      }
+        "Carian Knight": "8-ee1d5465"
+      },
+      "pool": false
     },
     "carian-phalanx": {
       "script": "custom/cards/elr/carian_phalanx.txt",
@@ -198,8 +259,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Phalanx": "7"
-      }
+        "Carian Phalanx": "7-61eb7afa"
+      },
+      "pool": false
     },
     "carian-piercer": {
       "script": "custom/cards/elr/carian_piercer.txt",
@@ -224,7 +286,8 @@
       "needs_script": false,
       "images": {
         "Carian Piercer": "6-157ecd5d"
-      }
+      },
+      "pool": false
     },
     "carian-retaliation": {
       "script": "custom/cards/elr/carian_retaliation.txt",
@@ -249,7 +312,8 @@
       "needs_script": false,
       "images": {
         "Carian Retaliation": "7-0cf68a75"
-      }
+      },
+      "pool": false
     },
     "carian-slicer": {
       "script": "custom/cards/elr/carian_slicer.txt",
@@ -274,7 +338,8 @@
       "needs_script": false,
       "images": {
         "Carian Slicer": "6-0b49f2d6"
-      }
+      },
+      "pool": false
     },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",
@@ -299,7 +364,8 @@
       "needs_script": false,
       "images": {
         "Crucible Knight": "7-6f392564"
-      }
+      },
+      "pool": false
     },
     "d-hunter-of-the-dead": {
       "script": "custom/cards/elr/d_hunter_of_the_dead.txt",
@@ -324,7 +390,35 @@
       "needs_script": false,
       "images": {
         "D, Hunter of the Dead": "6-8930eadb"
-      }
+      },
+      "pool": false
+    },
+    "daedicars-pleasure": {
+      "script": "custom/cards/elr/daedicars_pleasure.txt",
+      "pool": true,
+      "id": "b818d508-97b8-51fb-a725-4cf08e5b218a",
+      "oracle_id": "290a16bc-c8fc-5eb9-9142-e3d1ee4c8ab3",
+      "collector_number": "daedicars-pleasure",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "427631f7d46add71",
+      "fields": [
+        {
+          "name": "Daedicar's Pleasure",
+          "mana_cost": "{1}{B}",
+          "type_line": "Enchantment",
+          "oracle_text": "At the beginning of your upkeep, you lose 1 life and create a 1/1 black Human Serpent creature token.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Daedicar's Pleasure": "2"
+      },
+      "forge_number": "903"
     },
     "deathbird": {
       "script": "custom/cards/elr/deathbird.txt",
@@ -349,7 +443,8 @@
       "needs_script": false,
       "images": {
         "Deathbird": "6-9bca61af"
-      }
+      },
+      "pool": false
     },
     "dung-eater-scourge-upon-the-living": {
       "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
@@ -374,7 +469,8 @@
       "needs_script": false,
       "images": {
         "Dung Eater, Scourge upon the Living": "3-b137b035"
-      }
+      },
+      "pool": false
     },
     "erdtree-burial-watchdog": {
       "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
@@ -399,7 +495,35 @@
       "needs_script": false,
       "images": {
         "Fia, Deathbed Companion": "8-cd6dc43a"
-      }
+      },
+      "pool": false
+    },
+    "flame-chariot": {
+      "script": "custom/cards/elr/flame_chariot.txt",
+      "pool": true,
+      "id": "28595ed2-dad9-59f4-96b6-bae7cad5b833",
+      "oracle_id": "50bb3288-6aab-53af-af77-07eb76c1d9dd",
+      "collector_number": "flame-chariot",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "8fe553ee84b658c4",
+      "fields": [
+        {
+          "name": "Flame Chariot",
+          "mana_cost": "{1}{R}{R}",
+          "type_line": "Artifact — Vehicle",
+          "oracle_text": "Whenever Flame Chariot attacks, it deals 1 damage to each creature defending player controls.\nCrew 1",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Flame Chariot": "2"
+      },
+      "forge_number": "904"
     },
     "glintblade": {
       "script": "custom/tokens/elr/glintblade.txt",
@@ -425,7 +549,8 @@
       "needs_script": false,
       "images": {
         "Glintblade": "5-6d8e2797"
-      }
+      },
+      "pool": false
     },
     "glintblade-phalanx": {
       "script": "custom/cards/elr/glintblade_phalanx.txt",
@@ -450,7 +575,8 @@
       "needs_script": false,
       "images": {
         "Glintblade Phalanx": "10-73ecc071"
-      }
+      },
+      "pool": false
     },
     "glintstone-sorcerer": {
       "script": "custom/cards/elr/glintstone_sorcerer.txt",
@@ -475,7 +601,35 @@
       "needs_script": false,
       "images": {
         "Glintstone Sorcerer": "7-00cf3cca"
-      }
+      },
+      "pool": false
+    },
+    "god-devouring-serpent": {
+      "script": "custom/cards/elr/god_devouring_serpent.txt",
+      "pool": true,
+      "id": "bce7d7ca-b155-59c3-a83e-2c461cb366fe",
+      "oracle_id": "e8fca548-b505-5b1c-acbd-70ab895cd877",
+      "collector_number": "god-devouring-serpent",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "578f9df1f526a391",
+      "fields": [
+        {
+          "name": "God-Devouring Serpent",
+          "mana_cost": "{4}{B}{B}{B}",
+          "type_line": "Legendary Creature — Serpent Terror",
+          "oracle_text": "Devour 3\nWhen God-Devouring Serpent enters, add an amount of {B} equal to its power.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "God-Devouring Serpent": "2"
+      },
+      "forge_number": "905"
     },
     "godfrey-first-elden-lord": {
       "script": "custom/cards/elr/godfrey_first_elden_lord.txt",
@@ -508,9 +662,10 @@
       ],
       "needs_script": false,
       "images": {
-        "Godfrey, First Elden Lord": "12",
-        "Hoarah Loux, Warrior": "12"
-      }
+        "Godfrey, First Elden Lord": "12-5941773f",
+        "Hoarah Loux, Warrior": "12-54109c79"
+      },
+      "pool": false
     },
     "godricks-great-rune": {
       "script": "custom/cards/elr/godricks_great_rune.txt",
@@ -535,7 +690,8 @@
       "needs_script": false,
       "images": {
         "Godrick's Great Rune": "2-eb24a76b"
-      }
+      },
+      "pool": false
     },
     "golden-hippopotamus": {
       "script": "custom/cards/elr/golden_hippopotamus.txt",
@@ -560,7 +716,8 @@
       "needs_script": false,
       "images": {
         "Golden Hippopotamus": "5-7d6a8227"
-      }
+      },
+      "pool": false
     },
     "hero-class": {
       "script": "custom/cards/elr/hero_class.txt",
@@ -584,8 +741,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Hero Class": "9"
-      }
+        "Hero Class": "9-22a3225b"
+      },
+      "pool": false
     },
     "howl-of-shabriri": {
       "script": "custom/cards/elr/howl_of_shabriri.txt",
@@ -610,7 +768,35 @@
       "needs_script": false,
       "images": {
         "Howl of Shabriri": "6-a090ea7f"
-      }
+      },
+      "pool": false
+    },
+    "igon-drake-warrior": {
+      "script": "custom/cards/elr/igon_drake_warrior.txt",
+      "pool": true,
+      "id": "e77ff4fe-bc94-5b2b-94b2-f6843e16c198",
+      "oracle_id": "8cd4219d-7ff4-59dd-96c8-808a612c30d5",
+      "collector_number": "igon-drake-warrior",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "a1051cec88e61742",
+      "fields": [
+        {
+          "name": "Igon, Drake Warrior",
+          "mana_cost": "{1}{R}",
+          "type_line": "Legendary Creature — Human Warrior Archer",
+          "oracle_text": "Reach\nBoast — {1}{R}: Igon deals damage to target creature equal to that creature's power. (Activate only if this creature attacked this turn and only once each turn.)",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Igon, Drake Warrior": "3-0818de19"
+      },
+      "forge_number": "906"
     },
     "inescapable-frenzy": {
       "script": "custom/cards/elr/inescapable_frenzy.txt",
@@ -635,7 +821,35 @@
       "needs_script": false,
       "images": {
         "Inescapable Frenzy": "6-fc161a2c"
-      }
+      },
+      "pool": false
+    },
+    "lady-tanith": {
+      "script": "custom/cards/elr/lady_tanith.txt",
+      "pool": true,
+      "id": "19eb19af-f005-5399-907d-bc62c404023f",
+      "oracle_id": "e8ce6e22-94af-54b1-9065-0fc468ab1b1a",
+      "collector_number": "lady-tanith",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "16da855363c8215d",
+      "fields": [
+        {
+          "name": "Lady Tanith",
+          "mana_cost": "{2}{R}{B}",
+          "type_line": "Legendary Creature — Dancer",
+          "oracle_text": "At the beginning of combat on your turn, gain control of target creature an opponent controls until end of turn. Untap that creature. It gains haste until end of turn.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Lady Tanith": "2"
+      },
+      "forge_number": "907"
     },
     "lesser-runebear": {
       "script": "custom/cards/elr/lesser_runebear.txt",
@@ -660,7 +874,8 @@
       "needs_script": false,
       "images": {
         "Lesser Runebear": "5-4e7320e2"
-      }
+      },
+      "pool": false
     },
     "leyndell-foot-soldier": {
       "script": "custom/cards/elr/leyndell_foot_soldier.txt",
@@ -685,7 +900,8 @@
       "needs_script": false,
       "images": {
         "Leyndell Foot Soldier": "8-6c41fb20"
-      }
+      },
+      "pool": false
     },
     "leyndell-knight": {
       "script": "custom/cards/elr/leyndell_knight.txt",
@@ -710,7 +926,8 @@
       "needs_script": false,
       "images": {
         "Leyndell Knight": "4-33bb2eb9"
-      }
+      },
+      "pool": false
     },
     "leyndell-soldier": {
       "script": "custom/cards/elr/leyndell_soldier.txt",
@@ -735,7 +952,8 @@
       "needs_script": false,
       "images": {
         "Leyndell Soldier": "7-f7a7b155"
-      }
+      },
+      "pool": false
     },
     "living-jar-warrior": {
       "script": "custom/cards/elr/living_jar_warrior.txt",
@@ -760,7 +978,8 @@
       "needs_script": false,
       "images": {
         "Living Jar Warrior": "6-a2f4e4c3"
-      }
+      },
+      "pool": false
     },
     "lone-wolf-ashes": {
       "script": "custom/cards/elr/lone_wolf_ashes.txt",
@@ -785,7 +1004,8 @@
       "needs_script": false,
       "images": {
         "Lone Wolf Ashes": "3-2a1652bc"
-      }
+      },
+      "pool": false
     },
     "magic-glintblade": {
       "script": "custom/cards/elr/magic_glintblade.txt",
@@ -809,8 +1029,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Magic Glintblade": "7"
-      }
+        "Magic Glintblade": "7-73d5936b"
+      },
+      "pool": false
     },
     "malenia-blade-of-miquella": {
       "script": "custom/cards/elr/malenia_blade_of_miquella.txt",
@@ -845,7 +1066,8 @@
       "images": {
         "Malenia, Blade of Miquella": "9-9b8e8e87",
         "Malenia, Goddess of Rot": "9-78768ee9"
-      }
+      },
+      "pool": false
     },
     "malenias-great-rune": {
       "script": "custom/cards/elr/malenias_great_rune.txt",
@@ -869,8 +1091,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Malenia's Great Rune": "4"
-      }
+        "Malenia's Great Rune": "4-990e2314"
+      },
+      "pool": false
     },
     "mausoleum-knight": {
       "script": "custom/cards/elr/mausoleum_knight.txt",
@@ -895,7 +1118,8 @@
       "needs_script": false,
       "images": {
         "Mausoleum Knight": "6-96c2b725"
-      }
+      },
+      "pool": false
     },
     "metyr-mother-of-fingers": {
       "script": "custom/cards/elr/metyr_mother_of_fingers.txt",
@@ -920,7 +1144,8 @@
       "needs_script": false,
       "images": {
         "Metyr, Mother of Fingers": "4-fa78ab6f"
-      }
+      },
+      "pool": false
     },
     "midras-flame-of-frenzy": {
       "script": "custom/cards/elr/midras_flame_of_frenzy.txt",
@@ -945,7 +1170,8 @@
       "needs_script": false,
       "images": {
         "Midra's Flame of Frenzy": "5-577e97fa"
-      }
+      },
+      "pool": false
     },
     "mimic-tear": {
       "script": "custom/cards/elr/mimic_tear.txt",
@@ -969,8 +1195,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Mimic Tear": "7"
-      }
+        "Mimic Tear": "7-186fca4a"
+      },
+      "pool": false
     },
     "miquella-the-kind": {
       "script": "custom/cards/elr/miquella_the_kind.txt",
@@ -995,7 +1222,8 @@
       "needs_script": false,
       "images": {
         "Miquella of the Haligtree": "3-59de1614"
-      }
+      },
+      "pool": false
     },
     "miquellas-great-rune": {
       "script": "custom/cards/elr/miquellas_great_rune.txt",
@@ -1020,7 +1248,8 @@
       "needs_script": false,
       "images": {
         "Miquella's Great Rune": "3-c3fc4913"
-      }
+      },
+      "pool": false
     },
     "miranda-sprout": {
       "script": "custom/cards/elr/miranda_sprout.txt",
@@ -1045,7 +1274,8 @@
       "needs_script": false,
       "images": {
         "Miranda Sprout": "5-d297c523"
-      }
+      },
+      "pool": false
     },
     "mohg-lord-of-blood": {
       "script": "custom/cards/elr/mohg_lord_of_blood.txt",
@@ -1069,8 +1299,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Mohg, Lord of Blood": "8"
-      }
+        "Mohg, Lord of Blood": "8-6980cd24"
+      },
+      "pool": false
     },
     "mohgs-great-rune": {
       "script": "custom/cards/elr/mohgs_great_rune.txt",
@@ -1095,7 +1326,8 @@
       "needs_script": false,
       "images": {
         "Mohg's Great Rune": "3-dfd5ecf1"
-      }
+      },
+      "pool": false
     },
     "moonrithyll-carian-knight": {
       "script": "custom/cards/elr/moonrithyll_carian_knight.txt",
@@ -1120,7 +1352,8 @@
       "needs_script": false,
       "images": {
         "Moonrithyll, Carian Knight": "14-4ee17f5f"
-      }
+      },
+      "pool": false
     },
     "morgotts-great-rune": {
       "script": "custom/cards/elr/morgotts_great_rune.txt",
@@ -1145,7 +1378,8 @@
       "needs_script": false,
       "images": {
         "Morgott's Great Rune": "2-adf2eea4"
-      }
+      },
+      "pool": false
     },
     "noble-page": {
       "script": "custom/cards/elr/noble_page.txt",
@@ -1170,7 +1404,8 @@
       "needs_script": false,
       "images": {
         "Noble Page": "6-f9474206"
-      }
+      },
+      "pool": false
     },
     "noble-sorcerer": {
       "script": "custom/cards/elr/noble_sorcerer.txt",
@@ -1195,7 +1430,35 @@
       "needs_script": false,
       "images": {
         "Noble Sorcerer": "7-d73eb9ea"
-      }
+      },
+      "pool": false
+    },
+    "patches": {
+      "script": "custom/cards/elr/patches.txt",
+      "pool": true,
+      "id": "a29bfc0d-0773-535e-aea3-9f0b4f0f301a",
+      "oracle_id": "ced8852d-c4bc-5efe-b194-a83832a788fc",
+      "collector_number": "patches",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "d5752c126fb0e506",
+      "fields": [
+        {
+          "name": "Patches",
+          "mana_cost": "{R}{B}",
+          "type_line": "Legendary Creature — Human Rogue",
+          "oracle_text": "Whenever Patches attacks, you may choose another target attacking creature you control. If you do, when that creature dies this turn, draw a card and create a Treasure token. Untap Patches and remove him from combat.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Patches": "2"
+      },
+      "forge_number": "909"
     },
     "piteous-igon": {
       "script": "custom/cards/elr/piteous_igon.txt",
@@ -1230,7 +1493,8 @@
       "images": {
         "Piteous Igon": "12-e3b15c4a",
         "Igon, True Drake Warrior": "12-d510bfff"
-      }
+      },
+      "pool": false
     },
     "prophet-class": {
       "script": "custom/cards/elr/prophet_class.txt",
@@ -1255,7 +1519,8 @@
       "needs_script": false,
       "images": {
         "Prophet Class": "7-ab766038"
-      }
+      },
+      "pool": false
     },
     "radahns-great-rune": {
       "script": "custom/cards/elr/radahns_great_rune.txt",
@@ -1280,7 +1545,8 @@
       "needs_script": false,
       "images": {
         "Radahn's Great Rune": "3-60768dec"
-      }
+      },
+      "pool": false
     },
     "raya-lucaria": {
       "script": "custom/cards/elr/raya_lucaria.txt",
@@ -1304,8 +1570,36 @@
       ],
       "needs_script": false,
       "images": {
-        "Raya Lucaria": "6"
-      }
+        "Raya Lucaria": "6-9b29fa8c"
+      },
+      "pool": false
+    },
+    "rykard-lord-of-blasphemy": {
+      "script": "custom/cards/elr/rykard_lord_of_blasphemy.txt",
+      "pool": true,
+      "id": "aa0d41aa-dc09-523c-bce0-fcb0e4ba87ff",
+      "oracle_id": "bd29cd2f-61e8-54c4-822c-f005c0960af8",
+      "collector_number": "rykard-lord-of-blasphemy",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "383edf814c44f731",
+      "fields": [
+        {
+          "name": "Rykard, Lord of Blasphemy",
+          "mana_cost": "{2}{R}{B}",
+          "type_line": "Legendary Creature — Demigod Serpent",
+          "oracle_text": "Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Rykard, Lord of Blasphemy": "3"
+      },
+      "forge_number": "910"
     },
     "samurai-class": {
       "script": "custom/cards/elr/samurai_class.txt",
@@ -1330,7 +1624,8 @@
       "needs_script": false,
       "images": {
         "Samurai Class": "5-7f88f744"
-      }
+      },
+      "pool": false
     },
     "sellian-sorcerer": {
       "script": "custom/cards/elr/sellian_sorcerer.txt",
@@ -1355,7 +1650,8 @@
       "needs_script": false,
       "images": {
         "Sellian Sorcerer": "5-ca60e80c"
-      }
+      },
+      "pool": false
     },
     "shabriri": {
       "script": "custom/cards/elr/shabriri.txt",
@@ -1380,7 +1676,8 @@
       "needs_script": false,
       "images": {
         "Shabriri, Most Reviled": "7-ab719136"
-      }
+      },
+      "pool": false
     },
     "sir-ansbach-pureblood-knight": {
       "script": "custom/cards/elr/sir_ansbach_pureblood_knight.txt",
@@ -1405,7 +1702,8 @@
       "needs_script": false,
       "images": {
         "Sir Ansbach, Pureblood Knight": "7-08b20e46"
-      }
+      },
+      "pool": false
     },
     "skeletal-militiaman": {
       "script": "custom/cards/elr/skeletal_militiaman.txt",
@@ -1430,7 +1728,8 @@
       "needs_script": false,
       "images": {
         "Skeletal Militiaman": "5-27d80360"
-      }
+      },
+      "pool": false
     },
     "skeleton-knight": {
       "script": "custom/cards/elr/skeleton_knight.txt",
@@ -1455,7 +1754,8 @@
       "needs_script": false,
       "images": {
         "Skeleton Knight": "8-ed3b4cce"
-      }
+      },
+      "pool": false
     },
     "slumbering-albinauric": {
       "script": "custom/cards/elr/slumbering_albinauric.txt",
@@ -1480,7 +1780,35 @@
       "needs_script": false,
       "images": {
         "Slumbering Albinauric": "4-1b776c58"
-      }
+      },
+      "pool": false
+    },
+    "smithing-master-hewg": {
+      "script": "custom/cards/elr/smithing_master_hewg.txt",
+      "pool": true,
+      "id": "7fd9325b-cce3-582e-9be0-5e125176b574",
+      "oracle_id": "161c6ccd-a319-504c-baee-54328b8eb0b4",
+      "collector_number": "smithing-master-hewg",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "85cb85616b5deb3d",
+      "fields": [
+        {
+          "name": "Smithing Master Hewg",
+          "mana_cost": "{2}{W}{W}",
+          "type_line": "Legendary Creature — Artificer",
+          "oracle_text": "{1}: Put a charge counter on target Equipment.\nEach equipped creature gets +1/+1 for each charge counter on Equipment attached to it.\n{T}, Sacrifice an artifact: Search your library for an Equipment card with mana value X or less, where X is the sacrificed artifact's mana value plus the number of charge counters on it, put it onto the battlefield, then shuffle. If the sacrificed artifact was attached to a creature, attach that Equipment to that creature. Activate only as a sorcery.",
+          "power": "1",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Smithing Master Hewg": "3-d5bbe4e6"
+      },
+      "forge_number": "911"
     },
     "sorceress-sellen": {
       "script": "custom/cards/elr/sorceress_sellen.txt",
@@ -1515,7 +1843,8 @@
       "images": {
         "Sorceress Sellen": "8-4182bfcc",
         "Sellen, Seed of a Star": "8-63b32e94"
-      }
+      },
+      "pool": false
     },
     "starscourge-radahn": {
       "script": "custom/cards/elr/starscourge_radahn.txt",
@@ -1540,7 +1869,8 @@
       "needs_script": false,
       "images": {
         "Starscourge Radahn": "8-5d8e106d"
-      }
+      },
+      "pool": false
     },
     "strip-grace": {
       "script": "custom/cards/elr/strip_grace.txt",
@@ -1564,8 +1894,9 @@
       ],
       "needs_script": false,
       "images": {
-        "Govern Grace": "7"
-      }
+        "Govern Grace": "7-e69a1cd6"
+      },
+      "pool": false
     },
     "the-battle-of-aeonia": {
       "script": "custom/cards/elr/the_battle_of_aeonia.txt",
@@ -1590,7 +1921,8 @@
       "needs_script": false,
       "images": {
         "The Battle of Aeonia": "5-6ae08613"
-      }
+      },
+      "pool": false
     },
     "the-flame-of-frenzy": {
       "script": "custom/cards/elr/the_flame_of_frenzy.txt",
@@ -1614,8 +1946,9 @@
       ],
       "needs_script": false,
       "images": {
-        "The Flame of Frenzy": "7"
-      }
+        "The Flame of Frenzy": "7-9a26c4ea"
+      },
+      "pool": false
     },
     "the-shattering": {
       "script": "custom/cards/elr/the_shattering.txt",
@@ -1640,7 +1973,8 @@
       "needs_script": false,
       "images": {
         "The Shattering": "5-c9aadac7"
-      }
+      },
+      "pool": false
     },
     "the-vow-of-moon-and-erdtree": {
       "script": "custom/cards/elr/the_vow_of_moon_and_erdtree.txt",
@@ -1665,7 +1999,8 @@
       "needs_script": false,
       "images": {
         "The Vow of Moon and Erdtree": "7-673abada"
-      }
+      },
+      "pool": false
     },
     "uchigatana": {
       "script": "custom/cards/elr/uchigatana.txt",
@@ -1690,7 +2025,8 @@
       "needs_script": false,
       "images": {
         "Uchigatana": "5-7d924998"
-      }
+      },
+      "pool": false
     },
     "warhawk": {
       "script": "custom/cards/elr/warhawk.txt",
@@ -1715,7 +2051,8 @@
       "needs_script": false,
       "images": {
         "Warhawk": "5-91095294"
-      }
+      },
+      "pool": false
     },
     "white-mask-varre": {
       "script": "custom/cards/elr/white_mask_varre.txt",
@@ -1739,8 +2076,9 @@
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "7"
-      }
+        "White Mask Varré": "7-5290ad95"
+      },
+      "pool": false
     }
   }
 }

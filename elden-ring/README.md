@@ -37,9 +37,12 @@ card as "needs script" until the ability lines (K:, T:, A:, S:, R:, SVar:) are c
 Cards whose text is only plain keywords are scripted completely by `add`. New subtypes are declared in the
 edition file automatically. Images are downloaded into `custom/pics/` and are not committed.
 
+Cards of the design pool that are in no set yet (the tool lists them under `set:elden`) are tracked as well.
+They go into the same Forge edition with numbers from 901 on, kept stable in the manifest (`forge_number`).
+
 Tokens that are cards in the tool (Glintblade) are tracked like cards: `./sync.py add glintblade` writes
 `custom/tokens/elr/glintblade.txt`, downloads the picture and lists the token in the edition file.
-Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper, Serosh) have hand-written scripts in the same
+Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper, Serosh, Human Serpent) have hand-written scripts in the same
 folder (`w_1_1_wolf_spirit.txt`, `c_1_1_fingercreeper_cantblock.txt`, `serosh.txt`); their new subtypes are picked up
 for the edition file as well. Blood and Treasure use Forge's own token scripts.
 

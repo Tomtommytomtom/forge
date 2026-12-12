@@ -1,0 +1,8 @@
+Name:Igon, Drake Warrior
+ManaCost:1 R
+Types:Legendary Creature Human Warrior Archer
+PT:2/2
+K:Reach
+A:AB$ DealDamage | Cost$ 1 R | ValidTgts$ Creature | NumDmg$ X | Boast$ True | SpellDescription$ NICKNAME deals damage to target creature equal to that creature's power.
+SVar:X:Targeted$CardPower
+Oracle:Reach\nBoast — {1}{R}: Igon deals damage to target creature equal to that creature's power. (Activate only if this creature attacked this turn and only once each turn.)

@@ -1,0 +1,13 @@
+Name:Abductor Virgin #2
+ManaCost:B B
+Types:Artifact Vehicle
+PT:3/2
+K:Menace
+A:AB$ Tap | Cost$ 2 B | ValidTgts$ Creature | SubAbility$ DBRemember | SpellDescription$ Tap target creature. This Vehicle becomes an artifact creature until end of turn.
+SVar:DBRemember:DB$ Bookkeeping | RememberObjects$ Targeted | SubAbility$ DBAnimate
+SVar:DBAnimate:DB$ Animate | Defined$ Self | Types$ Artifact,Creature
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Opponent | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigControl | TriggerDescription$ Whenever this Vehicle deals combat damage to an opponent, gain control of each creature that was a target of its activated ability as that ability resolved this turn.
+SVar:TrigControl:DB$ GainControl | Defined$ Remembered
+T:Mode$ TurnBegin | ValidPlayer$ Player | TriggerZones$ Battlefield | Static$ True | Execute$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Menace\n{2}{B}: Tap target creature. This Vehicle becomes an artifact creature until end of turn.\nWhenever this Vehicle deals combat damage to an opponent, gain control of each creature that was a target of its activated ability as that ability resolved this turn.
