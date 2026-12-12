@@ -2002,6 +2002,32 @@
       },
       "pool": false
     },
+    "tibia-mariner": {
+      "script": "custom/cards/elr/tibia_mariner.txt",
+      "pool": false,
+      "id": "1879baaa-5701-5d0f-b3ed-f7331fe19ad7",
+      "oracle_id": "8c69f980-30e7-5bd9-bd1c-389de0bdc7c6",
+      "collector_number": "69",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "968306c2ef81e7b5",
+      "fields": [
+        {
+          "name": "Tibia Mariner",
+          "mana_cost": "{2}{B}",
+          "type_line": "Creature — Skeleton Wizard",
+          "oracle_text": "Lives in Death {5}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {5}{B}. If you do, return it to the battlefield tapped.)\nWhenever another creature with Lives in Death enters under your control from your graveyard, untap it. It gains haste until end of turn.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Tibia Mariner": "2-13dcb9c6"
+      }
+    },
     "uchigatana": {
       "script": "custom/cards/elr/uchigatana.txt",
       "id": "5867b3ef-6aea-523a-96f4-0d18f044850a",

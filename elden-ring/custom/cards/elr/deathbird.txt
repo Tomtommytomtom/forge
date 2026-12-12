@@ -3,6 +3,7 @@ ManaCost:3 B
 Types:Creature Bird Skeleton
 PT:3/2
 K:Flying
+K:Lives in Death
 T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigLivesInDeath | TriggerDescription$ Lives in Death—Pay 3 life. (At the beginning of your upkeep, if this card is in your graveyard, you may pay 3 life. If you do, return it to the battlefield tapped.)
 SVar:TrigLivesInDeath:AB$ ChangeZone | Named$ LivesInDeath | Cost$ PayLife<3> | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
 SVar:SacMe:2

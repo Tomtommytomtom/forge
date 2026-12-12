@@ -53,6 +53,8 @@ for the edition file as well. Blood and Treasure use Forge's own token scripts.
 
 Custom mechanics are scripted as ordinary triggers/abilities with a `Named$` tag
 (for example `Named$ LivesInDeath`) so other cards can refer to them without engine changes.
+Cards with Lives in Death also carry the marker line `K:Lives in Death`, so other cards can find them
+(`Creature.withLives in Death`, used by Tibia Mariner).
 Frenzy is an ability word and is scripted per card (`Count$LifeYouLostThisTurn` GE2).
 
 ## Engine changes

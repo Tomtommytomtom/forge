@@ -199,7 +199,7 @@ public class ElrScenarios extends AITest {
                 e.printStackTrace(System.out);
             }
         }
-        eq("ELR cards in database", 77, cards);
+        eq("ELR cards in database", 78, cards);
         for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "b_1_1_human_serpent"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
@@ -841,6 +841,22 @@ public class ElrScenarios extends AITest {
         System.out.println("    opp life " + opp.getLife() + ", Blood tokens " + count("Blood Token", ZoneType.Battlefield));
         log();
     }
+    void sc_tibia_mariner() {
+        bf("Tibia Mariner", p);
+        addCardToZone("Skeleton Knight", p, ZoneType.Graveyard);
+        addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard);
+        phase(PhaseType.UPKEEP, p);
+        Card sk = find("Skeleton Knight", ZoneType.Battlefield);
+        check("Skeleton Knight came back", sk != null, "gy " + game.getCardsIn(ZoneType.Graveyard));
+        if (sk != null) check("Mariner untapped it and gave haste", !sk.isTapped() && sk.hasKeyword("Haste"), sk.isTapped() + " " + sk.getKeywords());
+        untapLands(p);
+        cast(p, "Raise Dead", find("Runeclaw Bear", ZoneType.Graveyard));
+        Card bear = hand("Runeclaw Bear", p);
+        Card moved = game.getAction().moveToPlay(addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard), null, zp()); done();
+        check("a creature without Lives in Death gets no haste", !cur(moved).hasKeyword("Haste"), "" + cur(moved).getKeywords());
+        log();
+    }
+
     void sc_c_lives_in_death() {
         addCardToZone("Skeleton Knight", p, ZoneType.Graveyard);
         addCardToZone("Deathbird", p, ZoneType.Graveyard);

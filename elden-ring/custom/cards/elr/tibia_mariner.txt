@@ -1,0 +1,13 @@
+Name:Tibia Mariner
+ManaCost:2 B
+Types:Creature Skeleton Wizard
+PT:2/3
+K:Lives in Death
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigLivesInDeath | TriggerDescription$ Lives in Death {5}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {5}{B}. If you do, return it to the battlefield tapped.)
+SVar:TrigLivesInDeath:AB$ ChangeZone | Named$ LivesInDeath | Cost$ 5 B | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+T:Mode$ ChangesZone | Origin$ Graveyard | Destination$ Battlefield | ValidCard$ Creature.Other+YouCtrl+YouOwn+withLives in Death | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever another creature with Lives in Death enters under your control from your graveyard, untap it. It gains haste until end of turn.
+SVar:TrigUntap:DB$ Untap | Defined$ TriggeredCard | SubAbility$ DBHaste
+SVar:DBHaste:DB$ Pump | Defined$ TriggeredCard | KW$ Haste
+SVar:SacMe:1
+SVar:DiscardMe:1
+Oracle:Lives in Death {5}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {5}{B}. If you do, return it to the battlefield tapped.)\nWhenever another creature with Lives in Death enters under your control from your graveyard, untap it. It gains haste until end of turn.

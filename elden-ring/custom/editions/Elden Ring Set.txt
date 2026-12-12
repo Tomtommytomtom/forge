@@ -72,6 +72,7 @@ Type=Custom
 66 R Morgott's Great Rune
 67 R Mohg's Great Rune
 68 R Godrick's Great Rune
+69 U Tibia Mariner
 901 R Abductor Virgin #2
 902 R Blasphemous Blade
 903 U Daedicar's Pleasure
