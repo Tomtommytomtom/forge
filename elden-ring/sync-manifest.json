@@ -1054,14 +1054,14 @@
       "collector_number": "56",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "2eed75756c0fc5f4",
+      "rev": 8,
+      "rules_hash": "e8930c527777f641",
       "fields": [
         {
           "name": "Mohg, Lord of Blood",
           "mana_cost": "{3}{B}{B}{R}",
           "type_line": "Legendary Creature — Demigod",
-          "oracle_text": "When Mohg, Lord of Blood enters, create three Blood tokens.\nWhenever you sacrifice a Blood token, each opponent takes 2 damage and you gain 2 life. If this is the second time this ability triggers each turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
+          "oracle_text": "When Mohg, Lord of Blood enters, create three Blood tokens.\nWhenever you sacrifice a Blood token, Mohg deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -1069,7 +1069,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Mohg, Lord of Blood": "7"
+        "Mohg, Lord of Blood": "8"
       }
     },
     "mohgs-great-rune": {
