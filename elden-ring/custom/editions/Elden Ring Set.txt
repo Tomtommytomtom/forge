@@ -80,9 +80,11 @@ Type=Custom
 905 M God-Devouring Serpent
 906 R Igon, Drake Warrior
 907 M Lady Tanith
+908 C Magma Blade Man-Serpent
 909 R Patches
 910 M Rykard, Lord of Blasphemy
 911 R Smithing Master Hewg
+912 C Prison Town Captive
 
 [tokens]
 52 glintblade

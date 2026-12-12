@@ -1034,6 +1034,31 @@
       },
       "pool": false
     },
+    "magma-blade-man-serpent": {
+      "script": "custom/cards/elr/magma_blade_man_serpent.txt",
+      "pool": true,
+      "id": "7b387872-1c47-502d-b67f-b1c879fce7c6",
+      "oracle_id": "b758febe-63fc-5272-901e-5091434196da",
+      "collector_number": "magma-blade-man-serpent",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "1b6acc21bac289fe",
+      "fields": [
+        {
+          "name": "Magma Blade Man-Serpent",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Serpent Warrior",
+          "oracle_text": "When this creature dies, it deals 1 damage to any target.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "908"
+    },
     "malenia-blade-of-miquella": {
       "script": "custom/cards/elr/malenia_blade_of_miquella.txt",
       "id": "d3929def-9b43-5754-80d9-f4e51258c393",
@@ -1496,6 +1521,31 @@
         "Igon, True Drake Warrior": "12-d510bfff"
       },
       "pool": false
+    },
+    "prison-town-captive": {
+      "script": "custom/cards/elr/prison_town_captive.txt",
+      "pool": true,
+      "id": "1ccbb340-f9e6-5549-96c6-5ef4be59949f",
+      "oracle_id": "c327d785-706a-5a11-89c0-2b91c28211dd",
+      "collector_number": "prison-town-captive",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "5713159de5c35613",
+      "fields": [
+        {
+          "name": "Prison Town Captive",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Human",
+          "oracle_text": "When this creature dies, you draw a card and you lose 1 life.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {},
+      "forge_number": "912"
     },
     "prophet-class": {
       "script": "custom/cards/elr/prophet_class.txt",
