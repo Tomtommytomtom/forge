@@ -1,6 +1,6 @@
 Name:Carian Greatsword
 ManaCost:2 W
-Types:Enchantment Aura
+Types:Enchantment Aura Glintblade
 K:Enchant:Creature.YouCtrl:creature you control
 SVar:AttachAILogic:Pump
 S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddAbility$ TapTwo | Description$ Enchanted creature gets +1/+0 and has "{1}{W}, {T}: Tap up to two target creatures."

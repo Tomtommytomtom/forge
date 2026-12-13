@@ -5,4 +5,4 @@ S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell |
 A:SP$ Counter | TargetType$ Spell | ValidTgts$ Instant,Sorcery | TgtPrompt$ Select target instant or sorcery spell | UnlessCost$ 2 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | SubAbility$ DBCounter | SpellDescription$ Counter target instant or sorcery spell unless its controller pays {2}. If an Aura was sacrificed this way, counter that spell instead.
 SVar:DBCounter:DB$ Counter | Defined$ Targeted | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1
 SVar:X:Count$OptionalGenericCostPaid.1.0
-Oracle:As an additional cost to cast this spell, you may sacrifice an Aura you control.\nCounter target instant or sorcery spell unless its controller pays {2}. If an Aura was sacrificed this way, counter that spell instead.
+Oracle:As an additional cost to cast this spell, sacrifice a Glintblade unless it targets an instant or sorcery spell.\nCounter target spell.

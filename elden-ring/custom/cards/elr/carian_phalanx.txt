@@ -4,4 +4,4 @@ Types:Sorcery
 A:SP$ Token | TokenAmount$ 3 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBScry | SpellDescription$ Create three Glintblade Aura tokens attached to target creature you control. Scry 2.
 SVar:DBScry:DB$ Scry | ScryNum$ 2
 DeckHas:Ability$Token
-Oracle:Create three Glintblade Aura tokens attached to target creature you control.\nScry 2.
+Oracle:Target creature you control summons 3 Glintblades.\nScry 2.

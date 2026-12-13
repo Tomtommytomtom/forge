@@ -7,4 +7,4 @@ SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner
 T:Mode$ Sacrificed | ValidCard$ Aura.YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigScry | TriggerDescription$ Whenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.
 SVar:TrigScry:DB$ Scry | ScryNum$ 1
 DeckHas:Ability$Token|Sacrifice
-Oracle:At the beginning of combat on your turn, create a Glintblade Aura token attached to target creature you control.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.
+Oracle:At the beginning of combat on your turn, target creature you control summons 1 Glintblade.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.

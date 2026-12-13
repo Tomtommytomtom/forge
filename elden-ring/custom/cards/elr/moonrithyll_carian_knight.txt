@@ -8,4 +8,4 @@ T:Mode$ Sacrificed | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield 
 SVar:TrigUntap:DB$ Untap | Defined$ Self | SubAbility$ DBPutCounter
 SVar:DBPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
 DeckHas:Ability$Token|Counters
-Oracle:When Moonrithyll, Carian Knight enters, create a Glintblade Aura token attached to it.\nWhenever you sacrifice an enchantment, untap Moonrithyll and put a +1/+1 counter on it.
+Oracle:When Moonrithyll, Carian Knight enters, it summons 1 Glintblade.\nWhenever you sacrifice an enchantment, untap Moonrithyll and put a +1/+1 counter on it.

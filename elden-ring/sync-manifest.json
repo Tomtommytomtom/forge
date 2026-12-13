@@ -274,9 +274,25 @@
       "collector_number": "46",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "ee0742d31b4fc4af",
+      "rev": 6,
+      "rules_hash": "9a6a524aa3cd6b61",
       "fields": [
+        {
+          "name": "Carian Greatsword",
+          "mana_cost": "{2}{W}",
+          "type_line": "Enchantment — Aura Glintblade",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{1}{W}, {T}: Tap up to two target creatures.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Greatsword": "6-cac1d120"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Carian Greatsword",
           "mana_cost": "{2}{W}",
@@ -286,12 +302,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Greatsword": "5-74f85645"
-      },
-      "pool": false
+      ]
     },
     "carian-knight": {
       "script": "custom/cards/elr/carian_knight.txt",
@@ -315,7 +326,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Knight": "9"
+        "Carian Knight": "9-76a59daa"
       },
       "pool": false
     },
@@ -326,9 +337,25 @@
       "collector_number": "48",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "0ca6d1780c9c593a",
+      "rev": 8,
+      "rules_hash": "c88cec8c0229a4c9",
       "fields": [
+        {
+          "name": "Carian Phalanx",
+          "mana_cost": "{2}{W}{U}",
+          "type_line": "Sorcery",
+          "oracle_text": "Target creature you control summons 3 Glintblades.\nScry 2.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Phalanx": "8-f925f418"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Carian Phalanx",
           "mana_cost": "{2}{W}{U}",
@@ -338,12 +365,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Phalanx": "7-61eb7afa"
-      },
-      "pool": false
+      ]
     },
     "carian-piercer": {
       "script": "custom/cards/elr/carian_piercer.txt",
@@ -352,9 +374,25 @@
       "collector_number": "49",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "92e5ad7f0d85f001",
+      "rev": 8,
+      "rules_hash": "76d5c8d20ddaffe7",
       "fields": [
+        {
+          "name": "Carian Piercer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Enchantment — Aura Glintblade",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0.\nEnchanted creature has trample as long as it's blocked and no creatures are blocking it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Piercer": "8-3df0cb6e"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Carian Piercer",
           "mana_cost": "{1}{W}",
@@ -364,12 +402,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Piercer": "6-157ecd5d"
-      },
-      "pool": false
+      ]
     },
     "carian-retaliation": {
       "script": "custom/cards/elr/carian_retaliation.txt",
@@ -378,9 +411,25 @@
       "collector_number": "12",
       "rarity": "common",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "f8478b6f8ff9051b",
+      "rev": 8,
+      "rules_hash": "f2110823d8af347f",
       "fields": [
+        {
+          "name": "Carian Retaliation",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, sacrifice a Glintblade unless it targets an instant or sorcery spell.\nCounter target spell.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Retaliation": "8-71de102b"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Carian Retaliation",
           "mana_cost": "{1}{U}",
@@ -390,12 +439,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Retaliation": "7-0cf68a75"
-      },
-      "pool": false
+      ]
     },
     "carian-slicer": {
       "script": "custom/cards/elr/carian_slicer.txt",
@@ -404,9 +448,25 @@
       "collector_number": "50",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "f2cc77448d743aa6",
+      "rev": 7,
+      "rules_hash": "440a4c4be9a5e223",
       "fields": [
+        {
+          "name": "Carian Slicer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Enchantment — Aura Glintblade",
+          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has vigilance and “{T}: This creature deals 1 damage to target attacking or blocking creature.”",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Slicer": "7-4a97d58e"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Carian Slicer",
           "mana_cost": "{1}{W}",
@@ -416,12 +476,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Slicer": "6-0b49f2d6"
-      },
-      "pool": false
+      ]
     },
     "carian-sword-sorcerer": {
       "script": "custom/cards/elr/carian_sword_sorcerer.txt",
@@ -431,9 +486,25 @@
       "collector_number": "carian-sword-sorcerer",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "941b5fcb08af3242",
+      "rev": 7,
+      "rules_hash": "575d0a7768011806",
       "fields": [
+        {
+          "name": "Carian Sword Sorcerer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Knight Wizard",
+          "oracle_text": "Whenever this creature becomes tapped, it summons 1 Glintblade. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Sword Sorcerer": "7-c0572692"
+      },
+      "forge_number": "932",
+      "reviewed_fields": [
         {
           "name": "Carian Sword Sorcerer",
           "mana_cost": "{1}{W}",
@@ -443,12 +514,7 @@
           "toughness": "1",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Sword Sorcerer": "2"
-      },
-      "forge_number": "932"
+      ]
     },
     "carian-troll-knight": {
       "script": "custom/cards/elr/carian_troll_knight.txt",
@@ -723,7 +789,7 @@
       "collector_number": "52",
       "rarity": "common",
       "status": "draft",
-      "rev": 5,
+      "rev": 6,
       "rules_hash": "a214421f59d8311b",
       "fields": [
         {
@@ -738,7 +804,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Glintblade": "5-6d8e2797"
+        "Glintblade": "6-ab2d0104"
       },
       "pool": false
     },
@@ -749,9 +815,25 @@
       "collector_number": "53",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 10,
-      "rules_hash": "3f697ea2911fbf15",
+      "rev": 12,
+      "rules_hash": "bedaf06e6e6deded",
       "fields": [
+        {
+          "name": "Glintblade Phalanx",
+          "mana_cost": "{2}{W}",
+          "type_line": "Enchantment",
+          "oracle_text": "Whenever you scry, target creature you control summons 1 Glintblade.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Glintblade Phalanx": "12-1f976e11"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Glintblade Phalanx",
           "mana_cost": "{2}{W}",
@@ -761,12 +843,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Glintblade Phalanx": "10-73ecc071"
-      },
-      "pool": false
+      ]
     },
     "glintstone-dragon-adula": {
       "script": "custom/cards/elr/glintstone_dragon_adula.txt",
@@ -968,24 +1045,24 @@
       "id": "33b91081-cfa8-5b8b-a29b-11fa086ccc84",
       "oracle_id": "2075ea5d-31fb-567a-93df-74d7cdf42a0f",
       "collector_number": "honored-guest-of-volcano-manor",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "df2a5a46dcc55b3a",
+      "rev": 5,
+      "rules_hash": "bcaec40b2ea6a53a",
       "fields": [
         {
           "name": "Honored Guest of Volcano Manor",
           "mana_cost": "{2}{B}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "This creature can't attack or block alone.",
-          "power": "5",
-          "toughness": "4",
+          "oracle_text": "Whenever this creature attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on this creature, where X is the sacrificed creature's power.\nWhen this creature dies, create an X/X black Serpent creature token, where X is this creature's power.",
+          "power": "3",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "images": {
-        "Honored Guest of Volcano Manor": "2-1f9f778f"
+        "Honored Guest of Volcano Manor": "5-f3f92055"
       },
       "forge_number": "930"
     },
@@ -1091,7 +1168,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Lady Tanith": "4"
+        "Lady Tanith": "4-25182a89"
       },
       "forge_number": "907"
     },
@@ -1312,9 +1389,25 @@
       "collector_number": "7",
       "rarity": "common",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "3eb5ca84d5ca9b5e",
+      "rev": 8,
+      "rules_hash": "041b10df80e4933e",
       "fields": [
+        {
+          "name": "Magic Glintblade",
+          "mana_cost": "{W}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature you control summons 1 Glintblade.\nScry 1.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Magic Glintblade": "8-7bacd946"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Magic Glintblade",
           "mana_cost": "{W}",
@@ -1324,12 +1417,7 @@
           "toughness": "",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Magic Glintblade": "7-73d5936b"
-      },
-      "pool": false
+      ]
     },
     "magma-blade-man-serpent": {
       "script": "custom/cards/elr/magma_blade_man_serpent.txt",
@@ -1704,7 +1792,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Moongrum, Carian Knight": "2"
+        "Moongrum, Carian Knight": "2-4ce44b9a"
       },
       "forge_number": "931"
     },
@@ -1715,9 +1803,25 @@
       "collector_number": "26",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 14,
-      "rules_hash": "f1df0778afd85198",
+      "rev": 16,
+      "rules_hash": "aa84bbc3364b2d5c",
       "fields": [
+        {
+          "name": "Moonrithyll, Carian Knight",
+          "mana_cost": "{W}{U}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "When Moonrithyll, Carian Knight enters, it summons 1 Glintblade.\nWhenever you sacrifice an enchantment, untap Moonrithyll and put a +1/+1 counter on it.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Moonrithyll, Carian Knight": "16-92cb64f5"
+      },
+      "pool": false,
+      "reviewed_fields": [
         {
           "name": "Moonrithyll, Carian Knight",
           "mana_cost": "{W}{U}",
@@ -1727,12 +1831,7 @@
           "toughness": "2",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Moonrithyll, Carian Knight": "14-4ee17f5f"
-      },
-      "pool": false
+      ]
     },
     "morgotts-great-rune": {
       "script": "custom/cards/elr/morgotts_great_rune.txt",
@@ -2042,9 +2141,25 @@
       "collector_number": "red-wolf-of-radagon",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "edf0ef0b72cc8146",
+      "rev": 4,
+      "rules_hash": "63898d46feb9e2e6",
       "fields": [
+        {
+          "name": "Red Wolf of Radagon",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Wolf",
+          "oracle_text": "Whenever this creature attacks, it summons 1 Glintblade.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Red Wolf of Radagon": "4-acf0d67b"
+      },
+      "forge_number": "916",
+      "reviewed_fields": [
         {
           "name": "Red Wolf of Radagon",
           "mana_cost": "{2}{W}",
@@ -2054,12 +2169,7 @@
           "toughness": "2",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Red Wolf of Radagon": "2-f0ff5d08"
-      },
-      "forge_number": "916"
+      ]
     },
     "royal-knight-loretta": {
       "script": "custom/cards/elr/royal_knight_loretta.txt",
@@ -2069,9 +2179,25 @@
       "collector_number": "royal-knight-loretta",
       "rarity": "rare",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "69e3681b110aaa24",
+      "rev": 6,
+      "rules_hash": "7558c54d1b78aecf",
       "fields": [
+        {
+          "name": "Royal Knight Loretta",
+          "mana_cost": "{2}{W}{U}",
+          "type_line": "Legendary Creature — Spirit Knight",
+          "oracle_text": "At the beginning of combat on your turn, target creature you control summons 1 Glintblade.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Royal Knight Loretta": "6-20ca1e8b"
+      },
+      "forge_number": "917",
+      "reviewed_fields": [
         {
           "name": "Royal Knight Loretta",
           "mana_cost": "{2}{W}{U}",
@@ -2081,12 +2207,7 @@
           "toughness": "4",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Royal Knight Loretta": "5-0bac1181"
-      },
-      "forge_number": "917"
+      ]
     },
     "rykard-lord-of-blasphemy": {
       "script": "custom/cards/elr/rykard_lord_of_blasphemy.txt",

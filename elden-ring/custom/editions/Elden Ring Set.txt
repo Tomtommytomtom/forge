@@ -102,7 +102,7 @@ Type=Custom
 927 U Gelmir's Fury
 928 R Volcano Manor
 929 U Prison Town
-930 U Honored Guest of Volcano Manor
+930 R Honored Guest of Volcano Manor
 931 U Moongrum, Carian Knight
 932 U Carian Sword Sorcerer
 
