@@ -1,9 +1,9 @@
 Name:Blasphemous Blade
 ManaCost:1 R B
 Types:Legendary Artifact Equipment
-S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Lifelink | AddTrigger$ BladeAttack | AddSVar$ BladeDamage & BladeX | Description$ Equipped creature has lifelink and "Whenever this creature attacks, you may pay any amount of {B}. If you do, this creature deals that much damage to each opponent."
-SVar:BladeAttack:Mode$ Attacks | ValidCard$ Card.Self | Execute$ BladeDamage | TriggerDescription$ Whenever this creature attacks, you may pay any amount of {B}. If you do, this creature deals that much damage to each opponent.
-SVar:BladeDamage:AB$ DealDamage | Cost$ X | XColor$ Black | Defined$ Player.Opponent | NumDmg$ BladeX
-SVar:BladeX:Count$xPaid
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddKeyword$ Lifelink | Description$ Equipped creature has lifelink and "Whenever this creature attacks, you may pay any amount of {B}. If you do, this creature deals that much damage to each opponent."
+T:Mode$ Attacks | ValidCard$ Creature.EquippedBy | TriggerZones$ Battlefield | Execute$ BladeDamage | Secondary$ True | TriggerDescription$ Whenever equipped creature attacks, you may pay any amount of {B}. If you do, it deals that much damage to each opponent.
+SVar:BladeDamage:AB$ DealDamage | Cost$ X | XColor$ Black | Defined$ Player.Opponent | NumDmg$ X | DamageSource$ TriggeredAttackerLKICopy
+SVar:X:Count$xPaid
 K:Equip:5
 Oracle:Equipped creature has lifelink and "Whenever this creature attacks, you may pay any amount of {B}. If you do, this creature deals that much damage to each opponent."\nEquip {5}
