@@ -564,7 +564,7 @@
       "collector_number": "daedicars-pleasure",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "427631f7d46add71",
       "fields": [
         {
@@ -579,7 +579,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Daedicar's Pleasure": "2-bf6ee8f3"
+        "Daedicar's Pleasure": "3-bf6ee8f3"
       },
       "forge_number": "903"
     },
@@ -970,7 +970,7 @@
       "collector_number": "honored-guest-of-volcano-manor",
       "rarity": "rare",
       "status": "draft",
-      "rev": 5,
+      "rev": 6,
       "rules_hash": "bcaec40b2ea6a53a",
       "fields": [
         {
@@ -985,7 +985,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Honored Guest of Volcano Manor": "5-f3f92055"
+        "Honored Guest of Volcano Manor": "6-f3f92055"
       },
       "forge_number": "930"
     },
@@ -1014,6 +1014,34 @@
         "Howl of Shabriri": "6-a090ea7f"
       },
       "pool": false
+    },
+    "human-serpent-token": {
+      "script": "custom/tokens/elr/human_serpent_token.txt",
+      "token": true,
+      "pool": true,
+      "id": "b1ecedf3-1de8-59d7-bf1e-fc859f389a48",
+      "oracle_id": "cc9b4216-0dd7-55e3-b5c4-0b5442848ef1",
+      "collector_number": "human-serpent-token",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "b1d329f1a47c3861",
+      "fields": [
+        {
+          "name": "Human Serpent",
+          "mana_cost": "",
+          "type_line": "Token Creature — Human Serpent",
+          "oracle_text": "",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "933",
+      "images": {
+        "Human Serpent": "2-798c8f24"
+      }
     },
     "igon-drake-warrior": {
       "script": "custom/cards/elr/igon_drake_warrior.txt",
@@ -2166,6 +2194,34 @@
         "Sellian Sorcerer": "5-ca60e80c"
       },
       "pool": false
+    },
+    "serpent-token-variable": {
+      "script": "custom/tokens/elr/serpent_token_variable.txt",
+      "token": true,
+      "pool": true,
+      "id": "c09af927-c6a0-563d-a6ba-e4eee68c58cf",
+      "oracle_id": "eeba59ae-1a27-521b-beda-eef097478f08",
+      "collector_number": "serpent-token-variable",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "74a60185da2491d2",
+      "fields": [
+        {
+          "name": "Serpent",
+          "mana_cost": "",
+          "type_line": "Token Creature — Serpent",
+          "oracle_text": "",
+          "power": "*",
+          "toughness": "*",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "934",
+      "images": {
+        "Serpent": "3-d324a066"
+      }
     },
     "shabriri": {
       "script": "custom/cards/elr/shabriri.txt",

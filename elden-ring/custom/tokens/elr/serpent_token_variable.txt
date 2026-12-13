@@ -1,4 +1,4 @@
-Name:Serpent Token
+Name:Serpent
 ManaCost:no cost
 Colors:black
 Types:Creature Serpent

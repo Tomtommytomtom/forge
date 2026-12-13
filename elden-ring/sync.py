@@ -472,6 +472,7 @@ def cmd_add(manifest, remote, args):
         if entry["needs_script"]:
             entry["reviewed_fields"] = []
         manifest["cards"][slug] = entry
+        write_edition(manifest)  # assigns the pool number a token picture is named after
         sync_images(slug, card, entry)
         print("%-14s %s" % ("needs script" if entry["needs_script"] else "ready", slug))
     write_edition(manifest)

@@ -200,7 +200,7 @@ public class ElrScenarios extends AITest {
             }
         }
         check("ELR cards in database", cards >= 100, "only " + cards);
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "b_1_1_human_serpent"}) {
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -550,20 +550,20 @@ public class ElrScenarios extends AITest {
         bf("Daedicar's Pleasure", p);
         phase(PhaseType.UPKEEP, p);
         eq("Daedicar: lose 1 life", 19, p.getLife());
-        Card t = find("Human Serpent Token", ZoneType.Battlefield);
+        Card t = find("Human Serpent", ZoneType.Battlefield);
         check("Daedicar: black 1/1 Human Serpent", t != null && pt(t).equals("1/1") && t.getColor().hasBlack(), "" + t);
     }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);
         kill(g);
-        Card t = find("Serpent Token", ZoneType.Battlefield);
+        Card t = find("Serpent", ZoneType.Battlefield);
         check("dies at 3/2: black 3/3 Serpent", t != null && pt(t).equals("3/3") && t.getColor().hasBlack() && t.getType().hasCreatureType("Serpent"), t == null ? "no token" : pt(t) + " " + t.getType());
         if (t != null) sac(t);
         Card g2 = bf("Honored Guest of Volcano Manor", p);
         counters(g2, CounterEnumType.P1P1, 4);
         eq("with four counters", "7/6", pt(cur(g2)));
         sac(g2);
-        Card t2 = find("Serpent Token", ZoneType.Battlefield);
+        Card t2 = find("Serpent", ZoneType.Battlefield);
         check("sacrificed at power 7: 7/7 Serpent", t2 != null && pt(t2).equals("7/7"), t2 == null ? "no token" : pt(t2));
     }
     void sc_serpent_rykard() {

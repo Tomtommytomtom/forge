@@ -46,7 +46,8 @@ They go into the same Forge edition with numbers from 901 on, kept stable in the
 
 Tokens that are cards in the tool (Glintblade) are tracked like cards: `./sync.py add glintblade` writes
 `custom/tokens/elr/glintblade.txt`, downloads the picture and lists the token in the edition file.
-Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper, Serosh, Human Serpent) have hand-written scripts in the same
+Human Serpent and the X/X Serpent are tracked the same way (`human-serpent-token`, `serpent-token-variable`).
+Tokens that only exist as text on a card (Wolf Spirit, Fingercreeper, Serosh) have hand-written scripts in the same
 folder (`w_1_1_wolf_spirit.txt`, `c_1_1_fingercreeper_cantblock.txt`, `serosh.txt`); their new subtypes are picked up
 for the edition file as well. Blood and Treasure use Forge's own token scripts.
 

@@ -1,4 +1,4 @@
-Name:Human Serpent Token
+Name:Human Serpent
 ManaCost:no cost
 Colors:black
 Types:Creature Human Serpent

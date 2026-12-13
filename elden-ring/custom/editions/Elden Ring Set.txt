@@ -108,6 +108,8 @@ Type=Custom
 
 [tokens]
 52 glintblade
+933 human_serpent_token
+934 serpent_token_variable
 
 [CreatureTypes]
 Albinauric:Albinaurics
