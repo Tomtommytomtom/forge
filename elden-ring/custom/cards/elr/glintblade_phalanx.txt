@@ -1,9 +1,7 @@
 Name:Glintblade Phalanx
 ManaCost:2 W
 Types:Enchantment
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When CARDNAME enters, scry 1.
-SVar:TrigScry:DB$ Scry | ScryNum$ 1
-T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you scry, create a Glintblade Aura token attached to target creature you control.
+T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever you scry, target creature you control summons 1 Glintblade. (Its controller creates a Glintblade Aura token attached to it.)
 SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control
 DeckHas:Ability$Token
 Oracle:Whenever you scry, target creature you control summons 1 Glintblade.

@@ -2,7 +2,7 @@ Name:Moonrithyll, Carian Knight
 ManaCost:W U
 Types:Legendary Creature Human Knight
 PT:2/2
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, create a Glintblade Aura token attached to it.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, it summons 1 Glintblade.
 SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
 T:Mode$ Sacrificed | ValidCard$ Enchantment.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigUntap | TriggerDescription$ Whenever you sacrifice an enchantment, untap NICKNAME and put a +1/+1 counter on it.
 SVar:TrigUntap:DB$ Untap | Defined$ Self | SubAbility$ DBPutCounter

@@ -1,7 +1,7 @@
 Name:Magic Glintblade
 ManaCost:W
 Types:Instant
-A:SP$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBScry | SpellDescription$ Create a Glintblade Aura token attached to target creature you control. Scry 1.
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | SubAbility$ DBScry | SpellDescription$ Target creature you control summons 1 Glintblade. Scry 1.
 SVar:DBScry:DB$ Scry | ScryNum$ 1
 DeckHas:Ability$Token
 Oracle:Target creature you control summons 1 Glintblade.\nScry 1.

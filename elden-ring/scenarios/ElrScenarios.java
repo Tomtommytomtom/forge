@@ -357,10 +357,10 @@ public class ElrScenarios extends AITest {
     void sc_glintblade_phalanx_metyr() {
         Card k = bf("Runeclaw Bear", p);
         Card ph = enter("Glintblade Phalanx", p);
-        eq("enter scry makes a Glintblade", 1, count("Glintblade", ZoneType.Battlefield));
+        eq("entering makes no Glintblade", 0, count("Glintblade", ZoneType.Battlefield));
         Card me = enter("Metyr, Mother of Fingers", p);
         eq("Metyr's scry makes a Fingercreeper", 1, count("Fingercreeper Token", ZoneType.Battlefield));
-        eq("and another Glintblade", 2, count("Glintblade", ZoneType.Battlefield));
+        eq("and the Phalanx a Glintblade", 1, count("Glintblade", ZoneType.Battlefield));
         Card f = find("Fingercreeper Token", ZoneType.Battlefield);
         check("Fingercreeper is colorless 1/1", f.getColor().isColorless() && pt(f).equals("1/1"), f.getColor() + " " + pt(f));
         int hand0 = p.getCardsIn(ZoneType.Hand).size();
@@ -437,11 +437,11 @@ public class ElrScenarios extends AITest {
         SpellAbility rsa = spellOf(ret, p, sa);
         check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, rsa, null), "");
         resolveAll();
-        eq("Bolt countered (opponent cannot pay)", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("Bolt countered", 1, count("Runeclaw Bear", ZoneType.Battlefield));
         eq("Bolt in graveyard", 1, count("Lightning Bolt", ZoneType.Graveyard));
     }
 
-    void sc_retaliation_paid() {
+    void sc_retaliation_hard() {
         Card bear = bf("Runeclaw Bear", p);
         Card bolt = hand("Lightning Bolt", opp);
         SpellAbility sa = spellOf(bolt, opp, bear);
@@ -449,22 +449,7 @@ public class ElrScenarios extends AITest {
         Card ret = hand("Carian Retaliation", p);
         check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, spellOf(ret, p, sa), null), "");
         resolveAll();
-        eq("opponent pays {2}: Bolt resolves", 0, count("Runeclaw Bear", ZoneType.Battlefield));
-        int tapped = 0; for (Card l : opp.getCardsIn(ZoneType.Battlefield)) if (l.isTapped()) tapped++;
-        eq("opponent tapped 1 + 2 lands", 3, tapped);
-    }
-
-    void sc_retaliation_aura() {
-        Card bear = bf("Runeclaw Bear", p);
-        Card bolt = hand("Lightning Bolt", opp);
-        SpellAbility sa = spellOf(bolt, opp, bear);
-        check("opponent casts Bolt", ComputerUtil.handlePlayingSpellAbility(opp, sa, null), "");
-        Card ret = hand("Carian Retaliation", p);
-        SpellAbility rsa = spellOf(ret, p, sa);
-        rsa.addOptionalCost(forge.game.spellability.OptionalCost.Generic);
-        check("cast Retaliation", ComputerUtil.handlePlayingSpellAbility(p, rsa, null), "");
-        resolveAll();
-        eq("Aura sacrificed: hard counter even though opponent could pay", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("hard counter without a sacrifice against an instant", 1, count("Runeclaw Bear", ZoneType.Battlefield));
         int tapped = 0; for (Card l : opp.getCardsIn(ZoneType.Battlefield)) if (l.isTapped()) tapped++;
         eq("opponent was not asked to pay", 1, tapped);
     }

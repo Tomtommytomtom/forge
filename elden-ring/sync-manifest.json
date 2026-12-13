@@ -287,22 +287,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Greatsword": "6-cac1d120"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Carian Greatsword",
-          "mana_cost": "{2}{W}",
-          "type_line": "Enchantment — Aura",
-          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{1}{W}, {T}: Tap up to two target creatures.”",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "carian-knight": {
       "script": "custom/cards/elr/carian_knight.txt",
@@ -350,22 +339,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Phalanx": "8-f925f418"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Carian Phalanx",
-          "mana_cost": "{2}{W}{U}",
-          "type_line": "Sorcery",
-          "oracle_text": "Create three Glintblade Aura tokens attached to target creature you control.\nScry 2.",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "carian-piercer": {
       "script": "custom/cards/elr/carian_piercer.txt",
@@ -387,22 +365,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Piercer": "8-3df0cb6e"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Carian Piercer",
-          "mana_cost": "{1}{W}",
-          "type_line": "Enchantment — Aura",
-          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{T}: This creature deals 2 damage to target blocking creature.”",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "carian-retaliation": {
       "script": "custom/cards/elr/carian_retaliation.txt",
@@ -424,22 +391,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Retaliation": "8-71de102b"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Carian Retaliation",
-          "mana_cost": "{1}{U}",
-          "type_line": "Instant",
-          "oracle_text": "As an additional cost to cast this spell, you may sacrifice an Aura you control.\nCounter target instant or sorcery spell unless its controller pays {2}. If an Aura was sacrificed this way, counter that spell instead.",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "carian-slicer": {
       "script": "custom/cards/elr/carian_slicer.txt",
@@ -461,22 +417,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Slicer": "7-4a97d58e"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Carian Slicer",
-          "mana_cost": "{1}{W}",
-          "type_line": "Enchantment — Aura",
-          "oracle_text": "Enchant creature you control\nEnchanted creature gets +1/+0 and has “{T}: This creature deals 1 damage to target attacking or blocking creature.”",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "carian-sword-sorcerer": {
       "script": "custom/cards/elr/carian_sword_sorcerer.txt",
@@ -499,22 +444,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Carian Sword Sorcerer": "7-c0572692"
       },
-      "forge_number": "932",
-      "reviewed_fields": [
-        {
-          "name": "Carian Sword Sorcerer",
-          "mana_cost": "{1}{W}",
-          "type_line": "Creature — Human Knight Wizard",
-          "oracle_text": "Whenever you scry, create a Glintblade Aura token attached to this creature. This ability triggers only once each turn.",
-          "power": "2",
-          "toughness": "1",
-          "loyalty": ""
-        }
-      ]
+      "forge_number": "932"
     },
     "carian-troll-knight": {
       "script": "custom/cards/elr/carian_troll_knight.txt",
@@ -828,22 +762,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Glintblade Phalanx": "12-1f976e11"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Glintblade Phalanx",
-          "mana_cost": "{2}{W}",
-          "type_line": "Enchantment",
-          "oracle_text": "When Glintblade Phalanx enters, scry 1.\nWhenever you scry, create a Glintblade Aura token attached to target creature you control.",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "glintstone-dragon-adula": {
       "script": "custom/cards/elr/glintstone_dragon_adula.txt",
@@ -1402,22 +1325,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Magic Glintblade": "8-7bacd946"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Magic Glintblade",
-          "mana_cost": "{W}",
-          "type_line": "Instant",
-          "oracle_text": "Create a Glintblade Aura token attached to target creature you control.\nScry 1.",
-          "power": "",
-          "toughness": "",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "magma-blade-man-serpent": {
       "script": "custom/cards/elr/magma_blade_man_serpent.txt",
@@ -1816,22 +1728,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Moonrithyll, Carian Knight": "16-92cb64f5"
       },
-      "pool": false,
-      "reviewed_fields": [
-        {
-          "name": "Moonrithyll, Carian Knight",
-          "mana_cost": "{W}{U}",
-          "type_line": "Legendary Creature — Human Knight",
-          "oracle_text": "When Moonrithyll, Carian Knight enters, create a Glintblade Aura token attached to it.\nWhenever you sacrifice an enchantment, untap Moonrithyll and put a +1/+1 counter on it.",
-          "power": "2",
-          "toughness": "2",
-          "loyalty": ""
-        }
-      ]
+      "pool": false
     },
     "morgotts-great-rune": {
       "script": "custom/cards/elr/morgotts_great_rune.txt",
@@ -2154,22 +2055,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Red Wolf of Radagon": "4-acf0d67b"
       },
-      "forge_number": "916",
-      "reviewed_fields": [
-        {
-          "name": "Red Wolf of Radagon",
-          "mana_cost": "{2}{W}",
-          "type_line": "Legendary Creature — Wolf",
-          "oracle_text": "Whenever this creature attacks, create a Glintblade Aura token attached to it.",
-          "power": "3",
-          "toughness": "2",
-          "loyalty": ""
-        }
-      ]
+      "forge_number": "916"
     },
     "royal-knight-loretta": {
       "script": "custom/cards/elr/royal_knight_loretta.txt",
@@ -2192,22 +2082,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "images": {
         "Royal Knight Loretta": "6-20ca1e8b"
       },
-      "forge_number": "917",
-      "reviewed_fields": [
-        {
-          "name": "Royal Knight Loretta",
-          "mana_cost": "{2}{W}{U}",
-          "type_line": "Legendary Creature — Spirit Knight",
-          "oracle_text": "At the beginning of combat on your turn, create a Glintblade Aura token attached to target creature you control.\nWhenever you sacrifice an Aura, scry 1. This ability triggers only once each turn.",
-          "power": "3",
-          "toughness": "4",
-          "loyalty": ""
-        }
-      ]
+      "forge_number": "917"
     },
     "rykard-lord-of-blasphemy": {
       "script": "custom/cards/elr/rykard_lord_of_blasphemy.txt",

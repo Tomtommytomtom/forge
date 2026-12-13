@@ -3,6 +3,7 @@ ManaCost:1 W
 Types:Enchantment Aura Glintblade
 K:Enchant:Creature.YouCtrl:creature you control
 SVar:AttachAILogic:Pump
-S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | AddAbility$ Pierce | Description$ Enchanted creature gets +1/+0 and has "{T}: This creature deals 2 damage to target blocking creature."
-SVar:Pierce:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.blocking | TgtPrompt$ Select target blocking creature | NumDmg$ 2 | SpellDescription$ This creature deals 2 damage to target blocking creature.
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy | AddPower$ 1 | Description$ Enchanted creature gets +1/+0.
+S:Mode$ Continuous | Affected$ Creature.EnchantedBy+blocked | AddKeyword$ Trample | CheckSVar$ PiercerBlockers | SVarCompare$ EQ0 | Description$ Enchanted creature has trample as long as it's blocked and no creatures are blocking it.
+SVar:PiercerBlockers:Count$Valid Creature.blockingEnchanted
 Oracle:Enchant creature you control\nEnchanted creature gets +1/+0.\nEnchanted creature has trample as long as it's blocked and no creatures are blocking it.
