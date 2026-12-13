@@ -2070,13 +2070,13 @@
       "collector_number": "red-wolf-of-radagon",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "63898d46feb9e2e6",
+      "rev": 5,
+      "rules_hash": "62f1ee4c92ea344e",
       "fields": [
         {
-          "name": "Red Wolf of Radagon",
+          "name": "Red Wolf",
           "mana_cost": "{2}{W}",
-          "type_line": "Legendary Creature — Wolf",
+          "type_line": "Creature — Wolf",
           "oracle_text": "Whenever this creature attacks, it summons 1 Glintblade.",
           "power": "3",
           "toughness": "2",
@@ -2085,7 +2085,8 @@
       ],
       "needs_script": false,
       "images": {
-        "Red Wolf of Radagon": "4-acf0d67b"
+        "Red Wolf of Radagon": "4-acf0d67b",
+        "Red Wolf": "5-5bb8f27a"
       },
       "forge_number": "916"
     },

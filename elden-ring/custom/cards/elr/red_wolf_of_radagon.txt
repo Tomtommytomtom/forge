@@ -1,6 +1,6 @@
-Name:Red Wolf of Radagon
+Name:Red Wolf
 ManaCost:2 W
-Types:Legendary Creature Wolf
+Types:Creature Wolf
 PT:3/2
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever CARDNAME attacks, it summons 1 Glintblade.
 SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self

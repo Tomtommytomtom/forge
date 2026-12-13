@@ -88,7 +88,7 @@ Type=Custom
 913 U Taker's Cameo
 914 U Altar of Eiglay
 915 C Lazuli Sorcerer
-916 U Red Wolf of Radagon
+916 U Red Wolf
 917 R Royal Knight Loretta
 918 C Adula's Moonblade
 919 U Loretta's Greatbow
