@@ -1,9 +1,9 @@
 Name:Loretta's Greatbow
-ManaCost:1 W
+ManaCost:2 W
 Types:Instant
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ tapXType<1/Creature> | Description$ As an additional cost to cast this spell, you may tap an untapped creature you control.
-A:SP$ DealDamage | ValidTgts$ Creature.attacking,Creature.blocking | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ 3 | SubAbility$ DBDamage | StackDescription$ SpellDescription | SpellDescription$ CARDNAME deals 3 damage to target attacking or blocking creature. If this spell's additional cost was paid, instead CARDNAME deals 3 damage to target creature.
-SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature | TargetMin$ Y | TargetMax$ Y | TgtPrompt$ Select target creature | NumDmg$ 3 | StackDescription$ None
+A:SP$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ValidTgts$ Creature.attacking,Creature.blocking | TargetMin$ X | TargetMax$ X | TgtPrompt$ Select target attacking or blocking creature | SubAbility$ DBExile | StackDescription$ SpellDescription | SpellDescription$ Exile target attacking or blocking creature. If this spell's additional cost was paid, you may target any creature instead.
+SVar:DBExile:DB$ ChangeZone | Origin$ Battlefield | Destination$ Exile | ValidTgts$ Creature | TargetMin$ Y | TargetMax$ Y | TgtPrompt$ Select target creature | StackDescription$ None
 SVar:X:Count$OptionalGenericCostPaid.0.1
 SVar:Y:Count$OptionalGenericCostPaid.1.0
-Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nLoretta's Greatbow deals 3 damage to target attacking or blocking creature. If this spell's additional cost was paid, instead Loretta's Greatbow deals 3 damage to target creature.
+Oracle:As an additional cost to cast this spell, you may tap an untapped creature you control.\nExile target attacking or blocking creature. If this spell's additional cost was paid, you may target any creature instead.
