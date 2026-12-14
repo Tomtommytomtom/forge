@@ -1,0 +1,6 @@
+Name:Pureblood Knight's Medal
+ManaCost:1 B
+Types:Artifact
+A:AB$ ChangeZone | Cost$ T Sac<1/Blood.token/Blood token> Sac<1/CARDNAME/this artifact> | Origin$ Library | Destination$ Hand | ChangeType$ Creature.Legendary | ChangeNum$ 1 | Reveal$ True | SorcerySpeed$ True | SpellDescription$ Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.
+DeckNeeds:Type$Blood
+Oracle:{T}, Sacrifice a Blood token, Sacrifice this artifact: Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.

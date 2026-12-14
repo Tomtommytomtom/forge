@@ -135,6 +135,32 @@
       },
       "pool": false
     },
+    "audience-with-the-lord-of-blood": {
+      "script": "custom/cards/elr/audience_with_the_lord_of_blood.txt",
+      "pool": false,
+      "id": "495fc83b-7458-5ac0-b699-41d94e150e62",
+      "oracle_id": "87d4fd12-66d4-5716-8905-e713c13d5d45",
+      "collector_number": "79",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "920b4b559e80cd3c",
+      "fields": [
+        {
+          "name": "Audience with the Lord of Blood",
+          "mana_cost": "{X}{B}",
+          "type_line": "Sorcery",
+          "oracle_text": "For each generic mana in this spell's total cost, you may tap an untapped Blood token you control rather than pay that mana.\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Audience with the Lord of Blood": "2-ce3fabb9"
+      }
+    },
     "bandit-class": {
       "script": "custom/cards/elr/bandit_class.txt",
       "id": "1ebd45a6-29c3-522e-9c74-633e67c27cd6",
@@ -300,22 +326,48 @@
       "collector_number": "76",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "3f66c02600e54882",
+      "rev": 3,
+      "rules_hash": "1df10e2dd6b14c92",
       "fields": [
         {
           "name": "Bloody Crow",
-          "mana_cost": "{3}{B}",
+          "mana_cost": "{2}{B}",
           "type_line": "Creature — Bird",
-          "oracle_text": "Flying\n{1}{B}, Exile two other cards from your graveyard: Return this card from your graveyard to your hand. Activate only as a sorcery.",
-          "power": "3",
-          "toughness": "2",
+          "oracle_text": "Flying\nAs long as you control a Blood token, this creature gets +1/+0 and has haste.",
+          "power": "2",
+          "toughness": "1",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "images": {
-        "Bloody Crow": "2-d8a67abf"
+        "Bloody Crow": "3-92a44f70"
+      }
+    },
+    "bloody-finger": {
+      "script": "custom/cards/elr/bloody_finger.txt",
+      "pool": false,
+      "id": "982b4dbc-58c9-5528-8808-169fa5ca0eb4",
+      "oracle_id": "7a2ccffe-84b7-5293-b3c8-b2ffcf8cd235",
+      "collector_number": "77",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "f8b70b2f06cb3643",
+      "fields": [
+        {
+          "name": "Bloody Finger",
+          "mana_cost": "{1}{R}",
+          "type_line": "Artifact",
+          "oracle_text": "When this artifact enters, create a Blood token.\n{T}, Sacrifice a Blood token: Target creature you control gets +2/+0 and gains menace until end of turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Bloody Finger": "2-c300c421"
       }
     },
     "caria-manor": {
@@ -1769,14 +1821,14 @@
       "collector_number": "mohg-nihil-ascendant",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "407be6d0a9c849c0",
+      "rev": 3,
+      "rules_hash": "52c89dea55be36b7",
       "fields": [
         {
           "name": "Mohg, Nihil Ascendant",
           "mana_cost": "{3}{B}{B}{R}",
           "type_line": "Legendary Creature — Demigod",
-          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nWhenever you sacrifice a Blood token, Mohg deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
+          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nWhenever Mohg attacks, you may sacrifice up to three Blood tokens.\nWhenever you sacrifice a Blood token, Mohg deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -1785,7 +1837,7 @@
       "needs_script": false,
       "forge_number": "935",
       "images": {
-        "Mohg, Nihil Ascendant": "2-d9bc2c31"
+        "Mohg, Nihil Ascendant": "3-f9771934"
       }
     },
     "mohgs-great-rune": {
@@ -2096,14 +2148,14 @@
       "collector_number": "75",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "ed1bb5ee249c97ed",
+      "rev": 3,
+      "rules_hash": "5909d7242eacbc22",
       "fields": [
         {
           "name": "Pureblood Knight",
-          "mana_cost": "{1}{B}",
+          "mana_cost": "{2}{B}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "Whenever you discard a card, this creature gets +1/+1 until end of turn.",
+          "oracle_text": "Menace\nWhenever you discard a card, put a +1/+1 counter on this creature. This ability triggers only once each turn.",
           "power": "2",
           "toughness": "2",
           "loyalty": ""
@@ -2111,7 +2163,33 @@
       ],
       "needs_script": false,
       "images": {
-        "Pureblood Knight": "2-d72e2b7d"
+        "Pureblood Knight": "3-da600e44"
+      }
+    },
+    "pureblood-knights-medal": {
+      "script": "custom/cards/elr/pureblood_knights_medal.txt",
+      "pool": false,
+      "id": "675ded54-ef6a-59cf-8888-0eae41db6bbf",
+      "oracle_id": "35285188-c6a4-5db2-9ac5-0927016cb56f",
+      "collector_number": "78",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "84b4c335cd488368",
+      "fields": [
+        {
+          "name": "Pureblood Knight's Medal",
+          "mana_cost": "{1}{B}",
+          "type_line": "Artifact",
+          "oracle_text": "{T}, Sacrifice a Blood token, Sacrifice this artifact: Search your library for a legendary creature card, reveal it, put it into your hand, then shuffle. Activate only as a sorcery.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Pureblood Knight's Medal": "2-fcd02c10"
       }
     },
     "putrid-corpse": {
@@ -2122,14 +2200,14 @@
       "collector_number": "74",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "c34028636f2ee86b",
+      "rev": 3,
+      "rules_hash": "7527dc0cafcf4dc7",
       "fields": [
         {
           "name": "Putrid Corpse",
           "mana_cost": "{R}",
           "type_line": "Creature — Zombie",
-          "oracle_text": "{2}{R}, Sacrifice this creature: It deals 3 damage to target opponent.",
+          "oracle_text": "{1}{R}, Sacrifice this creature: It deals 3 damage to target opponent.",
           "power": "1",
           "toughness": "1",
           "loyalty": ""
@@ -2137,7 +2215,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Putrid Corpse": "2-65a1c5ef"
+        "Putrid Corpse": "3-e2017cfd"
       }
     },
     "radahns-great-rune": {

@@ -1,0 +1,8 @@
+Name:Bloody Finger
+ManaCost:1 R
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlood | TriggerDescription$ When this artifact enters, create a Blood token.
+SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+A:AB$ Pump | Cost$ T Sac<1/Blood.token/Blood token> | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumAtt$ +2 | KW$ Menace | SpellDescription$ Target creature you control gets +2/+0 and gains menace until end of turn.
+DeckHas:Ability$Token|Sacrifice & Type$Blood
+Oracle:When this artifact enters, create a Blood token.\n{T}, Sacrifice a Blood token: Target creature you control gets +2/+0 and gains menace until end of turn.

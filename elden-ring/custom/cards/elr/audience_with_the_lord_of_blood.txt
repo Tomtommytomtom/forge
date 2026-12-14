@@ -1,0 +1,8 @@
+Name:Audience with the Lord of Blood
+ManaCost:X B
+Types:Sorcery
+K:Improvise
+A:SP$ ChangeZone | Origin$ Library | Destination$ Hand | ChangeType$ Creature.cmcEQX | ChangeNum$ 1 | Reveal$ True | Mandatory$ True | SpellDescription$ Search your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.
+SVar:X:Count$xPaid
+DeckNeeds:Type$Blood
+Oracle:For each generic mana in this spell's total cost, you may tap an untapped Blood token you control rather than pay that mana.\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.

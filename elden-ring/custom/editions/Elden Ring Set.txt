@@ -79,6 +79,9 @@ Type=Custom
 74 C Putrid Corpse
 75 C Pureblood Knight
 76 C Bloody Crow
+77 U Bloody Finger
+78 U Pureblood Knight's Medal
+79 U Audience with the Lord of Blood
 901 R Abductor Virgin
 902 R Blasphemous Blade
 903 U Daedicar's Pleasure

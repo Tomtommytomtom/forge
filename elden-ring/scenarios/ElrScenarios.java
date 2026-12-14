@@ -301,21 +301,67 @@ public class ElrScenarios extends AITest {
         eq("controller takes 3 exactly when the Blood was sacrificed", paid ? life - 3 : life, opp.getLife());
     }
     void sc_bloody_crow() {
-        Card crow = addCardToZone("Bloody Crow", p, ZoneType.Graveyard);
-        addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard);
-        addCardToZone("Shock", p, ZoneType.Graveyard);
-        phase(PhaseType.MAIN1, p);
-        activate(p, crow, "Return this card");
-        check("Crow back in hand", find("Bloody Crow", ZoneType.Hand) != null, "gy " + game.getCardsIn(ZoneType.Graveyard));
-        eq("two other cards exiled", 2, p.getCardsIn(ZoneType.Exile).size());
+        Card crow = bf("Bloody Crow", p);
+        eq("2/1 without Blood", "2/1", pt(cur(crow)));
+        check("no haste without Blood", !cur(crow).hasKeyword("Haste"), "" + cur(crow).getKeywords());
+        enter("Bloody Albinauric", p);
+        eq("3/1 with a Blood", "3/1", pt(cur(crow)));
+        check("haste with a Blood", cur(crow).hasKeyword("Haste"), "" + cur(crow).getKeywords());
     }
     void sc_pureblood_knight() {
         Card k = bf("Pureblood Knight", p);
         cast(p, "Opt");
+        check("menace", cur(k).hasKeyword("Menace"), "" + cur(k).getKeywords());
         discard(hand("Shock", p));
-        eq("3/3 after a discard", "3/3", pt(cur(k)));
+        eq("one counter after a discard", 1, n(cur(k), CounterEnumType.P1P1));
         discard(hand("Shock", p));
-        eq("4/4 after a second", "4/4", pt(cur(k)));
+        eq("only once each turn", 1, n(cur(k), CounterEnumType.P1P1));
+    }
+    void sc_bloody_finger() {
+        Card f = enter("Bloody Finger", p);
+        eq("enters: Blood", 1, count("Blood Token", ZoneType.Battlefield));
+        Card bear = bf("Runeclaw Bear", p);
+        activate(p, cur(f), "gets +2/+0", bear);
+        eq("Blood sacrificed", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("Bear is 4/2", "4/2", pt(cur(bear)));
+        check("Bear has menace", cur(bear).hasKeyword("Menace"), "" + cur(bear).getKeywords());
+    }
+    void sc_pureblood_medal() {
+        Card m = bf("Pureblood Knight's Medal", p);
+        enter("Bloody Albinauric", p);
+        addCardToZone("Mohg, Nihil Ascendant", p, ZoneType.Library);
+        phase(PhaseType.MAIN1, p);
+        activate(p, cur(m), "Search your library");
+        check("Mohg fetched", find("Mohg, Nihil Ascendant", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
+        check("Medal and Blood gone", find("Pureblood Knight's Medal", ZoneType.Battlefield) == null && count("Blood Token", ZoneType.Battlefield) == 0, "still there");
+    }
+    void sc_audience() {
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        addCardToZone("Sanguine Noble", p, ZoneType.Library);
+        phase(PhaseType.MAIN1, p);
+        untapLands(p); int lands = untappedLands(p);
+        Card a = hand("Audience with the Lord of Blood", p);
+        SpellAbility sa = spellOf(a, p);
+        sa.setXManaCostPaid(3);
+        boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
+        resolveAll();
+        check("cast with X=3", ok, "could not be cast");
+        check("found the three-drop", find("Sanguine Noble", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
+        int tappedBlood = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getName().equals("Blood Token") && c.isTapped()) tappedBlood++;
+        System.out.println("    lands tapped " + (lands - untappedLands(p)) + ", Blood tapped " + tappedBlood);
+        eq("lands plus tapped Blood pay 4", 4, lands - untappedLands(p) + tappedBlood);
+    }
+    void sc_mohg_attack() {
+        Card m = bf("Mohg, Nihil Ascendant", p);
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int life = opp.getLife();
+        combat();
+        int left = count("Blood Token", ZoneType.Battlefield);
+        System.out.println("    Blood left " + left + ", opp life " + life + " -> " + opp.getLife() + ", Mohg counters " + n(cur(m), CounterEnumType.P1P1));
+        check("AI sacrificed Blood on attack", left < 3, "kept all three");
+        if (left == 0) eq("three sacrifices: counters", 3, n(cur(m), CounterEnumType.P1P1));
     }
     void sc_putrid_corpse() {
         Card c = bf("Putrid Corpse", p);

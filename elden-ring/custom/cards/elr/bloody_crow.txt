@@ -1,8 +1,8 @@
 Name:Bloody Crow
-ManaCost:3 B
+ManaCost:2 B
 Types:Creature Bird
-PT:3/2
+PT:2/1
 K:Flying
-A:AB$ ChangeZone | Cost$ 1 B ExileFromGrave<2/Card.Other/other cards> | ActivationZone$ Graveyard | Origin$ Graveyard | Destination$ Hand | Defined$ Self | SorcerySpeed$ True | SpellDescription$ Return this card from your graveyard to your hand. Activate only as a sorcery.
-SVar:DiscardMe:1
-Oracle:Flying\n{1}{B}, Exile two other cards from your graveyard: Return this card from your graveyard to your hand. Activate only as a sorcery.
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 1 | AddKeyword$ Haste | IsPresent$ Blood.token+YouCtrl | Description$ As long as you control a Blood token, this creature gets +1/+0 and has haste.
+DeckNeeds:Type$Blood
+Oracle:Flying\nAs long as you control a Blood token, this creature gets +1/+0 and has haste.
