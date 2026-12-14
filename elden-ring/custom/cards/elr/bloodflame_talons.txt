@@ -1,0 +1,9 @@
+Name:Bloodflame Talons
+ManaCost:1 R
+Types:Instant
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Sac<1/Blood.token/Blood token> | Description$ As an additional cost to cast this spell, you may sacrifice a Blood token.
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature | NumDmg$ 3 | SubAbility$ DBDamageCtrl | StackDescription$ SpellDescription | SpellDescription$ CARDNAME deals 3 damage to target creature. If the additional cost was paid, CARDNAME also deals 3 damage to that creature's controller.
+SVar:DBDamageCtrl:DB$ DealDamage | Defined$ TargetedController | NumDmg$ 3 | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ1
+SVar:X:Count$OptionalGenericCostPaid.1.0
+DeckNeeds:Type$Blood
+Oracle:As an additional cost to cast this spell, you may sacrifice a Blood token.\nBloodflame Talons deals 3 damage to target creature. If the additional cost was paid, Bloodflame Talons also deals 3 damage to that creature's controller.

@@ -1,0 +1,15 @@
+Name:Mohg, Nihil Ascendant
+ManaCost:3 B B R
+Types:Legendary Creature Demigod
+PT:3/3
+K:Affinity:Blood
+T:Mode$ Sacrificed | ValidCard$ Blood.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you sacrifice a Blood token, NICKNAME deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on NICKNAME.
+SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 2 | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ 2 | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ2 | SubAbility$ DBCounters
+SVar:DBCounters:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 3 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ3 | SubAbility$ DBFlying
+SVar:DBFlying:DB$ PutCounter | Defined$ Self | CounterType$ Flying | CounterNum$ 1 | ConditionCheckSVar$ Resolved | ConditionSVarCompare$ EQ3
+SVar:Resolved:Count$ResolvedThisTurn
+DeckNeeds:Type$Blood
+DeckHas:Ability$LifeGain|Counters|Sacrifice
+Oracle:Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nWhenever you sacrifice a Blood token, Mohg deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.

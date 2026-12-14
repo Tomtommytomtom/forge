@@ -6,8 +6,8 @@ K:First Strike
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlood | TriggerDescription$ When CARDNAME enters or attacks, create a Blood token.
 T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigBlood | Secondary$ True | TriggerDescription$ When CARDNAME enters or attacks, create a Blood token.
 SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
-T:Mode$ Sacrificed | ValidCard$ Blood.token+YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigPump | TriggerDescription$ Whenever you sacrifice one or more Blood tokens, up to one target creature gets -1/-1 until end of turn. This ability triggers only once each turn.
+T:Mode$ Sacrificed | ValidCard$ Blood.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you sacrifice a Blood token, up to one target creature gets -1/-1 until end of turn.
 SVar:TrigPump:DB$ Pump | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature | NumAtt$ -1 | NumDef$ -1 | IsCurse$ True
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Token|Sacrifice & Type$Blood
-Oracle:First strike\nWhen Sir Ansbach, Pureblood Knight enters or attacks, create a Blood token.\nWhenever you sacrifice one or more Blood tokens, up to one target creature gets -1/-1 until end of turn. This ability triggers only once each turn.
+Oracle:First strike\nWhen Sir Ansbach, Pureblood Knight enters or attacks, create a Blood token.\nWhenever you sacrifice a Blood token, up to one target creature gets -1/-1 until end of turn.

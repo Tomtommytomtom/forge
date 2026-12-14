@@ -1,0 +1,7 @@
+Name:Putrid Corpse
+ManaCost:R
+Types:Creature Zombie
+PT:1/1
+A:AB$ DealDamage | Cost$ 2 R Sac<1/CARDNAME/this creature> | ValidTgts$ Opponent | TgtPrompt$ Select target opponent | NumDmg$ 3 | SpellDescription$ It deals 3 damage to target opponent.
+DeckHas:Ability$Sacrifice
+Oracle:{2}{R}, Sacrifice this creature: It deals 3 damage to target opponent.

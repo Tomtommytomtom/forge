@@ -240,6 +240,84 @@
       },
       "forge_number": "902"
     },
+    "bloodflame-talons": {
+      "script": "custom/cards/elr/bloodflame_talons.txt",
+      "pool": false,
+      "id": "c29d508f-d4cd-5743-b3c1-3dea96075908",
+      "oracle_id": "8d6a65db-64de-5182-ad9d-78104280aed1",
+      "collector_number": "71",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "723e7ad90b97b709",
+      "fields": [
+        {
+          "name": "Bloodflame Talons",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "As an additional cost to cast this spell, you may sacrifice a Blood token.\nBloodflame Talons deals 3 damage to target creature. If the additional cost was paid, Bloodflame Talons also deals 3 damage to that creature's controller.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Bloodflame Talons": "2-1aa0fc03"
+      }
+    },
+    "bloody-albinauric": {
+      "script": "custom/cards/elr/bloody_albinauric.txt",
+      "pool": false,
+      "id": "afdc20e4-7665-5833-bc3e-ada8e09b873b",
+      "oracle_id": "8cff7447-cd34-564d-8639-a2ac97d18a6c",
+      "collector_number": "72",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "7be7de606a51b6b3",
+      "fields": [
+        {
+          "name": "Bloody Albinauric",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Albinauric",
+          "oracle_text": "When this creature enters or leaves the battlefield, create a Blood token.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Bloody Albinauric": "2-d1951513"
+      }
+    },
+    "bloody-crow": {
+      "script": "custom/cards/elr/bloody_crow.txt",
+      "pool": false,
+      "id": "bdeac85a-29f2-54d7-8e08-5305fdd6b987",
+      "oracle_id": "3c26f992-5089-57c6-93e8-537a24ffa22b",
+      "collector_number": "76",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3f66c02600e54882",
+      "fields": [
+        {
+          "name": "Bloody Crow",
+          "mana_cost": "{3}{B}",
+          "type_line": "Creature — Bird",
+          "oracle_text": "Flying\n{1}{B}, Exile two other cards from your graveyard: Return this card from your graveyard to your hand. Activate only as a sorcery.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Bloody Crow": "2-d8a67abf"
+      }
+    },
     "caria-manor": {
       "script": "custom/cards/elr/caria_manor.txt",
       "pool": true,
@@ -1683,6 +1761,33 @@
       },
       "pool": false
     },
+    "mohg-nihil-ascendant": {
+      "script": "custom/cards/elr/mohg_nihil_ascendant.txt",
+      "pool": true,
+      "id": "3d956209-44c3-5fc8-9efb-42d7b78f06f7",
+      "oracle_id": "08100786-80a3-5ed5-945c-ef706a92c511",
+      "collector_number": "mohg-nihil-ascendant",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "407be6d0a9c849c0",
+      "fields": [
+        {
+          "name": "Mohg, Nihil Ascendant",
+          "mana_cost": "{3}{B}{B}{R}",
+          "type_line": "Legendary Creature — Demigod",
+          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nWhenever you sacrifice a Blood token, Mohg deals 2 damage to each opponent and you gain 2 life. If this is the second time this ability has resolved this turn, draw a card. If it's the third time, put three +1/+1 counters and a flying counter on Mohg.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "935",
+      "images": {
+        "Mohg, Nihil Ascendant": "2-d9bc2c31"
+      }
+    },
     "mohgs-great-rune": {
       "script": "custom/cards/elr/mohgs_great_rune.txt",
       "id": "f772797d-a78c-504d-9f18-f3fbb55cbc3b",
@@ -1983,6 +2088,58 @@
       },
       "pool": false
     },
+    "pureblood-knight": {
+      "script": "custom/cards/elr/pureblood_knight.txt",
+      "pool": false,
+      "id": "2fcb768e-8dc4-5307-9747-3d5c647346b3",
+      "oracle_id": "fc20315a-8191-5f57-a9b1-cd996fb6834e",
+      "collector_number": "75",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "ed1bb5ee249c97ed",
+      "fields": [
+        {
+          "name": "Pureblood Knight",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Whenever you discard a card, this creature gets +1/+1 until end of turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Pureblood Knight": "2-d72e2b7d"
+      }
+    },
+    "putrid-corpse": {
+      "script": "custom/cards/elr/putrid_corpse.txt",
+      "pool": false,
+      "id": "1300228b-d5c3-50a2-828d-be23228df201",
+      "oracle_id": "34e283f3-a21b-5768-ac6a-15bde974d43a",
+      "collector_number": "74",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c34028636f2ee86b",
+      "fields": [
+        {
+          "name": "Putrid Corpse",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Zombie",
+          "oracle_text": "{2}{R}, Sacrifice this creature: It deals 3 damage to target opponent.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Putrid Corpse": "2-65a1c5ef"
+      }
+    },
     "radahns-great-rune": {
       "script": "custom/cards/elr/radahns_great_rune.txt",
       "id": "270f5456-df89-5ce1-94c8-682f602b225f",
@@ -2170,6 +2327,32 @@
       },
       "pool": false
     },
+    "sanguine-noble": {
+      "script": "custom/cards/elr/sanguine_noble.txt",
+      "pool": false,
+      "id": "37b4bf93-bd86-5f14-b0ef-d8161f67996f",
+      "oracle_id": "03d4bf83-01aa-50ea-a5c7-585c9177f813",
+      "collector_number": "73",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4c4353ee04b1bf90",
+      "fields": [
+        {
+          "name": "Sanguine Noble",
+          "mana_cost": "{1}{B}{R}",
+          "type_line": "Creature — Human Rogue",
+          "oracle_text": "Menace\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, create a Blood token.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Sanguine Noble": "2-c71fa30d"
+      }
+    },
     "sellian-sorcerer": {
       "script": "custom/cards/elr/sellian_sorcerer.txt",
       "id": "d91ef528-d825-5ec9-8e4b-a29dd560ca19",
@@ -2255,16 +2438,16 @@
       "id": "884ea2ef-0e65-5b2f-9247-76a3a4f49e69",
       "oracle_id": "567cd6dc-cef9-546d-a646-bac0247fc7b5",
       "collector_number": "58",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "f434064d581b54aa",
+      "rev": 9,
+      "rules_hash": "f1aaf4623f840030",
       "fields": [
         {
           "name": "Sir Ansbach, Pureblood Knight",
           "mana_cost": "{B}{R}",
           "type_line": "Legendary Creature — Human Knight",
-          "oracle_text": "First strike\nWhen Sir Ansbach, Pureblood Knight enters or attacks, create a Blood token.\nWhenever you sacrifice one or more Blood tokens, up to one target creature gets -1/-1 until end of turn. This ability triggers only once each turn.",
+          "oracle_text": "First strike\nWhen Sir Ansbach, Pureblood Knight enters or attacks, create a Blood token.\nWhenever you sacrifice a Blood token, up to one target creature gets -1/-1 until end of turn.",
           "power": "2",
           "toughness": "2",
           "loyalty": ""
@@ -2272,7 +2455,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Sir Ansbach, Pureblood Knight": "7-08b20e46"
+        "Sir Ansbach, Pureblood Knight": "9-127fbbc5"
       },
       "pool": false
     },
@@ -2737,24 +2920,24 @@
       "id": "9546faf3-4e2e-5541-9e77-ee2b8b2cf6d3",
       "oracle_id": "95c0d46e-511c-5220-927d-2875a45e79ad",
       "collector_number": "28",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "26eeb75e95fcf25e",
+      "rev": 9,
+      "rules_hash": "6db22b331b4d6ece",
       "fields": [
         {
           "name": "White Mask Varré",
-          "mana_cost": "{1}{B}{R}",
+          "mana_cost": "{2}{B}{R}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing 3 or more damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
           "power": "2",
-          "toughness": "3",
+          "toughness": "4",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "7-5290ad95"
+        "White Mask Varré": "9-065a1970"
       },
       "pool": false
     }

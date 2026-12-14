@@ -1,0 +1,10 @@
+Name:Bloody Albinauric
+ManaCost:1 R
+Types:Creature Albinauric
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlood | TriggerDescription$ When this creature enters or leaves the battlefield, create a Blood token.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ TrigBlood | Secondary$ True | TriggerDescription$ When this creature enters or leaves the battlefield, create a Blood token.
+SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+SVar:SacMe:1
+DeckHas:Ability$Token|Sacrifice & Type$Blood
+Oracle:When this creature enters or leaves the battlefield, create a Blood token.

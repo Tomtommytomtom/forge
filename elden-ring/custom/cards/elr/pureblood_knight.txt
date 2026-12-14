@@ -1,0 +1,8 @@
+Name:Pureblood Knight
+ManaCost:1 B
+Types:Creature Human Knight
+PT:2/2
+T:Mode$ Discarded | ValidCard$ Card.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you discard a card, this creature gets +1/+1 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
+DeckNeeds:Ability$Discard
+Oracle:Whenever you discard a card, this creature gets +1/+1 until end of turn.

@@ -32,7 +32,7 @@ Type=Custom
 25 U Golden Hippopotamus
 26 U Moonrithyll, Carian Knight
 27 U Black Knife Conspirator
-28 U White Mask Varré
+28 R White Mask Varré
 29 U Alexander, Warrior Jar
 30 U Fia, Deathbed Companion
 31 R Prophet Class
@@ -61,7 +61,7 @@ Type=Custom
 55 U Mausoleum Knight
 56 M Mohg, Lord of Blood
 57 R Raya Lucaria
-58 U Sir Ansbach, Pureblood Knight
+58 R Sir Ansbach, Pureblood Knight
 59 U Sorceress Sellen
 60 M Metyr, Mother of Fingers
 61 M Dung Eater, Scourge upon the Living
@@ -73,6 +73,12 @@ Type=Custom
 67 R Mohg's Great Rune
 68 R Godrick's Great Rune
 69 U Tibia Mariner
+71 U Bloodflame Talons
+72 C Bloody Albinauric
+73 U Sanguine Noble
+74 C Putrid Corpse
+75 C Pureblood Knight
+76 C Bloody Crow
 901 R Abductor Virgin
 902 R Blasphemous Blade
 903 U Daedicar's Pleasure
@@ -105,6 +111,7 @@ Type=Custom
 930 R Honored Guest of Volcano Manor
 931 U Moongrum, Carian Knight
 932 U Carian Sword Sorcerer
+935 M Mohg, Nihil Ascendant
 
 [tokens]
 52 glintblade

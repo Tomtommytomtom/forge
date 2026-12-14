@@ -1,10 +1,9 @@
 Name:White Mask Varré
-ManaCost:1 B R
+ManaCost:2 B R
 Types:Legendary Creature Human Cleric
-PT:2/3
-T:Mode$ LifeLost | ValidPlayer$ Player.Opponent+LostLifeThisTurn GE2 | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigBlood | TriggerDescription$ Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.
-SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
-T:Mode$ Sacrificed | ValidCard$ Blood.token+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever you sacrifice a Blood token, CARDNAME deals 1 damage to each opponent.
-SVar:TrigDamage:DB$ DealDamage | Defined$ Player.Opponent | NumDmg$ 1
-DeckHas:Ability$Token|Sacrifice & Type$Blood
-Oracle:Whenever an opponent loses life, if that player has lost 2 or more life this turn, create a Blood token. This ability triggers only once each turn.\nWhenever you sacrifice a Blood token, White Mask Varré deals 1 damage to each opponent.
+PT:2/4
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent | DamageAmount$ GE3 | PlayerTurn$ True | TriggerZones$ Battlefield | Named$ BloodLoss | Execute$ TrigCounter | TriggerDescription$ Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.
+SVar:TrigCounter:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+Other | TgtPrompt$ Select another target creature you control | CounterType$ P1P1 | CounterNum$ 1
+S:Mode$ Panharmonicon | ValidMode$ DamageDone | ValidCard$ Permanent.YouCtrl | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent | Condition$ PlayerTurn | Description$ If a source you control dealing 3 or more damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
+DeckHas:Ability$Counters
+Oracle:Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing 3 or more damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.
