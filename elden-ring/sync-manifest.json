@@ -2922,14 +2922,14 @@
       "collector_number": "28",
       "rarity": "rare",
       "status": "draft",
-      "rev": 9,
-      "rules_hash": "6db22b331b4d6ece",
+      "rev": 10,
+      "rules_hash": "8fe19b64e25f69c9",
       "fields": [
         {
           "name": "White Mask Varré",
           "mana_cost": "{2}{B}{R}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing 3 or more damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
           "power": "2",
           "toughness": "4",
           "loyalty": ""
@@ -2937,7 +2937,7 @@
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "9-065a1970"
+        "White Mask Varré": "10"
       },
       "pool": false
     }

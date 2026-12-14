@@ -232,6 +232,17 @@ public class ElrScenarios extends AITest {
         eq("Varré's own Blood loss triggers twice", 2, p1p1Total(p));
         eq("counters go on another creature", 0, n(find("White Mask Varré", ZoneType.Battlefield), CounterEnumType.P1P1));
     }
+    void sc_varre_small_damage() {
+        bf("White Mask Varré", p);
+        bf("Bandit Class", p);
+        bf("Runeclaw Bear", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int life = opp.getLife();
+        combat();
+        eq("Bear and Varr\u00e9 hit for 2 each: Bandit Class triggers twice per hit (4 + 4)", life - 8, opp.getLife());
+        eq("but no Blood loss counter below 3 damage", 0, p1p1Total(p));
+    }
     void sc_mohg_nihil() {
         Card m = bf("Mohg, Nihil Ascendant", p);
         phase(PhaseType.MAIN1, p);
