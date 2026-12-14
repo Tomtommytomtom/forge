@@ -206,25 +206,116 @@ public class ElrScenarios extends AITest {
     }
 
     // ---------------------------------------------------------------- scenarios
-    void sc_varre() {
-        Card v = bf("White Mask Varr\u00e9", p);
-        opp.loseLife(1, false, false, null); resolveAll();
-        eq("no Blood after losing 1 life", 0, count("Blood Token", ZoneType.Battlefield));
-        opp.loseLife(1, false, false, null); resolveAll();
-        eq("Blood once 2 life are lost this turn", 1, count("Blood Token", ZoneType.Battlefield));
-        opp.loseLife(3, false, false, null); resolveAll();
-        eq("only once each turn", 1, count("Blood Token", ZoneType.Battlefield));
-        p.loseLife(5, false, false, null); resolveAll();
-        eq("own life loss does not count", 1, count("Blood Token", ZoneType.Battlefield));
-        int life = opp.getLife();
-        sac(find("Blood Token", ZoneType.Battlefield));
-        eq("sacrificing Blood deals 1 to opponent", life - 1, opp.getLife());
-    }
-    void sc_varre_single_hit() {
-        bf("White Mask Varr\u00e9", p);
+    int untappedLands(Player pl) { int k = 0; for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand() && !l.isTapped()) k++; return k; }
+    int p1p1Total(Player pl) { int k = 0; for (Card c : pl.getCardsIn(ZoneType.Battlefield)) k += c.getCounters(CounterEnumType.P1P1); return k; }
+    void sc_sanguine_noble() {
+        bf("Sanguine Noble", p);
+        phase(PhaseType.MAIN1, p);
         cast(p, "Opt"); // the very first event of a fresh test game does not reach triggers of cards placed directly
-        opp.loseLife(2, false, false, null); resolveAll();
-        eq("a single loss of 2 makes a Blood", 1, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Shock", opp);
+        eq("2 damage is no Blood loss", 0, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Lightning Bolt", opp);
+        eq("3 damage on my turn makes a Blood", 1, count("Blood Token", ZoneType.Battlefield));
+        phase(PhaseType.MAIN1, opp);
+        cast(p, "Lightning Bolt", opp);
+        eq("not on the opponent's turn", 1, count("Blood Token", ZoneType.Battlefield));
+    }
+    void sc_varre() {
+        bf("White Mask Varré", p);
+        bf("Sanguine Noble", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        cast(p, "Shock", opp);
+        eq("2 damage: no counter", 0, p1p1Total(p));
+        cast(p, "Lightning Bolt", opp);
+        eq("Noble's Blood loss triggers twice", 2, count("Blood Token", ZoneType.Battlefield));
+        eq("Varré's own Blood loss triggers twice", 2, p1p1Total(p));
+        eq("counters go on another creature", 0, n(find("White Mask Varré", ZoneType.Battlefield), CounterEnumType.P1P1));
+    }
+    void sc_mohg_nihil() {
+        Card m = bf("Mohg, Nihil Ascendant", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        eq("three Blood from three Albinaurics", 3, count("Blood Token", ZoneType.Battlefield));
+        int life = opp.getLife(), mine = p.getLife(), hand0 = p.getCardsIn(ZoneType.Hand).size();
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("first: 2 damage", life - 2, opp.getLife()); eq("first: gain 2", mine + 2, p.getLife());
+        eq("first: no card", hand0, p.getCardsIn(ZoneType.Hand).size());
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("second: 2 more damage", life - 4, opp.getLife());
+        eq("second: draw a card", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("second: no counters yet", 0, n(cur(m), CounterEnumType.P1P1));
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("third: 2 more damage", life - 6, opp.getLife());
+        eq("third: no second card", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("third: three +1/+1 counters", 3, n(cur(m), CounterEnumType.P1P1));
+        check("third: flying", cur(m).hasKeyword("Flying"), "" + cur(m).getKeywords());
+    }
+    void sc_mohg_affinity() {
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        untapLands(p); int lands = untappedLands(p);
+        cast(p, "Mohg, Nihil Ascendant");
+        check("Mohg resolved", find("Mohg, Nihil Ascendant", ZoneType.Battlefield) != null, "not on battlefield");
+        eq("two Blood make Mohg cost 4", lands - 4, untappedLands(p));
+    }
+    void sc_ansbach() {
+        enter("Sir Ansbach, Pureblood Knight", p);
+        enter("Bloody Albinauric", p);
+        eq("Ansbach and Albinauric each make a Blood", 2, count("Blood Token", ZoneType.Battlefield));
+        bf("Memnite", opp); bf("Memnite", opp);
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("first sacrifice kills a 1/1", 1, count("Memnite", ZoneType.Battlefield));
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("second sacrifice the same turn triggers again", 0, count("Memnite", ZoneType.Battlefield));
+    }
+    void sc_bloody_albinauric() {
+        Card a = enter("Bloody Albinauric", p);
+        eq("enters: Blood", 1, count("Blood Token", ZoneType.Battlefield));
+        kill(a);
+        eq("leaves: Blood", 2, count("Blood Token", ZoneType.Battlefield));
+    }
+    void sc_bloodflame_talons() {
+        Card g = bf("Hill Giant", opp);
+        int life = opp.getLife();
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Bloodflame Talons", g);
+        check("3 damage kills Hill Giant", find("Hill Giant", ZoneType.Battlefield) == null, "still there");
+        eq("no Blood paid: controller takes nothing", life, opp.getLife());
+        enter("Bloody Albinauric", p);
+        Card g2 = bf("Hill Giant", opp);
+        cast(p, "Bloodflame Talons", g2);
+        boolean paid = count("Blood Token", ZoneType.Battlefield) == 0;
+        System.out.println("    AI " + (paid ? "paid" : "did not pay") + " the Blood; opp life " + life + " -> " + opp.getLife());
+        eq("controller takes 3 exactly when the Blood was sacrificed", paid ? life - 3 : life, opp.getLife());
+    }
+    void sc_bloody_crow() {
+        Card crow = addCardToZone("Bloody Crow", p, ZoneType.Graveyard);
+        addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard);
+        addCardToZone("Shock", p, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, p);
+        activate(p, crow, "Return this card");
+        check("Crow back in hand", find("Bloody Crow", ZoneType.Hand) != null, "gy " + game.getCardsIn(ZoneType.Graveyard));
+        eq("two other cards exiled", 2, p.getCardsIn(ZoneType.Exile).size());
+    }
+    void sc_pureblood_knight() {
+        Card k = bf("Pureblood Knight", p);
+        cast(p, "Opt");
+        discard(hand("Shock", p));
+        eq("3/3 after a discard", "3/3", pt(cur(k)));
+        discard(hand("Shock", p));
+        eq("4/4 after a second", "4/4", pt(cur(k)));
+    }
+    void sc_putrid_corpse() {
+        Card c = bf("Putrid Corpse", p);
+        bf("Sanguine Noble", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int life = opp.getLife();
+        activate(p, c, "deals 3 damage", opp);
+        eq("3 damage to the opponent", life - 3, opp.getLife());
+        check("Corpse sacrificed", find("Putrid Corpse", ZoneType.Battlefield) == null, "still there");
+        eq("its damage is Blood loss", 1, count("Blood Token", ZoneType.Battlefield));
     }
 
     void sc_shabriri() {
