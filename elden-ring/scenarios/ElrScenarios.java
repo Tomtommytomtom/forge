@@ -251,15 +251,13 @@ public class ElrScenarios extends AITest {
         eq("three Blood from three Albinaurics", 3, count("Blood Token", ZoneType.Battlefield));
         int life = opp.getLife(), mine = p.getLife(), hand0 = p.getCardsIn(ZoneType.Hand).size();
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("first: 2 damage", life - 2, opp.getLife()); eq("first: gain 2", mine + 2, p.getLife());
-        eq("first: no card", hand0, p.getCardsIn(ZoneType.Hand).size());
+        eq("first: 1 damage", life - 1, opp.getLife()); eq("first: gain 1", mine + 1, p.getLife());
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("second: 2 more damage", life - 4, opp.getLife());
-        eq("second: draw a card", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("second: 1 more damage", life - 2, opp.getLife());
+        eq("second: no card any more", hand0, p.getCardsIn(ZoneType.Hand).size());
         eq("second: no counters yet", 0, n(cur(m), CounterEnumType.P1P1));
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("third: 2 more damage", life - 6, opp.getLife());
-        eq("third: no second card", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("third: 1 more damage", life - 3, opp.getLife()); eq("third: gained 3 in total", mine + 3, p.getLife());
         eq("third: three +1/+1 counters", 3, n(cur(m), CounterEnumType.P1P1));
         check("third: flying", cur(m).hasKeyword("Flying"), "" + cur(m).getKeywords());
     }
@@ -336,20 +334,33 @@ public class ElrScenarios extends AITest {
         check("Medal and Blood gone", find("Pureblood Knight's Medal", ZoneType.Battlefield) == null && count("Blood Token", ZoneType.Battlefield) == 0, "still there");
     }
     void sc_audience() {
-        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
         addCardToZone("Sanguine Noble", p, ZoneType.Library);
         phase(PhaseType.MAIN1, p);
         untapLands(p); int lands = untappedLands(p);
         Card a = hand("Audience with the Lord of Blood", p);
         SpellAbility sa = spellOf(a, p);
         sa.setXManaCostPaid(3);
+        sa.setSVar("Y", "2"); a.setSVar("Y", "2"); // what a player announces: X = 3, two Blood sacrificed
         boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
         resolveAll();
-        check("cast with X=3", ok, "could not be cast");
+        check("cast with X=3 and two Blood", ok, "could not be cast");
         check("found the three-drop", find("Sanguine Noble", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
-        int tappedBlood = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getName().equals("Blood Token") && c.isTapped()) tappedBlood++;
-        System.out.println("    lands tapped " + (lands - untappedLands(p)) + ", Blood tapped " + tappedBlood);
-        eq("lands plus tapped Blood pay 4", 4, lands - untappedLands(p) + tappedBlood);
+        eq("two Blood sacrificed, one kept", 1, count("Blood Token", ZoneType.Battlefield));
+        eq("two lands pay the rest of X=3 plus B", 2, lands - untappedLands(p));
+    }
+    void sc_audience_no_blood() {
+        addCardToZone("Sir Ansbach, Pureblood Knight", p, ZoneType.Library);
+        phase(PhaseType.MAIN1, p);
+        untapLands(p); int lands = untappedLands(p);
+        Card a = hand("Audience with the Lord of Blood", p);
+        SpellAbility sa = spellOf(a, p);
+        sa.setXManaCostPaid(2);
+        boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
+        resolveAll();
+        check("cast with X=2, no Blood", ok, "could not be cast");
+        check("found the two-drop", find("Sir Ansbach, Pureblood Knight", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
+        eq("three lands", 3, lands - untappedLands(p));
     }
     void sc_mohg_attack() {
         Card m = bf("Mohg, Nihil Ascendant", p);
