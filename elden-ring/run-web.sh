@@ -17,7 +17,8 @@ if [ "${1:-}" = "--rebuild" ]; then REBUILD=1; shift; fi
 find_jar() { ls "$TARGET"/forge-gui-web-*-jar-with-dependencies.jar 2>/dev/null | head -1; }
 if [ "$REBUILD" = 1 ] || [ -z "$(find_jar)" ]; then
   # -Pweb: the default build leaves the web module out. Maven downloads its own Node for the browser client.
-  mvn -B -q -Pweb -DskipTests -Dcheckstyle.skip install -pl forge-gui-web -am
+  # launch4j (Windows .exe wrapper) cannot run on Apple Silicon, so it is skipped.
+  mvn -B -q -Pweb -DskipTests -Dcheckstyle.skip -DskipLaunch4j install -pl forge-gui-web -am
 fi
 
 "$HERE/install.sh"
