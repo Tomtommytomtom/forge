@@ -1,0 +1,12 @@
+Name:Astel, Naturalborn of the Void
+ManaCost:3 G U
+Types:Legendary Creature Horror
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlink | TriggerDescription$ When CARDNAME enters, exile up to one target land you control, then return it to the battlefield tapped under your control.
+SVar:TrigBlink:DB$ ChangeZone | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select up to one target land you control | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigBounce | ActivationLimit$ 1 | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.
+SVar:TrigBounce:DB$ ChangeZone | ValidTgts$ Permanent.nonLand+OppCtrl | TgtPrompt$ Select up to one target nonland permanent an opponent controls | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Hand
+Oracle:Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield tapped under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.

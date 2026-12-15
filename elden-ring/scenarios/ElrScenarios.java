@@ -1117,4 +1117,87 @@ public class ElrScenarios extends AITest {
         activate(p, cur(u), "+1/-1");
         eq("Seppuku", "3/1", pt(cur(bear)));
     }
+
+    // ---------------------------------------------------------------- Starfall (Astel precon)
+    void sc_starfall_from_library() {
+        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
+        Card beast = bf("Fallingstar Beast", p);
+        bf("Glintstone Dragon Smarag", p);
+        bf("Crystal Snail", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Rock Sling");
+        eq("Fallingstar Beast counter", 1, n(cur(beast), CounterEnumType.P1P1));
+        eq("Smarag draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+        check("Crystal Snail taps the bear", cur(bear).isTapped(), "");
+    }
+
+    void sc_starfall_not_from_hand() {
+        Card beast = bf("Fallingstar Beast", p);
+        enter("Forest", p);
+        eq("no counter for a land from hand", 0, n(cur(beast), CounterEnumType.P1P1));
+    }
+
+    void sc_grand_cloister() {
+        Card fromHand = enter("Grand Cloister", p);
+        check("from hand: tapped", cur(fromHand).isTapped(), "");
+        Card beast = bf("Fallingstar Beast", p);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Gravity Well", cur(fromHand));
+        Card back = find("Grand Cloister", ZoneType.Battlefield);
+        check("blinked: back on the battlefield", back != null, "");
+        if (back != null) check("blinked: untapped by its own trigger", !back.isTapped(), "");
+        eq("Starfall from the blink", 1, n(cur(beast), CounterEnumType.P1P1));
+        eq("Gravity Well draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_astel() {
+        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
+        bf("Runeclaw Bear", opp);
+        enter("Astel, Naturalborn of the Void", p);
+        System.out.println("    Astel entered: bears on opp battlefield " + count("Runeclaw Bear", ZoneType.Battlefield) + ", in hand " + count("Runeclaw Bear", ZoneType.Hand));
+        cast(p, "Rock Sling");
+        cast(p, "Rock Sling");
+        check("bounce happened at most once this turn (one bear)", count("Runeclaw Bear", ZoneType.Hand) <= 1, "");
+        log();
+    }
+
+    void sc_ruin_fragments() {
+        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
+        bf("Ruin Fragments", p);
+        Card crater = bf("Fallingstar Crater", p);
+        Card beast = bf("Fallingstar Beast", p);
+        activate(p, cur(crater), "Search your library");
+        eq("crater exiled", 1, count("Fallingstar Crater", ZoneType.Exile));
+        eq("Starfall from the fetched land", 1, n(cur(beast), CounterEnumType.P1P1));
+        Card ex = find("Fallingstar Crater", ZoneType.Exile);
+        check("crater may be played from exile", ex != null && !ex.mayPlay(p).isEmpty(), "");
+    }
+
+    void sc_full_grown_fallingstar_beast() {
+        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
+        Card bear = bf("Runeclaw Bear", opp);
+        int lands = p.getLandsInPlay().size();
+        enter("Full-Grown Fallingstar Beast", p);
+        eq("fetches a land", lands + 1, p.getLandsInPlay().size());
+        System.out.println("    bear on battlefield after the fight trigger: " + count("Runeclaw Bear", ZoneType.Battlefield));
+        log();
+    }
+
+    void sc_collapsing_stars() {
+        Card bear = bf("Runeclaw Bear", opp);
+        Card beast = bf("Fallingstar Beast", p);
+        cast(p, "Collapsing Stars", bear);
+        eq("bear bounced", 1, count("Runeclaw Bear", ZoneType.Hand));
+        System.out.println("    optional land blink: beast counters " + n(cur(beast), CounterEnumType.P1P1));
+    }
+
+    void sc_miranda_spiritcaller() {
+        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
+        bf("Crystal Miranda Blossom", p);
+        bf("Spiritcaller Snail", p);
+        cast(p, "Rock Sling");
+        eq("Spirit token", 1, count("Spirit Token", ZoneType.Battlefield));
+        check("Miranda added mana", p.getManaPool().totalMana() >= 1, "pool " + p.getManaPool().totalMana());
+    }
 }

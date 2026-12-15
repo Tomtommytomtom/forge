@@ -1,0 +1,8 @@
+Name:Gravity Well
+ManaCost:1 U
+Types:Instant
+A:SP$ ChangeZone | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn | SpellDescription$ Exile target land you control, then return it to the battlefield tapped under your control.
+SVar:DBReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Battlefield | Tapped$ True | GainControl$ True | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Exile target land you control, then return it to the battlefield tapped under your control.\nDraw a card.

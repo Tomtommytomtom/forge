@@ -1,0 +1,7 @@
+Name:Crystal Snail
+ManaCost:1 U
+Types:Creature Snail
+PT:1/3
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, tap target creature an opponent controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+Oracle:Starfall — Whenever a land you control enters from anywhere other than your hand, tap target creature an opponent controls.

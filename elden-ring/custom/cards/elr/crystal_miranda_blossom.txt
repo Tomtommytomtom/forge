@@ -1,0 +1,8 @@
+Name:Crystal Miranda Blossom
+ManaCost:G U
+Types:Creature Plant
+PT:0/3
+K:Defender
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigMana | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, add one mana of any color.
+SVar:TrigMana:DB$ Mana | Produced$ Any
+Oracle:Defender\nStarfall — Whenever a land you control enters from anywhere other than your hand, add one mana of any color.

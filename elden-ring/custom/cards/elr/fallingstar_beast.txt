@@ -1,0 +1,8 @@
+Name:Fallingstar Beast
+ManaCost:1 G
+Types:Creature Beast
+PT:2/2
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, put a +1/+1 counter on CARDNAME.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+DeckHas:Ability$Counters
+Oracle:Starfall — Whenever a land you control enters from anywhere other than your hand, put a +1/+1 counter on this creature.

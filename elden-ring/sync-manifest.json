@@ -109,6 +109,33 @@
       },
       "forge_number": "914"
     },
+    "astel-naturalborn-of-the-void": {
+      "script": "custom/cards/elr/astel_naturalborn_of_the_void.txt",
+      "pool": true,
+      "id": "c6da7f39-8b3f-51c4-957f-09210052246e",
+      "oracle_id": "a1f2391c-4482-5a66-ba78-ed3c7bea4c18",
+      "collector_number": "astel-naturalborn-of-the-void",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "674cbc25fc7ce076",
+      "fields": [
+        {
+          "name": "Astel, Naturalborn of the Void",
+          "mana_cost": "{3}{G}{U}",
+          "type_line": "Legendary Creature — Horror",
+          "oracle_text": "Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield tapped under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "937",
+      "images": {
+        "Astel, Naturalborn of the Void": "2"
+      }
+    },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
       "id": "2f38fef9-d466-579a-a52c-d58a5ccb6105",
@@ -634,6 +661,33 @@
       },
       "forge_number": "923"
     },
+    "collapsing-stars": {
+      "script": "custom/cards/elr/collapsing_stars.txt",
+      "pool": true,
+      "id": "ea08ffe2-eff7-5148-98f5-ad2c8476aa90",
+      "oracle_id": "98fccc76-9692-5315-8f93-ed2b50861352",
+      "collector_number": "collapsing-stars",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "9d2929c6ed0e37d6",
+      "fields": [
+        {
+          "name": "Collapsing Stars",
+          "mana_cost": "{2}{U}",
+          "type_line": "Instant",
+          "oracle_text": "Return target nonland permanent to its owner's hand. Then you may exile a land you control. If you do, return it to the battlefield under your control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "948",
+      "images": {
+        "Collapsing Stars": "2"
+      }
+    },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",
       "id": "04d260dd-b973-558c-b048-756b285968f8",
@@ -659,6 +713,60 @@
         "Crucible Knight": "7-6f392564"
       },
       "pool": false
+    },
+    "crystal-miranda-blossom": {
+      "script": "custom/cards/elr/crystal_miranda_blossom.txt",
+      "pool": true,
+      "id": "643b0f0b-4491-56af-9097-86bfa586e87a",
+      "oracle_id": "a35e4939-efa2-5ae4-b114-751460ec0736",
+      "collector_number": "crystal-miranda-blossom",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "7a9686d6f568faca",
+      "fields": [
+        {
+          "name": "Crystal Miranda Blossom",
+          "mana_cost": "{G}{U}",
+          "type_line": "Creature — Plant",
+          "oracle_text": "Defender\nStarfall — Whenever a land you control enters from anywhere other than your hand, add one mana of any color.",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "943",
+      "images": {
+        "Crystal Miranda Blossom": "2"
+      }
+    },
+    "crystal-snail": {
+      "script": "custom/cards/elr/crystal_snail.txt",
+      "pool": true,
+      "id": "7c73050c-7ebc-5922-9c7a-79cd8c4eb719",
+      "oracle_id": "0c57d404-17fa-520f-985e-ac13a5822f9d",
+      "collector_number": "crystal-snail",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "f281aba639c94965",
+      "fields": [
+        {
+          "name": "Crystal Snail",
+          "mana_cost": "{1}{U}",
+          "type_line": "Creature — Snail",
+          "oracle_text": "Starfall — Whenever a land you control enters from anywhere other than your hand, tap target creature an opponent controls.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "941",
+      "images": {
+        "Crystal Snail": "2"
+      }
     },
     "d-hunter-of-the-dead": {
       "script": "custom/cards/elr/d_hunter_of_the_dead.txt",
@@ -791,6 +899,60 @@
       },
       "pool": false
     },
+    "fallingstar-beast": {
+      "script": "custom/cards/elr/fallingstar_beast.txt",
+      "pool": true,
+      "id": "62b1aee8-7c8b-53b1-b122-cbdd1cc5c8af",
+      "oracle_id": "ab3abbaa-db54-553a-91ed-0b3dbdce8aa8",
+      "collector_number": "fallingstar-beast",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "ae43221a7e811c3a",
+      "fields": [
+        {
+          "name": "Fallingstar Beast",
+          "mana_cost": "{1}{G}",
+          "type_line": "Creature — Beast",
+          "oracle_text": "Starfall — Whenever a land you control enters from anywhere other than your hand, put a +1/+1 counter on this creature.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "938",
+      "images": {
+        "Fallingstar Beast": "2"
+      }
+    },
+    "fallingstar-crater": {
+      "script": "custom/cards/elr/fallingstar_crater.txt",
+      "pool": true,
+      "id": "4b0ee888-85e8-5783-877d-b5ea4c095313",
+      "oracle_id": "567b2e97-6150-539e-ae2d-852c1104b4aa",
+      "collector_number": "fallingstar-crater",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "aa755d6feb9344a4",
+      "fields": [
+        {
+          "name": "Fallingstar Crater",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "{T}, Sacrifice this land: Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "950",
+      "images": {
+        "Fallingstar Crater": "2"
+      }
+    },
     "flame-chariot": {
       "script": "custom/cards/elr/flame_chariot.txt",
       "pool": true,
@@ -817,6 +979,33 @@
         "Flame Chariot": "4-44b28ec5"
       },
       "forge_number": "904"
+    },
+    "full-grown-fallingstar-beast": {
+      "script": "custom/cards/elr/full_grown_fallingstar_beast.txt",
+      "pool": true,
+      "id": "e0c76a5e-2a68-50f9-abf6-8290723d5e6c",
+      "oracle_id": "dee829cf-c924-51e3-8444-1d76dded73d0",
+      "collector_number": "full-grown-fallingstar-beast",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "13cd53c9fab86118",
+      "fields": [
+        {
+          "name": "Full-Grown Fallingstar Beast",
+          "mana_cost": "{3}{G}{U}",
+          "type_line": "Creature — Beast",
+          "oracle_text": "Trample\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nStarfall — Whenever a land you control enters from anywhere other than your hand, this creature fights up to one target creature you don't control.",
+          "power": "6",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "939",
+      "images": {
+        "Full-Grown Fallingstar Beast": "2"
+      }
     },
     "gelmir-s-fury": {
       "script": "custom/cards/elr/gelmir_s_fury.txt",
@@ -924,6 +1113,33 @@
         "Glintstone Dragon Adula": "2-aa82e7ca"
       },
       "forge_number": "925"
+    },
+    "glintstone-dragon-smarag": {
+      "script": "custom/cards/elr/glintstone_dragon_smarag.txt",
+      "pool": true,
+      "id": "311450db-77d0-54ee-a590-58b37d1d3575",
+      "oracle_id": "572fa347-1970-5942-a6ec-b68c323945cb",
+      "collector_number": "glintstone-dragon-smarag",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "572826a0b598f680",
+      "fields": [
+        {
+          "name": "Glintstone Dragon Smarag",
+          "mana_cost": "{2}{G}{U}",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flying\nStarfall — Whenever a land you control enters from anywhere other than your hand, draw a card.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "940",
+      "images": {
+        "Glintstone Dragon Smarag": "2"
+      }
     },
     "glintstone-sorcerer": {
       "script": "custom/cards/elr/glintstone_sorcerer.txt",
@@ -1065,6 +1281,60 @@
         "Golden Hippopotamus": "5-7d6a8227"
       },
       "pool": false
+    },
+    "grand-cloister": {
+      "script": "custom/cards/elr/grand_cloister.txt",
+      "pool": true,
+      "id": "fa39bfb8-861c-5251-8473-770e02d2cac9",
+      "oracle_id": "c5a0389c-ce81-5dc2-8189-c59baab59658",
+      "collector_number": "grand-cloister",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "baaac2d297046350",
+      "fields": [
+        {
+          "name": "Grand Cloister",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, if it entered from anywhere other than your hand, untap it.\n{T}: Add {G} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "949",
+      "images": {
+        "Grand Cloister": "2"
+      }
+    },
+    "gravity-well": {
+      "script": "custom/cards/elr/gravity_well.txt",
+      "pool": true,
+      "id": "25a6860e-952c-5d96-b79b-ff9dd28f5157",
+      "oracle_id": "e8f81f28-f45c-5f74-8281-6a7bd8d9b1b9",
+      "collector_number": "gravity-well",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "26f4ed0ca885a3ce",
+      "fields": [
+        {
+          "name": "Gravity Well",
+          "mana_cost": "{1}{U}",
+          "type_line": "Instant",
+          "oracle_text": "Exile target land you control, then return it to the battlefield tapped under your control.\nDraw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "947",
+      "images": {
+        "Gravity Well": "2"
+      }
     },
     "hero-class": {
       "script": "custom/cards/elr/hero_class.txt",
@@ -1604,6 +1874,33 @@
         "Malenia's Great Rune": "4-990e2314"
       },
       "pool": false
+    },
+    "malformed-star": {
+      "script": "custom/cards/elr/malformed_star.txt",
+      "pool": true,
+      "id": "2765416c-22c2-5260-a561-5927b357f804",
+      "oracle_id": "5a662623-d74a-5094-9d81-3ce581bb3f27",
+      "collector_number": "malformed-star",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "98b965d99cdcaf88",
+      "fields": [
+        {
+          "name": "Malformed Star",
+          "mana_cost": "{1}{G}{U}",
+          "type_line": "Creature — Horror",
+          "oracle_text": "Flying\nYou may look at the top card of your library any time.\nYou may play lands from the top of your library.",
+          "power": "1",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "944",
+      "images": {
+        "Malformed Star": "2"
+      }
     },
     "mausoleum-knight": {
       "script": "custom/cards/elr/mausoleum_knight.txt",
@@ -2378,6 +2675,33 @@
         "Rellana, Twin Moon Knight": "8-9589e517"
       }
     },
+    "rock-sling": {
+      "script": "custom/cards/elr/rock_sling.txt",
+      "pool": true,
+      "id": "6a3f6a26-ce5d-536c-8739-8fd49d5782fa",
+      "oracle_id": "15fb0e7e-b82e-54d7-a5e9-2dee46ccb5aa",
+      "collector_number": "rock-sling",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "658253053ba52014",
+      "fields": [
+        {
+          "name": "Rock Sling",
+          "mana_cost": "{1}{G}",
+          "type_line": "Sorcery",
+          "oracle_text": "Search your library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "946",
+      "images": {
+        "Rock Sling": "2"
+      }
+    },
     "royal-knight-loretta": {
       "script": "custom/cards/elr/royal_knight_loretta.txt",
       "pool": true,
@@ -2404,6 +2728,33 @@
         "Royal Knight Loretta": "6-20ca1e8b"
       },
       "forge_number": "917"
+    },
+    "ruin-fragments": {
+      "script": "custom/cards/elr/ruin_fragments.txt",
+      "pool": true,
+      "id": "52cc2075-a673-5430-8fd9-87fa22470322",
+      "oracle_id": "3f85e3f9-309f-5ae2-b16a-df9e1581fa86",
+      "collector_number": "ruin-fragments",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c51d149992a94efa",
+      "fields": [
+        {
+          "name": "Ruin Fragments",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "Whenever a land card is put into your graveyard from anywhere, exile it.\nYou may play lands exiled with Ruin Fragments.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "945",
+      "images": {
+        "Ruin Fragments": "2"
+      }
     },
     "rykard-lord-of-blasphemy": {
       "script": "custom/cards/elr/rykard_lord_of_blasphemy.txt",
@@ -2730,6 +3081,33 @@
         "Sellen, Seed of a Star": "8-63b32e94"
       },
       "pool": false
+    },
+    "spiritcaller-snail": {
+      "script": "custom/cards/elr/spiritcaller_snail.txt",
+      "pool": true,
+      "id": "9cf85242-e98f-596b-8e45-303d27c9889d",
+      "oracle_id": "3af30f57-8e0f-57dc-b8e2-17105c05464b",
+      "collector_number": "spiritcaller-snail",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5d829523ed4d4219",
+      "fields": [
+        {
+          "name": "Spiritcaller Snail",
+          "mana_cost": "{2}{U}",
+          "type_line": "Creature — Snail",
+          "oracle_text": "Starfall — Whenever a land you control enters from anywhere other than your hand, create a 1/1 blue Spirit creature token with flying.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "942",
+      "images": {
+        "Spiritcaller Snail": "2"
+      }
     },
     "starlight": {
       "script": "custom/cards/elr/starlight.txt",

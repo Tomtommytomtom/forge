@@ -117,6 +117,20 @@ Type=Custom
 932 U Carian Sword Sorcerer
 935 M Mohg, Nihil Ascendant
 936 R Nepheli Loux, Warrior
+937 M Astel, Naturalborn of the Void
+938 C Fallingstar Beast
+939 R Full-Grown Fallingstar Beast
+940 R Glintstone Dragon Smarag
+941 C Crystal Snail
+942 U Spiritcaller Snail
+943 U Crystal Miranda Blossom
+944 R Malformed Star
+945 R Ruin Fragments
+946 C Rock Sling
+947 C Gravity Well
+948 U Collapsing Stars
+949 R Grand Cloister
+950 U Fallingstar Crater
 
 [tokens]
 52 glintblade

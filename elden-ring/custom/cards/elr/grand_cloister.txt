@@ -1,0 +1,9 @@
+Name:Grand Cloister
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigUntap | TriggerDescription$ When CARDNAME enters, if it entered from anywhere other than your hand, untap it.
+SVar:TrigUntap:DB$ Untap | Defined$ Self
+A:AB$ Mana | Cost$ T | Produced$ Combo G U | SpellDescription$ Add {G} or {U}.
+Oracle:This land enters tapped.\nWhen this land enters, if it entered from anywhere other than your hand, untap it.\n{T}: Add {G} or {U}.

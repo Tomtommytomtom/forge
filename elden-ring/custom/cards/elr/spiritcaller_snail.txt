@@ -1,0 +1,8 @@
+Name:Spiritcaller Snail
+ManaCost:2 U
+Types:Creature Snail
+PT:1/3
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, create a 1/1 blue Spirit creature token with flying.
+SVar:TrigToken:DB$ Token | TokenScript$ u_1_1_spirit_flying
+DeckHas:Ability$Token & Type$Spirit
+Oracle:Starfall — Whenever a land you control enters from anywhere other than your hand, create a 1/1 blue Spirit creature token with flying.

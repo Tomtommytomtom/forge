@@ -1,0 +1,8 @@
+Name:Glintstone Dragon Smarag
+ManaCost:2 G U
+Types:Legendary Creature Dragon
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | ExcludedOrigins$ Hand | Destination$ Battlefield | ValidCard$ Land.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Starfall — Whenever a land you control enters from anywhere other than your hand, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+Oracle:Flying\nStarfall — Whenever a land you control enters from anywhere other than your hand, draw a card.
