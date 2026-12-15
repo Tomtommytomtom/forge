@@ -988,14 +988,14 @@
       "collector_number": "full-grown-fallingstar-beast",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "13cd53c9fab86118",
+      "rev": 3,
+      "rules_hash": "a2f83c365c7eae32",
       "fields": [
         {
           "name": "Full-Grown Fallingstar Beast",
           "mana_cost": "{3}{G}{U}",
           "type_line": "Creature — Beast",
-          "oracle_text": "Trample\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nStarfall — Whenever a land you control enters from anywhere other than your hand, this creature fights up to one target creature you don't control.",
+          "oracle_text": "Trample\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nStarfall — Whenever a land you control enters from anywhere other than your hand, this creature fights up to one target creature you don't control. This ability triggers only once each turn.",
           "power": "6",
           "toughness": "5",
           "loyalty": ""
@@ -1004,7 +1004,7 @@
       "needs_script": false,
       "forge_number": "939",
       "images": {
-        "Full-Grown Fallingstar Beast": "2"
+        "Full-Grown Fallingstar Beast": "3"
       }
     },
     "gelmir-s-fury": {
@@ -1122,23 +1122,23 @@
       "collector_number": "glintstone-dragon-smarag",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "572826a0b598f680",
+      "rev": 3,
+      "rules_hash": "c4d276fec1f1e307",
       "fields": [
         {
           "name": "Glintstone Dragon Smarag",
           "mana_cost": "{2}{G}{U}",
           "type_line": "Legendary Creature — Dragon",
           "oracle_text": "Flying\nStarfall — Whenever a land you control enters from anywhere other than your hand, draw a card.",
-          "power": "4",
-          "toughness": "4",
+          "power": "3",
+          "toughness": "3",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "940",
       "images": {
-        "Glintstone Dragon Smarag": "2"
+        "Glintstone Dragon Smarag": "3"
       }
     },
     "glintstone-sorcerer": {
