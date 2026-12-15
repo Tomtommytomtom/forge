@@ -157,22 +157,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "forge_number": "937",
       "images": {
         "Astel, Naturalborn of the Void": "3-726aaef8"
-      },
-      "reviewed_fields": [
-        {
-          "name": "Astel, Naturalborn of the Void",
-          "mana_cost": "{3}{G}{U}",
-          "type_line": "Legendary Creature — Horror",
-          "oracle_text": "Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield tapped under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.",
-          "power": "5",
-          "toughness": "5",
-          "loyalty": ""
-        }
-      ]
+      }
     },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
@@ -1039,22 +1028,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "forge_number": "939",
       "images": {
         "Full-Grown Fallingstar Beast": "4-800664a0"
-      },
-      "reviewed_fields": [
-        {
-          "name": "Full-Grown Fallingstar Beast",
-          "mana_cost": "{3}{G}{U}",
-          "type_line": "Creature — Beast",
-          "oracle_text": "Trample\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nStarfall — Whenever a land you control enters from anywhere other than your hand, this creature fights up to one target creature you don't control. This ability triggers only once each turn.",
-          "power": "6",
-          "toughness": "5",
-          "loyalty": ""
-        }
-      ]
+      }
     },
     "gelmir-s-fury": {
       "script": "custom/cards/elr/gelmir_s_fury.txt",
