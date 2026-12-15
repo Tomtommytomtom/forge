@@ -13,6 +13,8 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 
 `./install.sh` symlinks all of this into the local Forge user and cache folders and turns on
 "allow custom cards in decks". `./run-forge.sh` builds if needed, installs, and starts the desktop client.
+`./run-web.sh` does the same for the browser UI
+(forge-gui-web, only on the play branch that merges MostCromulent's `forge-gui-web`) and prints the link to open.
 Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
 
 Headless check that a deck loads and plays (AI vs AI):
