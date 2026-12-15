@@ -5,9 +5,7 @@ import forge.gamemodes.net.server.PortForward;
 import forge.localinstance.properties.ForgeNetPreferences.FNetPref;
 import forge.model.FModel;
 import forge.util.IHasForgeLog;
-import forge.web.console.CloudflareTunnel;
 
-import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.function.Consumer;
@@ -28,9 +26,6 @@ public final class ServerControl implements IHasForgeLog {
     private volatile PortForward forward;
     private volatile Forwarding forwarding = Forwarding.OFF;
     private volatile Consumer<Forwarding> onForwarding = f -> { };
-    private volatile CloudflareTunnel tunnel;
-    private volatile CloudflareTunnel.State tunnelling = CloudflareTunnel.State.OFF;
-    private volatile Consumer<CloudflareTunnel.State> onTunnel = t -> { };
 
     /** The state of the request to the router to forward the port. */
     public enum Forwarding { OFF, ASKING, FORWARDED, REFUSED }
@@ -74,9 +69,7 @@ public final class ServerControl implements IHasForgeLog {
         // The address carries the link token, and netLog also writes this line to the network log file
         netLog.info("Forge web UI: {}", bound.url());
         netLog.info("The web server has started on port {}.", bound.port());
-        if (throughCloudflare()) {
-            openTunnel();
-        } else if (forwardPort()) {
+        if (forwardPort()) {
             openForward();
         }
     }
@@ -87,7 +80,6 @@ public final class ServerControl implements IHasForgeLog {
             return;
         }
         closeForward();
-        closeTunnel();
         sessions.shutdown();
         server.close();
         sessions = null;
@@ -124,10 +116,6 @@ public final class ServerControl implements IHasForgeLog {
     public synchronized void onForwarding(final Consumer<Forwarding> listener) {
         onForwarding = listener;
         listener.accept(forwarding);
-    }
-
-    public Forwarding forwarding() {
-        return forwarding;
     }
 
     private void openForward() {
@@ -179,85 +167,6 @@ public final class ServerControl implements IHasForgeLog {
         FModel.getNetPreferences().save();
     }
 
-    /** Whether players on the internet connect through Cloudflare, with no change to the router. Kept between runs. */
-    public boolean throughCloudflare() {
-        return FModel.getNetPreferences().getPrefBoolean(FNetPref.WEB_CLOUDFLARE);
-    }
-
-    /** Only one way in is open at a time, so choosing one closes the other. The port forwarding choice is kept for when Cloudflare is turned off. */
-    public synchronized void throughCloudflare(final boolean value) {
-        FModel.getNetPreferences().setPref(FNetPref.WEB_CLOUDFLARE, String.valueOf(value));
-        FModel.getNetPreferences().save();
-        if (value) {
-            closeForward();
-            if (server != null) {
-                openTunnel();
-            }
-        } else {
-            closeTunnel();
-            if (server != null && forwardPort()) {
-                openForward();
-            }
-        }
-    }
-
-    /** The listener is called on every change in the Cloudflare connection's state, on the thread that runs the connection. */
-    public synchronized void onTunnel(final Consumer<CloudflareTunnel.State> listener) {
-        onTunnel = listener;
-        listener.accept(tunnelling);
-    }
-
-    /** The host has chosen where Cloudflare's program is. A tunnel still searching for the program looks there. Kept between runs. */
-    public void cloudflaredAt(final File program) {
-        FModel.getNetPreferences().setPref(FNetPref.WEB_CLOUDFLARED_PATH, program.getAbsolutePath());
-        FModel.getNetPreferences().save();
-        final CloudflareTunnel waiting = tunnel;
-        if (waiting != null) {
-            waiting.lookIn(program);
-        }
-    }
-
-    /** A link for another player through Cloudflare, or null until it is connected. */
-    public synchronized String tunnelUrl() {
-        final CloudflareTunnel open = tunnel;
-        final String address = open == null ? null : open.address();
-        return server == null || address == null ? null : server.inviteUrlThrough(address);
-    }
-
-    private void openTunnel() {
-        if (tunnel != null) {
-            tunnel.close();
-        }
-        final String path = FModel.getNetPreferences().getPref(FNetPref.WEB_CLOUDFLARED_PATH);
-        final CloudflareTunnel[] opening = new CloudflareTunnel[1];
-        // The answer takes no lock, for the same reason as the router's answer
-        opening[0] = new CloudflareTunnel(server.port(), path.isEmpty() ? null : new File(path), state -> {
-            if (tunnel == opening[0]) {
-                setTunnelling(state);
-            }
-        });
-        tunnel = opening[0];
-        opening[0].open();
-    }
-
-    private void closeTunnel() {
-        if (tunnel != null) {
-            tunnel.close();
-            tunnel = null;
-        }
-        setTunnelling(CloudflareTunnel.State.OFF);
-    }
-
-    private void setTunnelling(final CloudflareTunnel.State value) {
-        tunnelling = value;
-        final WebHub now = sessions;
-        final CloudflareTunnel open = tunnel;
-        if (now != null) {
-            now.throughCloudflare(value == CloudflareTunnel.State.CONNECTED && open != null ? open.address() : null);
-        }
-        onTunnel.accept(value);
-    }
-
     private void setForwarding(final Forwarding value) {
         forwarding = value;
         if (sessions != null) {
@@ -274,11 +183,6 @@ public final class ServerControl implements IHasForgeLog {
     /** A link for another player at one of this machine's addresses, or null while stopped. */
     public synchronized String inviteUrl(final String address) {
         return server == null ? null : server.inviteUrl(address);
-    }
-
-    /** The bytes through the port since it was last started, or null while stopped. */
-    public synchronized ServerTraffic traffic() {
-        return server == null ? null : server.traffic();
     }
 
     /** Takes no lock, so the console can call it on the event thread while a stop is in progress. */

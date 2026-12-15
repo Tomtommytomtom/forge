@@ -135,13 +135,13 @@ function attackerAt(model: Model, x: number, y: number): HTMLElement | null {
   return null;
 }
 
-/** The planeswalker or battle under the pointer, else the opponent whose seat or portrait is, while they are still in the game. With one opponent #opponent is the seat itself. */
+/** The planeswalker or battle under the pointer, else the opponent whose seat or portrait is, while they are still in the game. */
 function defenderAt(model: Model, x: number, y: number): { key: number; face: HTMLElement } | null {
   const targets = defenders(model);
   for (const el of document.elementsFromPoint(x, y)) {
     const card = el.closest<HTMLElement>('#opponent .card');
     if (card && targets.includes(Number(card.dataset.key))) return { key: Number(card.dataset.key), face: card };
-    const seat = el.closest<HTMLElement>('#opponent.seat, #opponent .seat');
+    const seat = el.closest<HTMLElement>('#opponent .seat');
     const player = seat && opponents(model).find(p => p.$key === Number(seat.dataset.player));
     if (seat && player && !player.HasLost) return { key: player.$key, face: q(seat, '.avatar') };
   }

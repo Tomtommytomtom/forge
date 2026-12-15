@@ -24,7 +24,7 @@ public final class WebDownloads implements IHasForgeLog {
         final Progress progress = new Progress(service.getTitle(), toBrowser);
         try {
             // No dialog waits for Start and Close, so the service is set up and run to completion on this thread
-            service.initialize(new Text(""), new Text(""), progress, new QuietButton(), () -> { }, null, () -> { });
+            service.initialize(new EmptyField(), new EmptyField(), progress, new QuietButton(), () -> { }, null, () -> { });
             service.run();
         } catch (final RuntimeException e) {
             netLog.error(e, "Download failed");
@@ -94,8 +94,8 @@ public final class WebDownloads implements IHasForgeLog {
     }
 
     /** The proxy address and port fields of a download dialog, left empty because no proxy is chosen here. */
-    public record Text(String value) implements ITextField {
-        @Override public String getText() { return value; }
+    public static final class EmptyField implements ITextField {
+        @Override public String getText() { return ""; }
         @Override public void setText(final String text) { }
         @Override public boolean isEnabled() { return false; }
         @Override public void setEnabled(final boolean b) { }

@@ -33,15 +33,15 @@ desktop / mobile Forge ──WebSocket tunnel──▶ WebServer ─────
 
 `WebServer` serves the page, images, sounds and sockets on one port. Every request must carry the link token. `PageBundle` builds the page from its files, and `ImageReplies` and `AudioReplies` answer the requests for pictures and sounds.
 
-Each browser has one `WebSession`, which survives reloads. A session is always at one stage (the menu, a table, a match, an event, a campaign), and it routes the browser's messages to the class that owns that stage. During a match the browser's seat is a `WebGuiGame`, the web's `IGuiGame`, which turns game state, events and questions into messages.
+Each browser has one `WebSession`, which survives reloads. A session is always at one stage (the menu, a table, a match, an event), and it routes the browser's messages to the class that owns that stage. During a match the browser's seat is a `WebGuiGame`, the web's `IGuiGame`, which turns game state, events and questions into messages.
 
 The game's questions block. When the engine asks a seat something, the netplay client's call waits in `WebGuiGame` until the browser answers. A browser that reloads is sent the whole table again with every question still open, so a reload never loses a game.
 
 ### Who can reach it
 
-The server listens on every network interface, over plain HTTP, on Forge's netplay port 36743 by default. Hosting from desktop Forge at the same time needs another `forge.web.port`. Each launch makes one random link token, shared by every player. A request without it is refused, the token is compared in constant time, the cookie that holds it is `HttpOnly` and `SameSite=Strict`, and a WebSocket must come from the page's own origin. Desktop and mobile Forge join with the same token, through the same port, so the netplay tunnel is open to no one the link does not already admit. Any browser with the link may take a free host seat, unless a host password is set in the console. A browser on the server's own machine never needs it. A request through a proxy, such as a Cloudflare tunnel, counts as another machine.
+The server listens on every network interface, over plain HTTP, on Forge's netplay port 36743 by default. Hosting from desktop Forge at the same time needs another `forge.web.port`. Each launch makes one random link token, shared by every player. A request without it is refused, the token is compared in constant time, the cookie that holds it is `HttpOnly` and `SameSite=Strict`, and a WebSocket must come from the page's own origin. Desktop and mobile Forge join with the same token, through the same port, so the netplay tunnel is open to no one the link does not already admit. Any browser with the link may take a free host seat, unless a host password is set in the console. A browser on the server's own machine never needs it. A request through a proxy counts as another machine.
 
-A small Swing window shows the links, who is connected and the server's traffic. From it the host can forward the port by UPnP or open a Cloudflare tunnel, for players outside the network. Both are off until the host turns them on.
+A small Swing window shows the links and the number of players connected. It also starts and stops the server and exports Forge's logs. From it the host can forward the port by UPnP, for players outside the network. It is off until the host turns it on.
 
 ### The host's profile
 
@@ -52,11 +52,9 @@ The web host is Forge itself, so it reads and writes the same user profile as de
 Forge's models were written for a single UI thread, and most have no locks. The module keeps that true rather than adding locks to Forge:
 
 - Forge's UI calls (`invokeInEdt`) run on one thread that stands in for Swing's.
-- Each part that drives an unguarded Forge model has its own single thread, such as a campaign session or an offline draft.
+- Each part that drives an unguarded Forge model has its own single thread, such as an offline draft.
 - Browser messages arrive on the web server's threads. A handler that is slow, or that touches one of the models above, hands its work to the owning thread instead of running it there.
 - Deck lists, deck and card searches and the card catalogue run on each session's deck thread, in the order they were asked for, because the web server's threads also serve every picture.
-
-A campaign mode may have a thread of its own instead of the campaign session's (`Campaign.runsItself`). Its own commands and the deck commands of its pages then reach `handle` on the web server's thread, and a reload asks for its pages there. Its `gameOver`, `resultSent`, `left`, `claim`, `opening` and `mayLeave`, the commands every mode shares and those it takes `anywhere` still run on the campaign session's thread. For every mode, `leavingMatch` runs on the UI thread. So does a match's `failed`, or it runs on the thread that asked for the match when the browser has already left the mode. `home` and `page` may be asked for on any of these threads. `disconnected` and `reconnectedToMatch` run on the web server's thread, under the session's lock.
 
 Each seat's netplay client runs its calls on a thread of its own, so a game question waiting on a browser holds only that seat's thread, never a web server thread.
 
@@ -73,7 +71,7 @@ A few locks remain where several threads share one thing:
 - `Lobby`'s `sentLock` keeps the deck list and table messages to one browser in order.
 - `WebGuiGame`'s `mirrorLock` keeps the server's copy of the browser's game in step with what was sent. `PromptState` and `ShownZones` each lock themselves under it, and `PromptState` takes `ShownZones` when it sends.
 
-They are taken in that order: `WebHub`, the session's lock, then `DeckWorkspace`'s lock, then `sentLock`, then `DECKS`. `mirrorLock` comes after the session's lock, then `PromptState`, then `ShownZones`. A campaign mode's own lock comes after the session's lock too. A reload asks for the mode's pages under the session's lock, so a mode never holds its own lock across a call into the session, such as `startMatch` or `show`. Sending with the session's `tell` takes no lock, so a mode may send while it holds its own.
+They are taken in that order: `WebHub`, the session's lock, then `DeckWorkspace`'s lock, then `sentLock`, then `DECKS`. `mirrorLock` comes after the session's lock, then `PromptState`, then `ShownZones`.
 
 ### The page
 
@@ -91,13 +89,11 @@ The pages outside a match use Preact. The match screen is drawn by hand, because
 
 The card preview is shared by every page. Elements join it through data attributes rather than code, as `preview.ts` describes. The match's cards call `hoverable()` and carry `data-zoom`, `data-key` and `data-from` instead.
 
-The campaign modes are kept apart so a build can leave them out. On the server they sit behind `Campaigns`, made in `WebSession`'s constructor, and their messages are in `CampaignProtocol` and a class for each mode. On the page, `campaign/register.tsx` adds what the modes share through the hooks in `campaigns.tsx`, and each mode's `register.tsx` adds its own model fields, actions and pages through the hooks in `campaign/modes.ts`.
-
 ## The protocol
 
-The messages are Java records in `ToBrowser` and `FromBrowser`, and the campaigns' in `CampaignProtocol` and a class for each mode. Each build generates the page's TypeScript types from them, so a change to a record fails the build wherever the page uses it. A field may be null only when it is marked `@Nullable`.
+The messages are Java records in `ToBrowser` and `FromBrowser`. Each build generates the page's TypeScript types from them, so a change to a record fails the build wherever the page uses it. A field may be null only when it is marked `@Nullable`.
 
-Each command the page sends has one owner, which handles it from its `Commands` table: the session, the table (`TableCommands`), the deck editor, the Limited pages, the match or a campaign. The tests check that every `IGuiGame` method is answered and that every command has exactly one owner.
+Each command the page sends has one owner, which handles it from its `Commands` table: the session, the table (`TableCommands`), the deck editor, the Limited pages or the match. The tests check that every `IGuiGame` method is answered and that every command has exactly one owner.
 
 Game state needs no protocol work. It travels as Forge's own `TrackableProperty` values, so a new property reaches the page without a change here.
 
@@ -139,17 +135,10 @@ Git ignores the page bundle (`src/main/resources/web/js/`) and the two generated
 
 ## Tests
 
-The Java tests and Vitest run with `mvn -Pweb -pl forge-gui-web -am test`, and CI runs them. They catch changes elsewhere in Forge that would break this module without anyone noticing. `-Drun.stress.tests=true` adds the Quest, Conquest and Rogue Commander tests that play whole matches.
+The Java tests and Vitest run with `mvn -Pweb -pl forge-gui-web -am test`, and CI runs them. They catch changes elsewhere in Forge that would break this module without anyone noticing.
 
 A few tests fail on purpose when something outside this module changes, because the page depends on it. When one of them fails after a change elsewhere, the fix belongs in this module:
 
 - `CardDetailTextTest` pins the English lines from `CardDetailUtil` that `match/rulestext.ts` turns into chips.
 - `BrowserSoundsTest` pins the sound names the page plays for a land and for a block.
 - `WebGuiGameTest.everyHostCallThatReturnsAValueIsImplementedHere` fails when a new `ProtocolMethod` on `IGuiGame` returns a value and `WebGuiGame` does not override it.
-
-The browser tests in `e2e/` drive the page against a built jar. CI does not run them, so run them by hand before changing the page:
-
-    cd forge-gui-web/e2e
-    npm ci
-    npx playwright install chromium   # first time only
-    npx playwright test

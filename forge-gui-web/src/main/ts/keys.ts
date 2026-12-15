@@ -1,13 +1,12 @@
 // Decides what each key does, checking the top layer first, so a key does exactly one thing. Escape is the exception: a Preact dialog or menu closes on it by itself
 
 import { cardMenu, cardPrompt, oldestRequest, stackPick, type Model } from './model';
-import { modes } from './campaign/modes';
 import type { UiState } from './ui';
 
 export type KeyCommand =
   | 'closeOptions' | 'closeConcede' | 'closeGameMenu' | 'closeVolume' | 'closeStackMenu' | 'closeStops' | 'closeZones' | 'closePicker' | 'declineHostChoice'
   | 'ok' | 'cancel' | 'nextFace' | 'cardText' | 'startMatch'
-  | 'closeCardMenu' | `pickCardMenu${Digit}` | `pickChoice${Digit}` | 'continueScene' | 'castWithoutCost' | 'castWithCost' | 'closeReveal' | 'confirmRequest' | 'foldRequest' | 'unfoldRequest' | 'editorUndo' | 'closeImporter' | 'closeBrowse' | 'back'
+  | 'closeCardMenu' | `pickCardMenu${Digit}` | 'castWithoutCost' | 'castWithCost' | 'closeReveal' | 'confirmRequest' | 'foldRequest' | 'unfoldRequest' | 'editorUndo' | 'closeImporter' | 'closeBrowse' | 'back'
   | ShortcutCommand;
 
 /** What each of Forge's shortcut preferences does on the web. Alpha strike is a prompt button, so it is handled with the prompt's keys. */
@@ -15,7 +14,7 @@ const SHORTCUT_COMMANDS = {
   SHORTCUT_SHOWSTACK: 'showStack', SHORTCUT_SHOWCONSOLE: 'showLog', SHORTCUT_SHOWDEV: 'showDev', SHORTCUT_UNDO: 'undo',
   SHORTCUT_CONCEDE: 'concede', SHORTCUT_ENDTURN: 'endTurn', SHORTCUT_AUTOYIELD_ALWAYS_YES: 'alwaysYes', SHORTCUT_AUTOYIELD_ALWAYS_NO: 'alwaysNo',
   SHORTCUT_YIELD_OPTIONS: 'yieldOptions', SHORTCUT_YIELD_AUTO_PASS: 'toggleAutoPass',
-  SHORTCUT_MACRO_REPEAT_ACTIONS: 'macroRepeat', SHORTCUT_SHOWHOTKEYS: 'showShortcuts', SHORTCUT_IGNORE_FOR_AUTO_PASS: 'ignoreForAutoPass',
+  SHORTCUT_MACRO_REPEAT_ACTIONS: 'macroRepeat', SHORTCUT_SHOWHOTKEYS: 'showShortcuts',
 } as const;
 
 type ShortcutCommand = typeof SHORTCUT_COMMANDS[keyof typeof SHORTCUT_COMMANDS];
@@ -139,8 +138,8 @@ export function keyCommand(press: KeyPress, model: Model, ui: UiState, keys: Key
   if (ui.concedeAsk) {
     return escape ? 'closeConcede' : null;
   }
-  // The options can open on any page, and the yield and Excluded Sets dialogs opened from them are drawn on top
-  if (ui.gameMenu === 'stops' || ui.gameMenu === 'excludedSets' || (model.screen === 'playing' && ui.gameMenu)) {
+  // The options can open on any page, and the yield dialog opened from them is drawn on top
+  if (ui.gameMenu === 'stops' || (model.screen === 'playing' && ui.gameMenu)) {
     return escape ? 'closeGameMenu' : null;
   }
   if (ui.optionsOpen) {
@@ -159,12 +158,6 @@ export function keyCommand(press: KeyPress, model: Model, ui: UiState, keys: Key
     // Escape outside a match goes back one step of the page's trail, as its Back button does
     if (escape && !press.typing) {
       return 'back';
-    }
-    // A campaign's scene takes the number keys and OK
-    const options = modes().map(m => m.sceneKeys?.(model, ui) ?? null).find(o => o !== null);
-    if (options && !press.typing && !ui.volumeOpen) {
-      if (/^[1-9]$/.test(key)) return options[Number(key) - 1]?.enabled ? `pickChoice${key as Digit}` : null;
-      if (ok && !options.length) return 'continueScene';
     }
     const table = model.lobby;
     return !press.typing && model.screen === 'setup' && key === 'Enter' && table?.host && table.canStart

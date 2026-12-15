@@ -3,10 +3,7 @@ package forge.web;
 import com.google.gson.JsonObject;
 import forge.deck.DeckGroup;
 import forge.game.GameType;
-import forge.game.GameView;
-import forge.gamemodes.limited.BoosterDraft;
 import forge.gamemodes.match.GameLobby.GameLobbyData;
-import forge.gamemodes.match.HostedMatch;
 import forge.gamemodes.match.NextGameDecision;
 import forge.gamemodes.net.EventFormat;
 import forge.gamemodes.net.server.ServerGameLobby;
@@ -16,17 +13,11 @@ import forge.util.IHasForgeLog;
 import forge.util.Localizer;
 import forge.util.LogSafe;
 import forge.util.storage.IStorage;
-import forge.web.campaign.Campaign;
-import forge.web.campaign.CampaignSession;
-import forge.web.campaign.conquest.ConquestGame;
-import forge.web.campaign.quest.QuestGame;
-import forge.web.campaign.rogue.RogueGame;
 import forge.web.deck.CardCatalog;
 import forge.web.deck.DeckCatalog;
 import forge.web.deck.DeckWorkspace;
 import forge.web.images.SkinSprites;
 import forge.web.limited.Draft;
-import forge.web.limited.DraftOwner;
 import forge.web.limited.EventSeat;
 import forge.web.limited.OfflineDraft;
 import forge.web.limited.OfflinePools;
@@ -43,12 +34,10 @@ import forge.web.protocol.ToBrowser.*;
 import forge.web.protocol.MessageJson;
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.Consumer;
 import java.util.function.Function;
 
 /**
@@ -63,7 +52,7 @@ public final class WebSession implements IHasForgeLog {
     /** Long enough for any name a player types, short enough to fit on a seat plate. */
     static final int MAX_NAME_LENGTH = 24;
     private static final AtomicInteger SESSIONS = new AtomicInteger();
-    /** The commands the session handles itself. The rest belong to the table, the deck editor, the Limited pages, the match or a campaign. */
+    /** The commands the session handles itself. The rest belong to the table, the deck editor, the Limited pages or the match. */
     public static final Commands<WebSession> COMMANDS = new Commands<WebSession>()
             .on(PageError.class, (s, ch, e) -> netLog.warn("Page error for {}: {}", s.label(), LogSafe.forLog(e.text(), 1500)))
             .on(SetName.class, (s, ch, n) -> s.rename(ch, n.name(), n.avatar(), n.sleeve()))
@@ -87,15 +76,12 @@ public final class WebSession implements IHasForgeLog {
             // Finding the external address is a web request, so it cannot run on the socket thread
             .on(Plain.addresses, host((s, ch, c) -> s.ui.runBackgroundTask("Addresses", () -> ch.send(new Addresses(s.sessions.inviteUrls())))))
             .on(Plain.cardSets, (s, ch, c) -> ch.send(CardCatalog.sets()))
-            // The list is the host's preference and changes the card database, so only the host reads or sets it, on the host UI thread
-            .on(Plain.excludedSets, host((s, ch, c) -> s.ui.invokeInEdtLater(() -> ch.send(Options.exclusions()))))
-            .on(SetExcludedSets.class, host((s, ch, x) -> s.ui.invokeInEdtLater(() -> Options.setExclusions(x.ticked(), x.partly(), x.tags()))))
             .on(SearchCards.class, (s, ch, q) -> s.decks.inTurn(() -> ch.send(new CardSearch(CardCatalog.searchCardNames(q.query(), CARD_SEARCH_LIMIT)))))
             .on(AskPrintings.class, (s, ch, a) -> s.decks.inTurn(() -> ch.send(new Printings(a.name(), CardCatalog.printings(a.name(),
                     a.cardPool() == null ? null : FModel.getFormats().getFormat(a.cardPool()))))))
             // Starting a match can ask host questions, so it runs on the host UI thread and never blocks a socket thread
             .on(Start.class, (s, ch, st) -> s.ui.invokeInEdtLater(() -> s.start(ch, st)))
-            .on(Leave.class, (s, ch, l) -> s.ui.invokeInEdtLater(() -> s.leave(l.choice())))
+            .on(Plain.leave, (s, ch, c) -> s.ui.invokeInEdtLater(s::leave))
             .on(LimitedOpen.class, WebSession::openLimited)
             .on(Plain.limitedLeave, (s, ch, c) -> s.atPool(e -> new Menu()))
             .on(Plain.poolClose, (s, ch, c) -> s.atPool(e -> new Event(e.kind(), null)))
@@ -116,8 +102,6 @@ public final class WebSession implements IHasForgeLog {
             .on(Dev.class, host((s, ch, d) -> {
                 if (s.stage instanceof Playing playing) {
                     s.ui.runBackgroundTask("Dev mode", () -> DevMode.run(s.local, playing.gui(), d, ch));
-                } else if (BoardStart.ENABLED && s.stage instanceof Menu menu && d.text() != null) {
-                    s.ui.invokeInEdtLater(() -> BoardStart.start(s, menu, new WebGuiGame(s.settings), d.text()));
                 }
             }))
             // A setting changed before a match is used to set up the match. During a match the game is told as well
@@ -159,9 +143,6 @@ public final class WebSession implements IHasForgeLog {
     private final OfflineLimited limited;
     private final EventSeat eventSeat;
     private final TableCommands table;
-    /** The campaign modes. A build without them uses Campaigns.NONE instead. */
-    private final Campaigns campaigns;
-    private final Map<String, Campaign> modes = new LinkedHashMap<>();
     /**
      * Tells sessions apart. A browser that is moved to another session, such as a seat handed over, sees the number change. The log also uses it,
      * because the player may have no name yet, or the same name as another.
@@ -171,7 +152,7 @@ public final class WebSession implements IHasForgeLog {
     private volatile long leftAt;
 
     /** Where the browser is. Each stage holds only what exists at that stage. */
-    public sealed interface Stage permits Menu, Opening, Setup, Event, InCampaign, Playing { }
+    public sealed interface Stage permits Menu, Opening, Setup, Event, Playing { }
 
     /** The start page. For a guest, this is waiting for the host to open a game. */
     public record Menu() implements Stage { }
@@ -193,10 +174,7 @@ public final class WebSession implements IHasForgeLog {
         }
     }
 
-    /** A campaign mode's pages. While save is null they list its saved games, otherwise they show the open save. */
-    public record InCampaign(String mode, String save) implements Stage { }
-
-    /** In a match, playing it or watching the computer play it. back is where leaving returns to: a pool, a campaign, or null for the table. */
+    /** In a match, playing it or watching the computer play it. back is where leaving returns to: a pool, or null for the table. */
     public record Playing(WebGuiGame gui, boolean invited, boolean spectating, Stage back) implements Stage { }
 
     /** This session's name in the log. */
@@ -221,24 +199,12 @@ public final class WebSession implements IHasForgeLog {
         this.limited = new OfflineLimited(this, ui, lobby, decks, local);
         this.eventSeat = new EventSeat(this, ui, lobby, decks, local, sessions::hostLobby, sessions::seatsChanged);
         this.table = new TableCommands(this, lobby, decks, limited, ui, sessions);
-        modes.put("conquest", new ConquestGame());
-        modes.put("quest", new QuestGame());
-        modes.put(RogueGame.MODE, RogueGame.shared());
-        this.campaigns = new CampaignSession(new CampaignHost(), modes);
-    }
-
-    /** Puts mode in the table in place of any mode of that name, so a test can open a mode it scripts. Returns the session the modes run on. */
-    CampaignSession addCampaign(final String name, final Campaign mode) {
-        modes.put(name, mode);
-        campaigns.becameHost();
-        return (CampaignSession) campaigns;
     }
 
     /** Takes the host's seat. Host dialogs go to whoever holds the seat, so they are sent to this session. */
     void becomeHost() {
         isHost = true;
         settings = PlayerSettings.saved();
-        campaigns.becameHost();
         ui.setNoticeSink(notice -> {
             final BrowserChannel b = browser;
             if (b != null) {
@@ -266,7 +232,7 @@ public final class WebSession implements IHasForgeLog {
     /** Whether this session is holding a game open. This keeps the host's seat reserved. */
     boolean hasGame() {
         final Stage now = stage;
-        return now instanceof Setup || now instanceof Event || now instanceof InCampaign || now instanceof Playing;
+        return now instanceof Setup || now instanceof Event || now instanceof Playing;
     }
 
     /** Moves to the next stage only if the browser is still at the stage the caller saw. The old GUI is closed unless the new stage keeps it. */
@@ -397,7 +363,6 @@ public final class WebSession implements IHasForgeLog {
         if (now instanceof Playing p) {
             p.gui().attach(channel);
             limited.resendResult(channel);
-            campaigns.reconnected(channel, now);
         } else if (now instanceof Setup) {
             // Match setup is drawn from the table, and only these messages describe the table
             lobby.queueDecks(channel, decks::inTurn);
@@ -412,12 +377,6 @@ public final class WebSession implements IHasForgeLog {
             if (draft != null && draft.latest() != null) {
                 channel.send(draft.latest());
             }
-        } else if (now instanceof InCampaign) {
-            final OfflineDraft draft = limited.draft();
-            if (draft != null && draft.latest() != null) {
-                channel.send(draft.latest());
-            }
-            campaigns.reconnected(channel, now);
         } else if (now instanceof Menu) {
             // A guest that arrives while a game is open takes a seat without being asked, once it has a name
             joinHostGame();
@@ -434,7 +393,6 @@ public final class WebSession implements IHasForgeLog {
         if (stage instanceof Playing p) {
             p.gui().detach(channel);
         }
-        campaigns.disconnected(stage);
     }
 
     private static <T extends Record> Handler<WebSession, T> host(final Handler<WebSession, T> handler) {
@@ -463,14 +421,12 @@ public final class WebSession implements IHasForgeLog {
                     p.gui().onCommand(channel, command);
                 }
             }
-        } else if (campaigns.handles(command)) {
-            campaigns.run(channel, command);
         }
     }
 
     /** A deck editor or importer command. A match fills the whole page, so deck commands are ignored during one. */
     private void deckCommand(final BrowserChannel channel, final Record command) {
-        if (campaigns.deckCommand(channel, command) || stage instanceof Playing) {
+        if (stage instanceof Playing) {
             return;
         }
         final boolean closing = command instanceof Bare b && b.t() == Plain.editorClose && stage instanceof Event;
@@ -506,8 +462,9 @@ public final class WebSession implements IHasForgeLog {
     private void openLimited(final BrowserChannel channel, final LimitedOpen open) {
         final EventFormat kind = open.kind() == EventFormat.BOOSTER_DRAFT ? EventFormat.BOOSTER_DRAFT : EventFormat.SEALED;
         final Stage now = stage;
-        if (isHost && ((now instanceof Event e && e.kind() == kind)
-                || ((now instanceof Menu || now instanceof Event) && move(now, new Event(kind, null))))) {
+        if (isHost && ((now instanceof Event e && e.kind() == kind && !open.resume())
+                || ((now instanceof Menu || now instanceof Event)
+                    && move(now, new Event(kind, open.resume() ? OfflinePools.latest(kind) : null))))) {
             limited.sendLimited(channel);
         }
     }
@@ -752,11 +709,9 @@ public final class WebSession implements IHasForgeLog {
                 // Seat 0 is the player and seat 1 the opponent, as in the desktop lobby's saved choices
                 seatIndices(FPref.UI_AVATARS), seatIndices(FPref.UI_SLEEVES),
                 SkinSprites.avatarCount(), SkinSprites.sleeveCount(), DeckCatalog.savedSleeveArt(),
-                now instanceof Event e ? e.pool() : null,
+                now instanceof Event e ? e.pool() : null, isHost ? FModel.getDecks().getSealed().size() : 0,
                 now instanceof Event e ? e.kind() : null, limited.draft() != null || (now instanceof Setup && eventSeat.drafting()),
-                now instanceof InCampaign m ? m.mode() : null,
-                // The open save is named during its matches too, so the result screen knows which save's ending it shows
-                now instanceof InCampaign c ? c.save() : now instanceof Playing p && p.back() instanceof InCampaign c ? c.save() : null,
+                isHost ? OfflinePools.storage(EventFormat.BOOSTER_DRAFT).size() : 0,
                 // The jar's manifest holds the version, so a server run from classes has none
                 WebSession.class.getPackage().getImplementationVersion(),
                 // The menu's volume slider and music need the settings before any match sends them with its controls
@@ -773,9 +728,6 @@ public final class WebSession implements IHasForgeLog {
         if (stage instanceof Event) {
             return Screen.event;
         }
-        if (stage instanceof InCampaign) {
-            return Screen.campaign;
-        }
         return stage instanceof Playing ? Screen.playing : Screen.menu;
     }
 
@@ -783,34 +735,6 @@ public final class WebSession implements IHasForgeLog {
     private Draft draft() {
         final OfflineDraft offline = limited.draft();
         return offline != null ? offline : stage instanceof Setup ? eventSeat.draft() : null;
-    }
-
-    /** Starts a match that a campaign built, over netplay. Leaving it returns to the campaign's page. failed undoes the preparation. */
-    private void startCampaignMatch(final InCampaign back, final Consumer<WebGuiGame> start, final Runnable failed, final Consumer<GameView> gameOver) {
-        final Playing playing = new Playing(new WebGuiGame(settings), false, false, back);
-        if (!move(back, playing)) {
-            playing.gui().close();
-            failed.run();
-            return;
-        }
-        attach(playing.gui());
-        playing.gui().onGameOver(() -> {
-            final HostedMatch match = local.hostedMatch();
-            gameOver.accept(match == null ? null : match.getGameView());
-        });
-        try {
-            start.accept(playing.gui());
-        } catch (final RuntimeException | Error ex) {
-            netLog.error(ex, "Could not start the match");
-            local.endMatch();
-            move(playing, back);
-            try {
-                failed.run();
-            } finally {
-                tell(error(Localizer.getInstance().getMessage("lblWebSessionMatchFailed", String.valueOf(ex.getMessage()))));
-                campaigns.show();
-            }
-        }
     }
 
     static boolean invited(final Stage stage) {
@@ -877,8 +801,8 @@ public final class WebSession implements IHasForgeLog {
         }
     }
 
-    /** Leaves the match: to the pool or campaign it came from, to a new table of the same kind for the host, or to the menu for a guest. */
-    private void leave(final String choice) {
+    /** Leaves the match: to the pool it came from, to a new table of the same kind for the host, or to the menu for a guest. */
+    private void leave() {
         final Stage from = stage;
         if (!(from instanceof Playing playing)) {
             return;
@@ -886,13 +810,8 @@ public final class WebSession implements IHasForgeLog {
         final BrowserChannel b = browser;
         if (playing.back() != null) {
             limited.stopGauntlet();
-            if (playing.back() instanceof InCampaign c) {
-                campaigns.leavingMatch(c);
-            }
             local.endMatch();
-            if (playing.back() instanceof InCampaign c) {
-                campaigns.left(playing, c, choice);
-            } else if (move(from, playing.back()) && b != null) {
+            if (move(from, playing.back()) && b != null) {
                 limited.sendLimited(b);
             }
             return;
@@ -934,76 +853,6 @@ public final class WebSession implements IHasForgeLog {
         stage = new Menu();
         if (gui != null) {
             gui.close();
-        }
-    }
-
-    private final class CampaignHost implements Campaigns.Host {
-        @Override
-        public boolean hosting() {
-            return isHost;
-        }
-
-        @Override
-        public Stage stage() {
-            return stage;
-        }
-
-        @Override
-        public boolean move(final Stage from, final Stage next) {
-            return WebSession.this.move(from, next);
-        }
-
-        @Override
-        public void tell(final Record message) {
-            WebSession.this.tell(message);
-        }
-
-        @Override
-        public Record hello() {
-            return WebSession.this.hello();
-        }
-
-        @Override
-        public BrowserChannel browser() {
-            return browser;
-        }
-
-        @Override
-        public DeckWorkspace decks() {
-            return decks;
-        }
-
-        @Override
-        public WebGuiBase ui() {
-            return ui;
-        }
-
-        @Override
-        public String playerName() {
-            return WebSession.this.playerName();
-        }
-
-        @Override
-        public int avatarIndex() {
-            return WebSession.this.avatarIndex();
-        }
-
-        @Override
-        public NetplaySeat local() {
-            return local;
-        }
-
-        @Override
-        public void startMatch(final InCampaign back, final Consumer<WebGuiGame> start, final Runnable failed, final Consumer<GameView> gameOver) {
-            // A match is started on the host UI thread, like a table's match. The campaign's code waits for it
-            ui.invokeInEdtAndWait(() -> startCampaignMatch(back, start, failed, gameOver));
-        }
-
-        @Override
-        public void startDraft(final BoosterDraft draft, final DraftOwner owner) {
-            if (limited.beginDraft(() -> draft, true, owner)) {
-                WebSession.this.tell(WebSession.this.hello());
-            }
         }
     }
 }

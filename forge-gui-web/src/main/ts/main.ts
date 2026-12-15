@@ -2,12 +2,6 @@
 
 import { connect } from './net';
 import { createModel, applyState, cardMenu, concedingEndsGame, isLocal, oldestRequest, players, stackPick } from './model';
-// The campaigns and their modes. A build without a mode removes its line
-import './campaign/register';
-import './conquest/register';
-import './quest/register';
-import './rogue/register';
-import { campaigns } from './campaigns';
 import { asked, createActions, type Actions } from './actions';
 import { changeUi, initUi, resetMatchUi, transition, ui } from './ui';
 import { initForm, isPortrait } from './form';
@@ -19,7 +13,7 @@ import { renderScreens, pageUnder, screenOf, slideWay } from './screens';
 import { confirmShown } from './match/questionparts';
 import { renderMatch, renderSky, resetTable } from './match/board';
 import { resetZoom } from './match/boardzoom';
-import { arriveAtMatch, dimIntoMatch, dimOnEntry } from './match/matchentry';
+import { arriveAtMatch, dimIntoMatch } from './match/matchentry';
 import { renderPrompt, flash, pressPromptButton } from './match/prompt';
 import { appendLog, initLog, logTints } from './match/log';
 import { initSide, renderSide, showLog } from './match/side';
@@ -35,7 +29,6 @@ import { behindItsBoard, passingFor } from './match/pauserules';
 import { createPacer } from './match/pacer';
 import { setVersion } from './links';
 import { goBack } from './header';
-import { pressScene } from './hooks';
 import { applyAudioSettings, playMusic, playSound } from './audio';
 import { rememberStops, restoreStops } from './match/stopmemory';
 import { byId, isTyping, relayout, saveText } from './dom';
@@ -45,7 +38,6 @@ import { forgetWakeLock, keepAwake } from './wakelock';
 import { deleteDeviceDeck, listDeviceDecks, putDeviceDeck } from './deck/devicedecks';
 import type { Send, ServerMessage } from './protocol';
 import { closeShownZones } from './match/zones';
-import { packsOpened } from './limited/packintro';
 
 const model = createModel();
 const pacer = createPacer(model, apply);
@@ -136,11 +128,7 @@ const actions = {
     model.error = null;
     wire.sealedCreate(c);
   },
-  ...campaigns()?.actions(sendNow, model, schedule),
 } as Actions;
-
-// The page's own actions and model, for the browser console and for e2e probes
-Object.assign(window, { forge: { actions, model } });
 
 // A change made inside a view transition must draw at once, so it does not start a slide of its own
 initUi(schedule, draw);
@@ -189,9 +177,6 @@ document.addEventListener('keydown', e => {
   runKey(command);
 });
 
-/** Whether a dialog, menu or popup lies over the page. */
-const covered = (): boolean => !!document.querySelector('.backdrop, [role=menu], .popup');
-
 function runKey(command: KeyCommand): void {
   switch (command) {
     case 'closeOptions': changeUi(u => { u.optionsOpen = false; }); break;
@@ -220,11 +205,6 @@ function runKey(command: KeyCommand): void {
     case 'concede': askConcede(model); break;
     case 'yieldOptions': changeUi(u => { u.gameMenu = 'stops'; }); break;
     case 'macroRepeat': actions.macroRepeat(); break;
-    case 'ignoreForAutoPass': {
-      const hover = ui.hover;
-      if (hover && 'card' in hover && hover.card !== null) actions.ignoreForAutoPass(hover.card);
-      break;
-    }
     case 'showShortcuts': showShortcuts(); break;
     case 'closeStops': changeUi(u => { u.stopsOpen = false; }); break;
     case 'closeZones': changeUi(u => { u.openZones.clear(); u.zonesMinimised = false; }); break;
@@ -232,8 +212,7 @@ function runKey(command: KeyCommand): void {
     case 'closeImporter': changeUi(u => { u.importer = null; }); break;
     case 'closeBrowse': changeUi(u => { u.browse = null; }); break;
     // An open dialog or popup hears the same press and closes itself, so the page stays where it is
-    case 'back': if (!ui.volumeOpen && !covered()) goBack(); break;
-    case 'continueScene': if (!covered()) pressScene(null); break;
+    case 'back': if (!ui.volumeOpen && !document.querySelector('.backdrop, [role=menu], .popup')) goBack(); break;
     case 'editorUndo': actions.editorUndo(); break;
     case 'declineHostChoice': if (model.hostChoice) actions.answerHostChoice(model.hostChoice.id, []); break;
     case 'ok': pressPromptButton('ok'); actions.ok(); break;
@@ -263,7 +242,6 @@ function runKey(command: KeyCommand): void {
     default: {
       const menu = cardMenu(model);
       if (menu && command.startsWith('pickCardMenu')) actions.answer(menu.id, [Number(command.slice(-1)) - 1]);
-      if (command.startsWith('pickChoice') && !covered()) pressScene(Number(command.slice(-1)) - 1);
     }
   }
 }
@@ -286,12 +264,11 @@ function apply(msg: ServerMessage): void {
       applyAudioSettings();
       model.screen = msg.screen;
       model.eventPool = msg.eventPool ?? null;
+      model.sealedPools = msg.sealedPools;
+      model.draftPools = msg.draftPools;
       // A gauntlet result belongs to the game before it. Every new match starts with a hello, so the result is cleared here
       model.limitedResult = null;
       model.eventKind = msg.eventKind ?? null;
-      model.campaign = msg.campaign ?? null;
-      model.campaignSave = msg.campaignSave ?? null;
-      campaigns()?.hello(model, msg);
       model.drafting = msg.drafting;
       if (!msg.drafting) {
         model.draft = null;
@@ -334,7 +311,7 @@ function apply(msg: ServerMessage): void {
       break;
     case 'editor':
       // When the editor closes on a pool's deck, the pools are requested again, because the new deck changes them
-      if (!msg.state && model.editor && model.screen === 'event') wire.limitedOpen(model.eventKind ?? 'SEALED');
+      if (!msg.state && model.editor && model.screen === 'event') wire.limitedOpen(model.eventKind ?? 'SEALED', false);
       model.editor = msg.state ?? null;
       break;
     // Scrolling requests the next page of the same query. That page is appended to the rows already shown
@@ -350,7 +327,6 @@ function apply(msg: ServerMessage): void {
     case 'limitedOptions': model.limitedOptions = msg; break;
     case 'formats': model.formats = msg.formats; break;
     case 'cardSets': model.cardSets = msg.sets; break;
-    case 'excludedSets': model.excludedSets = msg; break;
     case 'limitedPools': model.limitedPools = msg; break;
     case 'limitedResult': model.limitedResult = msg; break;
     case 'draft':
@@ -391,7 +367,6 @@ function apply(msg: ServerMessage): void {
     case 'cardSearch': model.cardNames = msg.names ?? []; break;
     case 'printings': model.printings = { name: msg.name, list: msg.printings ?? [] }; break;
     case 'hostChoice': model.hostChoice = msg; break;
-    case 'packsOpened': packsOpened(msg); break;
     case 'error':
       // A stored name can belong to someone else on this server. It is forgotten so the player is asked for another
       if (model.nameSent) {
@@ -454,7 +429,6 @@ function apply(msg: ServerMessage): void {
     case 'deckFileText': saveText(msg.text, `${msg.name}.dck`, 'text/plain'); return;
     case 'flash': flash(); return;
     case 'pictureReady': pictureArrived(msg.key, msg.art); break;
-    default: campaigns()?.message(model, msg); break;
   }
   schedule();
 }
@@ -513,19 +487,14 @@ function draw(): void {
   // The page keeps its scroll position from before the match. Without this, a new table would open scrolled halfway down
   if (shownUnder === 'match' && under !== 'match') window.scrollTo(0, 0);
   const enteringMatch = under === 'match' && shownUnder !== 'match';
-  const from = shownUnder === 'name' ? 'menu' : shownUnder;
-  if (enteringMatch && ['menu', 'lobby', 'limited', 'drafting', 'campaign'].includes(from)) dimOnEntry(byId(from));
   shownUnder = under;
   byId('editor').hidden = page !== 'editor';
-  // A Rogue Commander run's deck is drawn in the run's Deck tab, so the run's page stays in use around it (rogue.css places it)
-  const tabbed = page === 'editor' && !!model.editor?.removals;
-  document.documentElement.toggleAttribute('data-editor-tab', tabbed);
-  for (const id of ['menu', 'lobby', 'limited', 'drafting', 'campaign', 'match']) {
+  for (const id of ['menu', 'lobby', 'limited', 'drafting', 'match']) {
     const el = byId(id);
     // A phone's editor hides the page under it, and the page that started a match stays drawn until the board is on screen (match/matchentry.ts)
-    el.hidden = (id !== (under === 'name' ? 'menu' : under) || (page === 'editor' && isPortrait() && !tabbed)) && !el.classList.contains('to-match');
+    el.hidden = (id !== (under === 'name' ? 'menu' : under) || (page === 'editor' && isPortrait())) && !el.classList.contains('to-match');
     // On a desktop the page under the editor stays visible but cannot be used
-    el.inert = page === 'editor' && !tabbed;
+    el.inert = page === 'editor';
   }
   matchHistory(page === 'match');
   void keepAwake(page === 'match' && !model.gameOver);

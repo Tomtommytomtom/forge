@@ -13,7 +13,6 @@ import type { Actions } from './actions';
 import type { Model } from './model';
 import { t } from './text';
 import { rememberAvatar, rememberedAvatar, rememberedSleeve } from './identity';
-import { CampaignMenu } from './campaigns';
 
 /** Matches the server's limit (WebSession.MAX_NAME_LENGTH), so the field stops before the server would refuse the name. */
 const MAX_NAME_LENGTH = 24;
@@ -72,16 +71,16 @@ function Chooser({ who, model, actions, back }: { who: 'play' | 'friends'; model
   return (
     <div class="chooser">
       <SetupHead trail={[{ label: t('lblStart'), go: back }, { label: WAY_NAMES[who] }]} title={t('lblWebMenuWhatMode')} />
-      {computer && <h3 class="chooser-more">{t('lblWebConstructedLimited')}</h3>}
       <div class="chooser-kinds">
         <Kind id="constructed" name={t('lblConstructed')} onClick={() => actions.openLobby(!computer)}
           blurb={t('lblWebMenuConstructedBlurb')} />
-        <Kind id="draft" name={t('lblDraft')} onClick={() => (computer ? actions.limitedOpen('BOOSTER_DRAFT') : actions.openLimitedTable('BOOSTER_DRAFT'))}
-          blurb={t('lblWebMenuDraftBlurb')} />
-        <Kind id="sealed" name={t('lblSealed')} onClick={() => (computer ? actions.limitedOpen('SEALED') : actions.openLimitedTable('SEALED'))}
-          blurb={t('lblWebMenuSealedBlurb')} />
+        <Kind id="draft" name={t('lblDraft')} onClick={() => (computer ? actions.limitedOpen('BOOSTER_DRAFT', false) : actions.openLimitedTable('BOOSTER_DRAFT'))}
+          blurb={t('lblWebMenuDraftBlurb')}
+          resume={computer && model.draftPools > 0 ? () => actions.limitedOpen('BOOSTER_DRAFT', true) : undefined} />
+        <Kind id="sealed" name={t('lblSealed')} onClick={() => (computer ? actions.limitedOpen('SEALED', false) : actions.openLimitedTable('SEALED'))}
+          blurb={t('lblWebMenuSealedBlurb')}
+          resume={computer && model.sealedPools > 0 ? () => actions.limitedOpen('SEALED', true) : undefined} />
       </div>
-      {computer && <CampaignMenu model={model} actions={actions} />}
     </div>
   );
 }
@@ -98,14 +97,15 @@ const KIND_ICONS: Record<string, ComponentChildren> = {
 const MENU_ART: Record<string, string> = {
   play: 'c:Mirror Match|C15|1',
   multiplayer: 'c:Secret Rendezvous|SOC|1',
-  editor: 'c:Arcane Encyclopedia|M19|1',
+  editor: 'c:Archivist of Oghma|CLB|1',
   constructed: 'c:Jace, the Mind Sculptor|WWK|1',
   draft: 'c:Cogwork Librarian|CNS|1',
   sealed: 'c:Booster Tutor|UND|1',
 };
 
 /** A tile's art once it has loaded, as a CSS url. The tile keeps its drawn look until then, and for good when the server has no art. */
-function useArt(key: string | undefined): string | null {
+function useArt(id: string): string | null {
+  const key = MENU_ART[id];
   const [loaded, setLoaded] = useState<string | null>(null);
   // auto marks the download as the page's own idea, so the server skips it when online image fetching is off
   const src = key ? `${artUrl(key)}&auto=1` : '';
@@ -119,14 +119,14 @@ function useArt(key: string | undefined): string | null {
   return loaded;
 }
 
-/** A kind of game, drawn as a plaque like the start page's. It is greyed when onClick is missing. icon and artKey replace the kind's own icon and art. */
-export function Kind({ id, icon, artKey, name, blurb, onClick }: {
-  id: string; icon?: ComponentChildren; artKey?: string; name: string; blurb: string; onClick?: () => void;
+/** A kind of game, drawn as a plaque like the start page's. It holds two buttons because a button cannot contain another. It is greyed when onClick is missing. icon replaces the kind's own icon. */
+export function Kind({ id, icon, name, blurb, resume, resumeLabel, onClick }: {
+  id: string; icon?: ComponentChildren; name: string; blurb: string; resume?: () => void; resumeLabel?: string; onClick?: () => void;
 }) {
-  const art = useArt(artKey ?? MENU_ART[id]);
+  const art = useArt(id);
   const drawn = <svg viewBox="0 0 48 48">{icon ?? KIND_ICONS[id]}</svg>;
   return (
-    <div class={`kind-card plaque${art ? ' has-art' : ''}`} style={art ? { '--art': art } : undefined}>
+    <div class={`kind-card plaque${art ? ' has-art' : ''}${resume ? ' has-resume' : ''}`} style={art ? { '--art': art } : undefined}>
       <span class="plaque-rim" aria-hidden="true" />
       <span class="plaque-mark" aria-hidden="true">{drawn}</span>
       <button class="kind-main" data-kind={id} disabled={!onClick} onClick={onClick}>
@@ -136,6 +136,12 @@ export function Kind({ id, icon, artKey, name, blurb, onClick }: {
           <span class="mode-blurb">{blurb}</span>
         </span>
       </button>
+      {resume && (
+        <button class="kind-resume" onClick={resume}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /><path d="M10 9l5 3-5 3z" /></svg>
+          {resumeLabel ?? t('lblWebMenuResumeLastEvent')}
+        </button>
+      )}
     </div>
   );
 }
@@ -151,7 +157,7 @@ const MODE_ICONS: Record<string, ComponentChildren> = {
 function Mode({ id, name, blurb, onClick }: {
   id: string; name: string; blurb: string; onClick?: () => void;
 }) {
-  const art = useArt(MENU_ART[id]);
+  const art = useArt(id);
   return (
     <button class={art ? 'mode plaque has-art' : 'mode plaque'} data-mode={id} disabled={!onClick} onClick={onClick} style={art ? { '--art': art } : undefined}>
       <span class="plaque-rim" aria-hidden="true" />

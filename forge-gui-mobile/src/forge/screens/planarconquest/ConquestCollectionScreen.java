@@ -55,7 +55,10 @@ public class ConquestCollectionScreen extends TabPageScreen<ConquestCollectionSc
 
             FThreads.invokeInBackgroundThread(() -> {
                 if (getSelectedPage() == tabPages.get(0)) {
-                    int value = FModel.getConquest().getModel().getExileValue(cards);
+                    int value = 0;
+                    for (PaperCard card : cards) {
+                        value += ConquestUtil.getShardValue(card, CQPref.AETHER_BASE_EXILE_VALUE);
+                    }
                     if (FModel.getConquest().getModel().exileCards(cards, value)) {
                         FThreads.invokeInEdtLater(() -> {
                             updateShards();
@@ -66,7 +69,10 @@ public class ConquestCollectionScreen extends TabPageScreen<ConquestCollectionSc
                     }
                 }
                 else {
-                    int cost = FModel.getConquest().getModel().getRetrieveCost(cards);
+                    int cost = 0;
+                    for (PaperCard card : cards) {
+                        cost += ConquestUtil.getShardValue(card, CQPref.AETHER_BASE_RETRIEVE_COST);
+                    }
                     if (FModel.getConquest().getModel().retrieveCardsFromExile(cards, cost)) {
                         FThreads.invokeInEdtLater(() -> {
                             updateShards();

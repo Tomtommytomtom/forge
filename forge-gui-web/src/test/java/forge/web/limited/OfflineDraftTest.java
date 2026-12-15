@@ -34,7 +34,7 @@ public class OfflineDraftTest {
             final BoosterDraft draft = BoosterDraft.createBlockDraft(LimitedPoolType.Block, FModel.getBlocks().get("Core Set 2021"), null);
             draft.setPodSize(2);
             return draft;
-        }, false, "Drafter", shown::add, problem -> failed = problem);
+        }, "Drafter", shown::add, problem -> failed = problem);
     }
 
     private DraftState next() throws InterruptedException {

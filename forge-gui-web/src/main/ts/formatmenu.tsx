@@ -34,11 +34,6 @@ export function isCardPool(f: Format): boolean {
   return f.pool != null;
 }
 
-/** The formats a deck can be built for: Constructed and the Commander family, in the Format menu's order. */
-export function deckFormats(formats: readonly Format[]): Format[] {
-  return formats.filter(f => !isCardPool(f) && f.deckCards != null);
-}
-
 /** The game a format is played as: its own game type, or Constructed for a legality format. */
 export function gameOf(f: Format): GameType {
   return isCardPool(f) ? 'Constructed' : f.id as GameType;
@@ -51,6 +46,11 @@ function iconOf(f: Format): ComponentChildren {
   return f.commander ? ICONS.commander : ICONS.constructed;
 }
 
+/** The formats a deck can be built for: Constructed and the Commander family, in the Format menu's order. */
+export function deckFormats(formats: readonly Format[]): Format[] {
+  return formats.filter(f => !isCardPool(f) && (f.id === 'Constructed' || f.commander));
+}
+
 /** Formats under their heading, in the order the server lists them. */
 export function groupsOf(formats: readonly Format[]): [string, Format[]][] {
   const groups = new Map<string, Format[]>();
@@ -58,20 +58,10 @@ export function groupsOf(formats: readonly Format[]): [string, Format[]][] {
   return [...groups];
 }
 
-/** How a deck fares in a format: shown in place of the deck size, with a note under the explanation. */
-export interface FormatStatus {
-  legal: boolean;
-  text: string;
-  note?: string;
-}
-
-/**
- * The groups of formats as a list of picks. With explain, a card beside the list explains the chosen format or the one last under the pointer. none adds a last pick for no format.
- * status, when it knows a format, replaces the deck size with how a deck fares there. The explanation already states the size.
- */
-export function FormatMenu({ groups, chosen, pick, blocked, explain, none, status }: {
+/** The groups of formats as a list of picks. With explain, a card beside the list explains the chosen format or the one last under the pointer. none adds a last pick for no format. */
+export function FormatMenu({ groups, chosen, pick, blocked, explain, none }: {
   groups: [string, Format[]][]; chosen: Format | undefined; pick: (f: Format) => void; blocked?: (f: Format) => boolean; explain?: boolean;
-  none?: { label: string; on: boolean; pick: () => void }; status?: (f: Format) => FormatStatus | undefined;
+  none?: { label: string; on: boolean; pick: () => void };
 }) {
   const [pointed, setPointed] = useState<Format | null>(null);
   const shown = pointed ?? chosen ?? null;
@@ -80,19 +70,14 @@ export function FormatMenu({ groups, chosen, pick, blocked, explain, none, statu
       {groups.map(([group, formats]) => (
         <div key={group} class="game-group">
           <span class="game-group-name">{group}</span>
-          {formats.map(f => {
-            const fares = status?.(f);
-            return (
+          {formats.map(f => (
             <button key={f.id} class="game-choice" aria-pressed={f === chosen} disabled={blocked?.(f)}
               onPointerEnter={e => { if (explain && e.pointerType === 'mouse') setPointed(f); }} onFocus={() => explain && setPointed(f)}
               onClick={() => { setPointed(null); pick(f); }}>
               <i class="game-icon" aria-hidden="true">{iconOf(f)}</i>
-              <span class="game-name">{f.name}</span>
-              {fares ? <span class={fares.legal ? 'game-status ok' : 'game-status no'}>{fares.legal ? '\u2713' : '\u2717'} {fares.text}</span>
-                : <span class="game-size">{deckMark(f)}</span>}
+              <span class="game-name">{f.name}</span><span class="game-size">{deckMark(f)}</span>
             </button>
-            );
-          })}
+          ))}
         </div>
       ))}
       {none && (
@@ -115,8 +100,6 @@ export function FormatMenu({ groups, chosen, pick, blocked, explain, none, statu
           <h5>{shown.name}</h5>
           <p class="desc">{shown.desc}</p>
           <div class="facts">{[deckFact(shown), ...shown.facts].filter(x => x != null).map(x => <span key={x} class="fact">{x}</span>)}</div>
-          {shown.play && <p class="format-play"><b>{t('lblWebMatchBarInMatch')}</b> {shown.play}</p>}
-          {status?.(shown)?.note && <p class="format-status">{status(shown)!.note}</p>}
         </div>
       )}
     </div>

@@ -176,15 +176,6 @@ public class WebServerTest {
         return ImageIO.read(new ByteArrayInputStream(r.body())).getWidth();
     }
 
-    // Fails if the skin icon route cannot cut icons from their sheets, or serves a name that is not an icon, such as a colour
-    @Test
-    public void skinIconsAreServedAndNothingElseIs() throws Exception {
-        Assert.assertEquals(get("/skinicon?k=IMG_AETHER_SHARD&token=secret", null).statusCode(), 200);
-        Assert.assertEquals(get("/skinicon?k=ICO_QUEST_COINSTACK&token=secret", null).statusCode(), 200);
-        Assert.assertEquals(get("/skinicon?k=CLR_THEME&token=secret", null).statusCode(), 404);
-        Assert.assertEquals(get("/skinicon?k=nonsense&token=secret", null).statusCode(), 404);
-    }
-
     // Fails if the page's text is sent again when the browser holds it, if text is sent uncompressed, or if a picture is compressed a second time
     @Test
     public void textIsCompressedAndRevalidatedAndPicturesAreSentAsTheyAre() throws Exception {
@@ -195,7 +186,7 @@ public class WebServerTest {
         final HttpResponse<byte[]> held = http.send(HttpRequest.newBuilder(URI.create(origin() + "/text?token=secret"))
                 .header("If-None-Match", etag).build(), HttpResponse.BodyHandlers.ofByteArray());
         Assert.assertEquals(held.statusCode(), 304);
-        final HttpResponse<byte[]> icon = http.send(HttpRequest.newBuilder(URI.create(origin() + "/skinicon?k=IMG_AETHER_SHARD&token=secret"))
+        final HttpResponse<byte[]> icon = http.send(HttpRequest.newBuilder(URI.create(origin() + "/coin?side=heads&token=secret"))
                 .header("Accept-Encoding", "gzip").build(), HttpResponse.BodyHandlers.ofByteArray());
         Assert.assertEquals(icon.statusCode(), 200);
         Assert.assertTrue(icon.headers().firstValue("content-encoding").isEmpty());

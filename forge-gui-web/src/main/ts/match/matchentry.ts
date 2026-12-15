@@ -10,15 +10,6 @@ let giveUp = 0;
 /** Starts the match and dims the page. If the server never starts the match, the page goes back to how it was. */
 export function dimIntoMatch(page: HTMLElement, start: () => void): void {
   start();
-  dim(page);
-}
-
-/** Dims the page a match came on screen over, when nothing dimmed it as the match was asked for, so every way into a match fades the same */
-export function dimOnEntry(page: HTMLElement): void {
-  if (!page.classList.contains('to-match')) dim(page);
-}
-
-function dim(page: HTMLElement): void {
   if (reducedMotion()) return;
   // The page is fixed where it is scrolled to, so it stays in place when the board is drawn below it
   page.style.setProperty('--scrolled', `${-window.scrollY}px`);

@@ -1021,7 +1021,6 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
         } else {
             tempShowCards(cards);
             TrackableCollection<CardView> collection = CardView.getCollection(cards);
-            getGui().showRevealedCards(collection);
             if (replayGui != null) {
                 replayGui.showRevealedCards(collection);
                 replayGui.hideRevealedCards();
@@ -1034,11 +1033,15 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
             if (revealInPrompt) {
                 final InputConfirm inp = new InputConfirm(this, fm,
                         localizer.getMessage("lblOK"), localizer.getMessage("lblEndTurn"), true);
-                inp.showAndWait();
+                // set the prompt first: the zone leaves focus on the prompt only if OK is already enabled when it opens
+                inputQueue.setInput(inp);
+                getGui().showRevealedCards(collection);
+                inp.awaitLatchRelease();
                 if (!inp.getResult()) {
                     FThreads.invokeInEdtLater(this::autoPassUntilEndOfTurn);
                 }
             } else {
+                getGui().showRevealedCards(collection);
                 getGui().reveal(fm, collection);
             }
             getGui().hideRevealedCards();
@@ -4167,11 +4170,7 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
     @Override
     public void setTriggerDecision(final String key, final AutoYieldStore.TriggerDecision decision, final boolean isAbilityScope) {
         yieldController.setTriggerDecision(key, decision, isAbilityScope);
-        answerOpenTrigger(key, decision);
-    }
 
-    /** Answers the optional trigger being asked about now, if the decision was made for it. */
-    private void answerOpenTrigger(final String key, final AutoYieldStore.TriggerDecision decision) {
         if (isMacroActive()) return;
         if (!(inputQueue.getInput() instanceof InputConfirm)) return;
         final SpellAbilityStackInstance top = getGame().getStack().peek();
@@ -4231,12 +4230,6 @@ public class PlayerControllerHuman extends PlayerController implements IGameCont
                     || currentInput instanceof InputLockUI) {
                 getGui().updateAutoPassPrompt();
             }
-        }
-        // A remote player's choice takes effect on the open prompt too, as the setters do for a local player
-        if (update instanceof YieldUpdate.TriggerDecision u) {
-            answerOpenTrigger(u.storageKey(), u.decision());
-        } else if (update instanceof YieldUpdate.CardAutoYield) {
-            tryAutoPassNow();
         }
         if (update instanceof YieldUpdate.SeedFromClient || update instanceof YieldUpdate.IgnoreForAutoPass
                 || (update instanceof YieldUpdate.SetYieldPref u

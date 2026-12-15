@@ -1,7 +1,6 @@
 package forge.web.deck;
 
 import forge.StaticData;
-import forge.deck.CardPool;
 import forge.deck.Deck;
 import forge.deck.DeckSection;
 import forge.deck.io.DeckStorage;
@@ -56,7 +55,7 @@ public class DeckEditorTest {
 
     private DeckEditor editor(final Deck deck, final GameType format) {
         return new DeckEditor(deck, false, false, new DeckEditor.Stored(storages.of(format)), LegalityScope.of(format, null), storages,
-                false, (id, text, f) -> { }, null);
+                false, (id, text, f) -> { });
     }
 
     private static PaperCard card(final String name) {
@@ -69,7 +68,7 @@ public class DeckEditorTest {
         final Deck precon = new Deck("Precon");
         precon.getMain().add(card("Forest"), 10);
         final DeckEditor e = new DeckEditor(precon, true, false, new DeckEditor.Stored(storages.of(GameType.Constructed)),
-                LegalityScope.of(GameType.Constructed, null), storages, false, (id, text, f) -> { }, null);
+                LegalityScope.of(GameType.Constructed, null), storages, false, (id, text, f) -> { });
         Assert.assertEquals(e.copyOf(), "Precon");
         Assert.assertNull(e.add("Llanowar Elves", DeckSection.Main, 1));
         Assert.assertEquals(precon.getMain().countByName("Llanowar Elves"), 0);
@@ -143,40 +142,12 @@ public class DeckEditorTest {
         host.getMain().add(card("Forest"), 10);
         final List<String> sent = new ArrayList<>();
         final DeckEditor e = new DeckEditor(host, true, false, new DeckEditor.Stored(storages.of(GameType.Constructed)),
-                LegalityScope.of(GameType.Constructed, null), storages, true, (id, text, f) -> sent.add(text), null);
+                LegalityScope.of(GameType.Constructed, null), storages, true, (id, text, f) -> sent.add(text));
         Assert.assertNull(e.add("Llanowar Elves", DeckSection.Main, 1));
         Assert.assertTrue(e.target() instanceof DeckEditor.Device);
         Assert.assertEquals(sent.size(), 1);
         Assert.assertTrue(sent.get(0).contains("Llanowar Elves"));
         Assert.assertFalse(storages.of(GameType.Constructed).contains("Host deck (copy)"));
-    }
-
-    /** An editor for a collection of exactly these cards, given by name and set. */
-    private DeckEditor collectionEditor(final GameType format, final boolean mainOnly, final Object... nameSetCount) {
-        final CardPool owned = new CardPool();
-        for (int i = 0; i < nameSetCount.length; i += 3) {
-            owned.add(StaticData.instance().getCommonCards().getCard((String) nameSetCount[i], (String) nameSetCount[i + 1]), (Integer) nameSetCount[i + 2]);
-        }
-        return new DeckEditor(new Deck("Owned deck"), false, false, new DeckEditor.Stored(storages.of(format)), LegalityScope.of(format, null), storages,
-                false, (id, text, f) -> { }, new DeckEditor.Collection("Test", () -> owned, c -> false, () -> { }, d -> List.of(), () -> { }, mainOnly, null));
-    }
-
-    // Fails if a deck built from a collection can hold more copies of a printing than are owned
-    @Test
-    public void aCollectionsPrintingsAreTakenInTurn() {
-        final DeckEditor e = collectionEditor(GameType.Constructed, false, "Shock", "10E", 1, "Shock", "M19", 3);
-        Assert.assertNull(e.add("Shock", DeckSection.Main, 4));
-        final Map<String, Integer> bySet = new HashMap<>();
-        e.deck().getMain().forEach(c -> bySet.merge(c.getKey().getEdition(), c.getValue(), Integer::sum));
-        Assert.assertEquals(bySet, Map.of("10E", 1, "M19", 3));
-        Assert.assertNotNull(e.add("Shock", DeckSection.Sideboard, 1), "a fifth Shock was taken from a collection of four");
-    }
-
-    // Fails if a collection that does not fix the sideboard refuses a sideboard edit, or one that does accepts it
-    @Test
-    public void onlyAMainOnlyCollectionFixesTheSideboard() {
-        Assert.assertNull(collectionEditor(GameType.Constructed, false, "Shock", "M19", 2).add("Shock", DeckSection.Sideboard, 1));
-        Assert.assertNotNull(collectionEditor(GameType.Constructed, true, "Shock", "M19", 2).add("Shock", DeckSection.Sideboard, 1));
     }
 
     // Fails if a basic land outside the commander's colours is offered, or Wastes, which has no colour identity, is not
@@ -185,22 +156,13 @@ public class DeckEditorTest {
         final Deck deck = new Deck("Krenko");
         deck.getOrCreate(DeckSection.Commander).add(card("Krenko, Mob Boss"));
         final Map<String, Boolean> allowed = new HashMap<>();
-        editor(deck, GameType.Commander).state().lands().forEach(l -> allowed.put(l.name(), l.refusal() == null));
+        editor(deck, GameType.Commander).state().lands().forEach(l -> allowed.put(l.name(), l.allowed()));
         Assert.assertEquals(allowed.get("Mountain"), Boolean.TRUE);
         Assert.assertEquals(allowed.get("Plains"), Boolean.FALSE);
         Assert.assertEquals(allowed.get("Wastes"), Boolean.TRUE);
     }
 
-    // Fails if a Commander deck built from a collection can take a commander that is not owned
-    @Test
-    public void aCommanderMustBeOwned() {
-        final DeckEditor e = collectionEditor(GameType.Commander, false, "Isamaru, Hound of Konda", "CHK", 1);
-        Assert.assertNotNull(e.makeCommander("Krenko, Mob Boss", null));
-        Assert.assertNull(e.makeCommander("Isamaru, Hound of Konda", null));
-        Assert.assertEquals(e.deck().getCommanders().get(0).getEdition(), "CHK");
-    }
-
-    // Fails if a Commander Masters draft deck replaces a one-colour commander with another. Desktop's draft editor pairs them
+    // Fails if a Commander Draft deck replaces a one-colour commander with another. Desktop's draft editor pairs them
     @Test
     public void aCommanderDraftPairsTwoOneColourLegends() {
         final Deck pool = new Deck("Draft");

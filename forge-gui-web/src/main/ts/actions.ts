@@ -8,7 +8,6 @@ import type {
 /** The seat fields its owner can change. */
 type SeatChange = Omit<SetSeat, 't' | 'index'>;
 
-/** The actions of the shared pages. A build with campaigns adds the campaign actions to Actions (campaign/register.tsx and each mode's register.tsx). */
 export interface PageActions {
   /** A click on a card. menu means a right-click, which asks for all the card's options. x and y position that menu. */
   selectCard(key: number, menu: boolean, x: number, y: number): void;
@@ -32,8 +31,8 @@ export interface PageActions {
   dev(action: DevAction, text?: string): void;
   nextGame(): void;
   quitMatch(): void;
-  /** Leaves the match. choice is the campaign result's button that was pressed, when it has an action of its own. */
-  leave(choice?: string): void;
+  /** Leaves a finished match for the start page. */
+  leave(): void;
   answer(requestId: number, value: unknown): void;
   toggleStop(phase: PhaseType, mine: boolean): void;
   /** Sets all the stops of one row at once. Phases not listed are turned off. With no phases, the row gets Forge's default stops. */
@@ -44,8 +43,6 @@ export interface PageActions {
   inspectCard(key: number): void;
   inspectPlayer(key: number): void;
   askStackMenu(itemKey: number): void;
-  /** Turns auto-pass's ignoring of one of the player's cards on or off. */
-  ignoreForAutoPass(key: number): void;
   stackYield(itemKey: number, action: YieldAction): void;
   autoYieldTop(yes: boolean): void;
   say(text: string): void;
@@ -61,7 +58,7 @@ export interface PageActions {
   /** Tries again to take a seat after a join found no free seat. */
   join(): void;
 
-  limitedOpen(kind: EventFormat): void;
+  limitedOpen(kind: EventFormat, resume: boolean): void;
   draftStart(d: Omit<DraftStart, 't'>): void;
   /** Picks the card at index from the pack shown in draft state step. */
   draftPick(step: number, index: number, sideboard: boolean): void;
@@ -79,9 +76,6 @@ export interface PageActions {
   poolPlay(name: string, mode: PoolPlayMode, opponent: number, count: number, games: number): void;
   gauntletNext(): void;
   gauntletRestart(): void;
-
-  /** Starts a finished match again from its first game. */
-  restartGame(): void;
 
   /** Opens a table others can join by link, then makes it a draft or sealed table. */
   openLimitedTable(kind: EventFormat): void;
@@ -101,9 +95,6 @@ export interface PageActions {
   setCardPool(cardPool: string | null): void;
   /** Requests every edition for the catalogue's set filter. The list arrives later in the model. */
   askCardSets(): void;
-  /** Requests the host's Excluded Sets list. It arrives later in the model. */
-  askExcludedSets(): void;
-  setExcludedSets(ticked: string[], partly: string[], tags: string[]): void;
   /** Sets the host's deck generator options: one copy of each card, and no artifacts. */
   setDeckGen(singletons: boolean, noArtifacts: boolean): void;
   setVariant(variant: GameType, on: boolean): void;
@@ -183,7 +174,7 @@ export function createActions(send: Send): PageActions {
     dev: (action, text) => send({ t: 'dev', action, text }),
     nextGame: () => send({ t: 'nextGame', decision: 'CONTINUE' }),
     quitMatch: () => send({ t: 'nextGame', decision: 'QUIT' }),
-    leave: choice => send({ t: 'leave', choice }),
+    leave: () => send({ t: 'leave' }),
     answer: (id, value) => send({ t: 'reply', id, value }),
     toggleStop: (phase, mine) => send({ t: 'toggleStop', phase, mine }),
     setStops: (mine, phases) => send({ t: 'setStops', mine, phases }),
@@ -191,7 +182,6 @@ export function createActions(send: Send): PageActions {
     inspectCard: key => send({ t: 'detail', key }),
     inspectPlayer: key => send({ t: 'playerDetail', key }),
     askStackMenu: key => send({ t: 'stackMenu', key }),
-    ignoreForAutoPass: key => send({ t: 'ignoreForAutoPass', key }),
     stackYield: (key, action) => send({ t: 'stackYield', key, action }),
     autoYieldTop: yes => send({ t: 'autoYieldTop', yes }),
     say: text => send({ t: 'chat', text }),
@@ -213,7 +203,7 @@ export function createActions(send: Send): PageActions {
     eventDecksOnly: on => send({ t: 'eventDecksOnly', on }),
     sitOut: (index, sittingOut) => send({ t: 'sitOut', index, sittingOut }),
     ready: on => send({ t: 'ready', ready: on }),
-    limitedOpen: kind => send({ t: 'limitedOpen', kind }),
+    limitedOpen: (kind, resume) => send({ t: 'limitedOpen', kind, resume }),
     draftStart: d => send({ t: 'draftStart', ...d }),
     draftPick: (step, index, sideboard) => send({ t: 'draftPick', step, index, sideboard }),
     draftMove: (index, sideboard) => send({ t: 'draftMove', index, sideboard }),
@@ -228,7 +218,6 @@ export function createActions(send: Send): PageActions {
     poolPlay: (name, mode, opponent, count, games) => send({ t: 'poolPlay', name, mode, opponent, count, games }),
     gauntletNext: () => send({ t: 'gauntletNext' }),
     gauntletRestart: () => send({ t: 'gauntletRestart' }),
-    restartGame: () => send({ t: 'nextGame', decision: 'NEW' }),
     setFormat: format => send({ t: 'setFormat', format }),
     setVariant: (variant, on) => send({ t: 'setVariant', variant, on }),
     setArchenemy: index => send({ t: 'setArchenemy', index }),
@@ -238,8 +227,6 @@ export function createActions(send: Send): PageActions {
     askExtraChoices: (index, section) => send({ t: 'extraChoices', index, section }),
     setCardPool: cardPool => send(cardPool ? { t: 'setCardPool', cardPool } : { t: 'setCardPool' }),
     askCardSets: () => send({ t: 'cardSets' }),
-    askExcludedSets: () => send({ t: 'excludedSets' }),
-    setExcludedSets: (ticked, partly, tags) => send({ t: 'setExcludedSets', ticked, partly, tags }),
     setDeckGen: (singletons, noArtifacts) => send({ t: 'setDeckGen', singletons, noArtifacts }),
     setPlayerCount: count => send({ t: 'setPlayerCount', count }),
     setMatchLength: games => send({ t: 'setMatchLength', games }),

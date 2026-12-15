@@ -115,28 +115,6 @@ abstract class WebHubTest {
         return o.has(field) && !o.get(field).isJsonNull() ? o.get(field).getAsString() : null;
     }
 
-    /** Wins the game for the web seat with the dev mode cheat, as a player does to check a reward by hand. */
-    void computerLoses(final TestBrowser host) {
-        // The cheat sets life to 0 and passes priority. A life gain that resolves on that pass would save the computer, so wait for an empty stack
-        final Object[] passed = { null };
-        awaitTrue(() -> {
-            awaitPriority(host);
-            final Game game = sessions.hostLobby().getHostedMatch().getGame();
-            for (final Player p : game.getPlayers()) {
-                if (p.getController() instanceof PlayerControllerHuman human
-                        && human.getInputQueue().getInput() instanceof InputPassPriority input && input != passed[0]) {
-                    if (game.getStack().isEmpty()) {
-                        return true;
-                    }
-                    passed[0] = input;
-                    sessions.onMessage(host, TestBrowser.action("ok"));
-                }
-            }
-            return false;
-        }, "the web seat never had priority with an empty stack");
-        sessions.onMessage(host, message("dev", "action", "winGame"));
-    }
-
     /** The named person in a presence message, or null if they are not listed. */
     static JsonObject person(final JsonObject presence, final String name) {
         for (final var p : presence.getAsJsonArray("people")) {
@@ -188,12 +166,6 @@ abstract class WebHubTest {
             }
             return false;
         }, () -> "the web seat never got priority: " + seen[0]);
-    }
-
-    static List<String> buttons(final JsonObject result) {
-        final List<String> actions = new ArrayList<>();
-        result.getAsJsonArray("buttons").forEach(b -> actions.add(b.getAsJsonObject().get("action").getAsString()));
-        return actions;
     }
 
     /** The names at a table's seats, with null for a seat that has no name. */

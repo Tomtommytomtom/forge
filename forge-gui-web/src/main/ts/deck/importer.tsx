@@ -117,7 +117,6 @@ export function Importer({ model, actions, from, seat, initialText, initialUrl, 
   const [secondary, primary]: [[ImportAction, string], [ImportAction, string]] = from === 'editor'
     ? [['replace', t('lblWebImportReplaceDeck')], ['add', t('lblWebImportAddToDeck')]]
     : [['edit', t('lblWebImportAndEdit')], from === 'seat' ? ['use', t('lblWebImportAndUse')] : ['save', t('lblImport')]];
-  const fixed = from === 'editor' && !!model.editor?.removals;
   return (
     <Backdrop cls="importer-back" dismiss={close}>
       <div class="importer">
@@ -130,10 +129,7 @@ export function Importer({ model, actions, from, seat, initialText, initialUrl, 
           <label class="namefield">{t('lblDeckName')}
             <input value={name} maxLength={60} onInput={e => setTypedName(e.currentTarget.value)} />
           </label>
-          {/* A deck built from a collection has one fixed format, and the server reads the list in that format */}
-          {from === 'editor' && model.editor?.collection
-            ? <span class="check-fixed">{model.editor.check}</span>
-            : <CheckSelect model={model} value={check} change={setCheck} />}
+          <CheckSelect model={model} value={check} change={setCheck} />
         </div>
         <div class="imp-body">
           <div class="paste">
@@ -217,7 +213,7 @@ export function Importer({ model, actions, from, seat, initialText, initialUrl, 
         <footer class="imp-foot">
           <span class="grow" />
           <button onClick={close}>{t('lblCancel')}</button>
-          <button disabled={!cards || fetching || fixed} title={fixed ? t('lblWebCollectionNoReplace') : undefined} onClick={() => commit(secondary[0])}>{secondary[1]}</button>
+          <button disabled={!cards || fetching} onClick={() => commit(secondary[0])}>{secondary[1]}</button>
           <button class="primary" disabled={!cards || fetching} onClick={() => commit(primary[0])}>{primary[1]}</button>
         </footer>
         {model.nameTaken && sent && (

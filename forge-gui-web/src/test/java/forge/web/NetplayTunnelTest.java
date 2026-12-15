@@ -246,7 +246,7 @@ public class NetplayTunnelTest extends WebHubTest {
         final TrustManagerFactory trusting = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
         trusting.init(certs);
 
-        // Acts as Cloudflare would. It terminates the TLS and passes the decrypted traffic to the web port
+        // Acts as a proxy in front of the server would. It terminates the TLS and passes the decrypted traffic to the web port
         final SslContext front = SslContextBuilder.forServer(own).build();
         final EventLoopGroup group = new NioEventLoopGroup(1);
         try {

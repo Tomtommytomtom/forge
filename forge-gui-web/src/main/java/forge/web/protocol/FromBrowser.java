@@ -21,7 +21,7 @@ public final class FromBrowser {
     }
 
     /** Messages that are only a name. */
-    public enum Plain { decks, join, lobby, leaveLobby, addresses, cardSets, excludedSets, netDecks, limitedLeave, poolClose, draftDiscard, gauntletNext, gauntletRestart, eventStart, eventNew,
+    public enum Plain { decks, join, lobby, leaveLobby, addresses, cardSets, netDecks, leave, limitedLeave, poolClose, draftDiscard, gauntletNext, gauntletRestart, eventStart, eventNew,
         ok, cancel, endTurn, stopYield, autoPass, undo, concede, macroRepeat,
         editorClose, editorUndo }
 
@@ -178,15 +178,15 @@ public final class FromBrowser {
     public record EditorOpen(@Nullable String key, @Nullable GameType newFormat, @Nullable Integer seat, boolean copy) {
     }
 
-    public enum EditOp { add, remove, removeCards, move, commander, printings, lands, landSet, suggestLands, foil, randomPlanes, fix }
+    public enum EditOp { add, remove, move, commander, printings, lands, landSet, suggestLands, foil, randomPlanes }
 
-    /** A name and a count. The name is a card printing's image key in a printings change, a basic land's name in a lands change, or a card's name in a removeCards change. */
+    /** A name and a count. The name is a card printing's image key in a printings change, or a basic land's name in a lands change. */
     public record CountedName(String name, int count) {
     }
 
     @Command("editorEdit")
     public record EditorEdit(EditOp op, @Nullable String name, @Nullable DeckSection from, @Nullable DeckSection to, int count,
-            @Nullable List<CountedName> printings, @Nullable List<CountedName> lands, @Nullable List<CountedName> cards) {
+            @Nullable List<CountedName> printings, @Nullable List<CountedName> lands) {
     }
 
     @Command("editorRename")
@@ -217,7 +217,7 @@ public final class FromBrowser {
     /** A page of the catalogue. request is sent back with the answer, so a late answer to an old query is dropped. */
     @Command("catalogue")
     public record CatalogueQuery(int request, String text, String colours, String type, String filters, String sort, int offset,
-            boolean showAll, @Nullable String identity, @Nullable String source, @Nullable String group,
+            boolean showAll,
             @Nullable List<String> sets, @Nullable String format, @Nullable DeckSection section) {
     }
 
@@ -263,7 +263,7 @@ public final class FromBrowser {
     public record SelectCard(int key, boolean menu, int x, int y) {
     }
 
-    public enum KeyAction { selectPlayer, selectStackItem, detail, playerDetail, stackMenu, ignoreForAutoPass }
+    public enum KeyAction { selectPlayer, selectStackItem, detail, playerDetail, stackMenu }
 
     /** An action on one object in the game, named by its delta key. */
     @Command
@@ -307,11 +307,6 @@ public final class FromBrowser {
     public record SetSetting(String key, String value) {
     }
 
-    /** The marks in the Excluded Sets picker: the sets ticked whole, the sets marked as partly excluded, and the ticked categories. */
-    @Command("setExcludedSets")
-    public record SetExcludedSets(List<String> ticked, List<String> partly, List<String> tags) {
-    }
-
     /** Forge's developer cheats, by their names in IDevModeCheats. state only asks for the current values of the two switches. */
     public enum DevAction { state, unlimitedLands, viewAll, generateMana, tutorForCard, addCardToHand, addCardToBattlefield,
         addTokenToBattlefield, addCardToLibrary, addCardToGraveyard, addCardToExile, repeatLastAddition, castASpell,
@@ -324,11 +319,6 @@ public final class FromBrowser {
     public record Dev(DevAction action, @Nullable String text) {
     }
 
-    /** Leaves the match. choice is the action of the campaign result's button that was pressed, when the button has an action of its own. */
-    @Command("leave")
-    public record Leave(@Nullable String choice) {
-    }
-
     @Command("nextGame")
     public record NextGame(NextGameDecision decision) {
     }
@@ -338,16 +328,16 @@ public final class FromBrowser {
     public record DrawOfferCommand(DrawOfferMessage.Action action) {
     }
 
-    public enum AutoDecisionAction { list, remove, clear, clearOrders, disableYields, disableTriggers, chooseIgnored }
+    public enum AutoDecisionAction { list, remove, clear, clearOrders, disableYields, disableTriggers }
 
-    /** Lists or forgets the player's auto-yields and trigger answers, or forgets saved ability orders. disableYields and disableTriggers switch either kind off when on is true. chooseIgnored asks the player to pick the cards auto-pass ignores. */
+    /** Lists or forgets the player's auto-yields and trigger answers, or forgets saved ability orders. disableYields and disableTriggers switch either kind off when on is true. */
     @Command("autoDecisions")
     public record AutoDecisionCommand(AutoDecisionAction action, @Nullable String key, boolean on) {
     }
 
-    /** Opens the Limited pages for a kind of event. */
+    /** Opens the Limited pages for a kind of event. With resume, it opens the pool saved last directly. */
     @Command("limitedOpen")
-    public record LimitedOpen(EventFormat kind) {
+    public record LimitedOpen(EventFormat kind, boolean resume) {
     }
 
     /** Opens a sealed pool. The fields that product does not need are null. */

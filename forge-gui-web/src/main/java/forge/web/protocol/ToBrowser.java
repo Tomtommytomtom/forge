@@ -41,18 +41,18 @@ public final class ToBrowser {
     public record Ref(int ref) {
     }
 
-    /** The page the browser shows: the start page, a seat being taken, match setup, the Limited pages, a campaign page, or a match. */
-    public enum Screen { menu, opening, setup, event, campaign, playing }
+    /** The page the browser shows: the start page, a seat being taken, match setup, the Limited pages, or a match. */
+    public enum Screen { menu, opening, setup, event, playing }
 
     /**
-     * eventKind is set on the event screen, and campaign on the campaign screen.
+     * eventKind is set on the event screen.
      * hostPassword says the host's seat needs the password from this browser.
      */
     @Message("hello")
     public record Hello(Screen screen, boolean spectating, boolean host,
             boolean canClaimHost, boolean hostPassword, boolean networked, @Nullable String playerName, List<Integer> avatars, List<Integer> sleeves, int avatarCount,
-            int sleeveCount, List<SavedSleeveArt> sleeveArt, @Nullable String eventPool,
-            @Nullable EventFormat eventKind, boolean drafting, @Nullable String campaign, @Nullable String campaignSave,
+            int sleeveCount, List<SavedSleeveArt> sleeveArt, @Nullable String eventPool, int sealedPools,
+            @Nullable EventFormat eventKind, boolean drafting, int draftPools,
             @Nullable String version, ServerSettings settings, int session) {
     }
 
@@ -118,15 +118,10 @@ public final class ToBrowser {
     public record DeckDetailsMessage(DeckDetails deck) {
     }
 
-    /** aiSkips names the main deck's cards the AI will not play. It is left out when the AI plays them all. cover is the image key of the card the deck box shows. */
+    /** aiSkips names the main deck's cards the AI will not play. It is left out when the AI plays them all. */
     public record DeckDetails(String key, String name, @Nullable String problem, String colors, DeckStats stats,
             List<EditorGroup> main, List<EditorCard> sideboard, @Nullable String sleeveArt, int sleeveOffset,
-            @Nullable CommanderBracketCalculator.Result bracket, @Nullable List<String> aiSkips, @Nullable String cover) {
-        public DeckDetails(final String key, final String name, final String problem, final String colors, final DeckStats stats,
-                final List<EditorGroup> main, final List<EditorCard> sideboard, final String sleeveArt, final int sleeveOffset,
-                final CommanderBracketCalculator.Result bracket) {
-            this(key, name, problem, colors, stats, main, sideboard, sleeveArt, sleeveOffset, bracket, null, null);
-        }
+            @Nullable CommanderBracketCalculator.Result bracket, @Nullable List<String> aiSkips) {
     }
 
     /**
@@ -159,8 +154,8 @@ public final class ToBrowser {
             List<PastEvent> pastEvents) {
     }
 
-    /** An earlier event whose pools the host keeps: its kind, its product, and when it was played (yyyy-MM-dd HH:mm). */
-    public record PastEvent(String id, EventFormat kind, String product, String date) {
+    /** An earlier event whose decks the host keeps: its kind, its product, when it was played (yyyy-MM-dd HH:mm), and the names of its decks, the AI players' included. */
+    public record PastEvent(String id, EventFormat kind, String product, String date, List<String> decks) {
     }
 
     /** Every entry of the lobby's Format menu, in FormatChoices' order. The deck finder and editor offer the same entries. Sent each time a browser connects. */
@@ -174,11 +169,11 @@ public final class ToBrowser {
     }
 
     /**
-     * A format as the lobby offers it: the heading it is listed under, a description, short facts about its deck and life, and what changes in a match.
+     * A format as the lobby offers it: the heading it is listed under, a description, and short facts about its deck and life.
      * heading is FormatChoices' heading, as desktop's Format menu shows it. pool is set for a legality format, which is played as Constructed with that card pool.
      * deckCards is the deck size a player builds to, or null when every deck is dealt. deckAtLeast means the deck may be larger.
      */
-    public record Format(String id, String name, String heading, @Nullable FormatType pool, boolean commander, String desc, List<String> facts, String play, @Nullable Integer deckCards,
+    public record Format(String id, String name, String heading, @Nullable FormatType pool, boolean commander, String desc, List<String> facts, @Nullable Integer deckCards,
             boolean deckAtLeast) {
     }
 
@@ -228,12 +223,7 @@ public final class ToBrowser {
     /** hiddenBySwitch counts the matching cards the deck can't use. It is sent only when nothing else matched. */
     @Message("catalogue")
     /** printed: the filters chose the printing each row shows, so the browser shows it in place of its own preferred printing. */
-    public record CataloguePage(int request, List<CatalogueRow> rows, int total, int offset, int hiddenBySwitch, boolean ranked,
-            boolean printed, @Nullable String source) {
-        /** The same page, marked with the mode's list it belongs to, so the browser never shows one list's cards as another's. */
-        public CataloguePage from(final String list) {
-            return new CataloguePage(request, rows, total, offset, hiddenBySwitch, ranked, printed, list);
-        }
+    public record CataloguePage(int request, List<CatalogueRow> rows, int total, int offset, int hiddenBySwitch, boolean ranked, boolean printed) {
     }
 
     /** The deck open in the editor, or none when the editor is closed. */
@@ -250,19 +240,8 @@ public final class ToBrowser {
             @Nullable Integer copyLimit, String identity,
             List<EditorGroup> main, List<EditorCard> sideboard, List<EditorLand> lands, DeckStats stats,
             @Nullable String verdict, boolean canUndo, @Nullable String landed,
-            boolean limited, @Nullable String landSet, List<Edition> landSets, @Nullable String collection, boolean mainOnly,
-            List<EditorSection> sections, @Nullable EditorRemovals removals, List<FormatCheck> formats) {
-    }
-
-    /** The deck checked against one entry of the format menu: its problem count and the verdict. noCommander marks a commander format's deck that has none. */
-    public record FormatCheck(String id, int problems, @Nullable String verdict, boolean noCommander) {
-    }
-
-    /**
-     * What taking cards out of a collection's main deck costs: the credits left, and the cards in it that cost none. Null when removals are free.
-     * A deck with removals adds only basic lands, from the lands bar, and an import cannot replace its cards.
-     */
-    public record EditorRemovals(int credits, List<String> free) {
+            boolean limited, @Nullable String landSet, List<Edition> landSets,
+            List<EditorSection> sections) {
     }
 
     /** A section a deck may have beyond the main deck, sideboard and commander, such as planes or schemes. */
@@ -272,17 +251,17 @@ public final class ToBrowser {
     public record EditorGroup(String heading, List<EditorCard> cards) {
     }
 
-    /** One card name in a section, however many printings it is split over. mv and colors let the browser group it in other ways. most is its copy limit when it has too many copies. */
+    /** One card name in a section, however many printings it is split over. mv and colors let the browser group it in other ways. */
     public record EditorCard(String name, int count, String image, String cost, int mv, String colors, int printings,
-            List<EditorPrinting> split, @Nullable String problem, @Nullable Integer most, boolean foil) {
+            List<EditorPrinting> split, @Nullable String problem, boolean foil) {
     }
 
     /** How many copies of a card in one section are of one printing, named by its image key. */
     public record EditorPrinting(String key, int count) {
     }
 
-    /** A basic land in the row under the main deck. refusal says why the deck may not take another, and is null when it may. image is the printing a new copy uses. */
-    public record EditorLand(String name, int count, @Nullable String refusal, String image) {
+    /** A basic land in the row under the main deck. allowed is false when the deck's commanders forbid it. image is the printing a new copy uses. */
+    public record EditorLand(String name, int count, boolean allowed, String image) {
     }
 
     /** What reading a pasted, fetched or dropped list found: a mark for each line, the problems with their fixes, and the resulting deck. */
@@ -321,13 +300,11 @@ public final class ToBrowser {
     }
 
     /**
-     * In a collection, value is what exiling or retrieving the card is worth. problem is why it can't be exiled.
      * ownLimit is the most copies the card's own rules allow in any deck, in place of the format's limit, or null when its rules set none.
      * It is Integer.MAX_VALUE for a card a deck may hold any number of.
      */
     public record CatalogueRow(String name, String image, String cost, int mv, String colors, String type, @Nullable String pt,
-            String heading, int inDeck, @Nullable String problem, @Nullable Boolean isNew, @Nullable Integer value, @Nullable Integer count,
-            @Nullable Integer owned, @Nullable String note, @Nullable String key, @Nullable Integer ownLimit) {
+            String heading, int inDeck, @Nullable String problem, @Nullable Integer ownLimit) {
     }
 
     @Message("cardSearch")
@@ -494,8 +471,7 @@ public final class ToBrowser {
 
     @Message("controls")
     public record Controls(List<PhaseType> myStops, List<PhaseType> otherStops, boolean autoPass, @Nullable String dayTime,
-            @Nullable TurnMarker marker, boolean untilEndOfTurn, boolean untilStackEmpty, boolean canRepeat, boolean replaying, List<CardView> ignored,
-            ServerSettings settings) {
+            @Nullable TurnMarker marker, boolean untilEndOfTurn, boolean untilStackEmpty, boolean canRepeat, ServerSettings settings) {
     }
 
     /** Pass priority until this phase of this side's turn. */
@@ -509,25 +485,7 @@ public final class ToBrowser {
             String autoYieldMode, GameLogVerbosity logDetail, boolean devMode,
             String highlightColor, int soundVolume, int musicVolume, String soundSet, List<String> soundSets,
             boolean filteredHands, MulliganRule mulliganRule, List<MulliganRule> mulliganRules,
-            String aiProfile, List<String> aiProfiles, boolean ante, String undoMode, boolean draftRanking, List<ShortcutPref> shortcuts,
-            int excludedSets) {
-    }
-
-    /** The host's Excluded Sets list for its picker: every category and set, and the sets excluded whole or in part now. */
-    @Message("excludedSets")
-    public record ExcludedSets(List<ExclusionTag> tags, List<ExclusionGroup> groups, List<String> ticked, List<String> partly) {
-    }
-
-    /** A category of the Excluded Sets list, by its tag, its shown name, and whether it is excluded. */
-    public record ExclusionTag(String id, String name, boolean excluded) {
-    }
-
-    /** The sets of one edition type, as desktop groups them. */
-    public record ExclusionGroup(String name, List<ExclusionSet> sets) {
-    }
-
-    /** A set, the tags it carries as a whole, and the tags only some of its prints carry. */
-    public record ExclusionSet(String code, String name, List<String> tags, List<String> printTags) {
+            String aiProfile, List<String> aiProfiles, boolean ante, String undoMode, boolean draftRanking, List<ShortcutPref> shortcuts) {
     }
 
     /** One of Forge's keyboard shortcut preferences: its name, its label, and its keys and default keys as Java key codes separated by spaces. */
@@ -595,15 +553,11 @@ public final class ToBrowser {
 
     /**
      * A reveal only shows the list. stackKeys is set when every option is a spell on the stack, so the player picks it on the stack.
-     * aiSkipsOf is set on the reveal that warns the AI will not play some of its deck. It names that player.
      */
     @Request
     public record ChoicesRequest(ChoiceKind kind, @Nullable String message, int min, int max, List<RequestOption> options,
             List<Integer> selected, @Nullable List<Integer> stackKeys, @Nullable Integer atX, @Nullable Integer atY,
-            @SerializedName("default") List<Integer> defaultAnswer, @Nullable PlayerView aiSkipsOf) {
-        public ChoicesRequest warningOf(final PlayerView player) {
-            return new ChoicesRequest(kind, message, min, max, options, selected, stackKeys, atX, atY, defaultAnswer, player);
-        }
+            @SerializedName("default") List<Integer> defaultAnswer) {
     }
 
     public record OrderAnswer(List<Integer> indices, boolean remember) {
@@ -615,10 +569,10 @@ public final class ToBrowser {
             List<Integer> selected, boolean remember, @Nullable CardView card, @SerializedName("default") OrderAnswer defaultAnswer) {
     }
 
-    /** Scry and similar effects: the whole library, with only the top cards movable. */
+    /** Scry and surveil: the whole library, with only the top cards movable. secondPile is where the other pile goes, the library meaning its bottom. */
     @Request("manipulate")
-    public record ManipulateRequest(@Nullable String title, List<RequestOption> options, List<Integer> movable, boolean toTop,
-            boolean toBottom, @SerializedName("default") List<Integer> defaultAnswer) {
+    public record ManipulateRequest(@Nullable String title, List<RequestOption> options, List<Integer> movable, ZoneType secondPile,
+            @SerializedName("default") List<Integer> defaultAnswer) {
     }
 
     /** A row of buttons. The answer is the index of the button pressed. */
@@ -684,18 +638,11 @@ public final class ToBrowser {
     public record Opponent(String name, String colors) {
     }
 
-    /** pick counts from 1 within the pack. direction is 1 while packs pass to the next seat and -1 while they pass to the previous one.
-     *  packImage is the booster picture of the pack's set, or null when the pack has no main set. */
+    /** pick counts from 1 within the pack. direction is 1 while packs pass to the next seat and -1 while they pass to the previous one. */
     @Message("draft")
     public record DraftState(int step, String product, int pack, int packs, int pick, int packSize, int direction, List<DraftSeat> seats,
             List<DraftCard> cards, List<DraftCard> picks, List<Integer> moved, int clockSeconds, int clockLeftMillis,
-            List<DraftLogLine> log, boolean done, @Nullable String packImage) {
-    }
-
-    /** A sealed pool's packs are open, and its deck opens in the editor next. packImage is as in DraftState.
-     *  An online event names its product and pack count. Offline they are left out, because the browser's own form chose them. */
-    @Message("packsOpened")
-    public record PacksOpened(@Nullable String product, int packs, @Nullable String packImage) {
+            List<DraftLogLine> log, boolean done) {
     }
 
     /** A line of the draft log: the start of a pack, the player's own pick, or another seat's pick. */

@@ -35,8 +35,7 @@ export function Requests({ model, actions }: { model: Model; actions: Actions })
   }
   // Cards shown with no question about them use the zone window, as when the player looks through a pile
   if (req.kind === 'reveal' && !req.atX && !req.atY) {
-    return <RevealWindow key={req.id} model={model} title={req.message ?? ''} cards={req.options} close={() => actions.answer(req.id, [])}
-      aiSkipsOf={req.aiSkipsOf ? model.objects.get(req.aiSkipsOf.ref) as PlayerView | undefined : undefined} />;
+    return <RevealWindow key={req.id} model={model} title={req.message ?? ''} cards={req.options} close={() => actions.answer(req.id, [])} />;
   }
   // Keyed by the question, so picks made for one question are not carried into the next
   return <RequestDialog key={req.id} req={req} model={model} answer={value => actions.answer(req.id, value)} />;
@@ -228,21 +227,16 @@ function whereFrom(model: Model, req: Request): string | null {
   return `${owner?.Name ?? ''} \u00b7 ${zoneTitle(first.Zone)} \u00b7 ${t(cards.length === 1 ? 'lblWebOneCard' : 'lblWebNCards', cards.length)}`;
 }
 
-/**
- * Cards shown to be looked at. The window folds to a bar so the player can read the board before answering.
- * With aiSkipsOf it is a warning that an AI player will not play some cards in its deck, and it is worded and drawn as a warning.
- */
-function RevealWindow({ model, title: asSent, cards, close, aiSkipsOf }: {
-  model: Model; title: string; cards: RequestOption[]; close: () => void; aiSkipsOf?: PlayerView;
+/** Cards shown to be looked at. The window folds to a bar so the player can read the board before answering. */
+function RevealWindow({ model, title, cards, close }: {
+  model: Model; title: string; cards: RequestOption[]; close: () => void;
 }) {
   const [folded, setFolded] = useState(false);
   const isSection = (c: RequestOption) => !c.card && !c.imageKey && SECTION.test(c.label ?? '');
   const count = cards.filter(c => !isSection(c)).length;
   const counted = t(count === 1 ? 'lblWebOneCard' : 'lblWebNCards', count);
-  const who = aiSkipsOf?.Name ?? '';
-  const title = !aiSkipsOf ? asSent : count === 1 ? t('lblWebRevealAiSkipsOne', who) : t('lblWebRevealAiSkipsN', who, count);
   const row = useRef<HTMLDivElement>(null);
-  useCardFit(row, folded || aiSkipsOf ? 0 : count, { gap: 14, wrap: true });
+  useCardFit(row, folded ? 0 : count, { gap: 14, wrap: true });
   const phone = isPortrait();
   const fold = <button class="zone-fold" onClick={() => setFolded(true)}>{t('lblWebZoneShowBoard')}</button>;
   if (folded) {
@@ -253,32 +247,6 @@ function RevealWindow({ model, title: asSent, cards, close, aiSkipsOf }: {
           <button class="zone-unfold primary" onClick={() => setFolded(false)}>{t('lblWebZoneShowCards')}</button>
         </section>
       </div>
-    );
-  }
-  if (aiSkipsOf) {
-    // Section headings are shown only when the cards come from more than one section of the deck
-    const headed = cards.filter(isSection).length > 1;
-    let dealt = 0;
-    return (
-      <Backdrop layer="reveal-back" dismiss={close}>
-        {/* With many cards each is dealt faster, so the last lands within half a second of the first */}
-        <section class="zone-panel reveal-panel ai-skips" role="dialog" aria-label={title} style={`--deal-step: ${Math.min(60, Math.round(500 / Math.max(1, count)))}ms`}>
-          <header>
-            <span class="warn-mark" aria-hidden="true">!</span>
-            <div class="ai-skips-words">
-              <b class="zone-who">{title}</b>
-              <p>{t(count === 1 ? 'lblWebRevealAiSkipsWhyOne' : 'lblWebRevealAiSkipsWhyN', who)}</p>
-            </div>
-            <button class="zone-fold" onClick={() => setFolded(true)}>{t('lblWebZoneShowBoard')}</button>
-          </header>
-          <div class="cards">
-            {cards.map((o, i) => (isSection(o)
-              ? headed && <OptionView key={i} model={model} opt={o} />
-              : <figure key={i} style={`--i: ${dealt++}`}><OptionView model={model} opt={o} /><figcaption>{o.name ?? o.label}</figcaption></figure>))}
-          </div>
-          <footer><span class="zone-hint" /><button class="zone-answer ok primary" onClick={close}><span class="label">{t('lblOK')}</span><OkKey /></button></footer>
-        </section>
-      </Backdrop>
     );
   }
   return (

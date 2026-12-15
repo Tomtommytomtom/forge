@@ -1,7 +1,7 @@
 // A form that asks one question at a time. Each answer decides which questions come next. A ticket beside it sums up the answers
 
-import type { ComponentChildren, JSX } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import type { JSX } from 'preact';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { reducedMotion } from './dom';
 import { t } from './text';
 import { normalize } from './search';
@@ -62,8 +62,7 @@ export interface Ticket<V> {
   title: string | ((v: V) => string);
   /** A picture of the choices so far, between the title and the rows. */
   picture?: (v: V) => JSX.Element | null;
-  /** Each row's name and answer, and anything shown after the answer, such as a badge. */
-  rows: (v: V) => [string, string | null, ComponentChildren?][];
+  rows: (v: V) => [string, string | null][];
   /** A note under the button that says what it does. */
   note: string;
   /** Controls under the note, such as a button that opens the mode's preferences. */
@@ -123,8 +122,8 @@ export function StepForm<V>({ title, steps, value, onChange, sentence, action, s
           </div>
           {ticket.picture?.(value)}
           <dl>
-            {rows.map(([name, v, after]) => <>
-              <dt key={name}>{name}</dt><dd class={v === null ? 'pending' : undefined}>{v ?? t('lblWebSetupNotChosenYet')}{v !== null && after}</dd>
+            {rows.map(([name, v]) => <>
+              <dt key={name}>{name}</dt><dd class={v === null ? 'pending' : undefined}>{v ?? t('lblWebSetupNotChosenYet')}</dd>
             </>)}
           </dl>
           <div class="ticket-foot">
@@ -244,75 +243,16 @@ function unfold(panel: HTMLElement): void {
 }
 
 /** A list to choose from, filtered by the typed text. */
-/** A list that typing filters. An item's third part is drawn after its label and is not searched. */
-export function Pick({ items, placeholder, pick }: { items: [string, string, ComponentChildren?][]; placeholder: string; pick: (id: string) => void }) {
+export function Pick({ items, placeholder, pick }: { items: [string, string][]; placeholder: string; pick: (id: string) => void }) {
   const [filter, setFilter] = useState('');
   const shown = items.filter(([, label]) => normalize(label).includes(normalize(filter.trim())));
   return (
     <div class="pick">
       <input type="search" placeholder={placeholder} value={filter} onInput={e => setFilter(e.currentTarget.value)} />
       <div class="pick-list">
-        {shown.map(([id, label, after]) => <button key={id} onClick={() => pick(id)}>{label}{after}</button>)}
+        {shown.map(([id, label]) => <button key={id} onClick={() => pick(id)}>{label}</button>)}
         {shown.length === 0 && <p class="hint">{t('lblWebSetupNothingMatches')}</p>}
       </div>
     </div>
   );
 }
-
-export const anyOf = <T,>(shown: T[]) => shown[Math.floor(Math.random() * shown.length)];
-
-/** Resolves once the picture has loaded or failed. A slow download stops holding the roll after ART_WAIT_MS. */
-const loaded = (src: string) => new Promise<void>(done => {
-  const img = new Image();
-  img.onload = img.onerror = () => done();
-  img.src = src;
-  setTimeout(done, ART_WAIT_MS);
-});
-const ART_WAIT_MS = 1500;
-
-/**
- * Random rolls through the shown choices in its own box, slowing down, then picks one. A second click stops on the pick at once.
- * face is the choice the box shows, and under is the one before it, which the new face fades in over.
- * With art, each face waits for its picture, so a name never shows before it.
- */
-export function useRoll<T>(shown: T[], pick: (face: T) => void, art?: (face: T) => string) {
-  const [faces, setFaces] = useState<{ face: T | null; under: T | null }>({ face: null, under: null });
-  // A roll stops when this number moves on: on a second click, at its end, or when the box closes
-  const run = useRef(0);
-  const stop = useRef<(() => void) | null>(null);
-  useEffect(() => () => { run.current++; }, []);
-  const show = (face: T) => setFaces(f => ({ face, under: f.face }));
-  const roll = () => {
-    if (stop.current) {
-      stop.current();
-      return;
-    }
-    const choice = anyOf(shown);
-    if (reducedMotion() || shown.length < 2) {
-      pick(choice);
-      return;
-    }
-    const id = ++run.current;
-    stop.current = () => {
-      run.current++;
-      stop.current = null;
-      show(choice);
-      pick(choice);
-    };
-    const from = shown.indexOf(choice) + 1;
-    const sequence = Array.from({ length: ROLLS }, (_, i) => (i === ROLLS - 1 ? choice : shown[(from + i) % shown.length]));
-    const ready = sequence.map(face => (art ? loaded(art(face)) : undefined));
-    void (async () => {
-      for (let i = 0; i < ROLLS; i++) {
-        await ready[i];
-        if (run.current !== id) return;
-        show(sequence[i]);
-        await new Promise(next => setTimeout(next, 40 * 1.15 ** i));
-        if (run.current !== id) return;
-      }
-      stop.current?.();
-    })();
-  };
-  return { ...faces, roll };
-}
-const ROLLS = 12;

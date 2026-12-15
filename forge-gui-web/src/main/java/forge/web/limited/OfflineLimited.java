@@ -63,8 +63,6 @@ public final class OfflineLimited implements IHasForgeLog {
     private volatile List<Integer> opponentNumbers = List.of();
     private volatile LobbyPlayer matchPlayer;
     private volatile OfflineDraft draft;
-    /** What the draft is played for when the Limited pages did not start it, or null. */
-    private volatile DraftOwner owner;
 
     public OfflineLimited(final WebSession session, final WebGuiBase ui, final Lobby lobby, final DeckWorkspace decks, final NetplaySeat local) {
         this.session = session;
@@ -81,7 +79,7 @@ public final class OfflineLimited implements IHasForgeLog {
             .on(SealedCreate.class, OfflineLimited::createSealed)
             .on(DraftStart.class, OfflineLimited::startDraft)
             .on(DraftSave.class, OfflineLimited::saveDraft)
-            .on(Plain.draftDiscard, (l, ch, c) -> l.discardDraft())
+            .on(Plain.draftDiscard, (l, ch, c) -> l.endDraft())
             // The gauntlet starts its own rounds. Like any match, a round starts on the host UI thread
             .on(Plain.gauntletNext, (l, ch, c) -> l.ui.invokeInEdtLater(() -> {
                 final LimitedResult result = l.lastResult;
@@ -183,7 +181,6 @@ public final class OfflineLimited implements IHasForgeLog {
                 session.move(now, new Event(EventFormat.SEALED, name));
             }
             session.tell(OfflinePools.pools());
-            session.tell(new PacksOpened(null, 0, WebGuiBase.boosterImageOf(group.getHumanDeck().getAllCardsInASinglePool().toFlatList())));
             decks.openPool(group.getHumanDeck(), FModel.getDecks().getSealed(), GameType.Sealed, session.browser());
         });
     }
@@ -206,23 +203,11 @@ public final class OfflineLimited implements IHasForgeLog {
                 channel.send(WebSession.error(ex.getMessage()));
                 return;
             }
-            beginDraft(make, false, null);
-            session.move(now, new Event(EventFormat.BOOSTER_DRAFT, null));
-        }
-    }
-
-    /** Starts a draft against the computer unless one is running. dealt is true when the packs are already opened. owner, when not null, keeps the decks. */
-    public boolean beginDraft(final Supplier<BoosterDraft> make, final boolean dealt, final DraftOwner owner) {
-        synchronized (session) {
-            if (draft != null) {
-                return false;
-            }
-            this.owner = owner;
-            draft = new OfflineDraft(make, dealt, session.playerName(), session::tell, problem -> {
+            draft = new OfflineDraft(make, session.playerName(), session::tell, problem -> {
                 endDraft();
                 session.tell(WebSession.error(problem));
             });
-            return true;
+            session.move(now, new Event(EventFormat.BOOSTER_DRAFT, null));
         }
     }
 
@@ -237,7 +222,6 @@ public final class OfflineLimited implements IHasForgeLog {
         synchronized (session) {
             ended = draft;
             draft = null;
-            owner = null;
         }
         if (ended == null) {
             return;
@@ -251,31 +235,10 @@ public final class OfflineLimited implements IHasForgeLog {
         }
     }
 
-    private void discardDraft() {
-        final DraftOwner was = owner;
-        endDraft();
-        if (was != null) {
-            was.discarded();
-        }
-    }
-
     /** Saves a finished draft as desktop does, then opens its deck. It asks before replacing a draft of the same name. */
     private void saveDraft(final BrowserChannel channel, final DraftSave save) {
         final OfflineDraft draft = this.draft;
         if (!session.hosting() || draft == null || draft.latest() == null || !draft.latest().done()) {
-            return;
-        }
-        final DraftOwner keeper = owner;
-        if (keeper != null) {
-            // An owner keeps its drafts under the single name it chooses, so the name from the browser is not used
-            draft.save(keeper.deckName()).whenCompleteAsync((group, ex) -> {
-                if (ex != null) {
-                    session.tell(WebSession.error(Localizer.getInstance().getMessage("lblWebSessionDraftSaveFailed", String.valueOf(ex.getMessage()))));
-                    return;
-                }
-                endDraft();
-                keeper.saved(group);
-            });
             return;
         }
         final String name = save.name() == null ? "" : save.name().trim();

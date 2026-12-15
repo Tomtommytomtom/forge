@@ -6,8 +6,8 @@ import { OnOff, OptionsDialog, PlaymatChoice, Row, SectionHeading } from '../opt
 import { SETTINGS, setting, type SettingDef } from '../settings';
 import { DevItems } from './devmenu';
 import type { Actions } from '../actions';
-import type { CardView, TriggerDecision } from '../protocol';
-import { deref, me, stateOf, type Model } from '../model';
+import type { TriggerDecision } from '../protocol';
+import { deref, me, type Model } from '../model';
 import { t, tSentence, type TextKey } from '../text';
 import { useClosing } from '../closing';
 import { changeUi, ui } from '../ui';
@@ -173,25 +173,21 @@ export function AutoPassStops({ close }: { close: () => void }) {
 
 const YIELD_MODE = SETTINGS.find(def => def.key === 'autoYieldMode') as SettingDef;
 
-type DecisionKind = 'yield' | 'ignored' | Exclude<TriggerDecision, 'ASK'>;
+type DecisionKind = 'yield' | Exclude<TriggerDecision, 'ASK'>;
 
 const KIND_LABEL: Record<DecisionKind, TextKey> = {
-  yield: 'lblWebGameMenuAlwaysYield', ignored: 'lblIgnored', ACCEPT: 'lblWebGameMenuAlwaysAccept', DECLINE: 'lblWebGameMenuAlwaysDecline',
+  yield: 'lblWebGameMenuAlwaysYield', ACCEPT: 'lblWebGameMenuAlwaysAccept', DECLINE: 'lblWebGameMenuAlwaysDecline',
 };
 
-/** The auto-yields, trigger answers and cards auto-pass ignores, as desktop's dialog lists them. Each one can be removed. */
+/** The auto-yields and trigger answers set during play, as desktop's dialog lists them. Each one can be removed. */
 export function AutoDecisionsDialog({ model, actions, close }: { model: Model; actions: Actions; close: () => void }) {
   const [forgetting, forgetAll] = useTwoPress();
   const [ordersReset, setOrdersReset] = useState(false);
   const all = model.autoDecisions;
-  // One list in name order, as desktop's dialog shows the yields, the trigger answers and the ignored cards together
+  // One list in name order, as desktop's dialog shows the yields and the trigger answers together
   const entries = !all ? [] : [
-    ...all.yields.map(key => ({ key, id: `yield ${key}`, kind: 'yield' as DecisionKind, forget: () => actions.autoDecisions('remove', key) })),
-    ...Object.entries(all.triggers).map(([key, kind]) => ({ key, id: `${kind} ${key}`, kind: kind as DecisionKind, forget: () => actions.autoDecisions('remove', key) })),
-    ...(model.controls?.ignored ?? []).flatMap(ref => {
-      const card = deref(model, ref) as CardView | undefined;
-      return card ? [{ key: stateOf(model, card).Name ?? '', id: `ignored ${card.$key}`, kind: 'ignored' as DecisionKind, forget: () => actions.ignoreForAutoPass(card.$key) }] : [];
-    }),
+    ...all.yields.map(key => ({ key, kind: 'yield' as DecisionKind })),
+    ...Object.entries(all.triggers).map(([key, kind]) => ({ key, kind: kind as DecisionKind })),
   ].sort((a, b) => a.key.localeCompare(b.key, undefined, { sensitivity: 'base' }));
   // The list is requested on opening, from either the game menu or the options
   useEffect(() => { actions.autoDecisions('list'); }, []);
@@ -202,24 +198,18 @@ export function AutoDecisionsDialog({ model, actions, close }: { model: Model; a
     </>}>
       {/* Each mode keeps its own list, so the list is read again after a change */}
       <Row def={YIELD_MODE} onChange={() => actions.autoDecisions('list')} />
-      {/* The table shows even when empty, so the dialog keeps one shape as entries come and go */}
-      <div class="decisions">
-        <div class="decisions-head">
-          <span class="decision-kind">{t('lblWebGameMenuAnswerColumn')}</span>
-          <span>{t('lblWebGameMenuAbilityColumn')}</span>
-        </div>
-        {!all || !entries.length ? <p class="decisions-empty hint">{t(!all ? 'lblWebGameMenuReading' : 'lblWebGameMenuNoneSet')}</p>
+      {!all ? <p class="hint">{t('lblWebGameMenuReading')}</p>
+        : !entries.length ? <p class="hint">{t('lblWebGameMenuNoneSet')}</p>
           : entries.map(e => (
-            <div key={e.id} class="decision">
+            <div key={`${e.kind} ${e.key}`} class="decision">
               <span class={`decision-kind ${e.kind.toLowerCase()}`}>{t(KIND_LABEL[e.kind])}</span>
               <span class="decision-key" title={e.key}>{e.key}</span>
               <button class="decision-forget" title={t('lblWebGameMenuForgetThis')} aria-label={t('lblWebGameMenuForgetX', e.key)}
-                onClick={e.forget}>
+                onClick={() => actions.autoDecisions('remove', e.key)}>
                 <Icon d={ICONS.x} />
               </button>
             </div>
           ))}
-      </div>
       {all && (
         <>
           <div class="setting">
@@ -229,14 +219,6 @@ export function AutoDecisionsDialog({ model, actions, close }: { model: Model; a
           <div class="setting">
             <div>{t('lblWebGameMenuPauseTriggers')}</div>
             <OnOff on={all.triggersOff} label={t('lblWebGameMenuPauseTriggers')} change={on => actions.autoDecisions('disableTriggers', undefined, on)} />
-          </div>
-          {/* The host asks with a card prompt, which needs the dialog out of the way */}
-          <div class="setting">
-            <div>{t('lblChooseCardsToIgnoreForAutoPass')}</div>
-            <button onClick={() => {
-              actions.autoDecisions('chooseIgnored');
-              close();
-            }}>{t('lblSelectIgnoredCards')}</button>
           </div>
           {/* The host keeps no list of saved orders to show, so the button only shows that it has been pressed */}
           <div class="setting">

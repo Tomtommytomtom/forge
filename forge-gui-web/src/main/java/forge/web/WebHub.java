@@ -42,7 +42,7 @@ final class WebHub implements WebServer.Endpoint, IHasForgeLog {
     /** Sessions by the id that their browser stores. A reload then returns to the seat it left instead of taking a new one. */
     private final Map<String, WebSession> byId = new ConcurrentHashMap<>();
     private final Map<BrowserChannel, WebSession> byChannel = new ConcurrentHashMap<>();
-    volatile WebSession host;
+    private volatile WebSession host;
     private volatile WebServer server;
     /** Set from the console's checkbox or the keepOpen launch flag. Without a console, nothing else shows that Forge is running. */
     private boolean quitWhenEmpty = true;
@@ -53,7 +53,6 @@ final class WebHub implements WebServer.Endpoint, IHasForgeLog {
     private ScheduledFuture<?> idle;
     /** Whether the router has agreed to forward the port. This decides how the internet link is described. */
     private volatile boolean portForwarded;
-    private volatile String cloudflare;
     private final Deque<ChatLine> said = new ArrayDeque<>();
 
     WebHub(final WebGuiBase ui, final long idleMillis, final Runnable onQuit) {
@@ -62,11 +61,6 @@ final class WebHub implements WebServer.Endpoint, IHasForgeLog {
         this.onQuit = onQuit;
         // This also covers a browser that never opens
         idle = ThreadUtil.delay((int) idleMillis, onQuit);
-    }
-
-    /** The address Cloudflare gives this server while players connect that way. It then replaces the router's address. */
-    void throughCloudflare(final String address) {
-        cloudflare = address;
     }
 
     void portForwarded(final boolean value) {
@@ -127,7 +121,7 @@ final class WebHub implements WebServer.Endpoint, IHasForgeLog {
     }
 
     /** Frees the host's seat once its browser has been gone for a while, unless the session holds a game. */
-    synchronized void releaseHostIfAbandoned() {
+    private synchronized void releaseHostIfAbandoned() {
         if (host == null || host.attached() || host.hasGame()) {
             return;
         }
@@ -468,11 +462,6 @@ final class WebHub implements WebServer.Endpoint, IHasForgeLog {
         }
         for (final Map.Entry<String, String> e : FServerManager.getAllLocalAddresses().entrySet()) {
             list.add(new Address(e.getKey(), s.inviteUrl(e.getValue())));
-        }
-        final String through = cloudflare;
-        if (through != null) {
-            list.add(new Address(Localizer.getInstance().getMessage("lblWebSessionsThroughCloudflare"), s.inviteUrlThrough(through)));
-            return list;
         }
         // Listed last, because without a forwarded port this link only reaches the router
         final String external = FServerManager.getExternalAddress();

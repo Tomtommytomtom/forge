@@ -32,8 +32,6 @@ final class ConsoleWidgets {
     static final Color WARN = new Color(0x9a, 0x5b, 0x00);
     private static final Color WARN_FILL = new Color(0xfd, 0xf1, 0xd8);
     static final Color WARN_TEXT = new Color(0x1a, 0x20, 0x2b);
-    static final Color NOTE = new Color(0x1f, 0x5f, 0xc4);
-    private static final Color NOTE_FILL = new Color(0xe9, 0xf0, 0xfc);
     private static final Color FIELD_EDGE = new Color(0xc9, 0xcd, 0xd4);
 
     private ConsoleWidgets() {
@@ -75,12 +73,6 @@ final class ConsoleWidgets {
     static JLabel heading(final String words) {
         final JLabel label = new JLabel(words);
         label.setFont(label.getFont().deriveFont(Font.BOLD));
-        return label;
-    }
-
-    static JLabel heading(final String words, final Color colour) {
-        final JLabel label = heading(words);
-        label.setForeground(colour);
         return label;
     }
 
@@ -181,11 +173,6 @@ final class ConsoleWidgets {
     /** An amber box for what went wrong and what to do about it. */
     static JPanel warning(final JComponent... parts) {
         return box(WARN, WARN_FILL, parts);
-    }
-
-    /** A blue box for a question or a task for the host that is not an error. */
-    static JPanel note(final JComponent... parts) {
-        return box(NOTE, NOTE_FILL, parts);
     }
 
     static JPanel box(final Color edge, final Color fill, final JComponent... parts) {

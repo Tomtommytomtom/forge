@@ -1,4 +1,4 @@
-// A question Forge asks the host outside a match, such as a campaign choice. It is drawn over whatever page is open
+// A question Forge asks the host outside a match. It is drawn over whatever page is open
 
 // The engine thread waits for the host's answer, so cancelling sends an empty choice instead of nothing
 

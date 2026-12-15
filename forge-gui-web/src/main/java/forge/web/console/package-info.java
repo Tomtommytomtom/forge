@@ -1,2 +1,2 @@
-/** The server window on the host's desktop. It shows the server's status, traffic and log, and has the tools that open the server to the internet. */
+/** The server window on the host's desktop. It shows the server's status and links, and can forward the port by UPnP. */
 package forge.web.console;

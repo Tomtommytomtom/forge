@@ -44,7 +44,7 @@ export interface UiState {
   /** The concede confirmation is open, from the game menu or its shortcut. */
   concedeAsk: boolean;
   /** The game menu behind the prompt's ⋯ button, or a dialog opened from it. */
-  gameMenu: 'menu' | 'stops' | 'decisions' | 'excludedSets' | 'dev' | 'devSetup' | null;
+  gameMenu: 'menu' | 'stops' | 'decisions' | 'dev' | 'devSetup' | null;
   /** The volume control beside the options button is open. */
   volumeOpen: boolean;
   /** The menu shows the name and avatar form, opened by the dock's edit button. */
@@ -123,7 +123,6 @@ export const ui: UiState = {
   seatsOpen: false,
   seenOnField: new Map(),
   menuSheet: null,
-  // The campaign modes add their own fields when they load (each mode's register.tsx)
 } as UiState;
 
 let redraw: () => void = () => {};

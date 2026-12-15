@@ -102,7 +102,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- The tests save quests, conquests and preferences, so they get a Forge profile of their own rather than
+            <!-- The tests save decks and preferences, so they get a Forge profile of their own rather than
                  the developer's: user.home on Linux and macOS, APPDATA and LOCALAPPDATA on Windows. -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

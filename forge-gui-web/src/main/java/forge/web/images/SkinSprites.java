@@ -11,7 +11,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -73,47 +72,6 @@ public final class SkinSprites implements IHasForgeLog {
         return encoded.computeIfAbsent("k" + name, k -> cell(sheetFor(prop), prop, k));
     }
 
-    /** PNG bytes of a skin icon named by its FSkinProp. Null for an unknown name, or for one not cut from a sheet, such as a colour. */
-    public static byte[] iconPng(final String name) {
-        final FSkinProp prop = prop(name);
-        if (prop == null || prop.getType().getFilename() == null) {
-            return null;
-        }
-        return encoded.computeIfAbsent("c" + name, k -> cell(iconSheet(prop.getType().getFilename()), prop, k));
-    }
-
-    /** The Adventure sheets Rogue Commander's look is cut from, as mobile's Rogue screens draw them. */
-    private static final Map<String, String> ADVENTURE_SHEETS = Map.ofEntries(Map.entry("skin", "skin/ui_skin.png"), Map.entry("items", "sprites/items.png"),
-            Map.entry("buildings", "maps/tileset/buildings.png"), Map.entry("ground", "ui/title_bg.png"), Map.entry("portals", "sprites/portals.png"),
-            Map.entry("ground_portrait", "ui/title_bg_portrait.png"), Map.entry("shardalley", "ui/shardalley.png"),
-            Map.entry("shardalley_portrait", "ui/shardalley_portrait.png"), Map.entry("tavern", "ui/tavern.png"), Map.entry("tavern_portrait", "ui/tavern_portrait.png"),
-            Map.entry("spellsmith", "ui/spellsmith.png"), Map.entry("spellsmith_portrait", "ui/spellsmith_portrait.png"));
-
-    /**
-     * PNG bytes of a rectangle x,y,w,h of an Adventure sheet, or the whole sheet when rect is null. Null for an unknown sheet or a rectangle outside it.
-     * Only whole sheets are kept, because the browser names the rectangle, so keeping each one would let it fill the memory.
-     */
-    public static byte[] adventurePng(final String sheet, final String rect) {
-        final String file = ADVENTURE_SHEETS.get(sheet);
-        final BufferedImage image = file == null ? null : adventureSheet(file);
-        if (image == null) {
-            return null;
-        }
-        if (rect == null) {
-            return encoded.computeIfAbsent("adventure:" + sheet, k -> encode(image, k));
-        }
-        final int[] at;
-        try {
-            at = Arrays.stream(rect.split(",")).mapToInt(Integer::parseInt).toArray();
-        } catch (final NumberFormatException e) {
-            return null;
-        }
-        if (at.length != 4 || at[0] < 0 || at[1] < 0 || at[2] < 1 || at[3] < 1 || at[0] + at[2] > image.getWidth() || at[1] + at[3] > image.getHeight()) {
-            return null;
-        }
-        return encode(image.getSubimage(at[0], at[1], at[2], at[3]), sheet + ":" + rect);
-    }
-
     /** A face of the coin tossed before a match's first game. The art is mobile's. */
     public static byte[] coinPng(final boolean heads) {
         final String name = heads ? "coin_heads.png" : "coin_tails.png";
@@ -133,10 +91,6 @@ public final class SkinSprites implements IHasForgeLog {
 
     private static synchronized BufferedImage iconSheet(final String file) {
         return iconSheets.computeIfAbsent(file, f -> read(skinFile(f)));
-    }
-
-    private static synchronized BufferedImage adventureSheet(final String file) {
-        return iconSheets.computeIfAbsent("adventure/" + file, f -> read(new File(ForgeConstants.ADVENTURE_COMMON_DIR + file)));
     }
 
     private static synchronized BufferedImage manaSheet() {

@@ -3,20 +3,16 @@ package forge.web;
 import forge.error.ExceptionHandler;
 import forge.gui.GuiBase;
 import forge.localinstance.properties.ForgeConstants;
-import forge.localinstance.properties.ForgePreferences;
 import forge.localinstance.properties.ForgePreferences.FPref;
 import forge.model.FModel;
 import forge.util.IHasForgeLog;
 import forge.util.Localizer;
 import forge.web.console.ServerConsole;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.lang.ProcessBuilder.Redirect;
 import java.net.URISyntaxException;
-import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.HexFormat;
@@ -70,9 +66,6 @@ public final class WebMain implements IHasForgeLog {
             if (console != null) {
                 console.attach(service, failure);
             }
-            if (Boolean.getBoolean("forge.web.resetOnInput")) {
-                resetOnInput(service);
-            }
             if (service.running() && !Boolean.getBoolean("forge.web.noBrowser")) {
                 openBrowser(service.url(), ui);
             }
@@ -85,41 +78,6 @@ public final class WebMain implements IHasForgeLog {
         }
         // Some engine and netplay threads are not daemons
         System.exit(0);
-    }
-
-    /**
-     * Lets a test harness run tests one after another in this process, so the cards stay loaded. Each line "reset" on standard
-     * input, followed by any preferences as key=value, drops every seat and match. It then resets the preferences, and the campaigns' own, to their
-     * defaults, applies the given ones, and starts the server again on the same address.
-     */
-    private static void resetOnInput(final ServerControl service) {
-        // Nobody is connected between tests. Without this call that would end the process
-        service.quitWhenEmpty(false);
-        final Thread reader = new Thread(() -> {
-            try (BufferedReader in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8))) {
-                for (String line = in.readLine(); line != null; line = in.readLine()) {
-                    final String[] words = line.trim().split("\\s+");
-                    if (!"reset".equals(words[0])) {
-                        continue;
-                    }
-                    service.stop();
-                    final ForgePreferences prefs = FModel.getPreferences();
-                    prefs.reset();
-                    FModel.getQuestPreferences().reset();
-                    FModel.getConquestPreferences().reset();
-                    for (int i = 1; i < words.length; i++) {
-                        final String[] pair = words[i].split("=", 2);
-                        prefs.setPref(FPref.valueOf(pair[0]), pair.length > 1 ? pair[1] : "");
-                    }
-                    prefs.save();
-                    service.start();
-                }
-            } catch (final IOException | InterruptedException e) {
-                netLog.error(e, "Stopped reading resets");
-            }
-        }, "WebReset");
-        reader.setDaemon(true);
-        reader.start();
     }
 
     private static String newToken() {

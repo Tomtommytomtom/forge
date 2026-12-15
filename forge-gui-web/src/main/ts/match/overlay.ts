@@ -327,8 +327,7 @@ function drawAim(ctx: CanvasRenderingContext2D, model: Model): void {
     return;
   }
   p.highlighted.forEach(k => ribbon(from, elementFor(k) ?? onStack(String(k)), KINDS.target));
-  // Macro playback answers the target choice itself, so the pointer is not aiming
-  if (!pointer || model.controls?.replaying) return;
+  if (!pointer) return;
   const r = from.getBoundingClientRect();
   if (within(r, pointer, 0)) return;
   const hit = document.elementFromPoint(pointer.x, pointer.y)?.closest<HTMLElement>('.selectable, .targetable') ?? null;

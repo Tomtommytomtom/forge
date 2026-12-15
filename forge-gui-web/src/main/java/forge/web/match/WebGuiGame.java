@@ -54,9 +54,7 @@ import forge.trackable.TrackableTypes.TrackableType;
 import forge.trackable.Tracker;
 import forge.util.FSerializableFunction;
 import forge.util.ITriggerEvent;
-import forge.util.Lang;
 import forge.util.Localizer;
-import forge.util.MessageUtil;
 import forge.web.PlayerSettings;
 import forge.web.Options;
 import forge.web.images.Foil;
@@ -144,17 +142,11 @@ public class WebGuiGame extends NetworkGuiGame {
                 }
             }))
             .on(AutoYieldTop.class, play((g, controller, y) -> g.autoYieldTop(controller, y.yes())))
-            .on(NextGame.class, play((g, controller, n) -> {
-                if (!g.oneGame || n.decision() == NextGameDecision.QUIT) {
-                    controller.nextGameDecision(n.decision());
-                }
-            }));
+            .on(NextGame.class, play((g, controller, n) -> controller.nextGameDecision(n.decision())));
     private final ReentrantLock mirrorLock = new ReentrantLock();
     private final ExecutorService dispatch = Executors.newSingleThreadExecutor(
             new ThreadFactoryBuilder().setNameFormat("WebClient").setDaemon(true).build());
     private volatile boolean seesAll;
-    /** The ignored card ids the browser was last sent. */
-    private volatile Set<Integer> sentIgnored = Set.of();
     /** Every card key the browser was sent in this game. The visible list is chosen from these. */
     private final Set<Integer> cardKeys = new LinkedHashSet<>();
     private List<Integer> localPlayerKeys = List.of();
@@ -178,7 +170,6 @@ public class WebGuiGame extends NetworkGuiGame {
     private final PlayerSettings settings;
     private volatile BrowserChannel browser;
     private volatile boolean gameOver;
-    private volatile boolean oneGame;
     /** Each player's games won in the match. It is read from the engine's outcome of the game that just ended. */
     private volatile List<MatchScore> score = List.of();
     // The last of each that the browser was sent. A reloading browser gets them again, because they are sent only when they change
@@ -193,11 +184,6 @@ public class WebGuiGame extends NetworkGuiGame {
 
     public void onGameOver(final Runnable listener) {
         onGameOver = listener;
-    }
-
-    /** Refuses another game of this match. The host would start one when asked, even after the match is over. */
-    public void oneGameOnly() {
-        oneGame = true;
     }
 
     public WebGuiGame(final PlayerSettings settings) {
@@ -541,36 +527,7 @@ public class WebGuiGame extends NetworkGuiGame {
                 settings.getBoolean(FPref.YIELD_AUTO_PASS_NO_ACTIONS), getDayTime(),
                 marker == null ? null : new TurnMarker(marker.getPhase(), isLocalPlayer(marker.getPhaseOwner())),
                 yields != null && yields.autoPassUntilEndOfTurn(), yields != null && yields.autoPassUntilStackEmpty(),
-                controller != null && controller.macros().canRepeat(), controller != null && controller.macros().isReplaying(),
-                ignoredCards(yields), Options.values(settings));
-    }
-
-    /** The cards auto-pass ignores. Records the ids sent, so updateCards can tell when the list has changed. */
-    private List<CardView> ignoredCards(final YieldController yields) {
-        final Set<Integer> ids = yields == null ? Set.of() : yields.getIgnoredForAutoPass();
-        sentIgnored = ids;
-        final GameView gv = getGameView();
-        if (gv == null || gv.getTracker() == null) {
-            return List.of();
-        }
-        final List<CardView> cards = new ArrayList<>();
-        for (final int id : ids) {
-            final CardView card = gv.getTracker().getObj(TrackableTypes.CardViewType, id);
-            if (card != null) {
-                cards.add(card);
-            }
-        }
-        return cards;
-    }
-
-    /** A local controller changes its ignored cards without a yield update, and then asks for the changed cards to be drawn again. */
-    @Override
-    public void updateCards(final Iterable<CardView> cards) {
-        final IGameController controller = getGameController();
-        if (controller != null && controller.getYieldController() != null
-                && !controller.getYieldController().getIgnoredForAutoPass().equals(sentIgnored)) {
-            send(controlsMessage());
-        }
+                controller != null && controller.macros().canRepeat(), Options.values(settings));
     }
 
     @Override
@@ -846,9 +803,7 @@ public class WebGuiGame extends NetworkGuiGame {
     public <T> List<T> getChoices(final String message, final int min, final int max, final List<T> choices, final List<T> selected, final FSerializableFunction<T, String> display) {
         if (min < 0 && max < 0) {
             // AbstractGuiGame.reveal only displays the cards. The return value is ignored
-            final ChoicesRequest shown = choicesRequest(ChoiceKind.reveal, message, min, max, choices, selected, display, null, null, List.of());
-            final PlayerView skipper = aiSkipsOwner(message);
-            ask(skipper == null ? shown : shown.warningOf(skipper), v -> true);
+            ask(choicesRequest(ChoiceKind.reveal, message, min, max, choices, selected, display, null, null, List.of()), v -> true);
             return new ArrayList<>();
         }
         if (isOptionalCosts(choices)) {
@@ -864,26 +819,6 @@ public class WebGuiGame extends NetworkGuiGame {
         final ChoicesRequest request = choicesRequest(ChoiceKind.choices, message, need, max, choices, selected, display,
                 stackKeysFor(choices), null, IntStream.range(0, need).boxed().toList());
         return Answers.pick(choices, ask(request, Answers.indexList(choices.size(), need, max)));
-    }
-
-    /**
-     * The player whose deck the AI will not play all of, as a reveal warns. Null for any other reveal. The host sends no owner,
-     * so the host's title is rebuilt for each player. Every web seat runs in the host's process with the host's Localizer, so the text matches.
-     */
-    private PlayerView aiSkipsOwner(final String message) {
-        final GameView gv = getGameView();
-        final Localizer loc = Localizer.getInstance();
-        final String warning = loc.getMessage("lblAICantPlayCards");
-        if (gv == null || message == null || !message.startsWith(warning)) {
-            return null;
-        }
-        for (final PlayerView p : gv.getPlayers()) {
-            final String whose = Lang.getInstance().getPossessedObject(MessageUtil.mayBeYou(getCurrentPlayer(), p), "");
-            if (message.equals(loc.getMessage("lblActionFromPlayerDeck", warning, whose))) {
-                return p;
-            }
-        }
-        return null;
     }
 
     /** Asks for a number when the choices count up by one. A last entry may mean any larger number. Returns null when the choices do not count up. */
@@ -949,7 +884,7 @@ public class WebGuiGame extends NetworkGuiGame {
             final List<T> items, final List<T> selected, final FSerializableFunction<T, String> display,
             final List<Integer> stackKeys, final BrowserClick at, final List<Integer> onDefault) {
         return new ChoicesRequest(kind, message, min, max, options(items, display), Answers.indicesOf(items, selected), stackKeys,
-                at == null ? null : at.x(), at == null ? null : at.y(), onDefault, null);
+                at == null ? null : at.x(), at == null ? null : at.y(), onDefault);
     }
 
     private static boolean isOptionalCosts(final List<?> choices) {
@@ -1002,7 +937,7 @@ public class WebGuiGame extends NetworkGuiGame {
         final List<CardView> list = Lists.newArrayList(cards);
         // The original order is always a valid answer. arrangeForMove throws on an empty list
         final ManipulateRequest request = new ManipulateRequest(title, options(list, null),
-                Answers.indicesOf(list, Lists.newArrayList(manipulable)), true, true, IntStream.range(0, list.size()).boxed().toList());
+                Answers.indicesOf(list, Lists.newArrayList(manipulable)), secondPile, IntStream.range(0, list.size()).boxed().toList());
         return Answers.pick(list, ask(request, Answers.indexList(list.size(), list.size(), list.size())));
     }
 
@@ -1086,11 +1021,8 @@ public class WebGuiGame extends NetworkGuiGame {
                 final List<String> keys = Lists.newArrayList(yields.getAutoYields());
                 yields.getAutoTriggers().forEach(e -> keys.add(e.getKey()));
                 keys.forEach(key -> forget(controller, yields, key, abilityScope));
-                yields.getIgnoredForAutoPass().forEach(id -> controller.sendYieldUpdate(new YieldUpdate.IgnoreForAutoPass(id, false)));
-                send(controlsMessage());
             }
             case clearOrders -> controller.sendYieldUpdate(new YieldUpdate.ClearAbilityOrders());
-            case chooseIgnored -> controller.sendYieldUpdate(new YieldUpdate.ChooseIgnoredCards());
             case disableYields -> controller.setDisableAutoYields(command.on());
             case disableTriggers -> controller.setDisableAutoTriggers(command.on());
             case list -> { }
@@ -1330,14 +1262,6 @@ public class WebGuiGame extends NetworkGuiGame {
                 final StackItemView item = lookup(command.key(), TrackableTypes.StackItemViewType);
                 if (item != null && controller != null) {
                     send(stackMenuMessage(controller, item));
-                }
-            }
-            case ignoreForAutoPass -> {
-                final CardView card = lookup(command.key(), TrackableTypes.CardViewType);
-                if (card != null && controller != null && YieldController.coversForAutoPass(getCurrentPlayer(), card)) {
-                    final boolean ignored = controller.getYieldController().isIgnoredForAutoPass(card.getId());
-                    controller.sendYieldUpdate(new YieldUpdate.IgnoreForAutoPass(card.getId(), !ignored));
-                    send(controlsMessage());
                 }
             }
         }

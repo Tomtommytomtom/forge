@@ -10,7 +10,6 @@ import forge.gamemodes.limited.LimitedPlayer;
 import forge.gamemodes.limited.LimitedPlayerAI;
 import forge.item.PaperCard;
 import forge.util.Localizer;
-import forge.web.WebGuiBase;
 import forge.web.protocol.ToBrowser.DraftCard;
 import forge.web.protocol.ToBrowser.DraftSeat;
 import forge.web.protocol.ToBrowser.DraftState;
@@ -43,8 +42,8 @@ public final class OfflineDraft implements Draft {
     private int roundPicks;
     private final DraftView view = new DraftView();
 
-    /** make builds the draft on the draft's thread, because importing a cube waits for a web site. dealt says the packs are already opened. fail receives the reason when the draft cannot start. */
-    public OfflineDraft(final Supplier<BoosterDraft> make, final boolean dealt, final String playerName, final Consumer<DraftState> publish,
+    /** make builds the draft on the draft's thread, because importing a cube waits for a web site. fail receives the reason when the draft cannot start. */
+    public OfflineDraft(final Supplier<BoosterDraft> make, final String playerName, final Consumer<DraftState> publish,
             final Consumer<String> fail) {
         this.playerName = playerName;
         this.publish = publish;
@@ -53,9 +52,7 @@ public final class OfflineDraft implements Draft {
             try {
                 draft = make.get();
                 product = draft.getProductName() == null ? Localizer.getInstance().getMessage("lblLimitedPoolFull") : draft.getProductName();
-                if (!dealt) {
-                    draft.initializeBoosters();
-                }
+                draft.initializeBoosters();
                 advance(false);
             } catch (final RuntimeException e) {
                 fail.accept(e.getMessage() == null ? Localizer.getInstance().getMessage("lblWebLobbyDraftSetUpFailed") : e.getMessage());
@@ -157,6 +154,6 @@ public final class OfflineDraft implements Draft {
         // Offline, all packs are passed at the same time, so a pass moves every seat's pack
         final List<Integer> moved = passed ? IntStream.range(0, seats.size()).boxed().toList() : List.of();
         publish.accept(view.state(newPack, step -> new DraftState(step, product, round, draft.getNumRounds(), pick, packSize,
-                DraftView.passDirection(round), seats, cards, List.copyOf(picks), moved, 0, 0, List.of(), done, WebGuiBase.boosterImageOf(pack))));
+                DraftView.passDirection(round), seats, cards, List.copyOf(picks), moved, 0, 0, List.of(), done)));
     }
 }

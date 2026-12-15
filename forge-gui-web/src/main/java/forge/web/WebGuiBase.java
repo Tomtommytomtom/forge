@@ -12,9 +12,7 @@ import forge.gui.download.GuiDownloadService;
 import forge.gui.interfaces.IGuiBase;
 import forge.gui.interfaces.IGuiGame;
 import forge.item.PaperCard;
-import forge.item.SealedProduct;
 import forge.localinstance.skin.FSkinProp;
-import forge.model.FModel;
 import forge.localinstance.skin.ISkinImage;
 import forge.sound.IAudioClip;
 import forge.sound.IAudioMusic;
@@ -24,7 +22,6 @@ import forge.util.FSerializableFunction;
 import forge.util.IHasForgeLog;
 import forge.util.ImageFetcher;
 import forge.web.images.Foil;
-import forge.web.images.SkinSprites;
 import forge.web.images.WebDownloads;
 import forge.web.images.WebImageFetcher;
 import forge.web.protocol.ToBrowser.HostChoiceKind;
@@ -51,13 +48,13 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 
 /** Forge's interface to the program it runs in, implemented for the web. One "WebUI" thread takes the place of Swing's event thread. */
 public final class WebGuiBase implements IGuiBase, IHasForgeLog {
+    /** Forge asks for skin pictures, which the browser loads by itself, so every request gets this placeholder. */
+    private static final ISkinImage SKIN_IMAGE = new ISkinImage() { };
     private volatile Thread uiThread;
     private final ExecutorService ui = Executors.newSingleThreadExecutor(r -> {
         // Must not start with "Game": ThreadUtil.isGameThread is a name-prefix test
@@ -69,25 +66,9 @@ public final class WebGuiBase implements IGuiBase, IHasForgeLog {
     private final String assetsDir = resolveAssetsDir();
     private final ImageFetcher imageFetcher = new WebImageFetcher();
     private volatile Consumer<JsonObject> noticeSink = notice -> { };
-    /** Where cards shown to the host are sent. The open campaign's reward screen shows them. */
-    private volatile BiConsumer<String, List<PaperCard>> cardsSink = (title, cards) -> { };
-    private volatile Announcer announcer = (image, message, title) -> { };
     private final HostQuestions hostQuestions = new HostQuestions();
     /** Set while a core game mode, such as the limited gauntlet, starts a match for the host's browser. */
     private volatile SoloTable soloTable;
-
-    public void setCardsSink(final BiConsumer<String, List<PaperCard>> sink) {
-        cardsSink = sink;
-    }
-
-    /** What Forge announces with a picture, such as an unlocked commander. Nothing shows it unless a mode sets this. It is called on any thread. */
-    public interface Announcer {
-        void announce(ISkinImage image, String message, String title);
-    }
-
-    public void setAnnouncer(final Announcer announcer) {
-        this.announcer = announcer;
-    }
 
     public void setNoticeSink(final Consumer<JsonObject> sink) {
         noticeSink = sink;
@@ -283,47 +264,13 @@ public final class WebGuiBase implements IGuiBase, IHasForgeLog {
         return ImageKeys.BOOSTER_PREFIX + edition.getCode() + (edition.getCntBoosterPictures() > 1 ? "_1" : "");
     }
 
-    /** The words a sealed product's name ends with, after its set's or colour's name. */
-    private static final List<String> PRODUCTS = List.of("Booster Pack", "Fat Pack", "Booster Box", "Tournament Pack", "Starter Deck");
-
-    /** Whether a name is a sealed product's, such as "Bloomburrow Play Booster Pack" or "White Booster Pack". */
-    public static boolean isProductName(final String name) {
-        return PRODUCTS.stream().anyMatch(type -> name.endsWith(" " + type));
-    }
-
-    /** The booster picture of a sealed product named as isProductName expects, or null when no set or colour has that name. */
-    public static String boosterImageNamed(final String name) {
-        final String color = name.endsWith(" Booster Pack") ? name.substring(0, name.length() - " Booster Pack".length()) : null;
-        if (SealedProduct.specialSets.contains(color)) {
-            return ImageKeys.BOOSTER_PREFIX + color;
-        }
-        CardEdition best = null;
-        for (final CardEdition edition : FModel.getMagicDb().getEditions()) {
-            if (name.startsWith(edition.getName() + " ") && (best == null || edition.getName().length() > best.getName().length())) {
-                best = edition;
-            }
-        }
-        return best == null ? null : boosterImage(best);
-    }
-
-    /** The booster picture of the set most of these cards come from, or null when no set has at least half of them, as in a cube or a full card pool. */
-    public static String boosterImageOf(final Collection<PaperCard> cards) {
-        return cards.stream().collect(Collectors.groupingBy(PaperCard::getEdition, Collectors.counting())).entrySet().stream()
-                .max(Map.Entry.comparingByValue())
-                .filter(e -> e.getValue() * 2 >= cards.size())
-                .map(e -> FModel.getMagicDb().getEditions().get(e.getKey()))
-                .map(WebGuiBase::boosterImage).orElse(null);
-    }
-
-    @Override public ISkinImage getSkinIcon(final FSkinProp skinProp) { return new WebSkinImage(skinProp, null); }
-    @Override public ISkinImage getUnskinnedIcon(final String path) { return new WebSkinImage(null, path); }
+    @Override public ISkinImage getSkinIcon(final FSkinProp skinProp) { return SKIN_IMAGE; }
+    @Override public ISkinImage getUnskinnedIcon(final String path) { return SKIN_IMAGE; }
     @Override public ISkinImage getCardArt(final PaperCard card, final boolean backFace) { return null; }
-    @Override public ISkinImage createLayeredImage(final PaperCard card, final FSkinProp background, final String overlayFilename, final float opacity) {
-        return card == null ? null : new CardImage(card);
-    }
+    @Override public ISkinImage createLayeredImage(final PaperCard card, final FSkinProp background, final String overlayFilename, final float opacity) { return null; }
     @Override public void clearImageCache() { }
     @Override public String encodeSymbols(final String str, final boolean formatReminderText) { return str; }
-    @Override public int getAvatarCount() { return SkinSprites.avatarCount(); }
+    @Override public int getAvatarCount() { return 0; }
     @Override public int getSleevesCount() { return 0; }
     @Override public float getScreenScale() { return 1f; }
     @Override public void preventSystemSleep(final boolean preventSleep) { }
@@ -331,14 +278,10 @@ public final class WebGuiBase implements IGuiBase, IHasForgeLog {
         WebDownloads.run(service, callback, noticeSink);
     }
     @Override public void copyToClipboard(final String text) { }
-    @Override public void showCardList(final String title, final String message, final List<PaperCard> list) { cardsSink.accept(title, list); }
-    // The box's first pack is shown, and true asks for the rest together. A box is then two steps of a reveal, not thirty-six
-    @Override public boolean showBoxedProduct(final String title, final String message, final List<PaperCard> list) {
-        cardsSink.accept(title, list);
-        return true;
-    }
+    @Override public void showCardList(final String title, final String message, final List<PaperCard> list) { }
+    @Override public boolean showBoxedProduct(final String title, final String message, final List<PaperCard> list) { return false; }
     @Override public void showBugReportDialog(final String title, final String text, final boolean showExitAppBtn) { netLog.error("{}: {}", title, text); }
-    @Override public void showImageDialog(final ISkinImage image, final String message, final String title) { announcer.announce(image, message, title); }
+    @Override public void showImageDialog(final ISkinImage image, final String message, final String title) { }
     @Override public String showFileDialog(final String title, final String defaultDir) { return null; }
     @Override public File getSaveFile(final File defaultFile) { return null; }
     // The browser plays the audio, so this client supports the formats that the browser understands
@@ -380,13 +323,5 @@ public final class WebGuiBase implements IGuiBase, IHasForgeLog {
             table.start().start(this, rules, players, guis.keySet().iterator().next(),
                     () -> super.startMatch(rules, variants, players, guis, playlist));
         }
-    }
-
-    /** A picture named by its skin icon's FSkinProp, or by a file's path, which the Quest shop reads to show an item's picture. */
-    public record WebSkinImage(FSkinProp prop, String path) implements ISkinImage {
-    }
-
-    /** The picture of an announcement, which the browser draws from the card. */
-    public record CardImage(PaperCard card) implements ISkinImage {
     }
 }

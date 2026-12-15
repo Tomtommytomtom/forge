@@ -15,6 +15,8 @@ export interface SealedValue {
   cubeId?: string;
   packs?: number;
   name?: string;
+  /** At a table, the pod's seats. The seats its players leave empty get AI players. */
+  podSize?: number;
 }
 
 /** The sealed products desktop offers, each with a one-line description. The ids are LimitedPoolType's names. */
@@ -47,7 +49,8 @@ function sealedBlockChoice(options: LimitedOptions, product: LimitedPoolType, na
   return combos.length === 1 ? { block: name, combo: combos[0] } : { block: name };
 }
 
-export function sealedSteps(options: LimitedOptions): Step<SealedValue>[] {
+/** The sealed event's questions. At a table they end with the pod's seats, which desktop's host also chooses. */
+export function sealedSteps(options: LimitedOptions, table?: DraftTable): Step<SealedValue>[] {
   return [
     {
       id: 'product', label: t('lblProduct'), hint: t('lblWebSetupHintWhichPacks'), fields: ['product'],
@@ -104,7 +107,39 @@ export function sealedSteps(options: LimitedOptions): Step<SealedValue>[] {
       answer: v => v.name ?? null,
       render: (v, set) => <TextStep placeholder={t('lblWebSetupPoolName')} initial={defaultName(v)} done={name => set({ name })} />,
     },
+    {
+      id: 'seats', label: t('lblWebSetupSeats'), hint: t('lblWebSetupHintSeats'), fields: ['podSize'], applies: () => !!table,
+      answer: v => v.podSize === undefined ? null : t('lblWebSetupNSeats', v.podSize),
+      render: (_, set) => <SealedSeats seated={table?.seated ?? 2} done={podSize => set({ podSize })} />,
+    },
   ];
+}
+
+/** A sealed pod starts full, as desktop's does. */
+function SealedSeats({ seated, done }: { seated: number; done: (pod: number) => void }) {
+  const [pod, setPod] = useState(8);
+  return (
+    <div class="table-rules">
+      <span class="tr-label">{t('lblWebSetupSeats')}</span>
+      <PodField pods={podChoices(seated)} pod={pod} setPod={setPod} />
+      <button class="primary" onClick={() => done(pod)}>{t('lblContinue')}</button>
+    </div>
+  );
+}
+
+/** The pod's seats, never fewer than the players at the table. Computers take the seats they leave empty. */
+function PodField({ pods, pod, setPod }: { pods: number[]; pod: number; setPod: (pod: number) => void }) {
+  const at = pods.indexOf(pod);
+  return (
+    <div class="tr-field">
+      <span class="stepper">
+        <button class="step" disabled={at <= 0} aria-label={t('lblWebSetupFewerSeats')} onClick={() => setPod(pods[at - 1])}>&minus;</button>
+        <span class="n">{pod}</span>
+        <button class="step" disabled={at >= pods.length - 1} aria-label={t('lblWebSetupMoreSeats')} onClick={() => setPod(pods[at + 1])}>+</button>
+      </span>
+      <span class="hint">{t('lblWebSetupComputersFill')}</span>
+    </div>
+  );
 }
 
 function defaultName(v: SealedValue): string {
@@ -123,11 +158,11 @@ export function sealedSentence(options: LimitedOptions, v: SealedValue): string 
 }
 
 /** How many packs a sealed pool opens, for products where the form asks. A CubeCobra pool opens one more than the number asked for. */
-export function packCount(v: SealedValue): number | undefined {
+function packCount(v: SealedValue): number | undefined {
   return hasPackCount(v) && v.packs !== undefined ? v.packs + (v.product === 'Import' ? 1 : 0) : undefined;
 }
 
-export function sealedProduct(options: LimitedOptions, v: SealedValue): string | null {
+function sealedProduct(options: LimitedOptions, v: SealedValue): string | null {
   if (!v.product) return null;
   if (isBlock(v)) return v.block ?? productName(v.product);
   if (v.product === 'Prerelease') return options.prereleases.find(e => e.code === v.edition)?.name ?? productName(v.product);
@@ -346,18 +381,10 @@ function TableRules({ seated, recommended, own, done }: { seated: number; recomm
   const [pickRule, setPickRule] = useState(own);
   const [timer, setTimer] = useState(60);
   const [grace, setGrace] = useState(120);
-  const at = pods.indexOf(pod);
   return (
     <div class="table-rules">
       <span class="tr-label">{t('lblWebSetupSeats')}</span>
-      <div class="tr-field">
-        <span class="stepper">
-          <button class="step" disabled={at <= 0} aria-label={t('lblWebSetupFewerSeats')} onClick={() => setPod(pods[at - 1])}>&minus;</button>
-          <span class="n">{pod}</span>
-          <button class="step" disabled={at >= pods.length - 1} aria-label={t('lblWebSetupMoreSeats')} onClick={() => setPod(pods[at + 1])}>+</button>
-        </span>
-        <span class="hint">{t('lblWebSetupComputersFill')}</span>
-      </div>
+      <PodField pods={pods} pod={pod} setPod={setPod} />
       <label class="tr-label" for="tr-picks">{t('lblWebEventPicks')}</label>
       <Select id="tr-picks" pill label={t('lblWebEventPicks')} value={pickRule} change={setPickRule} choices={pickChoices(own)} />
       <label class="tr-label" for="tr-timer">{t('lblNetworkPickTimerCaption')}</label>

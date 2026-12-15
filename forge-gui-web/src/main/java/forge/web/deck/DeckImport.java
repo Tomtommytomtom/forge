@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -49,16 +48,6 @@ public final class DeckImport {
     }
 
     public static Read read(final String text, final LegalityScope check) {
-        return read(text, check, null);
-    }
-
-    /** With a collection, a card that is not owned is a problem. A collection that keeps every section except the main deck unchanged imports only the main deck. */
-    public static Read read(final String text, final LegalityScope check, final DeckEditor.Collection collection) {
-        final DeckEditor.Rules rules = collection == null ? null : collection.rules();
-        final Set<String> owned = new HashSet<>();
-        if (collection != null) {
-            collection.cards().get().forEach(e -> owned.add(e.getKey().getName()));
-        }
         final String[] raw = text.split("\r?\n", -1);
         // Lines that the recognizer misses only because of a set code and collector number are read by card name
         final String[] lines = DeckUrlLoader.getRecognizableImportLines(new DeckRecognizer(), String.join("\n", raw));
@@ -148,28 +137,13 @@ public final class DeckImport {
                     }
                 }
             }
-            if (collection != null && collection.mainOnly() && to != DeckSection.Main) {
-                kinds[i] = ImportLineKind.ignored;
-                continue;
-            }
             final PaperCard first = listed.toFlatList().get(0);
-            // The listed printing only identifies the card name. The editor uses the owned printings when the deck is made
-            final boolean taken = collection == null || owned.contains(first.getName())
-                    || (rules == null ? first.getRules().getType().isBasicLand() : rules.basics().contains(first.getName()));
-            if (!taken) {
-                kinds[i] = ImportLineKind.problem;
-                notImported++;
-                problems.add(new ImportProblem(i, Localizer.getInstance().getMessage("lblWebImportLineCard", i + 1, first.getName()),
-                        Localizer.getInstance().getMessage(DeckEditor.NOT_OWNED),
-                        List.of(new ImportFix(ImportFixKind.leaveOut, null))));
-                continue;
-            }
             kinds[i] = ImportLineKind.read;
             deck.getOrCreate(to).addAll(listed);
             lineOf.putIfAbsent(first.getName(), i);
         }
-        final String chosen = rules != null ? null : chooseCommander(deck, check, problems);
-        final Legality.Result legality = rules != null ? Legality.Result.NOT_CHECKED : Legality.check(deck, check);
+        final String chosen = chooseCommander(deck, check, problems);
+        final Legality.Result legality = Legality.check(deck, check);
         final List<ImportProblem> cardProblems = new ArrayList<>();
         legality.flags().forEach((card, flag) -> {
             final Integer at = lineOf.get(card);

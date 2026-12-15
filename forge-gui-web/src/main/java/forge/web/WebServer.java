@@ -76,7 +76,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
             ".jpg", "image/jpeg",
             ".webmanifest", "application/manifest+json");
     private final EventLoopGroup group = new NioEventLoopGroup(2, new DefaultThreadFactory("WebServer", true));
-    private final ServerTraffic traffic = new ServerTraffic();
     private final Endpoint endpoint;
     private final String token;
     private final Channel channel;
@@ -109,15 +108,10 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
                     @Override
                     protected void initChannel(final SocketChannel ch) {
                         // The handlers after the gate depend on who is calling, so the gate adds them at the first request
-                        ch.pipeline().addLast(traffic, new HttpServerCodec(), new HttpObjectAggregator(1 << 20), new AccessGate());
+                        ch.pipeline().addLast(new HttpServerCodec(), new HttpObjectAggregator(1 << 20), new AccessGate());
                     }
                 });
         channel = b.bind(port).sync().channel();
-    }
-
-    /** Every byte in and out of the port since it was bound, card images included. */
-    ServerTraffic traffic() {
-        return traffic;
     }
 
     public int port() {
@@ -132,11 +126,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
     /** The link at whichever address a player can reach this machine by. */
     public String inviteUrl(final String address) {
         return "http://" + address + ":" + port() + "/?token=" + token;
-    }
-
-    /** The link through an address that leads to this machine, such as the one Cloudflare gives. */
-    String inviteUrlThrough(final String origin) {
-        return origin + "/?token=" + token;
     }
 
     @Override
@@ -161,7 +150,7 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
         return presented != null && MessageDigest.isEqual(presented.getBytes(StandardCharsets.UTF_8), token.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** A loopback request that no proxy forwarded. A Cloudflare tunnel also connects from this machine, but adds these headers. */
+    /** A loopback request that no proxy forwarded. A proxy on this machine also connects from loopback, but adds these headers. */
     private static boolean fromThisMachine(final ChannelHandlerContext ctx, final FullHttpRequest req) {
         return ctx.channel().remoteAddress() instanceof InetSocketAddress a && a.getAddress() != null && a.getAddress().isLoopbackAddress()
                 && !req.headers().contains("Cf-Connecting-Ip") && !req.headers().contains("X-Forwarded-For") && !req.headers().contains("Forwarded");
@@ -314,7 +303,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
         private void route(final ChannelHandlerContext ctx, final boolean netplay) {
             if (netplay) {
                 // Desktop or mobile Forge. The netplay server then handles this connection like one it accepted itself
-                ServerTraffic.carrying(ctx.channel(), ServerTraffic.Kind.GAME);
                 ctx.pipeline().addLast(
                         new WebSocketServerProtocolHandler(WebSocketServerProtocolConfig.newBuilder()
                                 .websocketPath(WebSocketTunnel.PATH).checkStartsWith(true)
@@ -370,8 +358,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
             final String path = q.path();
             final String ifNoneMatch = req.headers().get(HttpHeaderNames.IF_NONE_MATCH);
             asked = path;
-            ServerTraffic.carrying(ctx.channel(), "/img".equals(path) || "/sleeveart".equals(path) ? ServerTraffic.Kind.CARD_ART
-                    : "/sound".equals(path) || "/music".equals(path) ? ServerTraffic.Kind.AUDIO : ServerTraffic.Kind.PAGE);
             if ("/avatar".equals(path) || "/sleeve".equals(path)) {
                 final String index = param(q, "i");
                 final Integer i = index == null ? null : Ints.tryParse(index);
@@ -399,16 +385,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
             }
             if ("/coin".equals(path)) {
                 respondOrNotFound(ctx, SkinSprites.coinPng(!"tails".equals(param(q, "side"))), "image/png", ifNoneMatch);
-                return;
-            }
-            if ("/adventure".equals(path)) {
-                final String sheet = param(q, "s");
-                respondOrNotFound(ctx, sheet == null ? null : SkinSprites.adventurePng(sheet, param(q, "r")), "image/png", ifNoneMatch);
-                return;
-            }
-            if ("/skinicon".equals(path)) {
-                final String icon = param(q, "k");
-                respondOrNotFound(ctx, icon == null ? null : SkinSprites.iconPng(icon), "image/png", ifNoneMatch);
                 return;
             }
             if ("/sound".equals(path) || "/music".equals(path)) {
@@ -473,7 +449,6 @@ public final class WebServer implements AutoCloseable, IHasForgeLog {
         @Override
         public void userEventTriggered(final ChannelHandlerContext ctx, final Object evt) {
             if (evt instanceof WebSocketServerProtocolHandler.HandshakeComplete done) {
-                ServerTraffic.carrying(ctx.channel(), ServerTraffic.Kind.GAME);
                 final Channel ch = ctx.channel();
                 browsers.add(ch);
                 browser = new BrowserChannel() {

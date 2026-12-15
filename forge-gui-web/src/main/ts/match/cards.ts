@@ -3,7 +3,7 @@
 import { combatShown, commanderTax, deref, game, stateOf, type Model } from '../model';
 import { hoverable, inspectCard } from '../preview';
 import { longPress } from '../press';
-import { abilityUrl, cardImageSrc, hideOnError, noImageOnError, setImage, setSymbolText, skinIconUrl, smallImage } from '../images';
+import { abilityUrl, cardImageSrc, hideOnError, noImageOnError, setImage, setSymbolText, smallImage } from '../images';
 import { playerSleeveUrl, cssUrl } from '../avatarsleeves';
 import { reconcile } from './reconcile';
 import { q, playOnce, replay, make, reducedMotion } from '../dom';
@@ -153,7 +153,7 @@ export function updateCard(el: HTMLElement, model: Model, card: CardView): void 
   showDamage(el, damage);
   const partner = visible ? deref(model, card.PairedWith) as CardView | undefined : undefined;
   showKeywords(q(el, '.kws'), visible ? state.Keywords : undefined, visible ? card.ShieldCount : undefined,
-    partner && t('lblWebCardPaired', stateOf(model, partner).Name ?? ''), has(model.controls?.ignored, card.$key));
+    partner && t('lblWebCardPaired', stateOf(model, partner).Name ?? ''));
   const mech = visible ? mechanic(card, type) : [];
   const box = q(el, '.mech');
   const html = mech.map(n => (n as HTMLElement).outerHTML).join('');
@@ -175,21 +175,18 @@ export function updateCard(el: HTMLElement, model: Model, card: CardView): void 
 
 /** Forge has no icon for a soulbond pair, so the page has its own. It is shown with the keywords. */
 const PAIRED = 'paired.svg';
-/** A card auto-pass ignores. As on desktop, it is shown last among the keyword icons. */
-const IGNORED = 'IMG_IGNORED_FOR_AUTO_PASS';
 
 /** Shows only keywords the server sends an icon for, so the page needs no keyword table of its own. */
-function showKeywords(root: HTMLElement, keywords: KeywordText[] | undefined, shields: number | undefined, paired?: string, ignored?: boolean): void {
+function showKeywords(root: HTMLElement, keywords: KeywordText[] | undefined, shields: number | undefined, paired?: string): void {
   const shown = (keywords ?? []).filter(k => k.icon);
   if (paired) shown.push({ icon: PAIRED, title: paired, reminder: '' });
-  if (ignored) shown.push({ icon: IGNORED, title: t('lblIgnored'), reminder: '' });
   reconcile(root, shown, k => k.icon ?? k.title, () => {
     const img = document.createElement('img');
     img.alt = '';
     hideOnError(img);
     return img;
   }, (img, k) => {
-    setImage(img as HTMLImageElement, k.icon === PAIRED ? PAIRED : k.icon === IGNORED ? skinIconUrl(IGNORED) : abilityUrl(k.icon ?? ''));
+    setImage(img as HTMLImageElement, k.icon === PAIRED ? PAIRED : abilityUrl(k.icon ?? ''));
     img.title = k.reminder ? `${k.title} — ${k.reminder}` : k.title;
   });
   // A shield counter is shown with the keywords, because players check it to judge whether removal or a block kills the creature
