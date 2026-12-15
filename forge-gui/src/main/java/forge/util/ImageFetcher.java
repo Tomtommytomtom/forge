@@ -321,6 +321,15 @@ public abstract class ImageFetcher {
             }
 
             if (tempdata.length < 2) {
+                // A quest pet's token has no set. Its picture is listed with the quest images
+                for (org.apache.commons.lang3.tuple.Pair<String, String> pair :
+                        FileUtil.readNameUrlFile(ForgeConstants.IMAGE_LIST_QUEST_TOKENS_FILE)) {
+                    if (filename.equalsIgnoreCase(pair.getLeft())) {
+                        downloadUrls.add(pair.getRight());
+                        setupObserver(destFile.getAbsolutePath(), callback, downloadUrls);
+                        return;
+                    }
+                }
                 if (!"planechase".equals(tempdata[0]))
                     System.err.println("Token image key is malformed: " + imageKey);
                 ImageKeys.missingCards.add(filename);

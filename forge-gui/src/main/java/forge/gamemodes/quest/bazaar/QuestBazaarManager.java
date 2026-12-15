@@ -189,6 +189,12 @@ public class QuestBazaarManager {
         return ret;
     }
 
+    /** Every item a stall sells, including those owned at their highest level and those not yet unlocked. */
+    public List<IQuestBazaarItem> getAllItems(final QuestController qCtrl, final String stallName) {
+        buildItems(qCtrl);
+        return new ArrayList<>(itemsOnStalls.get(stallName));
+    }
+
     /**
      * TODO: Write javadoc for this method.
      * @return
