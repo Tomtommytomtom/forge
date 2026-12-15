@@ -1,0 +1,11 @@
+Name:Rellana, Twin Moon Knight
+ManaCost:2 W U R
+Types:Legendary Creature Human Knight
+PT:3/4
+T:Mode$ SpellCast | ValidCard$ Card | ValidActivatingPlayer$ You | ActivatorThisTurnCast$ EQ2 | TriggerZones$ Battlefield | Execute$ TrigChoose | TriggerDescription$ Whenever you cast your second spell each turn, a creature you control summons 2 Glintblades. (Its controller creates two Glintblade Aura tokens attached to it.)
+SVar:TrigChoose:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl | Mandatory$ True | ChoiceTitle$ Choose a creature you control | AILogic$ BestCard | SubAbility$ DBToken
+SVar:DBToken:DB$ Token | TokenAmount$ 2 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ ChosenCard | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearChosenCard$ True
+A:AB$ DealDamage | Cost$ Sac<1/Enchantment> | ValidTgts$ Any | NumDmg$ 1 | SpellDescription$ NICKNAME deals 1 damage to any target.
+DeckHas:Ability$Token|Sacrifice
+Oracle:Whenever you cast your second spell each turn, a creature you control summons 2 Glintblades.\nSacrifice an enchantment: Rellana deals 1 damage to any target.

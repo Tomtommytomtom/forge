@@ -443,14 +443,19 @@ public class ElrScenarios extends AITest {
         eq("own creature enters clean", 0, n(cur(own), CounterEnumType.M1M1));
     }
 
+    void tapLands(Player pl) { for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.tap(false, null, null); }
     void sc_malenia() {
         Card m = bf("Malenia, Blade of Miquella", p);
         Card bear = bf("Hill Giant", opp);
+        tapLands(p);
         phase(PhaseType.END_OF_TURN, p);
-        eq("end step counter", 1, n(cur(m), CounterEnumType.M1M1));
-        phase(PhaseType.END_OF_TURN, p);
+        eq("end step counter when {B}{B} can't be paid", 1, n(cur(m), CounterEnumType.M1M1));
+        counters(cur(m), CounterEnumType.M1M1, 2);
+        check("three counters: still on the battlefield", cur(m).isInPlay(), "");
+        eq("toughness can't be less than 1", "-1/1", pt(cur(m)));
+        kill(cur(m));
         Card g = find("Malenia, Goddess of Rot", ZoneType.Battlefield);
-        check("returned transformed", g != null, "bf " + nonland(c -> !c.isLand()) + " gy " + game.getCardsIn(ZoneType.Graveyard));
+        check("died with power 0 or less: returned transformed", g != null, "bf " + nonland(c -> !c.isLand()) + " gy " + game.getCardsIn(ZoneType.Graveyard));
         if (g == null) return;
         eq("Goddess is 5/5", "5/5", pt(g));
         eq("other creature got a -1/-1 counter", 1, n(cur(bear), CounterEnumType.M1M1));
@@ -459,8 +464,70 @@ public class ElrScenarios extends AITest {
 
     void sc_malenia_destroyed() {
         Card m = bf("Malenia, Blade of Miquella", p);
-        kill(m);
-        eq("destroyed with toughness 2: stays dead", 1, count("Malenia, Blade of Miquella", ZoneType.Graveyard));
+        counters(cur(m), CounterEnumType.M1M1, 1);
+        eq("one counter: 1/1", "1/1", pt(cur(m)));
+        kill(cur(m));
+        eq("destroyed with power 1: stays dead", 1, count("Malenia, Blade of Miquella", ZoneType.Graveyard));
+    }
+
+    void sc_malenia_pay() {
+        Card m = bf("Malenia, Blade of Miquella", p);
+        untapLands(p);
+        phase(PhaseType.END_OF_TURN, p);
+        int tapped = 0; for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.isLand() && l.isTapped()) tapped++;
+        System.out.println("    with mana open: counters " + n(cur(m), CounterEnumType.M1M1) + ", lands tapped " + tapped);
+        check("either {B}{B} paid or a counter", (tapped == 2) != (n(cur(m), CounterEnumType.M1M1) == 1), "tapped " + tapped);
+        log();
+    }
+
+    void sc_malenia_shrink() {
+        Card m = bf("Malenia, Blade of Miquella", p);
+        cast(p, "Disfigure", cur(m));
+        eq("-2/-2 until end of turn: 0/1, survives", "0/1", pt(cur(m)));
+        check("in play", cur(m).isInPlay(), "");
+        bf("Glorious Anthem", p);
+        // known gap: a static toughness bonus that arrives after the floor was applied is added on top (1/2 instead of 1/1)
+        System.out.println("    with a later anthem: " + pt(cur(m)) + " (exact would be 1/1)");
+    }
+
+    void sc_rellana() {
+        Card r = bf("Rellana, Twin Moon Knight", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        eq("first spell: no Glintblade", 0, count("Glintblade", ZoneType.Battlefield));
+        cast(p, "Opt");
+        eq("second spell: two Glintblades", 2, count("Glintblade", ZoneType.Battlefield));
+        eq("attached to Rellana (only creature)", "5/4", pt(cur(r)));
+        cast(p, "Opt");
+        eq("third spell: nothing more", 2, count("Glintblade", ZoneType.Battlefield));
+        int life = opp.getLife();
+        activate(p, cur(r), "damage to any target", opp);
+        eq("sacrifice an enchantment: 1 damage", life - 1, opp.getLife());
+        eq("one Glintblade left", 1, count("Glintblade", ZoneType.Battlefield));
+    }
+
+    void blockTrigger(Card attacker, Card blocker) {
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attacker, attacker);
+        rp.put(AbilityKey.Blocker, blocker);
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackerBlockedByCreature, rp, false);
+        resolveAll();
+    }
+    void sc_nepheli() {
+        Card nl = bf("Nepheli Loux, Warrior", p);
+        Card small = bf("Memnite", p);
+        Card big = bf("Hill Giant", p);
+        Card a1 = bf("Runeclaw Bear", opp);
+        blockTrigger(a1, big);
+        check("power 3 blocker: no fight", cur(a1).isInPlay() && cur(nl).getDamage() == 0, "");
+        blockTrigger(a1, small);
+        check("smaller blocker: Nepheli fights the attacker", !cur(a1).isInPlay() && cur(nl).getDamage() == 2, "bear in play " + cur(a1).isInPlay() + " damage " + cur(nl).getDamage());
+        Card b1 = bf("Runeclaw Bear", opp);
+        blockTrigger(nl, b1);
+        check("Nepheli herself blocked: no trigger", cur(b1).isInPlay(), "");
+        blockTrigger(small, b1);
+        check("smaller attacker blocked: Nepheli fights the blocker", !cur(b1).isInPlay(), "");
+        log();
     }
 
     void sc_mohg() {
@@ -847,7 +914,7 @@ public class ElrScenarios extends AITest {
         Card land = null; for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Island")) land = l;
         check("Raya grants scry to other lands", land.getSpellAbilities().toString().contains("Scry 1"), land.getSpellAbilities().toString());
         check("Raya itself has no scry", !cur(raya).getSpellAbilities().toString().contains("Scry 1"), cur(raya).getSpellAbilities().toString());
-        check("Raya taps for colorless", !cur(raya).getManaAbilities().isEmpty(), "");
+        check("Raya has no mana ability", cur(raya).getManaAbilities().isEmpty(), cur(raya).getManaAbilities().toString());
         Card lk = enter("Leyndell Soldier", p);
         Card jar = enter("Living Jar Warrior", p);
         kill(cur(jar));

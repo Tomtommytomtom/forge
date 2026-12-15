@@ -5,13 +5,17 @@ PT:2/2
 K:Double Strike
 K:Haste
 K:Lifelink
-T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ At the beginning of your end step, put a -1/-1 counter on NICKNAME.
-SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1
-T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+toughnessLE0 | Execute$ TrigReturn | TriggerDescription$ When NICKNAME dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ At the beginning of your end step, put a -1/-1 counter on NICKNAME unless you pay an amount of {B} equal to NICKNAME's power.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ M1M1 | CounterNum$ 1 | UnlessCost$ Y | UnlessColor$ B | UnlessPayer$ You
+SVar:Y:Count$CardPower/LimitMin.0
+S:Mode$ Continuous | Affected$ Card.Self | AddToughness$ Z | Description$ NICKNAME's toughness can't be less than 1.
+SVar:Z:SVar$R/LimitMin.0
+SVar:R:Count$CardToughness/NMinus.1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self+powerLE0 | Execute$ TrigReturn | TriggerDescription$ When NICKNAME dies, if its power was 0 or less, return it to the battlefield transformed under your control.
 SVar:TrigReturn:DB$ ChangeZone | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | Transformed$ True | GainControl$ True
 AlternateMode:DoubleFaced
 DeckHas:Ability$Counters|LifeGain
-Oracle:Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia.\nWhen Malenia dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.
+Oracle:Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia unless you pay an amount of {B} equal to Malenia's power.\nMalenia's toughness can't be less than 1.\nWhen Malenia dies, if its power was 0 or less, return it to the battlefield transformed under your control.
 
 ALTERNATE
 

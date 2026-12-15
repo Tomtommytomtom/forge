@@ -1,7 +1,6 @@
 Name:Raya Lucaria
 ManaCost:no cost
 Types:Legendary Land
-A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
 S:Mode$ Continuous | Affected$ Land.Other+YouCtrl | AddAbility$ ScryAbility | Description$ Other lands you control have "{T}: Scry 1."
 SVar:ScryAbility:AB$ Scry | Cost$ T | ScryNum$ 1 | SpellDescription$ Scry 1.
-Oracle:{T}: Add {C}.\nOther lands you control have “{T}: Scry 1.”
+Oracle:Other lands you control have “{T}: Scry 1.”

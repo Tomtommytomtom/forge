@@ -158,7 +158,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Audience with the Lord of Blood": "3"
+        "Audience with the Lord of Blood": "3-24406a74"
       }
     },
     "bandit-class": {
@@ -1459,7 +1459,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Loretta's Greatbow": "6"
+        "Loretta's Greatbow": "6-0839d55e"
       },
       "forge_number": "919"
     },
@@ -1550,14 +1550,14 @@
       "collector_number": "45",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 9,
-      "rules_hash": "22f8a8442cb68c8e",
+      "rev": 14,
+      "rules_hash": "ddadc219561c50c3",
       "fields": [
         {
           "name": "Malenia, Blade of Miquella",
           "mana_cost": "{G}{W}",
           "type_line": "Legendary Creature — Demigod Warrior",
-          "oracle_text": "Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia.\nWhen Malenia dies, if its toughness was 0 or less, return it to the battlefield transformed under your control.",
+          "oracle_text": "Double strike, haste, lifelink\nAt the beginning of your end step, put a -1/-1 counter on Malenia unless you pay an amount of {B} equal to Malenia's power.\nMalenia's toughness can't be less than 1.\nWhen Malenia dies, if its power was 0 or less, return it to the battlefield transformed under your control.",
           "power": "2",
           "toughness": "2",
           "loyalty": ""
@@ -1574,8 +1574,8 @@
       ],
       "needs_script": false,
       "images": {
-        "Malenia, Blade of Miquella": "9-9b8e8e87",
-        "Malenia, Goddess of Rot": "9-78768ee9"
+        "Malenia, Blade of Miquella": "14-34d39f6f",
+        "Malenia, Goddess of Rot": "14-78768ee9"
       },
       "pool": false
     },
@@ -1837,7 +1837,7 @@
       "needs_script": false,
       "forge_number": "935",
       "images": {
-        "Mohg, Nihil Ascendant": "4"
+        "Mohg, Nihil Ascendant": "4-71f0bf0b"
       }
     },
     "mohgs-great-rune": {
@@ -1944,6 +1944,33 @@
         "Morgott's Great Rune": "2-adf2eea4"
       },
       "pool": false
+    },
+    "nepheli-loux-warrior": {
+      "script": "custom/cards/elr/nepheli_loux_warrior.txt",
+      "pool": true,
+      "id": "24efc3d0-8e32-5959-badd-159408014ee7",
+      "oracle_id": "1bb023cb-831b-5285-b8ca-af2b09f56a61",
+      "collector_number": "nepheli-loux-warrior",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "c5f2d1701a493671",
+      "fields": [
+        {
+          "name": "Nepheli Loux, Warrior",
+          "mana_cost": "{1}{R}{G}",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "Whenever another creature you control with power less than Nepheli's power blocks or becomes blocked by a creature an opponent controls, you may have Nepheli fight that creature an opponent controls.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "936",
+      "images": {
+        "Nepheli Loux, Warrior": "1-e13c2888"
+      }
     },
     "noble-page": {
       "script": "custom/cards/elr/noble_page.txt",
@@ -2278,14 +2305,14 @@
       "collector_number": "57",
       "rarity": "rare",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "8d983c7091a028a9",
+      "rev": 7,
+      "rules_hash": "a3108e9136ec6753",
       "fields": [
         {
           "name": "Raya Lucaria",
           "mana_cost": "",
           "type_line": "Legendary Land",
-          "oracle_text": "{T}: Add {C}.\nOther lands you control have “{T}: Scry 1.”",
+          "oracle_text": "Other lands you control have “{T}: Scry 1.”",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -2293,7 +2320,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Raya Lucaria": "6-9b29fa8c"
+        "Raya Lucaria": "7-1a573f77"
       },
       "pool": false
     },
@@ -2324,6 +2351,32 @@
         "Red Wolf": "5-5bb8f27a"
       },
       "forge_number": "916"
+    },
+    "rellana-twin-moon-knight": {
+      "script": "custom/cards/elr/rellana_twin_moon_knight.txt",
+      "pool": false,
+      "id": "14489811-8c3e-5d49-962d-4a490401b500",
+      "oracle_id": "d792c81d-b179-5488-bccc-1d59d966868f",
+      "collector_number": "70",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "849e6ec06d3860d6",
+      "fields": [
+        {
+          "name": "Rellana, Twin Moon Knight",
+          "mana_cost": "{2}{W}{U}{R}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Whenever you cast your second spell each turn, a creature you control summons 2 Glintblades.\nSacrifice an enchantment: Rellana deals 1 damage to any target.",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "images": {
+        "Rellana, Twin Moon Knight": "8-9589e517"
+      }
     },
     "royal-knight-loretta": {
       "script": "custom/cards/elr/royal_knight_loretta.txt",

@@ -73,6 +73,7 @@ Type=Custom
 67 R Mohg's Great Rune
 68 R Godrick's Great Rune
 69 U Tibia Mariner
+70 M Rellana, Twin Moon Knight
 71 U Bloodflame Talons
 72 C Bloody Albinauric
 73 U Sanguine Noble
@@ -115,6 +116,7 @@ Type=Custom
 931 U Moongrum, Carian Knight
 932 U Carian Sword Sorcerer
 935 M Mohg, Nihil Ascendant
+936 R Nepheli Loux, Warrior
 
 [tokens]
 52 glintblade
