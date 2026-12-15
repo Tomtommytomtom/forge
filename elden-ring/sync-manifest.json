@@ -56,6 +56,33 @@
       },
       "forge_number": "918"
     },
+    "ainsel-river": {
+      "script": "custom/cards/elr/ainsel_river.txt",
+      "pool": true,
+      "id": "6cb4580f-02f8-594a-a2d1-d07ab66dd2c7",
+      "oracle_id": "687acc77-a938-5ca7-b8e9-3cded4355e77",
+      "collector_number": "ainsel-river",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "395024dc784bf366",
+      "fields": [
+        {
+          "name": "Ainsel River",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{T}: Add {G} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "951",
+      "images": {
+        "Ainsel River": "2"
+      }
+    },
     "alexander-warrior-jar": {
       "script": "custom/cards/elr/alexander_warrior_jar.txt",
       "id": "0c0aee27-468c-54bb-9141-37142072cb80",
@@ -1883,14 +1910,14 @@
       "collector_number": "malformed-star",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "98b965d99cdcaf88",
+      "rev": 3,
+      "rules_hash": "00de511775b67108",
       "fields": [
         {
           "name": "Malformed Star",
           "mana_cost": "{1}{G}{U}",
           "type_line": "Creature — Horror",
-          "oracle_text": "Flying\nYou may look at the top card of your library any time.\nYou may play lands from the top of your library.",
+          "oracle_text": "You may look at the top card of your library any time.\nYou may play lands from the top of your library.",
           "power": "1",
           "toughness": "4",
           "loyalty": ""
@@ -1899,7 +1926,7 @@
       "needs_script": false,
       "forge_number": "944",
       "images": {
-        "Malformed Star": "2"
+        "Malformed Star": "3"
       }
     },
     "mausoleum-knight": {

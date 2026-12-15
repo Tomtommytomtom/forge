@@ -2,7 +2,6 @@ Name:Malformed Star
 ManaCost:1 G U
 Types:Creature Horror
 PT:1/4
-K:Flying
 S:Mode$ Continuous | Affected$ Card.TopLibrary+YouCtrl | AffectedZone$ Library | MayLookAt$ You | Description$ You may look at the top card of your library any time.
 S:Mode$ Continuous | Affected$ Land.TopLibrary+YouCtrl | AffectedZone$ Library | MayPlay$ True | Description$ You may play lands from the top of your library.
-Oracle:Flying\nYou may look at the top card of your library any time.\nYou may play lands from the top of your library.
+Oracle:You may look at the top card of your library any time.\nYou may play lands from the top of your library.

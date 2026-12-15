@@ -131,6 +131,7 @@ Type=Custom
 948 U Collapsing Stars
 949 R Grand Cloister
 950 U Fallingstar Crater
+951 U Ainsel River
 
 [tokens]
 52 glintblade
