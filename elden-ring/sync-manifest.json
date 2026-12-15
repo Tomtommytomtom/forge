@@ -144,9 +144,25 @@
       "collector_number": "astel-naturalborn-of-the-void",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "674cbc25fc7ce076",
+      "rev": 3,
+      "rules_hash": "0e123b946ee9d756",
       "fields": [
+        {
+          "name": "Astel, Naturalborn of the Void",
+          "mana_cost": "{3}{G}{G}{U}{U}",
+          "type_line": "Legendary Creature — Horror",
+          "oracle_text": "Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield tapped under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "forge_number": "937",
+      "images": {
+        "Astel, Naturalborn of the Void": "3-726aaef8"
+      },
+      "reviewed_fields": [
         {
           "name": "Astel, Naturalborn of the Void",
           "mana_cost": "{3}{G}{U}",
@@ -156,12 +172,7 @@
           "toughness": "5",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "forge_number": "937",
-      "images": {
-        "Astel, Naturalborn of the Void": "2"
-      }
+      ]
     },
     "astrologer-class": {
       "script": "custom/cards/elr/astrologer_class.txt",
@@ -1015,9 +1026,25 @@
       "collector_number": "full-grown-fallingstar-beast",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "a2f83c365c7eae32",
+      "rev": 4,
+      "rules_hash": "bdbeb57748efc2fc",
       "fields": [
+        {
+          "name": "Full-Grown Fallingstar Beast",
+          "mana_cost": "{3}{G}{U}",
+          "type_line": "Creature — Beast",
+          "oracle_text": "Trample\nWhen this creature enters, search your library for a basic land card, put it onto the battlefield tapped, then shuffle.\nStarfall — Whenever a land you control enters from anywhere other than your hand, this creature fights up to one target creature you don't control. This ability triggers only once each turn.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "forge_number": "939",
+      "images": {
+        "Full-Grown Fallingstar Beast": "4-800664a0"
+      },
+      "reviewed_fields": [
         {
           "name": "Full-Grown Fallingstar Beast",
           "mana_cost": "{3}{G}{U}",
@@ -1027,12 +1054,7 @@
           "toughness": "5",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "forge_number": "939",
-      "images": {
-        "Full-Grown Fallingstar Beast": "3"
-      }
+      ]
     },
     "gelmir-s-fury": {
       "script": "custom/cards/elr/gelmir_s_fury.txt",

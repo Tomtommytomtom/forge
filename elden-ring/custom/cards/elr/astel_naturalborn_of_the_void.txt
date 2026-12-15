@@ -1,7 +1,7 @@
 Name:Astel, Naturalborn of the Void
-ManaCost:3 G U
+ManaCost:3 G G U U
 Types:Legendary Creature Horror
-PT:5/5
+PT:4/4
 K:Flying
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlink | TriggerDescription$ When CARDNAME enters, exile up to one target land you control, then return it to the battlefield tapped under your control.
 SVar:TrigBlink:DB$ ChangeZone | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select up to one target land you control | TargetMin$ 0 | TargetMax$ 1 | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBReturn
