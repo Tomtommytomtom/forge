@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**875 of 6600 games (13%), 35 of 264 runs.** Updated 2026-12-16 10:10. Forge commit `cd39cd35d0`.
+**900 of 6600 games (13%), 36 of 264 runs.** Updated 2026-12-16 10:10. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,12 +8,12 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Dragon Cult | DC | **65.1%** | 57-71% | 114-61 | 69% | 63% | 8.5 | 10.2 |
-| 2 | Night of the Black Knives | NB | **64.0%** | 54-72% | 64-36 | 63% | 65% | 11.1 | 10.4 |
-| 3 | Omen King's Vigil | OK | **64.0%** | 55-71% | 80-45 | 61% | 65% | 10.2 | 9.4 |
-| 4 | Starscourge | ST | **63.8%** | 55-71% | 95-54 | 62% | 65% | 10.3 | 11.3 |
-| 5 | Mohgwyn Dynasty | MD | **59.3%** | 51-66% | 89-61 | 57% | 61% | 8.4 | 9.9 |
-| 6 | Astel Starfall | AS | **57.3%** | 49-65% | 86-64 | 60% | 56% | 10.1 | 9.6 |
+| 1 | Omen King's Vigil | OK | **67.3%** | 59-74% | 101-49 | 65% | 68% | 10.6 | 9.4 |
+| 2 | Dragon Cult | DC | **65.1%** | 57-71% | 114-61 | 69% | 63% | 8.5 | 10.2 |
+| 3 | Starscourge | ST | **63.8%** | 55-71% | 95-54 | 62% | 65% | 10.3 | 11.3 |
+| 4 | Mohgwyn Dynasty | MD | **59.3%** | 51-66% | 89-61 | 57% | 61% | 8.4 | 9.9 |
+| 5 | Astel Starfall | AS | **57.3%** | 49-65% | 86-64 | 60% | 56% | 10.1 | 9.6 |
+| 6 | Night of the Black Knives | NB | **54.4%** | 45-62% | 68-57 | 48% | 60% | 10.9 | 11.0 |
 | 7 | Prince of Death | PD | **46.9%** | 39-54% | 82-93 | 39% | 55% | 11.6 | 10.4 |
 | 8 | Glintstone Academy | GA | **45.0%** | 38-51% | 90-110 | 36% | 56% | 9.5 | 10.2 |
 | 9 | Scarlet Rot | SR | **36.0%** | 28-44% | 45-80 | 30% | 46% | 11.6 | 11.1 |
@@ -25,23 +25,24 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 Win rate in percent of the deck in the row against the deck in the column. **Bold** = the 95 % range does not include 50, so the matchup is lopsided beyond chance. A number in brackets is the count of games so far when the pairing is not finished.
 
-| | DC | NB | OK | ST | MD | AS | PD | GA | SR | HS | VM | RL |
+| | OK | DC | ST | MD | AS | NB | PD | GA | SR | HS | VM | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **DC** Dragon Cult | · | 60 (25) | 64 (25) |  |  | 64 (25) |  | 68 (25) |  | 44 (25) | **80** (25) | **76** (25) |
-| **NB** Night of the Black Knives | 40 (25) | · |  |  |  |  |  | **80** (25) | 56 (25) |  |  | **80** (25) |
-| **OK** Omen King's Vigil | 36 (25) |  | · | 52 (25) |  |  | **72** (25) | **80** (25) |  |  |  | **80** (25) |
-| **ST** Starscourge |  |  | 48 (25) | · | 48 (25) |  | **76** (25) | **72** (25) | **72** (25) | 67 (25) |  |  |
-| **MD** Mohgwyn Dynasty |  |  |  | 52 (25) | · | 60 (25) | 64 (25) |  | 68 (25) |  | 40 (25) | **72** (25) |
-| **AS** Astel Starfall | 36 (25) |  |  |  | 40 (25) | · |  | 48 (25) |  | **76** (25) | **76** (25) | 68 (25) |
-| **PD** Prince of Death |  |  | **28** (25) | **24** (25) | 36 (25) |  | · |  | 52 (25) | **72** (25) | 56 (25) | 60 (25) |
-| **GA** Glintstone Academy | 32 (25) | **20** (25) | **20** (25) | **28** (25) |  | 52 (25) |  | · | **72** (25) |  | **72** (25) | 64 (25) |
-| **SR** Scarlet Rot |  | 44 (25) |  | **28** (25) | 32 (25) |  | 48 (25) | **28** (25) | · |  |  |  |
-| **HS** Haligtree Sanctuary | 56 (25) |  |  | 33 (25) |  | **24** (25) | **28** (25) |  |  | · |  |  |
-| **VM** Volcano Manor | **20** (25) |  |  |  | 60 (25) | **24** (25) | 44 (25) | **28** (25) |  |  | · |  |
-| **RL** Raya Lucaria | **24** (25) | **20** (25) | **20** (25) |  | **28** (25) | 32 (25) | 40 (25) | 36 (25) |  |  |  | · |
+| **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  |  | **84** (25) | **72** (25) | **80** (25) |  |  |  | **80** (25) |
+| **DC** Dragon Cult | 64 (25) | · |  |  | 64 (25) | 60 (25) |  | 68 (25) |  | 44 (25) | **80** (25) | **76** (25) |
+| **ST** Starscourge | 48 (25) |  | · | 48 (25) |  |  | **76** (25) | **72** (25) | **72** (25) | 67 (25) |  |  |
+| **MD** Mohgwyn Dynasty |  |  | 52 (25) | · | 60 (25) |  | 64 (25) |  | 68 (25) |  | 40 (25) | **72** (25) |
+| **AS** Astel Starfall |  | 36 (25) |  | 40 (25) | · |  |  | 48 (25) |  | **76** (25) | **76** (25) | 68 (25) |
+| **NB** Night of the Black Knives | **16** (25) | 40 (25) |  |  |  | · |  | **80** (25) | 56 (25) |  |  | **80** (25) |
+| **PD** Prince of Death | **28** (25) |  | **24** (25) | 36 (25) |  |  | · |  | 52 (25) | **72** (25) | 56 (25) | 60 (25) |
+| **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) |  | 52 (25) | **20** (25) |  | · | **72** (25) |  | **72** (25) | 64 (25) |
+| **SR** Scarlet Rot |  |  | **28** (25) | 32 (25) |  | 44 (25) | 48 (25) | **28** (25) | · |  |  |  |
+| **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) |  | **24** (25) |  | **28** (25) |  |  | · |  |  |
+| **VM** Volcano Manor |  | **20** (25) |  | 60 (25) | **24** (25) |  | 44 (25) | **28** (25) |  |  | · |  |
+| **RL** Raya Lucaria | **20** (25) | **24** (25) |  | **28** (25) | 32 (25) | **20** (25) | 40 (25) | 36 (25) |  |  |  | · |
 
 ## Lopsided pairings so far
 
+- Omen King's Vigil beats Night of the Black Knives 21-4 (84%)
 - Dragon Cult beats Volcano Manor 20-5 (80%)
 - Night of the Black Knives beats Glintstone Academy 20-5 (80%)
 - Night of the Black Knives beats Raya Lucaria 20-5 (80%)

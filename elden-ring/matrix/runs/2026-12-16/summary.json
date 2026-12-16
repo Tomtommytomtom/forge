@@ -2,14 +2,35 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:10:25+01:00",
+ "updated": "2026-12-16T10:10:29+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 875,
+ "games_done": 900,
  "games_planned": 6600,
- "runs_done": 35,
+ "runs_done": 36,
  "runs_planned": 264,
  "decks": [
+  {
+   "deck": "ELR Precon - Omen King's Vigil",
+   "games": 150,
+   "wins": 101,
+   "losses": 49,
+   "draws": 0,
+   "turns_won": 1074,
+   "turns_lost": 459,
+   "first": 49,
+   "first_wins": 32,
+   "second": 101,
+   "second_wins": 69,
+   "mulligans": 24,
+   "win_rate": 67.3,
+   "interval": [
+    59.5,
+    74.3
+   ],
+   "avg_rounds_won": 10.6,
+   "avg_rounds_lost": 9.4
+  },
   {
    "deck": "ELR Precon - Dragon Cult",
    "games": 175,
@@ -30,48 +51,6 @@
    ],
    "avg_rounds_won": 8.5,
    "avg_rounds_lost": 10.2
-  },
-  {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 100,
-   "wins": 64,
-   "losses": 36,
-   "draws": 0,
-   "turns_won": 708,
-   "turns_lost": 375,
-   "first": 38,
-   "first_wins": 24,
-   "second": 62,
-   "second_wins": 40,
-   "mulligans": 22,
-   "win_rate": 64.0,
-   "interval": [
-    54.2,
-    72.7
-   ],
-   "avg_rounds_won": 11.1,
-   "avg_rounds_lost": 10.4
-  },
-  {
-   "deck": "ELR Precon - Omen King's Vigil",
-   "games": 125,
-   "wins": 80,
-   "losses": 45,
-   "draws": 0,
-   "turns_won": 820,
-   "turns_lost": 424,
-   "first": 44,
-   "first_wins": 27,
-   "second": 81,
-   "second_wins": 53,
-   "mulligans": 21,
-   "win_rate": 64.0,
-   "interval": [
-    55.3,
-    71.9
-   ],
-   "avg_rounds_won": 10.2,
-   "avg_rounds_lost": 9.4
   },
   {
    "deck": "ELR Precon - Starscourge",
@@ -135,6 +114,27 @@
    ],
    "avg_rounds_won": 10.1,
    "avg_rounds_lost": 9.6
+  },
+  {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 125,
+   "wins": 68,
+   "losses": 57,
+   "draws": 0,
+   "turns_won": 743,
+   "turns_lost": 629,
+   "first": 58,
+   "first_wins": 28,
+   "second": 67,
+   "second_wins": 40,
+   "mulligans": 27,
+   "win_rate": 54.4,
+   "interval": [
+    45.7,
+    62.9
+   ],
+   "avg_rounds_won": 10.9,
+   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -1212,23 +1212,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Omen King's Vigil",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 4,
+   "wins_b": 21,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 569,
+   "a_first": 20,
+   "a_first_wins": 4,
+   "b_first": 5,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 16.0,
    "interval_a": [
-    0.0,
-    100.0
+    6.4,
+    34.7
    ],
-   "avg_rounds": null
+   "avg_rounds": 11.4
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
