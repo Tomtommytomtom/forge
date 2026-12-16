@@ -173,6 +173,7 @@ Type=Custom
 1262 R Swamp of Aeonia
 1263 U Roots of the Haligtree
 1264 R Scarlet Rot
+1265 U Rot Pot
 1203 C Juvenile Scholar
 1204 C Glintstone Miner
 1205 U Knight of the Cuckoo

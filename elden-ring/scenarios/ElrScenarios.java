@@ -1599,7 +1599,7 @@ public class ElrScenarios extends AITest {
         int life = p.getLife(), oppLife = opp.getLife();
         Card k = enter("Cleanrot Knight", p);
         eq("knight put the counter on itself (only target)", 1, n(cur(k), CounterEnumType.M1M1));
-        eq("Bloom drains", oppLife - 1, opp.getLife());
+        eq("Bloom no longer drains", oppLife, opp.getLife());
         eq("Bloom gains", life + 1, p.getLife());
     }
 
@@ -1635,6 +1635,20 @@ public class ElrScenarios extends AITest {
         phase(PhaseType.END_OF_TURN, opp);
         eq("opponent loses 1: only the untapped rotten giant counts", life - 1, opp.getLife());
         eq("my own rotten creature costs me nothing", my, p.getLife());
+    }
+
+    void sc_rot_pot() {
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        check("Rot Pot cannot target a clean creature", !castNoResolve(p, "Rot Pot", cur(bear)) || count("Runeclaw Bear", ZoneType.Battlefield) == 1, "");
+        resolveAll();
+        eq("clean bear survives", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        untapLands(p);
+        cast(p, "Rot Pot", cur(giant));
+        eq("Rot Pot destroys the rotten giant", 0, count("Hill Giant", ZoneType.Battlefield));
     }
 
     void sc_millicent() {

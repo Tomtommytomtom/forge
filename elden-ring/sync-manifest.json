@@ -993,14 +993,14 @@
       "collector_number": "cleanrot-knight",
       "rarity": "common",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "69a652769d03b4fe",
+      "rev": 7,
+      "rules_hash": "fe0103eb0e43662e",
       "fields": [
         {
           "name": "Cleanrot Knight",
           "mana_cost": "{1}{B}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, each opponent loses 1 life and you gain 1 life.",
+          "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, you gain 1 life.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -1009,7 +1009,7 @@
       "needs_script": false,
       "forge_number": "1251",
       "images": {
-        "Cleanrot Knight": "4"
+        "Cleanrot Knight": "7"
       }
     },
     "collapsing-stars": {
@@ -3890,6 +3890,33 @@
       "forge_number": "1263",
       "images": {
         "Roots of the Haligtree": "1"
+      }
+    },
+    "rot-pot": {
+      "script": "custom/cards/elr/rot_pot.txt",
+      "pool": true,
+      "id": "c063dfb7-429d-5786-95e8-4941e1495eed",
+      "oracle_id": "c8468908-3e8a-594f-bc7a-cdd9da17c482",
+      "collector_number": "rot-pot",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "9e037c79dbe94b55",
+      "fields": [
+        {
+          "name": "Rot Pot",
+          "mana_cost": "{1}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Destroy target creature with a -1/-1 counter on it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1265",
+      "images": {
+        "Rot Pot": "2"
       }
     },
     "royal-knight-loretta": {

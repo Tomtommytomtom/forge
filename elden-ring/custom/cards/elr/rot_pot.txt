@@ -1,0 +1,5 @@
+Name:Rot Pot
+ManaCost:1 B
+Types:Instant
+A:SP$ Destroy | ValidTgts$ Creature.counters_GE1_M1M1 | TgtPrompt$ Select target creature with a -1/-1 counter on it | SpellDescription$ Destroy target creature with a -1/-1 counter on it.
+Oracle:Destroy target creature with a -1/-1 counter on it.
