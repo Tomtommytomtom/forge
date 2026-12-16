@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1475 of 6600 games (22%), 59 of 264 runs.** Updated 2026-12-16 10:16. Forge commit `cd39cd35d0`.
+**1500 of 6600 games (22%), 60 of 264 runs.** Updated 2026-12-16 10:17. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -10,7 +10,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **70.0%** | 63-75% | 140-60 | 65% | 72% | 10.5 | 9.4 |
 | 2 | Dragon Cult | DC | **65.2%** | 59-70% | 163-87 | 72% | 61% | 8.6 | 9.7 |
-| 3 | Starscourge | ST | **60.7%** | 54-66% | 136-88 | 65% | 58% | 10.0 | 10.4 |
+| 3 | Starscourge | ST | **62.7%** | 56-68% | 156-93 | 65% | 61% | 9.8 | 10.3 |
 | 4 | Astel Starfall | AS | **57.2%** | 51-63% | 143-107 | 57% | 57% | 10.5 | 9.8 |
 | 5 | Haligtree Sanctuary | HS | **55.8%** | 49-62% | 125-99 | 47% | 63% | 14.8 | 12.2 |
 | 6 | Night of the Black Knives | NB | **53.8%** | 47-60% | 121-104 | 52% | 55% | 10.3 | 11.0 |
@@ -19,7 +19,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 9 | Prince of Death | PD | **46.4%** | 40-52% | 116-134 | 39% | 55% | 11.5 | 10.6 |
 | 10 | Volcano Manor | VM | **38.2%** | 32-44% | 105-170 | 35% | 44% | 9.8 | 9.8 |
 | 11 | Scarlet Rot | SR | **32.4%** | 26-38% | 81-169 | 27% | 44% | 11.7 | 11.6 |
-| 12 | Raya Lucaria | RL | **31.2%** | 25-37% | 78-172 | 30% | 34% | 9.6 | 9.7 |
+| 12 | Raya Lucaria | RL | **30.2%** | 25-35% | 83-192 | 29% | 34% | 9.6 | 9.5 |
 
 ## Matrix
 
@@ -29,7 +29,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  |  | **84** (25) | 64 (25) | **80** (25) | **72** (25) | **92** (25) |  | **80** (25) |
 | **DC** Dragon Cult | 64 (25) | · | 52 (25) | 64 (25) | 44 (25) | 60 (25) | 64 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
-| **ST** Starscourge | 48 (25) | 48 (25) | · | 64 (25) | 67 (25) |  | 48 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
+| **ST** Starscourge | 48 (25) | 48 (25) | · | 64 (25) | 67 (25) |  | 48 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) | **80** (25) |
 | **AS** Astel Starfall |  | 36 (25) | 36 (25) | · | **76** (25) | 48 (25) | 40 (25) | 48 (25) | **72** (25) | **76** (25) | **72** (25) | 68 (25) |
 | **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) | · |  | **76** (25) | 48 (25) | **28** (25) | **76** (25) | **88** (25) | **72** (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) |  | 52 (25) |  | · | 48 (25) | **80** (25) | 44 (25) | 68 (25) | 56 (25) | **80** (25) |
@@ -38,7 +38,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **PD** Prince of Death | **28** (25) |  | **24** (25) | **28** (25) | **72** (25) | 56 (25) | 36 (25) | 52 (25) | · | 56 (25) | 52 (25) | 60 (25) |
 | **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) | **24** (25) | 32 (25) | 60 (25) | **28** (25) | 44 (25) | · | 68 (25) | 64 (25) |
 | **SR** Scarlet Rot |  | **20** (25) | **28** (25) | **28** (25) | **12** (25) | 44 (25) | 32 (25) | **28** (25) | 48 (25) | 32 (25) | · | 52 (25) |
-| **RL** Raya Lucaria | **20** (25) | **24** (25) |  | 32 (25) | **28** (25) | **20** (25) | **28** (25) | 36 (25) | 40 (25) | 36 (25) | 48 (25) | · |
+| **RL** Raya Lucaria | **20** (25) | **24** (25) | **20** (25) | 32 (25) | **28** (25) | **20** (25) | **28** (25) | 36 (25) | 40 (25) | 36 (25) | 48 (25) | · |
 
 ## Lopsided pairings so far
 
@@ -51,6 +51,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Night of the Black Knives beats Raya Lucaria 20-5 (80%)
 - Omen King's Vigil beats Glintstone Academy 20-5 (80%)
 - Omen King's Vigil beats Raya Lucaria 20-5 (80%)
+- Starscourge beats Raya Lucaria 20-5 (80%)
 - Astel Starfall beats Haligtree Sanctuary 19-6 (76%)
 - Astel Starfall beats Volcano Manor 19-6 (76%)
 - Dragon Cult beats Raya Lucaria 19-6 (76%)
