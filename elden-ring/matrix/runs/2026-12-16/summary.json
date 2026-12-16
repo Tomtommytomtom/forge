@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:08:14+01:00",
+ "updated": "2026-12-16T10:08:44+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 700,
+ "games_done": 725,
  "games_planned": 6600,
- "runs_done": 28,
+ "runs_done": 29,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 125,
-   "wins": 73,
-   "losses": 52,
+   "games": 150,
+   "wins": 89,
+   "losses": 61,
    "draws": 0,
-   "turns_won": 611,
-   "turns_lost": 507,
-   "first": 56,
-   "first_wins": 31,
-   "second": 69,
-   "second_wins": 42,
-   "mulligans": 27,
-   "win_rate": 58.4,
+   "turns_won": 746,
+   "turns_lost": 604,
+   "first": 65,
+   "first_wins": 37,
+   "second": 85,
+   "second_wins": 52,
+   "mulligans": 32,
+   "win_rate": 59.3,
    "interval": [
-    49.6,
-    66.7
+    51.3,
+    66.9
    ],
    "avg_rounds_won": 8.4,
-   "avg_rounds_lost": 9.8
+   "avg_rounds_lost": 9.9
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -138,24 +138,24 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 100,
-   "wins": 44,
-   "losses": 56,
+   "games": 125,
+   "wins": 53,
+   "losses": 72,
    "draws": 0,
-   "turns_won": 548,
-   "turns_lost": 602,
-   "first": 55,
-   "first_wins": 17,
-   "second": 45,
-   "second_wins": 27,
-   "mulligans": 19,
-   "win_rate": 44.0,
+   "turns_won": 645,
+   "turns_lost": 737,
+   "first": 71,
+   "first_wins": 23,
+   "second": 54,
+   "second_wins": 30,
+   "mulligans": 22,
+   "win_rate": 42.4,
    "interval": [
-    34.7,
-    53.8
+    34.1,
+    51.2
    ],
-   "avg_rounds_won": 12.5,
-   "avg_rounds_lost": 10.8
+   "avg_rounds_won": 12.2,
+   "avg_rounds_lost": 10.2
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
@@ -1107,23 +1107,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Prince of Death",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 16,
+   "wins_b": 9,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 453,
+   "a_first": 9,
+   "a_first_wins": 6,
+   "b_first": 16,
+   "b_first_wins": 6,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 64.0,
    "interval_a": [
-    0.0,
-    100.0
+    44.5,
+    79.8
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.1
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
