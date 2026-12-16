@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:34:50+01:00",
+ "updated": "2026-12-16T10:34:57+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2900,
+ "games_done": 2925,
  "games_planned": 6600,
- "runs_done": 116,
+ "runs_done": 117,
  "runs_planned": 264,
  "decks": [
   {
@@ -180,24 +180,24 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 500,
-   "wins": 215,
-   "losses": 285,
+   "games": 525,
+   "wins": 227,
+   "losses": 298,
    "draws": 0,
-   "turns_won": 2358,
-   "turns_lost": 2901,
-   "first": 284,
-   "first_wins": 115,
-   "second": 216,
-   "second_wins": 100,
-   "mulligans": 122,
-   "win_rate": 43.0,
+   "turns_won": 2469,
+   "turns_lost": 3023,
+   "first": 297,
+   "first_wins": 121,
+   "second": 228,
+   "second_wins": 106,
+   "mulligans": 129,
+   "win_rate": 43.2,
    "interval": [
-    38.7,
-    47.4
+    39.1,
+    47.5
    ],
-   "avg_rounds_won": 11.0,
-   "avg_rounds_lost": 10.2
+   "avg_rounds_won": 10.9,
+   "avg_rounds_lost": 10.1
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -243,23 +243,23 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 425,
-   "wins": 127,
-   "losses": 297,
+   "games": 450,
+   "wins": 140,
+   "losses": 309,
    "draws": 1,
-   "turns_won": 1256,
-   "turns_lost": 2836,
-   "first": 298,
-   "first_wins": 84,
-   "second": 126,
-   "second_wins": 43,
-   "mulligans": 334,
-   "win_rate": 30.0,
+   "turns_won": 1378,
+   "turns_lost": 2947,
+   "first": 310,
+   "first_wins": 90,
+   "second": 139,
+   "second_wins": 50,
+   "mulligans": 344,
+   "win_rate": 31.2,
    "interval": [
-    25.8,
-    34.5
+    27.1,
+    35.6
    ],
-   "avg_rounds_won": 9.9,
+   "avg_rounds_won": 9.8,
    "avg_rounds_lost": 9.5
   }
  ],
@@ -1443,23 +1443,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 25,
-   "wins_a": 15,
-   "wins_b": 10,
+   "games": 50,
+   "wins_a": 27,
+   "wins_b": 23,
    "draws": 0,
    "timeouts": 0,
-   "turns": 516,
-   "a_first": 10,
-   "a_first_wins": 5,
-   "b_first": 15,
-   "b_first_wins": 5,
+   "turns": 970,
+   "a_first": 23,
+   "a_first_wins": 11,
+   "b_first": 27,
+   "b_first_wins": 11,
    "problems": 0,
-   "win_rate_a": 60.0,
+   "win_rate_a": 54.0,
    "interval_a": [
-    40.7,
-    76.6
+    40.4,
+    67.0
    ],
-   "avg_rounds": 10.3
+   "avg_rounds": 9.7
   },
   {
    "a": "ELR Precon - Prince of Death",
