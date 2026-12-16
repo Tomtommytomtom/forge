@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:26:32+01:00",
+ "updated": "2026-12-16T10:27:15+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2150,
+ "games_done": 2175,
  "games_planned": 6600,
- "runs_done": 86,
+ "runs_done": 87,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,45 +96,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 375,
-   "wins": 197,
-   "losses": 178,
+   "games": 400,
+   "wins": 214,
+   "losses": 186,
    "draws": 0,
-   "turns_won": 1908,
-   "turns_lost": 1875,
-   "first": 179,
-   "first_wins": 79,
-   "second": 196,
-   "second_wins": 118,
-   "mulligans": 91,
-   "win_rate": 52.5,
+   "turns_won": 2119,
+   "turns_lost": 2010,
+   "first": 186,
+   "first_wins": 84,
+   "second": 214,
+   "second_wins": 130,
+   "mulligans": 95,
+   "win_rate": 53.5,
    "interval": [
-    47.5,
-    57.5
+    48.6,
+    58.3
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 10.5
-  },
-  {
-   "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 350,
-   "wins": 177,
-   "losses": 170,
-   "draws": 3,
-   "turns_won": 2698,
-   "turns_lost": 2052,
-   "first": 172,
-   "first_wins": 81,
-   "second": 175,
-   "second_wins": 96,
-   "mulligans": 81,
-   "win_rate": 51.0,
-   "interval": [
-    45.8,
-    56.2
-   ],
-   "avg_rounds_won": 15.2,
-   "avg_rounds_lost": 12.1
+   "avg_rounds_won": 9.9,
+   "avg_rounds_lost": 10.8
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -156,6 +135,27 @@
    ],
    "avg_rounds_won": 10.5,
    "avg_rounds_lost": 11.3
+  },
+  {
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 375,
+   "wins": 185,
+   "losses": 187,
+   "draws": 3,
+   "turns_won": 2833,
+   "turns_lost": 2263,
+   "first": 190,
+   "first_wins": 87,
+   "second": 182,
+   "second_wins": 98,
+   "mulligans": 90,
+   "win_rate": 49.7,
+   "interval": [
+    44.7,
+    54.8
+   ],
+   "avg_rounds_won": 15.3,
+   "avg_rounds_lost": 12.1
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -708,23 +708,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Haligtree Sanctuary",
-   "games": 25,
-   "wins_a": 13,
-   "wins_b": 12,
+   "games": 50,
+   "wins_a": 30,
+   "wins_b": 20,
    "draws": 0,
    "timeouts": 0,
-   "turns": 641,
-   "a_first": 11,
-   "a_first_wins": 5,
-   "b_first": 14,
-   "b_first_wins": 6,
+   "turns": 1322,
+   "a_first": 18,
+   "a_first_wins": 10,
+   "b_first": 32,
+   "b_first_wins": 12,
    "problems": 0,
-   "win_rate_a": 52.0,
+   "win_rate_a": 60.0,
    "interval_a": [
-    33.5,
-    70.0
+    46.2,
+    72.4
    ],
-   "avg_rounds": 12.8
+   "avg_rounds": 13.2
   },
   {
    "a": "ELR Precon - Glintstone Academy",
