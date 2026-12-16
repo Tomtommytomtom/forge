@@ -1,0 +1,8 @@
+Name:Demi-Human Pack
+ManaCost:1 R
+Types:Creature Demi-Human
+PT:2/1
+T:Mode$ Attacks | ValidCard$ Card.Self | IsPresent$ Creature.YouCtrl+powerGE4 | Execute$ TrigPump | TriggerDescription$ Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +2/+0 until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +2
+SVar:HasAttackEffect:TRUE
+Oracle:Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +2/+0 until end of turn.

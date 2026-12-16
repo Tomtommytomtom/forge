@@ -1,0 +1,5 @@
+Name:Radahn's Rain
+ManaCost:1 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select up to two target creatures | TargetMin$ 0 | TargetMax$ 2 | NumDmg$ 2 | SpellDescription$ CARDNAME deals 2 damage to each of up to two target creatures.
+Oracle:Radahn's Rain deals 2 damage to each of up to two target creatures.

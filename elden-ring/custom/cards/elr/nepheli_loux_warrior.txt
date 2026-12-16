@@ -2,9 +2,6 @@ Name:Nepheli Loux, Warrior
 ManaCost:1 R G
 Types:Legendary Creature Human Warrior
 PT:3/3
-T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.OppCtrl | ValidBlocker$ Creature.Other+YouCtrl+powerLTX | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigFightAttacker | TriggerDescription$ Whenever another creature you control with power less than NICKNAME's power blocks or becomes blocked by a creature an opponent controls, you may have NICKNAME fight that creature an opponent controls.
-SVar:TrigFightAttacker:DB$ Fight | Defined$ Self & TriggeredAttackerLKICopy
-T:Mode$ AttackerBlockedByCreature | ValidCard$ Creature.Other+YouCtrl+powerLTX | ValidBlocker$ Creature.OppCtrl | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigFightBlocker | Secondary$ True | TriggerDescription$ Whenever another creature you control with power less than NICKNAME's power blocks or becomes blocked by a creature an opponent controls, you may have NICKNAME fight that creature an opponent controls.
-SVar:TrigFightBlocker:DB$ Fight | Defined$ Self & TriggeredBlockerLKICopy
-SVar:X:Count$CardPower
-Oracle:Whenever another creature you control with power less than Nepheli's power blocks or becomes blocked by a creature an opponent controls, you may have Nepheli fight that creature an opponent controls.
+T:Mode$ AttackerBlocked | ValidCard$ Creature.Other+YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDmg | TriggerDescription$ Whenever another creature you control becomes blocked, NICKNAME deals 2 damage to target creature blocking it. This ability triggers only once each turn.
+SVar:TrigDmg:DB$ DealDamage | ValidTgts$ Creature.blockingTriggeredAttacker | TgtPrompt$ Select target creature blocking that creature | NumDmg$ 2
+Oracle:Whenever another creature you control becomes blocked, Nepheli Loux deals 2 damage to target creature blocking it. This ability triggers only once each turn.

@@ -513,21 +513,190 @@ public class ElrScenarios extends AITest {
         game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackerBlockedByCreature, rp, false);
         resolveAll();
     }
+    /** Real combat: p's creature attacks opp and is blocked; fires the attack and becomes-blocked triggers. */
+    forge.game.combat.Combat startCombat() {
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, p);
+        forge.game.combat.Combat c = new forge.game.combat.Combat(p);
+        game.getPhaseHandler().setCombat(c);
+        game.getAction().checkStaticAbilities();
+        game.getTriggerHandler().resetActiveTriggers();
+        return c;
+    }
+    void attackReal(Card att) {
+        forge.game.combat.Combat c = game.getCombat() != null ? game.getCombat() : startCombat();
+        c.addAttacker(att, opp);
+        game.getAction().checkStaticAbilities(); game.getTriggerHandler().resetActiveTriggers();
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attacker, att);
+        rp.put(AbilityKey.Attacked, opp);
+        rp.put(AbilityKey.DefendingPlayer, opp);
+        rp.put(AbilityKey.Defenders, Arrays.asList(opp));
+        game.getTriggerHandler().runTrigger(TriggerType.Attacks, rp, false);
+        resolveAll();
+    }
+    void blockReal(Card att, Card blk) {
+        forge.game.combat.Combat c = game.getCombat() != null ? game.getCombat() : startCombat();
+        if (!c.isAttacking(att)) c.addAttacker(att, opp);
+        c.addBlocker(att, blk);
+        c.setBlocked(att, true);
+        game.getAction().checkStaticAbilities(); game.getTriggerHandler().resetActiveTriggers();
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attacker, att);
+        rp.put(AbilityKey.Blockers, new CardCollection(blk));
+        rp.put(AbilityKey.Defender, opp);
+        rp.put(AbilityKey.DefendingPlayer, opp);
+        game.getTriggerHandler().runTrigger(TriggerType.AttackerBlocked, rp, false);
+        Map<AbilityKey, Object> rp2 = AbilityKey.newMap();
+        rp2.put(AbilityKey.Attacker, att);
+        rp2.put(AbilityKey.Blocker, blk);
+        game.getTriggerHandler().runTrigger(TriggerType.AttackerBlockedByCreature, rp2, false);
+        resolveAll();
+    }
     void sc_nepheli() {
         Card nl = bf("Nepheli Loux, Warrior", p);
-        Card small = bf("Memnite", p);
-        Card big = bf("Hill Giant", p);
-        Card a1 = bf("Runeclaw Bear", opp);
-        blockTrigger(a1, big);
-        check("power 3 blocker: no fight", cur(a1).isInPlay() && cur(nl).getDamage() == 0, "");
-        blockTrigger(a1, small);
-        check("smaller blocker: Nepheli fights the attacker", !cur(a1).isInPlay() && cur(nl).getDamage() == 2, "bear in play " + cur(a1).isInPlay() + " damage " + cur(nl).getDamage());
+        Card giant = bf("Hill Giant", p);
+        Card mem = bf("Memnite", p);
         Card b1 = bf("Runeclaw Bear", opp);
-        blockTrigger(nl, b1);
-        check("Nepheli herself blocked: no trigger", cur(b1).isInPlay(), "");
-        blockTrigger(small, b1);
-        check("smaller attacker blocked: Nepheli fights the blocker", !cur(b1).isInPlay(), "");
+        Card b2 = bf("Runeclaw Bear", opp);
+        blockReal(giant, b1);
+        check("another creature blocked: 2 damage kills the blocker", !cur(b1).isInPlay(), "");
+        blockReal(mem, b2);
+        check("second block the same turn: no trigger", cur(b2).isInPlay() && cur(b2).getDamage() == 0, "damage " + cur(b2).getDamage());
+    }
+    void sc_nepheli_self() {
+        Card nl = bf("Nepheli Loux, Warrior", p);
+        Card b1 = bf("Runeclaw Bear", opp);
+        blockReal(nl, b1);
+        check("Nepheli herself blocked: no trigger", cur(b1).isInPlay() && cur(b1).getDamage() == 0, "");
+    }
+    void sc_challenge() {
+        Card dog = bf("Monstrous Dog", p);
+        Card mem = bf("Memnite", opp);
+        mem.setTapped(true);
+        attackReal(dog);
+        check("challenge untaps the target", !cur(mem).isTapped(), "");
+        check("challenged creature must block", !cur(mem).getMustBlockCards().isEmpty(), "" + cur(mem).getMustBlockCards());
         log();
+    }
+    void sc_hoarah_slam() {
+        Card h = bf("Hoarah Loux, Chieftain of the Badlands", p);
+        Card giant = bf("Hill Giant", opp);
+        blockReal(h, giant);
+        eq("blocker took 2 before combat damage", 2, cur(giant).getDamage());
+        eq("Hoarah is 4/4", "4/4", pt(cur(h)));
+    }
+    void sc_great_jar() {
+        bf("The Great-Jar", p);
+        Card giant = bf("Hill Giant", p);
+        Card dog = bf("Monstrous Dog", p);
+        Card dog2 = bf("Monstrous Dog", p);
+        Card b1 = bf("Runeclaw Bear", opp); Card b2 = bf("Runeclaw Bear", opp); Card b3 = bf("Runeclaw Bear", opp);
+        int h0 = p.getCardsIn(ZoneType.Hand).size();
+        blockReal(giant, b1);
+        eq("power 3 blocked: no card", h0, p.getCardsIn(ZoneType.Hand).size());
+        blockReal(dog, b2);
+        eq("power 4 blocked: draw", h0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        blockReal(dog2, b3);
+        eq("only once each turn", h0 + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_demi_human_pack() {
+        Card d = bf("Demi-Human Pack", p);
+        attackReal(d);
+        eq("no leader: 2/1", "2/1", pt(cur(d)));
+        Card d2 = bf("Demi-Human Pack", p);
+        bf("Monstrous Dog", p);
+        attackReal(d2);
+        eq("with a power 4 creature: 4/1", "4/1", pt(cur(d2)));
+    }
+    void sc_leonard() {
+        Card l = bf("Leonard, Radahn's Steed", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Radahn's Rain", l, bear);
+        check("own Rain does not hurt Leonard", cur(l).isInPlay() && cur(l).getDamage() == 0, "");
+        check("Rain kills the bear", !cur(bear).isInPlay(), "");
+        check("Leonard taps for mana", ability(cur(l), "Add {R} or {G}") != null, "");
+        cast(opp, "Shock", cur(l));
+        check("an opponent's Shock kills Leonard", !cur(l).isInPlay(), "");
+    }
+    void sc_rain_on_radahn() {
+        Card r = bf("Starscourge Radahn", p);
+        Card l = bf("Leonard, Radahn's Steed", p);
+        Card dog = bf("Monstrous Dog", p);
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Radahn's Rain", r, bear);
+        Card r2 = find("Starscourge Radahn", ZoneType.Battlefield);
+        check("Radahn launched and came back undamaged", r2 != null && r2.getDamage() == 0, "");
+        check("crash kills the giant", !cur(giant).isInPlay(), "");
+        check("crash kills my own dog", !cur(dog).isInPlay(), "");
+        check("Leonard is spared", cur(l).isInPlay(), "");
+        check("stack is empty (no loop)", game.getStack().isEmpty(), "");
+    }
+    void sc_starscourge_greatsword() {
+        Card r = bf("Starscourge Radahn", p);
+        Card sword = bf("Starscourge Greatsword", p);
+        Card giant = bf("Hill Giant", p);
+        cur(sword).attachToEntity(cur(giant), null);
+        game.getAction().checkStaticAbilities();
+        eq("equipped creature +2/+1", "5/4", pt(cur(giant)));
+        Card mem = bf("Memnite", opp); mem.setTapped(true);
+        attackReal(giant);
+        check("sword grants challenge", !cur(mem).isTapped(), "");
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN2, p);
+        activate(p, cur(sword), "legendary creature", cur(r));
+        eq("equip legendary creature: Radahn 6/5", "6/5", pt(cur(r)));
+        cast(opp, "Shock", cur(r));
+        Card r2 = find("Starscourge Radahn", ZoneType.Battlefield);
+        check("Radahn with the sword launches and returns", r2 != null, "");
+        check("the sword fell off", cur(sword).isInPlay() && !cur(sword).isEquipping(), "");
+        eq("Radahn back at 4/4", "4/4", r2 == null ? "" : pt(r2));
+        check("stack is empty (no loop)", game.getStack().isEmpty(), "");
+    }
+    void sc_starcaller_cry() {
+        Card hip = bf("Golden Hippopotamus", p);
+        Card b1 = bf("Runeclaw Bear", opp);
+        Card b2 = bf("Runeclaw Bear", opp);
+        cast(p, "Starcaller Cry", hip, b1, b2);
+        check("both bears died", !cur(b1).isInPlay() && !cur(b2).isInPlay(), cur(b1).isInPlay() + " " + cur(b2).isInPlay());
+        eq("Hippo took 2 + 2 and grew", 4, n(cur(hip), CounterEnumType.P1P1));
+    }
+    void sc_starcaller_cry_one() {
+        Card giant = bf("Hill Giant", p);
+        Card b1 = bf("Runeclaw Bear", opp);
+        cast(p, "Starcaller Cry", giant, b1);
+        check("one target: bear died", !cur(b1).isInPlay(), "");
+        check("giant 4/4 survived 2 damage", cur(giant).isInPlay() && cur(giant).getDamage() == 2, "damage " + cur(giant).getDamage());
+    }
+    void sc_wailing_dunes() {
+        Card d1 = enter("Wailing Dunes", p);
+        check("nothing to reveal, no champion: tapped", cur(d1).isTapped(), "");
+        bf("Monstrous Dog", p);
+        Card d2 = enter("Wailing Dunes", p);
+        check("controls power 4: untapped", !cur(d2).isTapped(), "");
+    }
+    void sc_wailing_dunes_reveal() {
+        hand("Starscourge Radahn", p);
+        Card d1 = enter("Wailing Dunes", p);
+        check("reveals a power 4 creature card: untapped", !cur(d1).isTapped(), "");
+        check("makes red or green", ability(cur(d1), "Add {R} or {G}") != null, "");
+    }
+    void sc_wailing_dunes_small_reveal() {
+        hand("Demi-Human Pack", p);
+        Card d1 = enter("Wailing Dunes", p);
+        check("only a power 2 creature card in hand: tapped", cur(d1).isTapped(), "");
+    }
+    void sc_mistwood() {
+        Card mem = bf("Memnite", p);
+        Card m = enter("Mistwood", p);
+        check("enters tapped", cur(m).isTapped(), "");
+        eq("creature gets +2/+0", "3/1", pt(cur(mem)));
+        check("and trample", cur(mem).hasKeyword("Trample"), "");
+    }
+    void sc_alexander_challenge() {
+        Card a = bf("Alexander, Warrior Jar", p);
+        Card mem = bf("Memnite", opp); mem.setTapped(true);
+        attackReal(a);
+        check("Alexander's challenge untaps the target", !cur(mem).isTapped(), "");
     }
 
     void sc_mohg() {

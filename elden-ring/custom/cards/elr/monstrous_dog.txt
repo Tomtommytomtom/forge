@@ -1,0 +1,9 @@
+Name:Monstrous Dog
+ManaCost:2 R
+Types:Creature Dog
+PT:4/2
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChallenge | TriggerDescription$ Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)
+SVar:TrigChallenge:DB$ MustBlock | Named$ Challenge | Duration$ UntilEndOfCombat | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature defending player controls | SubAbility$ DBChallengeUntap
+SVar:DBChallengeUntap:DB$ Untap | Defined$ Targeted
+SVar:HasAttackEffect:TRUE
+Oracle:Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)
