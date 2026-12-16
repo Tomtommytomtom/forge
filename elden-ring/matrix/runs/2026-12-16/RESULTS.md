@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**5825 of 6600 games (88%), 233 of 264 runs.** Updated 2026-12-16 11:13. Forge commit `cd39cd35d0`.
+**5850 of 6600 games (88%), 234 of 264 runs.** Updated 2026-12-16 11:13. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,7 +8,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **69.0%** | 65-71% | 633-285 | 66% | 71% | 10.9 | 11.1 |
+| 1 | Omen King's Vigil | OK | **69.4%** | 66-72% | 654-289 | 66% | 71% | 10.8 | 11.1 |
 | 2 | Dragon Cult | DC | **63.6%** | 60-66% | 636-364 | 67% | 62% | 8.2 | 9.3 |
 | 3 | Starscourge | ST | **60.4%** | 57-63% | 573-376 | 63% | 59% | 10.0 | 9.5 |
 | 4 | Astel Starfall | AS | **57.7%** | 54-60% | 591-434 | 57% | 58% | 10.5 | 9.8 |
@@ -17,7 +17,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 7 | Haligtree Sanctuary | HS | **50.9%** | 47-54% | 466-450 | 45% | 56% | 15.3 | 12.7 |
 | 8 | Prince of Death | PD | **43.9%** | 40-47% | 406-519 | 41% | 47% | 10.9 | 10.2 |
 | 9 | Mohgwyn Dynasty | MD | **43.1%** | 40-46% | 431-569 | 43% | 43% | 8.5 | 9.8 |
-| 10 | Volcano Manor | VM | **38.0%** | 35-41% | 361-589 | 36% | 41% | 9.6 | 9.5 |
+| 10 | Volcano Manor | VM | **37.4%** | 34-40% | 365-610 | 35% | 41% | 9.6 | 9.5 |
 | 11 | Raya Lucaria | RL | **34.0%** | 31-37% | 331-643 | 33% | 36% | 9.4 | 9.4 |
 | 12 | Scarlet Rot | SR | **33.2%** | 30-36% | 324-651 | 32% | 36% | 11.8 | 11.5 |
 
@@ -27,7 +27,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 | | OK | DC | ST | AS | GA | NB | HS | PD | MD | VM | RL | SR |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 46 | 53 (75) | 49 | **71** (75) | **85** (75) | **74** (75) | **67** (75) | **77** | **88** (75) | **78** | **80** (75) |
+| **OK** Omen King's Vigil | · | 46 | 53 (75) | 49 | **71** (75) | **85** (75) | **74** (75) | **67** (75) | **77** | **87** | **78** | **80** (75) |
 | **DC** Dragon Cult | 54 | · | 50 | **64** (75) | 56 | **65** (75) | 45 (75) | **76** (75) | **69** | **70** | **74** | **75** |
 | **ST** Starscourge | 47 (75) | 50 | · | 59 (75) | **61** | 41 | **73** | **76** (75) | **64** | 53 (75) | **72** (75) | **73** (75) |
 | **AS** Astel Starfall | 51 | **36** (75) | 41 (75) | · | 51 | 60 (75) | 59 | **70** | 45 | **73** | **65** | **74** |
@@ -36,14 +36,14 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **HS** Haligtree Sanctuary | **26** (75) | 55 (75) | **27** | 41 | 44 | 49 | · | **32** (75) | **65** (75) | **73** (75) | **70** (75) | **88** (75) |
 | **PD** Prince of Death | **33** (75) | **24** (75) | **24** (75) | **30** | 52 (75) | **39** | **68** (75) | · | **37** (75) | 56 (75) | 57 | 59 |
 | **MD** Mohgwyn Dynasty | **23** | **31** | **36** | 55 | **31** | 47 (75) | **35** (75) | **63** (75) | · | 50 | 55 (75) | 56 |
-| **VM** Volcano Manor | **12** (75) | **30** | 47 (75) | **27** | **34** | **25** (75) | **27** (75) | 44 (75) | 50 | · | **64** | 53 (75) |
+| **VM** Volcano Manor | **13** | **30** | 47 (75) | **27** | **34** | **25** (75) | **27** (75) | 44 (75) | 50 | · | **64** | 53 (75) |
 | **RL** Raya Lucaria | **22** | **26** | **28** (75) | **35** | **30** | **29** (75) | **30** (75) | 43 | 45 (75) | **36** | · | 53 (75) |
 | **SR** Scarlet Rot | **20** (75) | **25** | **27** (75) | **26** | **29** | 45 | **12** (75) | 41 | 44 | 47 (75) | 47 (75) | · |
 
 ## Lopsided pairings so far
 
 - Haligtree Sanctuary beats Scarlet Rot 66-9 (88%)
-- Omen King's Vigil beats Volcano Manor 66-9 (88%)
+- Omen King's Vigil beats Volcano Manor 87-13 (87%)
 - Omen King's Vigil beats Night of the Black Knives 64-11 (85%)
 - Omen King's Vigil beats Scarlet Rot 60-15 (80%)
 - Omen King's Vigil beats Raya Lucaria 78-22 (78%)
