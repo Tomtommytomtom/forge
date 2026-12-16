@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1325 of 6600 games (20%), 53 of 264 runs.** Updated 2026-12-16 10:15. Forge commit `cd39cd35d0`.
+**1350 of 6600 games (20%), 54 of 264 runs.** Updated 2026-12-16 10:15. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -9,8 +9,8 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **70.0%** | 63-75% | 140-60 | 65% | 72% | 10.5 | 9.4 |
-| 2 | Dragon Cult | DC | **66.7%** | 60-72% | 150-75 | 72% | 63% | 8.7 | 9.9 |
-| 3 | Starscourge | ST | **62.3%** | 55-68% | 124-75 | 65% | 61% | 10.2 | 10.8 |
+| 2 | Dragon Cult | DC | **65.2%** | 59-70% | 163-87 | 72% | 61% | 8.6 | 9.7 |
+| 3 | Starscourge | ST | **60.7%** | 54-66% | 136-88 | 65% | 58% | 10.0 | 10.4 |
 | 4 | Astel Starfall | AS | **57.2%** | 51-63% | 143-107 | 57% | 57% | 10.5 | 9.8 |
 | 5 | Night of the Black Knives | NB | **52.0%** | 45-58% | 104-96 | 51% | 53% | 10.5 | 11.0 |
 | 6 | Mohgwyn Dynasty | MD | **51.2%** | 45-57% | 128-122 | 50% | 52% | 8.5 | 9.6 |
@@ -28,8 +28,8 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | | OK | DC | ST | AS | NB | MD | HS | GA | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  | **84** (25) | 64 (25) |  | **80** (25) | **72** (25) | **92** (25) |  | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | · |  | 64 (25) | 60 (25) | 64 (25) | 44 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
-| **ST** Starscourge | 48 (25) |  | · | 64 (25) |  | 48 (25) | 67 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
+| **DC** Dragon Cult | 64 (25) | · | 52 (25) | 64 (25) | 60 (25) | 64 (25) | 44 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
+| **ST** Starscourge | 48 (25) | 48 (25) | · | 64 (25) |  | 48 (25) | 67 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
 | **AS** Astel Starfall |  | 36 (25) | 36 (25) | · | 48 (25) | 40 (25) | **76** (25) | 48 (25) | **72** (25) | **76** (25) | **72** (25) | 68 (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) |  | 52 (25) | · | 48 (25) |  | **80** (25) | 44 (25) |  | 56 (25) | **80** (25) |
 | **MD** Mohgwyn Dynasty | 36 (25) | 36 (25) | 52 (25) | 60 (25) | 52 (25) | · |  | 32 (25) | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
