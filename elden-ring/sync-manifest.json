@@ -1886,23 +1886,23 @@
       "collector_number": "gowry-sage-of-rot",
       "rarity": "rare",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "4e248978bc0fdb1d",
+      "rev": 5,
+      "rules_hash": "99fdc142a402bf54",
       "fields": [
         {
           "name": "Gowry, Sage of Rot",
           "mana_cost": "{B}{G}",
           "type_line": "Legendary Creature — Insect Wizard",
-          "oracle_text": "At the beginning of combat on your turn, put a -1/-1 counter on another target creature with no -1/-1 counters on it.",
+          "oracle_text": "At the beginning of combat on your turn, put a -1/-1 counter on another target creature you control.\nWhenever a creature you control with a -1/-1 counter on it dies, draw a card.",
           "power": "1",
-          "toughness": "2",
+          "toughness": "3",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1253",
       "images": {
-        "Gowry, Sage of Rot": "4"
+        "Gowry, Sage of Rot": "5-130d9167"
       }
     },
     "grand-cloister": {
@@ -2208,12 +2208,12 @@
       "collector_number": "kindred-of-rot",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "4eb93ab92d097169",
+      "rev": 4,
+      "rules_hash": "1c44193a1099ba05",
       "fields": [
         {
           "name": "Kindred of Rot",
-          "mana_cost": "{2}{G}",
+          "mana_cost": "{1}{B}{G}",
           "type_line": "Creature — Insect",
           "oracle_text": "Reach\nBloom — Whenever one or more -1/-1 counters are put on this creature, put a -1/-1 counter on target creature an opponent controls.",
           "power": "2",
@@ -2224,7 +2224,7 @@
       "needs_script": false,
       "forge_number": "1255",
       "images": {
-        "Kindred of Rot": "3"
+        "Kindred of Rot": "4-77ec41de"
       }
     },
     "knight-of-the-cuckoo": {
@@ -2343,12 +2343,12 @@
       "collector_number": "lesser-kindred-of-rot",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "9ccbd612ba2b6cf2",
+      "rev": 3,
+      "rules_hash": "cf46785855724410",
       "fields": [
         {
           "name": "Lesser Kindred of Rot",
-          "mana_cost": "{B}",
+          "mana_cost": "{B/G}",
           "type_line": "Creature — Insect",
           "oracle_text": "Bloom — Whenever one or more -1/-1 counters are put on this creature, create a 1/1 black and green Insect creature token.",
           "power": "1",
@@ -2359,7 +2359,7 @@
       "needs_script": false,
       "forge_number": "1250",
       "images": {
-        "Lesser Kindred of Rot": "1"
+        "Lesser Kindred of Rot": "3-0f188ada"
       }
     },
     "lesser-runebear": {
@@ -4050,6 +4050,33 @@
       "forge_number": "1261",
       "images": {
         "Scarlet Aeonia": "1"
+      }
+    },
+    "scarlet-rot": {
+      "script": "custom/cards/elr/scarlet_rot.txt",
+      "pool": true,
+      "id": "808b768b-eb7e-5330-95e6-253d82695381",
+      "oracle_id": "4a3d6dc5-567f-5c94-a0e7-4744c9c349f7",
+      "collector_number": "scarlet-rot",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "51aaf31370fbb0ee",
+      "fields": [
+        {
+          "name": "Scarlet Rot",
+          "mana_cost": "{B}{G}",
+          "type_line": "Enchantment",
+          "oracle_text": "When Scarlet Rot enters, put a -1/-1 counter on target creature.\nAt the beginning of each opponent's end step, that player loses 1 life for each untapped creature they control with a -1/-1 counter on it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1264",
+      "images": {
+        "Scarlet Rot": "2"
       }
     },
     "sellian-sorcerer": {

@@ -1563,13 +1563,36 @@ public class ElrScenarios extends AITest {
 
     void sc_gowry() {
         Card g = bf("Gowry, Sage of Rot", p);
+        Card ward = bf("Elvish Mystic", p);
         Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int hand = p.getCardsIn(ZoneType.Hand).size();
         phase(PhaseType.COMBAT_BEGIN, p);
-        eq("Gowry plants a counter on the bear", 1, n(cur(bear), CounterEnumType.M1M1));
+        eq("Gowry leaves the opposing bear alone", 0, n(cur(bear), CounterEnumType.M1M1));
         eq("Gowry not on himself", 0, n(cur(g), CounterEnumType.M1M1));
-        phase(PhaseType.CLEANUP, p);
-        phase(PhaseType.COMBAT_BEGIN, p);
-        eq("bear already has a counter: no second one", 1, n(cur(bear), CounterEnumType.M1M1));
+        eq("his ward withered and died", 0, count("Elvish Mystic", ZoneType.Battlefield));
+        eq("Gowry drew for the rotten ward", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_scarlet_rot_enchantment() {
+        Card giant = bf("Hill Giant", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        enter("Scarlet Rot", p);
+        eq("Scarlet Rot enters: counter on the only creature", 1, n(cur(giant), CounterEnumType.M1M1));
+        Card bear = bf("Runeclaw Bear", opp);
+        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
+        cur(bear).tap(false, null, null);
+        Card clean = bf("Grizzly Bears", opp);
+        Card mine = bf("Putrid Avatar", p);
+        cur(mine).addCounterInternal(m1(), 1, p, false, null, null);
+        int life = opp.getLife(), my = p.getLife();
+        phase(PhaseType.END_OF_TURN, p);
+        eq("nothing on my own end step", life, opp.getLife());
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("opponent loses 1: only the untapped rotten giant counts", life - 1, opp.getLife());
+        eq("my own rotten creature costs me nothing", my, p.getLife());
     }
 
     void sc_millicent() {
