@@ -2,55 +2,34 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:29:52+01:00",
+ "updated": "2026-12-16T10:30:17+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2475,
+ "games_done": 2500,
  "games_planned": 6600,
- "runs_done": 99,
+ "runs_done": 100,
  "runs_planned": 264,
  "decks": [
   {
    "deck": "ELR Precon - Omen King's Vigil",
-   "games": 375,
-   "wins": 251,
-   "losses": 122,
+   "games": 400,
+   "wins": 267,
+   "losses": 131,
    "draws": 2,
-   "turns_won": 2725,
-   "turns_lost": 1351,
-   "first": 119,
-   "first_wins": 76,
-   "second": 254,
-   "second_wins": 175,
-   "mulligans": 54,
-   "win_rate": 67.3,
+   "turns_won": 2887,
+   "turns_lost": 1453,
+   "first": 128,
+   "first_wins": 83,
+   "second": 270,
+   "second_wins": 184,
+   "mulligans": 59,
+   "win_rate": 67.1,
    "interval": [
-    62.4,
-    71.9
+    62.3,
+    71.5
    ],
-   "avg_rounds_won": 10.9,
+   "avg_rounds_won": 10.8,
    "avg_rounds_lost": 11.1
-  },
-  {
-   "deck": "ELR Precon - Starscourge",
-   "games": 450,
-   "wins": 281,
-   "losses": 168,
-   "draws": 1,
-   "turns_won": 2777,
-   "turns_lost": 1620,
-   "first": 168,
-   "first_wins": 111,
-   "second": 281,
-   "second_wins": 170,
-   "mulligans": 96,
-   "win_rate": 62.6,
-   "interval": [
-    58.0,
-    66.9
-   ],
-   "avg_rounds_won": 9.9,
-   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Dragon Cult",
@@ -71,6 +50,27 @@
     65.9
    ],
    "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.7
+  },
+  {
+   "deck": "ELR Precon - Starscourge",
+   "games": 475,
+   "wins": 290,
+   "losses": 184,
+   "draws": 1,
+   "turns_won": 2879,
+   "turns_lost": 1782,
+   "first": 184,
+   "first_wins": 118,
+   "second": 290,
+   "second_wins": 172,
+   "mulligans": 102,
+   "win_rate": 61.2,
+   "interval": [
+    56.7,
+    65.5
+   ],
+   "avg_rounds_won": 9.9,
    "avg_rounds_lost": 9.7
   },
   {
@@ -1401,23 +1401,23 @@
   {
    "a": "ELR Precon - Omen King's Vigil",
    "b": "ELR Precon - Starscourge",
-   "games": 25,
-   "wins_a": 13,
-   "wins_b": 12,
+   "games": 50,
+   "wins_a": 29,
+   "wins_b": 21,
    "draws": 0,
    "timeouts": 0,
-   "turns": 500,
-   "a_first": 12,
-   "a_first_wins": 5,
-   "b_first": 13,
-   "b_first_wins": 5,
+   "turns": 1014,
+   "a_first": 21,
+   "a_first_wins": 12,
+   "b_first": 29,
+   "b_first_wins": 12,
    "problems": 0,
-   "win_rate_a": 52.0,
+   "win_rate_a": 58.0,
    "interval_a": [
-    33.5,
-    70.0
+    44.2,
+    70.6
    ],
-   "avg_rounds": 10.0
+   "avg_rounds": 10.1
   },
   {
    "a": "ELR Precon - Omen King's Vigil",
