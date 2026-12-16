@@ -571,7 +571,7 @@ public class ElrScenarios extends AITest {
     }
     void sc_challenge() {
         Card dog = bf("Monstrous Dog", p);
-        Card mem = bf("Memnite", opp);
+        Card mem = bf("Ornithopter", opp);
         mem.setTapped(true);
         attackReal(dog);
         check("challenge untaps the target", !cur(mem).isTapped(), "");
@@ -606,7 +606,7 @@ public class ElrScenarios extends AITest {
         Card d2 = bf("Demi-Human Pack", p);
         bf("Monstrous Dog", p);
         attackReal(d2);
-        eq("with a power 4 creature: 4/1", "4/1", pt(cur(d2)));
+        eq("with a power 4 creature: 3/1", "3/1", pt(cur(d2)));
     }
     void sc_leonard() {
         Card l = bf("Leonard, Radahn's Steed", p);
@@ -655,10 +655,9 @@ public class ElrScenarios extends AITest {
     void sc_starcaller_cry() {
         Card hip = bf("Golden Hippopotamus", p);
         Card b1 = bf("Runeclaw Bear", opp);
-        Card b2 = bf("Runeclaw Bear", opp);
-        cast(p, "Starcaller Cry", hip, b1, b2);
-        check("both bears died", !cur(b1).isInPlay() && !cur(b2).isInPlay(), cur(b1).isInPlay() + " " + cur(b2).isInPlay());
-        eq("Hippo took 2 + 2 and grew", 4, n(cur(hip), CounterEnumType.P1P1));
+        cast(p, "Starcaller Cry", hip, b1);
+        check("the bear died", !cur(b1).isInPlay(), "");
+        eq("Hippo took 2 and grew", 2, n(cur(hip), CounterEnumType.P1P1));
     }
     void sc_starcaller_cry_one() {
         Card giant = bf("Hill Giant", p);

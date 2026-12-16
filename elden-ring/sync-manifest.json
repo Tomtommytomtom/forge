@@ -882,14 +882,14 @@
       "collector_number": "demi-human-pack",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "125b38ac23ea30de",
+      "rev": 4,
+      "rules_hash": "b6354ee2f6ff76a6",
       "fields": [
         {
           "name": "Demi-Human Pack",
           "mana_cost": "{1}{R}",
           "type_line": "Creature — Demi-Human",
-          "oracle_text": "Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +2/+0 until end of turn.",
+          "oracle_text": "Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +1/+0 until end of turn.",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -898,7 +898,7 @@
       "needs_script": false,
       "forge_number": "1051",
       "images": {
-        "Demi-Human Pack": "3"
+        "Demi-Human Pack": "4"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1424,12 +1424,12 @@
       "collector_number": "hoarah-loux-chieftain-of-the-badlands",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "bd54aa0c86707ce4",
+      "rev": 3,
+      "rules_hash": "55ea8b101a28374c",
       "fields": [
         {
           "name": "Hoarah Loux, Chieftain of the Badlands",
-          "mana_cost": "{2}{R}{G}",
+          "mana_cost": "{3}{R}{G}",
           "type_line": "Legendary Creature — Human Warrior",
           "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals 2 damage to that creature.",
           "power": "4",
@@ -1440,7 +1440,7 @@
       "needs_script": false,
       "forge_number": "1053",
       "images": {
-        "Hoarah Loux, Chieftain of the Badlands": "2"
+        "Hoarah Loux, Chieftain of the Badlands": "3"
       }
     },
     "honored-guest-of-volcano-manor": {
@@ -2306,8 +2306,8 @@
       "collector_number": "monstrous-dog",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "351b7d3598bb7729",
+      "rev": 3,
+      "rules_hash": "69798863136fb040",
       "fields": [
         {
           "name": "Monstrous Dog",
@@ -2315,14 +2315,14 @@
           "type_line": "Creature — Dog",
           "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)",
           "power": "4",
-          "toughness": "2",
+          "toughness": "1",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1052",
       "images": {
-        "Monstrous Dog": "2"
+        "Monstrous Dog": "3-c820356c"
       }
     },
     "moongrum-carian-knight": {
@@ -3306,14 +3306,14 @@
       "collector_number": "starcaller-cry",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "af875c1c4881f628",
+      "rev": 3,
+      "rules_hash": "0a8a46b9f4c9b53d",
       "fields": [
         {
           "name": "Starcaller Cry",
           "mana_cost": "{2}{G}",
           "type_line": "Sorcery",
-          "oracle_text": "Target creature you control gets +1/+1 until end of turn. It fights up to two target creatures you don't control.",
+          "oracle_text": "Target creature you control gets +1/+1 until end of turn. It fights up to one target creature you don't control.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -3322,7 +3322,7 @@
       "needs_script": false,
       "forge_number": "1056",
       "images": {
-        "Starcaller Cry": "2"
+        "Starcaller Cry": "3"
       }
     },
     "starlight": {
