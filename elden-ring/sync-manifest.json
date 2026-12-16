@@ -144,14 +144,14 @@
       "collector_number": "ancient-dragon-fortissax",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "e8dbac2d6ada67cf",
+      "rev": 3,
+      "rules_hash": "b35ae576c166fb05",
       "fields": [
         {
           "name": "Ancient Dragon Fortissax",
           "mana_cost": "{3}{R}{R}",
           "type_line": "Legendary Creature — Dragon",
-          "oracle_text": "Flying\nWhen Ancient Dragon Fortissax enters, it deals 4 damage divided as you choose among one or two target creatures.\nOther legendary creatures you control have indestructible.",
+          "oracle_text": "Flying\nWhen Ancient Dragon Fortissax enters, it deals 3 damage divided as you choose among one or two target creatures.\nOther legendary creatures you control have indestructible.",
           "power": "5",
           "toughness": "4",
           "loyalty": ""
@@ -160,7 +160,7 @@
       "needs_script": false,
       "forge_number": "1308",
       "images": {
-        "Ancient Dragon Fortissax": "2"
+        "Ancient Dragon Fortissax": "3"
       }
     },
     "ancient-dragons-lightning-strike": {
@@ -830,14 +830,14 @@
       "collector_number": "crumbling-farum-azula",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "e18f14b517396c97",
+      "rev": 3,
+      "rules_hash": "3adc42ca9c5def7a",
       "fields": [
         {
           "name": "Crumbling Farum Azula",
           "mana_cost": "",
           "type_line": "Land",
-          "oracle_text": "This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, this land deals 1 damage to any target.\n{T}: Add {R} or {W}.",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, this land deals 1 damage to target creature.\n{T}: Add {R} or {W}.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -846,7 +846,7 @@
       "needs_script": false,
       "forge_number": "1315",
       "images": {
-        "Crumbling Farum Azula": "2"
+        "Crumbling Farum Azula": "3"
       }
     },
     "crystal-miranda-blossom": {
@@ -1044,14 +1044,14 @@
       "collector_number": "dragonbolt-squire",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "1aa50d1b971e9c00",
+      "rev": 3,
+      "rules_hash": "6b3f3c4b465c9d31",
       "fields": [
         {
           "name": "Dragonbolt Squire",
           "mana_cost": "{R}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nHaste\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, put a +1/+1 counter on it.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nHaste\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 until end of turn.",
           "power": "1",
           "toughness": "1",
           "loyalty": ""
@@ -1060,7 +1060,7 @@
       "needs_script": false,
       "forge_number": "1300",
       "images": {
-        "Dragonbolt Squire": "2-b4534392"
+        "Dragonbolt Squire": "3"
       }
     },
     "dragonlord-placidusax": {
@@ -1231,8 +1231,8 @@
       "collector_number": "farum-azula-dragon",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "d6161262e74c1443",
+      "rev": 3,
+      "rules_hash": "f74e2b88810d1c6e",
       "fields": [
         {
           "name": "Farum Azula Dragon",
@@ -1240,14 +1240,14 @@
           "type_line": "Creature — Dragon",
           "oracle_text": "Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.",
           "power": "3",
-          "toughness": "3",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1307",
       "images": {
-        "Farum Azula Dragon": "2-c72f5abe"
+        "Farum Azula Dragon": "3"
       }
     },
     "flame-chariot": {
@@ -1561,15 +1561,15 @@
       "collector_number": "godwyn-the-golden",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "89f69707970c37b4",
+      "rev": 4,
+      "rules_hash": "ead5346e72e4b485",
       "fields": [
         {
           "name": "Godwyn the Golden",
           "mana_cost": "{2}{R}{W}",
           "type_line": "Legendary Creature — Demigod Knight",
           "oracle_text": "First strike\nWhenever Godwyn the Golden deals combat damage to a player, you may put a Dragon card from your hand onto the battlefield tapped.",
-          "power": "4",
+          "power": "3",
           "toughness": "4",
           "loyalty": ""
         }
@@ -1577,7 +1577,7 @@
       "needs_script": false,
       "forge_number": "1305",
       "images": {
-        "Godwyn the Golden": "3"
+        "Godwyn the Golden": "4"
       }
     },
     "golden-hippopotamus": {
@@ -1641,14 +1641,14 @@
       "collector_number": "gravel-stone-priest",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "909709e7156e70b5",
+      "rev": 4,
+      "rules_hash": "b24246e5f5d12f59",
       "fields": [
         {
           "name": "Gravel Stone Priest",
           "mana_cost": "{1}{R}",
           "type_line": "Creature — Human Cleric",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 2 damage to any target.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 1 damage to any target.",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -1657,7 +1657,7 @@
       "needs_script": false,
       "forge_number": "1302",
       "images": {
-        "Gravel Stone Priest": "3"
+        "Gravel Stone Priest": "4"
       }
     },
     "gravity-well": {
@@ -1855,8 +1855,8 @@
       "collector_number": "knight-of-the-dragon-cult",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "6b0031b32fc1cb99",
+      "rev": 3,
+      "rules_hash": "557b87c72a77c422",
       "fields": [
         {
           "name": "Knight of the Dragon Cult",
@@ -1864,14 +1864,14 @@
           "type_line": "Creature — Human Knight",
           "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, put a +1/+1 counter on it.",
           "power": "2",
-          "toughness": "2",
+          "toughness": "1",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1301",
       "images": {
-        "Knight of the Dragon Cult": "2-7cd6a7d0"
+        "Knight of the Dragon Cult": "3"
       }
     },
     "lady-tanith": {
@@ -1909,14 +1909,14 @@
       "collector_number": "lansseax-dragon-priestess",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "73b9124feb6986a7",
+      "rev": 4,
+      "rules_hash": "e7141185cb32bd5b",
       "fields": [
         {
           "name": "Lansseax, Dragon Priestess",
           "mana_cost": "{1}{R}{W}",
           "type_line": "Legendary Creature — Dragon Cleric",
-          "oracle_text": "Knights you control have first strike.\n{4}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
+          "oracle_text": "Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -1934,8 +1934,8 @@
       "needs_script": false,
       "forge_number": "1306",
       "images": {
-        "Lansseax, Dragon Priestess": "3-29a5d032",
-        "Ancient Dragon Lansseax": "3-d931b6a8"
+        "Lansseax, Dragon Priestess": "4",
+        "Ancient Dragon Lansseax": "4"
       }
     },
     "lazuli-sorcerer": {

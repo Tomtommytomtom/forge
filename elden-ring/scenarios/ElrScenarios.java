@@ -1142,11 +1142,11 @@ public class ElrScenarios extends AITest {
         eq("Lightning Spear deals 3", life - 3, opp.getLife());
         cast(p, "Dragonbolt Squire");
         Card sq = find("Dragonbolt Squire", ZoneType.Battlefield);
-        eq("Squire counter", 1, n(sq, CounterEnumType.P1P1));
+        eq("Squire +2/+0 until end of turn", 3, sq.getNetPower());
         check("Squire has haste", sq.hasKeyword("Haste"), "");
         Card bear = bf("Runeclaw Bear", opp);
         cast(p, "Gravel Stone Priest");
-        check("Priest's lightning hit something", !cur(bear).isInPlay() || opp.getLife() == life - 5, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+        check("Priest's lightning hit something", !cur(bear).isInPlay() || opp.getLife() == life - 4, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
     }
 
     void sc_reverence_without_dragon() {
@@ -1226,8 +1226,9 @@ public class ElrScenarios extends AITest {
         hand("Farum Azula Dragon", p);
         Card t2 = enter("Dragon Temple", p);
         check("Dragon Temple with a Dragon in hand: untapped", !cur(t2).isTapped(), "");
+        Card target = bf("Memnite", opp);
         enter("Crumbling Farum Azula", p);
-        check("Crumbling Farum Azula: 1 damage with a revealed Dragon", opp.getLife() == life - 1, "life " + opp.getLife());
+        check("Crumbling Farum Azula: 1 damage to a creature with a revealed Dragon", !cur(target).isInPlay() && opp.getLife() == life, "life " + opp.getLife());
     }
 
     // ---------------------------------------------------------------- Starfall (Astel precon)

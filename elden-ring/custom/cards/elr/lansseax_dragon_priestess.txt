@@ -4,9 +4,9 @@ Types:Legendary Creature Dragon Cleric
 PT:2/3
 AlternateMode:DoubleFaced
 S:Mode$ Continuous | Affected$ Knight.YouCtrl | AddKeyword$ First Strike | Description$ Knights you control have first strike.
-A:AB$ SetState | Cost$ 4 R | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform CARDNAME. Activate only as a sorcery.
+A:AB$ SetState | Cost$ 5 R | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform CARDNAME. Activate only as a sorcery.
 DeckHints:Type$Knight
-Oracle:Knights you control have first strike.\n{4}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.
+Oracle:Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.
 
 ALTERNATE
 

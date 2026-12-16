@@ -1,7 +1,7 @@
 Name:Knight of the Dragon Cult
 ManaCost:1 W
 Types:Creature Human Knight
-PT:2/2
+PT:2/1
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Reveal<1/Dragon> | Description$ Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Count$Presence_Dragon.1.0 | Execute$ TrigCounter | TriggerDescription$ When CARDNAME enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, put a +1/+1 counter on it.
 SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1

@@ -3,8 +3,8 @@ ManaCost:no cost
 Types:Land
 R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
 SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When CARDNAME enters, you may reveal a Dragon card from your hand. If you do, CARDNAME deals 1 damage to any target.
-SVar:TrigDamage:AB$ DealDamage | Cost$ Reveal<1/Dragon> | ValidTgts$ Any | NumDmg$ 1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When CARDNAME enters, you may reveal a Dragon card from your hand. If you do, CARDNAME deals 1 damage to target creature.
+SVar:TrigDamage:AB$ DealDamage | Cost$ Reveal<1/Dragon> | ValidTgts$ Creature | NumDmg$ 1
 A:AB$ Mana | Cost$ T | Produced$ Combo R W | SpellDescription$ Add {R} or {W}.
 DeckHints:Type$Dragon
-Oracle:This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, this land deals 1 damage to any target.\n{T}: Add {R} or {W}.
+Oracle:This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, this land deals 1 damage to target creature.\n{T}: Add {R} or {W}.
