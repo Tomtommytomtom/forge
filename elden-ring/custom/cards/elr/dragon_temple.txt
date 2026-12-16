@@ -1,0 +1,8 @@
+Name:Dragon Temple
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBTap | ReplacementResult$ Updated | Description$ As CARDNAME enters, you may reveal a Dragon or Knight card from your hand. If you don't, it enters tapped.
+SVar:DBTap:DB$ Tap | ETB$ True | Defined$ Self | UnlessCost$ Reveal<1/Dragon;Knight/Dragon or Knight> | UnlessPayer$ You | StackDescription$ enters tapped.
+A:AB$ Mana | Cost$ T | Produced$ Combo R W | SpellDescription$ Add {R} or {W}.
+DeckHints:Type$Dragon|Knight
+Oracle:As Dragon Temple enters, you may reveal a Dragon or Knight card from your hand. If you don't, it enters tapped.\n{T}: Add {R} or {W}.

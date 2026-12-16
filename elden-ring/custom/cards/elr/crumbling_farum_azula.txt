@@ -1,0 +1,10 @@
+Name:Crumbling Farum Azula
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigScry | TriggerDescription$ When CARDNAME enters, you may reveal a Dragon card from your hand. If you do, scry 1.
+SVar:TrigScry:AB$ Scry | Cost$ Reveal<1/Dragon> | ScryNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo R W | SpellDescription$ Add {R} or {W}.
+DeckHints:Type$Dragon
+Oracle:This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, scry 1.\n{T}: Add {R} or {W}.

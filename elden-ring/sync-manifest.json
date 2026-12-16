@@ -217,6 +217,60 @@
       },
       "forge_number": "914"
     },
+    "ancient-dragon-fortissax": {
+      "script": "custom/cards/elr/ancient_dragon_fortissax.txt",
+      "pool": true,
+      "id": "d954847a-fe94-5e51-9e84-0b0e143e8f0d",
+      "oracle_id": "ecd83adb-8d00-5aaf-b83b-13abdbdc4452",
+      "collector_number": "ancient-dragon-fortissax",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "df5a9290e01a1e7f",
+      "fields": [
+        {
+          "name": "Ancient Dragon Fortissax",
+          "mana_cost": "{4}{R}{R}",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flying\nWhen Ancient Dragon Fortissax enters, it deals 3 damage divided as you choose among one or two target creatures.\nOther legendary creatures you control have indestructible.",
+          "power": "5",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1308",
+      "images": {
+        "Ancient Dragon Fortissax": "4"
+      }
+    },
+    "ancient-dragons-lightning-strike": {
+      "script": "custom/cards/elr/ancient_dragons_lightning_strike.txt",
+      "pool": true,
+      "id": "8411f481-04b6-5501-9405-59254578a488",
+      "oracle_id": "b34601d0-762b-5ccc-8518-03e4429f6c7b",
+      "collector_number": "ancient-dragons-lightning-strike",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3ca8ab6bebbbfd42",
+      "fields": [
+        {
+          "name": "Ancient Dragons' Lightning Strike",
+          "mana_cost": "{2}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nAncient Dragons' Lightning Strike deals 3 damage divided as you choose among one, two, or three target creatures. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 5 damage divided as you choose among those creatures instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1312",
+      "images": {
+        "Ancient Dragons' Lightning Strike": "2"
+      }
+    },
     "astel-naturalborn-of-the-void": {
       "script": "custom/cards/elr/astel_naturalborn_of_the_void.txt",
       "pool": true,
@@ -748,6 +802,33 @@
         "Bloody Finger": "2-c300c421"
       }
     },
+    "bolt-of-gransax": {
+      "script": "custom/cards/elr/bolt_of_gransax.txt",
+      "pool": true,
+      "id": "3171e818-5a08-5518-afbe-113fbbb8acc5",
+      "oracle_id": "3ca00be1-7b77-5e0f-a961-f28610449384",
+      "collector_number": "bolt-of-gransax",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "c45ea750aa3acdc4",
+      "fields": [
+        {
+          "name": "Bolt of Gransax",
+          "mana_cost": "{1}{R}",
+          "type_line": "Legendary Artifact — Equipment",
+          "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, Bolt of Gransax deals 1 damage to any target.\nEquip {3}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1313",
+      "images": {
+        "Bolt of Gransax": "3"
+      }
+    },
     "cannon-of-haima": {
       "script": "custom/cards/elr/cannon_of_haima.txt",
       "pool": true,
@@ -1174,6 +1255,33 @@
       },
       "pool": false
     },
+    "crumbling-farum-azula": {
+      "script": "custom/cards/elr/crumbling_farum_azula.txt",
+      "pool": true,
+      "id": "efa4a35f-3b7c-54e8-be9c-86b0e5c4a752",
+      "oracle_id": "cf4921b9-0c61-5420-b4b1-6479d1056c14",
+      "collector_number": "crumbling-farum-azula",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "5a4bb4be6dc51518",
+      "fields": [
+        {
+          "name": "Crumbling Farum Azula",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, scry 1.\n{T}: Add {R} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1315",
+      "images": {
+        "Crumbling Farum Azula": "4"
+      }
+    },
     "crystal-miranda-blossom": {
       "script": "custom/cards/elr/crystal_miranda_blossom.txt",
       "pool": true,
@@ -1442,6 +1550,33 @@
         "Demi-Human Pack": "4"
       }
     },
+    "draconic-tree-sentinel": {
+      "script": "custom/cards/elr/draconic_tree_sentinel.txt",
+      "pool": true,
+      "id": "f1bbbcb8-b2dd-55fa-9001-d45a00c73749",
+      "oracle_id": "58a00ecb-8ac3-5c63-abfd-999061d04383",
+      "collector_number": "draconic-tree-sentinel",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "9213f97e95469c07",
+      "fields": [
+        {
+          "name": "Draconic Tree Sentinel",
+          "mana_cost": "{1}{R}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "As long as you control a Dragon, this creature has trample and \"Whenever this creature attacks, it deals 1 damage to defending player.\"",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1303",
+      "images": {
+        "Draconic Tree Sentinel": "3"
+      }
+    },
     "dragon-illusion-token": {
       "script": "custom/tokens/elr/dragon_illusion_token.txt",
       "token": true,
@@ -1470,6 +1605,87 @@
         "Dragon Illusion": "2"
       }
     },
+    "dragon-temple": {
+      "script": "custom/cards/elr/dragon_temple.txt",
+      "pool": true,
+      "id": "56adb1de-081b-5b8f-a107-e00c2c887ba1",
+      "oracle_id": "afdbfca7-f467-5101-9917-61a44d17a85d",
+      "collector_number": "dragon-temple",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "faf29669c44807a4",
+      "fields": [
+        {
+          "name": "Dragon Temple",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As Dragon Temple enters, you may reveal a Dragon or Knight card from your hand. If you don't, it enters tapped.\n{T}: Add {R} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1314",
+      "images": {
+        "Dragon Temple": "2"
+      }
+    },
+    "dragonbolt-squire": {
+      "script": "custom/cards/elr/dragonbolt_squire.txt",
+      "pool": true,
+      "id": "f265da16-c899-5cfc-a706-c2830ae685f3",
+      "oracle_id": "c11fef0c-8c46-59c6-b346-cef988b667ec",
+      "collector_number": "dragonbolt-squire",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "425f15f105efcb2c",
+      "fields": [
+        {
+          "name": "Dragonbolt Squire",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 and gains haste until end of turn.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1300",
+      "images": {
+        "Dragonbolt Squire": "4"
+      }
+    },
+    "dragonlord-placidusax": {
+      "script": "custom/cards/elr/dragonlord_placidusax.txt",
+      "pool": true,
+      "id": "9f6500b2-9829-5480-825f-f041e457784b",
+      "oracle_id": "cc4a2708-e3e1-50a2-a43b-cbebf42d488b",
+      "collector_number": "dragonlord-placidusax",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "681550b9a92414b9",
+      "fields": [
+        {
+          "name": "Dragonlord Placidusax",
+          "mana_cost": "{4}{R}{W}",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flying\nAt the beginning of your end step, Dragonlord Placidusax phases out.\nWhenever Dragonlord Placidusax phases in, it deals 3 damage to each of up to two targets.",
+          "power": "6",
+          "toughness": "6",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1309",
+      "images": {
+        "Dragonlord Placidusax": "3"
+      }
+    },
     "dung-eater-scourge-upon-the-living": {
       "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
       "id": "7f29c6ce-f2c5-5b13-86d8-7310068793d3",
@@ -1495,6 +1711,33 @@
         "Dung Eater, Scourge upon the Living": "3-b137b035"
       },
       "pool": false
+    },
+    "electrify-armament": {
+      "script": "custom/cards/elr/electrify_armament.txt",
+      "pool": true,
+      "id": "0677ac77-6f4b-5391-86d5-742632279e20",
+      "oracle_id": "5070c704-d6a2-54ce-9a87-631e3ad73d24",
+      "collector_number": "electrify-armament",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5973198745ffa09b",
+      "fields": [
+        {
+          "name": "Electrify Armament",
+          "mana_cost": "{W}",
+          "type_line": "Instant",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nTarget creature gets +2/+0 and gains first strike until end of turn. If you revealed a Dragon card or controlled a Dragon as you cast this spell, that creature gains double strike until end of turn instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1311",
+      "images": {
+        "Electrify Armament": "2"
+      }
     },
     "elphael-brace-of-the-haligtree": {
       "script": "custom/cards/elr/elphael_brace_of_the_haligtree.txt",
@@ -1682,6 +1925,33 @@
       "forge_number": "1150",
       "images": {
         "Fanged Imp": "3-024e3fbd"
+      }
+    },
+    "farum-azula-dragon": {
+      "script": "custom/cards/elr/farum_azula_dragon.txt",
+      "pool": true,
+      "id": "598b9688-7ed4-50e4-ab31-fa383c3bc67d",
+      "oracle_id": "8f7137cf-b33f-50a6-bf78-8f06584aeb80",
+      "collector_number": "farum-azula-dragon",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "17852392c3fae71f",
+      "fields": [
+        {
+          "name": "Farum Azula Dragon",
+          "mana_cost": "{3}{R}",
+          "type_line": "Creature — Dragon",
+          "oracle_text": "Flying, haste",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1307",
+      "images": {
+        "Farum Azula Dragon": "5"
       }
     },
     "fell-twins": {
@@ -2123,6 +2393,33 @@
       },
       "pool": false
     },
+    "godwyn-the-golden": {
+      "script": "custom/cards/elr/godwyn_the_golden.txt",
+      "pool": true,
+      "id": "32f4e1d0-8af2-5c45-b4b1-22303b57a9d3",
+      "oracle_id": "2357400a-6e85-56f7-9272-559b5eaeb559",
+      "collector_number": "godwyn-the-golden",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "f172072f7c8476ce",
+      "fields": [
+        {
+          "name": "Godwyn the Golden",
+          "mana_cost": "{2}{R}{W}",
+          "type_line": "Legendary Creature — Demigod Knight",
+          "oracle_text": "First strike\nWhenever Godwyn the Golden deals combat damage to a player, you may put a Dragon card from your hand onto the battlefield tapped.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1305",
+      "images": {
+        "Godwyn the Golden": "5"
+      }
+    },
     "golden-hippopotamus": {
       "script": "custom/cards/elr/golden_hippopotamus.txt",
       "id": "22947555-5b2c-5c2a-b1ca-80f262ef0315",
@@ -2255,6 +2552,33 @@
       "forge_number": "1154",
       "images": {
         "Grave Warden Duelist": "1"
+      }
+    },
+    "gravel-stone-priest": {
+      "script": "custom/cards/elr/gravel_stone_priest.txt",
+      "pool": true,
+      "id": "5b6860bc-b09b-59dc-99e9-8efaed6aa3a9",
+      "oracle_id": "6cf1c027-2eba-5c05-b4e9-0c1d8094505b",
+      "collector_number": "gravel-stone-priest",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "5a36cd420924f9f2",
+      "fields": [
+        {
+          "name": "Gravel Stone Priest",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human Cleric",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 2 damage to target opponent.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1302",
+      "images": {
+        "Gravel Stone Priest": "5"
       }
     },
     "gravity-well": {
@@ -2660,6 +2984,33 @@
         "Knight of the Cuckoo": "2"
       }
     },
+    "knight-of-the-dragon-cult": {
+      "script": "custom/cards/elr/knight_of_the_dragon_cult.txt",
+      "pool": true,
+      "id": "1a8a1a0b-19d2-583f-8f4b-5b1cc2c0d3e8",
+      "oracle_id": "64151458-8107-50e1-9ec8-0f57276995bb",
+      "collector_number": "knight-of-the-dragon-cult",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "557b87c72a77c422",
+      "fields": [
+        {
+          "name": "Knight of the Dragon Cult",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, put a +1/+1 counter on it.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1301",
+      "images": {
+        "Knight of the Dragon Cult": "3"
+      }
+    },
     "lady-tanith": {
       "script": "custom/cards/elr/lady_tanith.txt",
       "pool": true,
@@ -2686,6 +3037,43 @@
         "Lady Tanith": "4-25182a89"
       },
       "forge_number": "907"
+    },
+    "lansseax-dragon-priestess": {
+      "script": "custom/cards/elr/lansseax_dragon_priestess.txt",
+      "pool": true,
+      "id": "782fd15c-4e97-58f8-be30-bdfbf0ad416e",
+      "oracle_id": "dd13dbef-b759-5238-b6a4-4d6be9448246",
+      "collector_number": "lansseax-dragon-priestess",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "11abaa92b8bccf11",
+      "fields": [
+        {
+          "name": "Lansseax, Dragon Priestess",
+          "mana_cost": "{1}{R}{W}",
+          "type_line": "Legendary Creature — Dragon Cleric",
+          "oracle_text": "Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        },
+        {
+          "name": "Ancient Dragon Lansseax",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flying\nWhenever Ancient Dragon Lansseax attacks, it deals 2 damage to any target.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1306",
+      "images": {
+        "Lansseax, Dragon Priestess": "5",
+        "Ancient Dragon Lansseax": "5"
+      }
     },
     "latenna-the-albinauric": {
       "script": "custom/cards/elr/latenna_the_albinauric.txt",
@@ -2978,6 +3366,33 @@
       "forge_number": "1157",
       "images": {
         "Lhutel the Headless": "3"
+      }
+    },
+    "lightning-spear": {
+      "script": "custom/cards/elr/lightning_spear.txt",
+      "pool": true,
+      "id": "3e2718a9-ce97-58ab-b6a7-340e73ff1795",
+      "oracle_id": "c3bcec08-dc13-5c9f-80c9-249a96056094",
+      "collector_number": "lightning-spear",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "694da3b8d66671f0",
+      "fields": [
+        {
+          "name": "Lightning Spear",
+          "mana_cost": "{R}",
+          "type_line": "Instant",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1310",
+      "images": {
+        "Lightning Spear": "4"
       }
     },
     "living-jar-warrior": {
@@ -4657,6 +5072,34 @@
       "forge_number": "1265",
       "images": {
         "Rot Pot": "2"
+      }
+    },
+    "roundtable-knight-vyke": {
+      "script": "custom/cards/elr/roundtable_knight_vyke.txt",
+      "pool": true,
+      "id": "35b96d7a-40e8-59a8-8a29-210da6f2c77f",
+      "oracle_id": "da3b08c0-cbee-5999-b9e2-fc012c8e15ba",
+      "collector_number": "roundtable-knight-vyke",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "63e20e94128707cf",
+      "fields": [
+        {
+          "name": "Vyke, Dragon Cult Knight",
+          "mana_cost": "{1}{R}{W}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "First strike\nWhen Vyke, Dragon Cult Knight enters, look at the top five cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nVyke, Dragon Cult Knight gets +1/+0 as long as you control a Dragon.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1304",
+      "images": {
+        "Roundtable Knight Vyke": "3",
+        "Vyke, Dragon Cult Knight": "4"
       }
     },
     "royal-knight-loretta": {

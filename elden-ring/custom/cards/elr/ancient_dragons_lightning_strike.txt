@@ -1,0 +1,8 @@
+Name:Ancient Dragons' Lightning Strike
+ManaCost:2 R
+Types:Sorcery
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Reveal<1/Dragon> | Description$ Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
+A:SP$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature to distribute damage to | NumDmg$ X | TargetMin$ 1 | TargetMax$ 3 | DividedAsYouChoose$ X | SpellDescription$ CARDNAME deals 3 damage divided as you choose among one, two, or three target creatures. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 5 damage divided as you choose among those creatures instead.
+SVar:X:Count$Presence_Dragon.5.3
+DeckHints:Type$Dragon
+Oracle:Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nAncient Dragons' Lightning Strike deals 3 damage divided as you choose among one, two, or three target creatures. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 5 damage divided as you choose among those creatures instead.

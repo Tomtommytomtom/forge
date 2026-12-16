@@ -1332,6 +1332,131 @@ public class ElrScenarios extends AITest {
         eq("Seppuku", "3/1", pt(cur(bear)));
     }
 
+    // ---------------------------------------------------------------- Reverence (Dragon Cult precon)
+    /** Casts with every optional additional cost paid (the reveal of Reverence); divided damage goes to the first target. */
+    void castRevering(Player pl, String name, int divided, GameObject... targets) {
+        Card c = hand(name, pl);
+        SpellAbility sa = c.getFirstSpellAbility();
+        sa.setActivatingPlayer(pl);
+        sa = forge.game.GameActionUtil.addOptionalCosts(sa, forge.game.GameActionUtil.getOptionalCostValues(sa));
+        sa.setActivatingPlayer(pl);
+        target(sa, targets);
+        if (divided > 0) sa.addDividedAllocation(targets[0], divided);
+        untapLands(pl);
+        if (!ComputerUtil.handlePlayingSpellAbility(pl, sa, null)) check("cast " + name, false, "could not be cast");
+        resolveAll();
+    }
+    void sc_reverence_controlled_dragon() {
+        bf("Farum Azula Dragon", p);
+        cast(p, "Opt");
+        cast(p, "Knight of the Dragon Cult");
+        eq("Knight counter with a Dragon in play", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        cast(p, "Lightning Spear", opp);
+        eq("Lightning Spear deals 3", life - 3, opp.getLife());
+        cast(p, "Dragonbolt Squire");
+        Card sq = find("Dragonbolt Squire", ZoneType.Battlefield);
+        eq("Squire +2/+0 until end of turn", 3, sq.getNetPower());
+        check("Squire has haste", sq.hasKeyword("Haste"), "");
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Gravel Stone Priest");
+        check("Priest: 2 damage to the opponent", cur(bear).isInPlay() && opp.getLife() == life - 5, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+    }
+
+    void sc_reverence_without_dragon() {
+        cast(p, "Opt");
+        cast(p, "Knight of the Dragon Cult");
+        eq("Knight without a Dragon: no counter", 0, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        cast(p, "Lightning Spear", opp);
+        eq("Lightning Spear deals 2", life - 2, opp.getLife());
+        Card ogre = bf("Hill Giant", opp);
+        cast(p, "Lightning Spear", ogre);
+        check("Lightning Spear without a Dragon: 2 to a creature", cur(ogre).isInPlay() && cur(ogre).getDamage() == 2, "damage " + cur(ogre).getDamage());
+        cast(p, "Dragonbolt Squire");
+        check("Squire without a Dragon: 1/1, no haste", find("Dragonbolt Squire", ZoneType.Battlefield).getNetPower() == 1 && !find("Dragonbolt Squire", ZoneType.Battlefield).hasKeyword("Haste"), "");
+        cast(p, "Gravel Stone Priest");
+        eq("Priest without a Dragon: no damage", life - 2, opp.getLife());
+        Card bear = bf("Runeclaw Bear", p);
+        cast(p, "Electrify Armament", bear);
+        check("Electrify Armament: +2/+0 and first strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("First Strike") && !cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
+        Card giant = bf("Hill Giant", opp);
+        castRevering(p, "Ancient Dragons' Lightning Strike", 3, giant);
+        check("Lightning Strike: 3 damage kills a 3/3", !cur(giant).isInPlay(), "");
+    }
+
+    void sc_reverence_revealed_dragon() {
+        cast(p, "Opt");
+        hand("Farum Azula Dragon", p);
+        castRevering(p, "Knight of the Dragon Cult", 0);
+        eq("Knight counter with a revealed Dragon", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        castRevering(p, "Lightning Spear", 0, opp);
+        eq("Lightning Spear deals 3 with a revealed Dragon", life - 3, opp.getLife());
+        Card bear = bf("Runeclaw Bear", p);
+        castRevering(p, "Electrify Armament", 0, bear);
+        check("Electrify Armament: double strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
+        Card big = bf("Craw Wurm", opp);
+        castRevering(p, "Ancient Dragons' Lightning Strike", 5, big);
+        check("Lightning Strike: 5 damage kills a 6/4", !cur(big).isInPlay(), "damage " + cur(big).getDamage());
+    }
+
+    void sc_dragon_cult_legends() {
+        Card lan = bf("Lansseax, Dragon Priestess", p);
+        Card knight = bf("Knight of the Dragon Cult", p);
+        Card sentinel = bf("Draconic Tree Sentinel", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
+        check("Lansseax gives Knights first strike", cur(knight).hasKeyword("First Strike"), "");
+        check("Lansseax is a Dragon: Sentinel has trample", cur(sentinel).hasKeyword("Trample"), "");
+        eq("Vyke +1/+0 with a Dragon", 4, cur(vyke).getNetPower());
+        activate(p, lan, "Transform");
+        eq("Lansseax transformed", "Ancient Dragon Lansseax", cur(lan).getName());
+        check("back face flies", cur(lan).hasKeyword("Flying"), "");
+        Card godwyn = bf("Godwyn the Golden", p);
+        enter("Ancient Dragon Fortissax", p);
+        check("Fortissax: other legendary creatures indestructible", cur(godwyn).hasKeyword("Indestructible") && cur(vyke).hasKeyword("Indestructible") && !cur(knight).hasKeyword("Indestructible"), "");
+    }
+
+    void sc_dragon_cult_no_dragon() {
+        Card sentinel = bf("Draconic Tree Sentinel", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
+        check("Sentinel without a Dragon: no trample", !cur(sentinel).hasKeyword("Trample"), "");
+        eq("Vyke without a Dragon", 3, cur(vyke).getNetPower());
+        p.getZone(ZoneType.Library).add(hand("Farum Azula Dragon", p), 0);
+        enter("Vyke, Dragon Cult Knight", p);
+        check("Vyke finds the Dragon in the top five", find("Farum Azula Dragon", ZoneType.Hand) != null, "");
+    }
+
+    void sc_placidusax() {
+        Card bear = bf("Runeclaw Bear", opp);
+        Card plac = bf("Dragonlord Placidusax", p);
+        Card haste = bf("Farum Azula Dragon", p);
+        check("Farum Azula Dragon: flying, haste", cur(haste).hasKeyword("Flying") && cur(haste).hasKeyword("Haste"), "");
+        phase(PhaseType.END_OF_TURN, p);
+        resolveAll();
+        check("Placidusax phases out at the end step", cur(plac).isPhasedOut(), "");
+        int life = opp.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.UNTAP, p);
+        cur(plac).phase(true);
+        resolveAll();
+        check("Placidusax phased back in", !cur(plac).isPhasedOut(), "");
+        check("phase-in lightning hit something for 3", !cur(bear).isInPlay() || opp.getLife() == life - 3, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+    }
+
+    void sc_dragon_cult_lands() {
+        Card t1 = enter("Dragon Temple", p);
+        check("Dragon Temple without a reveal: tapped", cur(t1).isTapped(), "");
+        Card f1 = enter("Crumbling Farum Azula", p);
+        check("Crumbling Farum Azula enters tapped", cur(f1).isTapped(), "");
+        int life = opp.getLife();
+        hand("Farum Azula Dragon", p);
+        Card t2 = enter("Dragon Temple", p);
+        check("Dragon Temple with a Dragon in hand: untapped", !cur(t2).isTapped(), "");
+        Card target = bf("Memnite", opp);
+        enter("Crumbling Farum Azula", p);
+        check("Crumbling Farum Azula: scry, no damage", cur(target).isInPlay() && opp.getLife() == life, "life " + opp.getLife());
+    }
+
     // ---------------------------------------------------------------- Starfall (Astel precon)
     void sc_starfall_from_library() {
         for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);

@@ -1,0 +1,9 @@
+Name:Ancient Dragon Fortissax
+ManaCost:4 R R
+Types:Legendary Creature Dragon
+PT:5/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When CARDNAME enters, it deals 3 damage divided as you choose among one or two target creatures.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature | TgtPrompt$ Select target creature to distribute damage to | NumDmg$ 3 | TargetMin$ 1 | TargetMax$ 2 | DividedAsYouChoose$ 3
+S:Mode$ Continuous | Affected$ Creature.Legendary+Other+YouCtrl | AddKeyword$ Indestructible | Description$ Other legendary creatures you control have indestructible.
+Oracle:Flying\nWhen Ancient Dragon Fortissax enters, it deals 3 damage divided as you choose among one or two target creatures.\nOther legendary creatures you control have indestructible.

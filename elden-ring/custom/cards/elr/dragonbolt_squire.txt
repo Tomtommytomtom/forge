@@ -1,0 +1,9 @@
+Name:Dragonbolt Squire
+ManaCost:R
+Types:Creature Human Knight
+PT:1/1
+S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Reveal<1/Dragon> | Description$ Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ Count$Presence_Dragon.1.0 | Execute$ TrigCounter | TriggerDescription$ When CARDNAME enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 and gains haste until end of turn.
+SVar:TrigCounter:DB$ Pump | Defined$ Self | NumAtt$ +2 | KW$ Haste
+DeckHints:Type$Dragon
+Oracle:Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 and gains haste until end of turn.
