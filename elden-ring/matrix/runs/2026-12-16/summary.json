@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:09:19+01:00",
+ "updated": "2026-12-16T10:09:23+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 800,
+ "games_done": 825,
  "games_planned": 6600,
- "runs_done": 32,
+ "runs_done": 33,
  "runs_planned": 264,
  "decks": [
   {
@@ -137,6 +137,27 @@
    "avg_rounds_lost": 9.6
   },
   {
+   "deck": "ELR Precon - Glintstone Academy",
+   "games": 200,
+   "wins": 90,
+   "losses": 110,
+   "draws": 0,
+   "turns_won": 859,
+   "turns_lost": 1120,
+   "first": 110,
+   "first_wins": 40,
+   "second": 90,
+   "second_wins": 50,
+   "mulligans": 52,
+   "win_rate": 45.0,
+   "interval": [
+    38.3,
+    51.9
+   ],
+   "avg_rounds_won": 9.5,
+   "avg_rounds_lost": 10.2
+  },
+  {
    "deck": "ELR Precon - Prince of Death",
    "games": 150,
    "wins": 67,
@@ -158,46 +179,25 @@
    "avg_rounds_lost": 10.2
   },
   {
-   "deck": "ELR Precon - Glintstone Academy",
-   "games": 175,
-   "wins": 72,
-   "losses": 103,
-   "draws": 0,
-   "turns_won": 669,
-   "turns_lost": 1035,
-   "first": 103,
-   "first_wins": 37,
-   "second": 72,
-   "second_wins": 35,
-   "mulligans": 49,
-   "win_rate": 41.1,
-   "interval": [
-    34.1,
-    48.5
-   ],
-   "avg_rounds_won": 9.3,
-   "avg_rounds_lost": 10.0
-  },
-  {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 100,
-   "wins": 38,
-   "losses": 62,
+   "games": 125,
+   "wins": 45,
+   "losses": 80,
    "draws": 0,
-   "turns_won": 437,
-   "turns_lost": 700,
-   "first": 61,
-   "first_wins": 21,
-   "second": 39,
-   "second_wins": 17,
-   "mulligans": 28,
-   "win_rate": 38.0,
+   "turns_won": 522,
+   "turns_lost": 890,
+   "first": 79,
+   "first_wins": 24,
+   "second": 46,
+   "second_wins": 21,
+   "mulligans": 37,
+   "win_rate": 36.0,
    "interval": [
-    29.1,
-    47.8
+    28.1,
+    44.7
    ],
-   "avg_rounds_won": 11.5,
-   "avg_rounds_lost": 11.3
+   "avg_rounds_won": 11.6,
+   "avg_rounds_lost": 11.1
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -834,23 +834,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 18,
+   "wins_b": 7,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 543,
+   "a_first": 7,
+   "a_first_wins": 3,
+   "b_first": 18,
+   "b_first_wins": 3,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 72.0,
    "interval_a": [
-    0.0,
-    100.0
+    52.4,
+    85.7
    ],
-   "avg_rounds": null
+   "avg_rounds": 10.9
   },
   {
    "a": "ELR Precon - Glintstone Academy",
