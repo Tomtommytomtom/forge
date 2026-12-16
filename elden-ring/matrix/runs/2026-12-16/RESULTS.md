@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**3350 of 6600 games (50%), 134 of 264 runs.** Updated 2026-12-16 10:40. Forge commit `cd39cd35d0`.
+**3375 of 6600 games (51%), 135 of 264 runs.** Updated 2026-12-16 10:41. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,8 +8,8 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **69.0%** | 65-72% | 378-170 | 67% | 70% | 10.6 | 11.0 |
-| 2 | Dragon Cult | DC | **63.1%** | 59-67% | 347-203 | 70% | 59% | 8.3 | 9.5 |
+| 1 | Omen King's Vigil | OK | **68.1%** | 64-71% | 390-183 | 66% | 69% | 10.6 | 10.7 |
+| 2 | Dragon Cult | DC | **62.6%** | 58-66% | 360-215 | 69% | 59% | 8.3 | 9.5 |
 | 3 | Starscourge | ST | **61.4%** | 57-65% | 337-212 | 64% | 60% | 9.9 | 9.5 |
 | 4 | Astel Starfall | AS | **57.4%** | 53-61% | 330-245 | 57% | 57% | 10.3 | 9.7 |
 | 5 | Glintstone Academy | GA | **54.4%** | 50-58% | 313-262 | 49% | 59% | 9.7 | 10.9 |
@@ -27,8 +27,8 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 | | OK | DC | ST | AS | GA | NB | HS | MD | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 44 (50) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | 70 (25) | **74** (50) | **66** (50) | **84** (50) | **78** (50) | **77** (75) |
-| **DC** Dragon Cult | 56 (50) | · | 48 (50) | **64** (50) | 52 (50) | 62 (50) | 42 (50) | **64** (50) | **76** (50) | **78** (50) | **76** (50) | **76** (50) |
+| **OK** Omen King's Vigil | · | 45 (75) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | 70 (25) | **74** (50) | **66** (50) | **84** (50) | **78** (50) | **77** (75) |
+| **DC** Dragon Cult | 55 (75) | · | 48 (50) | **64** (50) | 52 (50) | 62 (50) | 42 (50) | **64** (50) | **76** (50) | **78** (50) | **76** (50) | **76** (50) |
 | **ST** Starscourge | 42 (50) | 52 (50) | · | 62 (50) | 58 (50) | 40 (50) | **78** (50) | 58 (50) | **76** (50) | 60 (50) | **72** (50) | **78** (50) |
 | **AS** Astel Starfall | 56 (50) | **36** (50) | 38 (50) | · | 44 (50) | 60 (50) | **70** (50) | 47 (75) | **78** (50) | **68** (50) | **72** (50) | **68** (50) |
 | **GA** Glintstone Academy | **22** (50) | 48 (50) | 42 (50) | 56 (50) | · | 40 (50) | 60 (50) | **67** (75) | 54 (50) | **72** (50) | 62 (50) | **70** (50) |
