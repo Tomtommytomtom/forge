@@ -2,35 +2,14 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:07:25+01:00",
+ "updated": "2026-12-16T10:07:45+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 625,
+ "games_done": 650,
  "games_planned": 6600,
- "runs_done": 25,
+ "runs_done": 26,
  "runs_planned": 264,
  "decks": [
-  {
-   "deck": "ELR Precon - Omen King's Vigil",
-   "games": 75,
-   "wins": 58,
-   "losses": 17,
-   "draws": 0,
-   "turns_won": 591,
-   "turns_lost": 180,
-   "first": 17,
-   "first_wins": 14,
-   "second": 58,
-   "second_wins": 44,
-   "mulligans": 9,
-   "win_rate": 77.3,
-   "interval": [
-    66.7,
-    85.3
-   ],
-   "avg_rounds_won": 10.2,
-   "avg_rounds_lost": 10.6
-  },
   {
    "deck": "ELR Precon - Starscourge",
    "games": 100,
@@ -51,6 +30,27 @@
    ],
    "avg_rounds_won": 10.6,
    "avg_rounds_lost": 13.3
+  },
+  {
+   "deck": "ELR Precon - Omen King's Vigil",
+   "games": 100,
+   "wins": 67,
+   "losses": 33,
+   "draws": 0,
+   "turns_won": 679,
+   "turns_lost": 310,
+   "first": 32,
+   "first_wins": 22,
+   "second": 68,
+   "second_wins": 45,
+   "mulligans": 18,
+   "win_rate": 67.0,
+   "interval": [
+    57.3,
+    75.4
+   ],
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 9.4
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -74,6 +74,27 @@
    "avg_rounds_lost": 10.4
   },
   {
+   "deck": "ELR Precon - Dragon Cult",
+   "games": 125,
+   "wins": 75,
+   "losses": 50,
+   "draws": 0,
+   "turns_won": 651,
+   "turns_lost": 537,
+   "first": 54,
+   "first_wins": 37,
+   "second": 71,
+   "second_wins": 38,
+   "mulligans": 29,
+   "win_rate": 60.0,
+   "interval": [
+    51.2,
+    68.2
+   ],
+   "avg_rounds_won": 8.7,
+   "avg_rounds_lost": 10.7
+  },
+  {
    "deck": "ELR Precon - Mohgwyn Dynasty",
    "games": 100,
    "wins": 60,
@@ -93,27 +114,6 @@
    ],
    "avg_rounds_won": 8.5,
    "avg_rounds_lost": 9.9
-  },
-  {
-   "deck": "ELR Precon - Dragon Cult",
-   "games": 100,
-   "wins": 59,
-   "losses": 41,
-   "draws": 0,
-   "turns_won": 521,
-   "turns_lost": 449,
-   "first": 44,
-   "first_wins": 28,
-   "second": 56,
-   "second_wins": 31,
-   "mulligans": 26,
-   "win_rate": 59.0,
-   "interval": [
-    49.2,
-    68.1
-   ],
-   "avg_rounds_won": 8.8,
-   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -582,23 +582,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Omen King's Vigil",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 16,
+   "wins_b": 9,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 419,
+   "a_first": 10,
+   "a_first_wins": 9,
+   "b_first": 15,
+   "b_first_wins": 8,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 64.0,
    "interval_a": [
-    0.0,
-    100.0
+    44.5,
+    79.8
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.4
   },
   {
    "a": "ELR Precon - Dragon Cult",
