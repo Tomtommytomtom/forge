@@ -963,14 +963,14 @@
       "collector_number": "deeproot-basilisk",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "39118294b02a534e",
+      "rev": 3,
+      "rules_hash": "c8ca4afd9ead4af8",
       "fields": [
         {
           "name": "Deeproot Basilisk",
           "mana_cost": "{1}{B}",
           "type_line": "Creature — Basilisk",
-          "oracle_text": "Deathblight 1 (Whenever this creature deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "oracle_text": "Deathtouch\nDeathblight 1 (Whenever this creature deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -979,7 +979,7 @@
       "needs_script": false,
       "forge_number": "1350",
       "images": {
-        "Deeproot Basilisk": "2"
+        "Deeproot Basilisk": "3"
       }
     },
     "deeproot-depths": {
@@ -1150,14 +1150,14 @@
       "collector_number": "fia-consort-of-the-dead",
       "rarity": "rare",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "b57cc4061e0e2542",
+      "rev": 5,
+      "rules_hash": "b5932ae3b4bdf5e5",
       "fields": [
         {
           "name": "Fia, Consort of the Dead",
           "mana_cost": "{1}{W}{B}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Whenever one or more creature cards leave your graveyard, each opponent gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "oracle_text": "When Fia, Consort of the Dead enters and whenever one or more creature cards leave your graveyard, each opponent gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -1166,7 +1166,7 @@
       "needs_script": false,
       "forge_number": "1353",
       "images": {
-        "Fia, Consort of the Dead": "4"
+        "Fia, Consort of the Dead": "5"
       }
     },
     "fias-mist": {
@@ -1177,14 +1177,14 @@
       "collector_number": "fias-mist",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "07b44f183ca0cf89",
+      "rev": 3,
+      "rules_hash": "7179df8787be8e8d",
       "fields": [
         {
           "name": "Fia's Mist",
-          "mana_cost": "{2}{B}",
+          "mana_cost": "{1}{B}",
           "type_line": "Sorcery",
-          "oracle_text": "Target opponent gets two deathblight counters. Creatures that player controls get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "oracle_text": "Each opponent gets two deathblight counters. Creatures your opponents control get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -1193,7 +1193,7 @@
       "needs_script": false,
       "forge_number": "1357",
       "images": {
-        "Fia's Mist": "2"
+        "Fia's Mist": "3"
       }
     },
     "flame-chariot": {
@@ -1845,6 +1845,33 @@
         "Lesser Runebear": "5-4e7320e2"
       },
       "pool": false
+    },
+    "lesser-wormface": {
+      "script": "custom/cards/elr/lesser_wormface.txt",
+      "pool": true,
+      "id": "b11a61e9-bfb7-5c32-be4f-c891a1b6db2e",
+      "oracle_id": "1a3d503a-dfb8-53cb-acd0-a700158a8f14",
+      "collector_number": "lesser-wormface",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "062e22790b4a8f24",
+      "fields": [
+        {
+          "name": "Lesser Wormface",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Horror",
+          "oracle_text": "Deathblight 1 (Whenever this creature deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1363",
+      "images": {
+        "Lesser Wormface": "2"
+      }
     },
     "leyndell-foot-soldier": {
       "script": "custom/cards/elr/leyndell_foot_soldier.txt",

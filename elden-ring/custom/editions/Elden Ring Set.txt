@@ -145,6 +145,7 @@ Type=Custom
 1360 U Eclipse Shotel
 1361 R Deeproot Depths
 1362 U Prince of Death's Throne
+1363 C Lesser Wormface
 
 [tokens]
 52 glintblade

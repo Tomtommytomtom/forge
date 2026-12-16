@@ -1,10 +1,10 @@
 Name:Fia's Mist
-ManaCost:2 B
+ManaCost:1 B
 Types:Sorcery
-A:SP$ PutCounter | ValidTgts$ Opponent | CounterType$ DEATHBLIGHT | CounterNum$ 2 | SubAbility$ DBShrink | SpellDescription$ Target opponent gets two deathblight counters. Creatures that player controls get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)
-SVar:DBShrink:DB$ PumpAll | ValidCards$ Creature.TargetedPlayerCtrl | NumAtt$ -1 | NumDef$ -1 | IsCurse$ True | SubAbility$ DBBlightFx
-SVar:DBBlightFx:DB$ Effect | Name$ Deathblight | Unique$ True | EffectOwner$ Player | Duration$ Permanent | Triggers$ BlightDecay | SubAbility$ DBBlightLose
+A:SP$ Effect | AILogic$ Always | Name$ Deathblight | Unique$ True | EffectOwner$ Player | Duration$ Permanent | Triggers$ BlightDecay | SubAbility$ DBDeathblight | SpellDescription$ Each opponent gets two deathblight counters. Creatures your opponents control get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)
+SVar:DBDeathblight:DB$ PutCounter | Defined$ Player.Opponent | CounterType$ DEATHBLIGHT | CounterNum$ 2 | SubAbility$ DBShrink
+SVar:DBShrink:DB$ PumpAll | ValidCards$ Creature.OppCtrl | NumAtt$ -1 | NumDef$ -1 | IsCurse$ True | SubAbility$ DBBlightLose
 SVar:DBBlightLose:DB$ LosesGame | Defined$ Player.counters_GE7_DEATHBLIGHT
 SVar:BlightDecay:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Card.withDeathblight endures | PresentCompare$ EQ0 | Execute$ TrigBlightDecay | TriggerDescription$ At the beginning of your upkeep, remove a deathblight counter from yourself.
 SVar:TrigBlightDecay:DB$ RemoveCounter | Defined$ You | CounterType$ DEATHBLIGHT | CounterNum$ 1
-Oracle:Target opponent gets two deathblight counters. Creatures that player controls get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)
+Oracle:Each opponent gets two deathblight counters. Creatures your opponents control get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)

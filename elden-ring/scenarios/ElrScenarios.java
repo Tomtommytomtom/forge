@@ -1126,6 +1126,14 @@ public class ElrScenarios extends AITest {
         eq("enters: two counters", 2, blight(opp));
         eq("none for me", 0, blight(p));
     }
+    void sc_fia_enters() {
+        cast(p, "Fia, Consort of the Dead");
+        eq("Fia enters: one counter", 1, blight(opp));
+        Card lw = bf("Lesser Wormface", p);
+        phase(PhaseType.MAIN1, p);
+        combat();
+        eq("Lesser Wormface connects", 2, blight(opp));
+    }
     void sc_death_knight_first_strike() {
         Card dk = bf("Death Knight", p);
         check("no first strike at rest", !dk.hasKeyword("First Strike"), "");
