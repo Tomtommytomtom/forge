@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:04:10+01:00",
+ "updated": "2026-12-16T10:04:14+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 350,
+ "games_done": 375,
  "games_planned": 6600,
- "runs_done": 14,
+ "runs_done": 15,
  "runs_planned": 264,
  "decks": [
   {
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Astel Starfall",
-   "games": 50,
-   "wins": 27,
-   "losses": 23,
+   "games": 75,
+   "wins": 46,
+   "losses": 29,
    "draws": 0,
-   "turns_won": 262,
-   "turns_lost": 196,
-   "first": 21,
-   "first_wins": 14,
-   "second": 29,
-   "second_wins": 13,
-   "mulligans": 10,
-   "win_rate": 54.0,
+   "turns_won": 433,
+   "turns_lost": 249,
+   "first": 27,
+   "first_wins": 19,
+   "second": 48,
+   "second_wins": 27,
+   "mulligans": 22,
+   "win_rate": 61.3,
    "interval": [
-    40.4,
-    67.0
+    50.0,
+    71.5
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 8.5
+   "avg_rounds_won": 9.4,
+   "avg_rounds_lost": 8.6
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -243,24 +243,24 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 0,
-   "wins": 0,
-   "losses": 0,
+   "games": 25,
+   "wins": 6,
+   "losses": 19,
    "draws": 0,
-   "turns_won": 0,
-   "turns_lost": 0,
-   "first": 0,
-   "first_wins": 0,
-   "second": 0,
-   "second_wins": 0,
-   "mulligans": 0,
-   "win_rate": null,
+   "turns_won": 53,
+   "turns_lost": 171,
+   "first": 19,
+   "first_wins": 5,
+   "second": 6,
+   "second_wins": 1,
+   "mulligans": 9,
+   "win_rate": 24.0,
    "interval": [
-    0.0,
-    100.0
+    11.5,
+    43.4
    ],
-   "avg_rounds_won": null,
-   "avg_rounds_lost": null
+   "avg_rounds_won": 8.8,
+   "avg_rounds_lost": 9.0
   }
  ],
  "pairings": [
@@ -477,23 +477,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Volcano Manor",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 19,
+   "wins_b": 6,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 436,
+   "a_first": 6,
+   "a_first_wins": 5,
+   "b_first": 19,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 76.0,
    "interval_a": [
-    0.0,
-    100.0
+    56.6,
+    88.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.7
   },
   {
    "a": "ELR Precon - Dragon Cult",
