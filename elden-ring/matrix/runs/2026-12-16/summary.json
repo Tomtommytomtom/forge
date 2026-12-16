@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:06:34+01:00",
+ "updated": "2026-12-16T10:06:49+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 550,
+ "games_done": 575,
  "games_planned": 6600,
- "runs_done": 22,
+ "runs_done": 23,
  "runs_planned": 264,
  "decks": [
   {
@@ -32,6 +32,27 @@
    "avg_rounds_lost": 10.6
   },
   {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 75,
+   "wins": 54,
+   "losses": 21,
+   "draws": 0,
+   "turns_won": 620,
+   "turns_lost": 234,
+   "first": 23,
+   "first_wins": 17,
+   "second": 52,
+   "second_wins": 37,
+   "mulligans": 13,
+   "win_rate": 72.0,
+   "interval": [
+    61.0,
+    80.9
+   ],
+   "avg_rounds_won": 11.5,
+   "avg_rounds_lost": 11.1
+  },
+  {
    "deck": "ELR Precon - Starscourge",
    "games": 100,
    "wins": 71,
@@ -51,27 +72,6 @@
    ],
    "avg_rounds_won": 10.6,
    "avg_rounds_lost": 13.3
-  },
-  {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 50,
-   "wins": 34,
-   "losses": 16,
-   "draws": 0,
-   "turns_won": 440,
-   "turns_lost": 193,
-   "first": 18,
-   "first_wins": 13,
-   "second": 32,
-   "second_wins": 21,
-   "mulligans": 9,
-   "win_rate": 68.0,
-   "interval": [
-    54.2,
-    79.2
-   ],
-   "avg_rounds_won": 12.9,
-   "avg_rounds_lost": 12.1
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -222,24 +222,24 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 100,
-   "wins": 29,
-   "losses": 71,
+   "games": 125,
+   "wins": 34,
+   "losses": 91,
    "draws": 0,
-   "turns_won": 263,
-   "turns_lost": 666,
-   "first": 72,
-   "first_wins": 24,
-   "second": 28,
-   "second_wins": 5,
-   "mulligans": 69,
-   "win_rate": 29.0,
+   "turns_won": 304,
+   "turns_lost": 846,
+   "first": 92,
+   "first_wins": 28,
+   "second": 33,
+   "second_wins": 6,
+   "mulligans": 84,
+   "win_rate": 27.2,
    "interval": [
-    21.0,
-    38.5
+    20.2,
+    35.6
    ],
-   "avg_rounds_won": 9.1,
-   "avg_rounds_lost": 9.4
+   "avg_rounds_won": 8.9,
+   "avg_rounds_lost": 9.3
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -1254,23 +1254,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 20,
+   "wins_b": 5,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 434,
+   "a_first": 5,
+   "a_first_wins": 4,
+   "b_first": 20,
+   "b_first_wins": 4,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 80.0,
    "interval_a": [
-    0.0,
-    100.0
+    60.9,
+    91.1
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.7
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
