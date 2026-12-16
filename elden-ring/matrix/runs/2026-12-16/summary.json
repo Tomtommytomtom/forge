@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:09:10+01:00",
+ "updated": "2026-12-16T11:09:16+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5500,
+ "games_done": 5525,
  "games_planned": 6600,
- "runs_done": 220,
+ "runs_done": 221,
  "runs_planned": 264,
  "decks": [
   {
@@ -117,23 +117,23 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 875,
-   "wins": 447,
-   "losses": 428,
+   "games": 900,
+   "wins": 464,
+   "losses": 436,
    "draws": 0,
-   "turns_won": 4555,
-   "turns_lost": 4871,
-   "first": 426,
-   "first_wins": 204,
-   "second": 449,
-   "second_wins": 243,
-   "mulligans": 187,
-   "win_rate": 51.1,
+   "turns_won": 4768,
+   "turns_lost": 4962,
+   "first": 435,
+   "first_wins": 211,
+   "second": 465,
+   "second_wins": 253,
+   "mulligans": 191,
+   "win_rate": 51.6,
    "interval": [
-    47.8,
-    54.4
+    48.3,
+    54.8
    ],
-   "avg_rounds_won": 10.2,
+   "avg_rounds_won": 10.3,
    "avg_rounds_lost": 11.4
   },
   {
@@ -243,21 +243,21 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 875,
-   "wins": 292,
-   "losses": 583,
+   "games": 900,
+   "wins": 300,
+   "losses": 600,
    "draws": 0,
-   "turns_won": 3456,
-   "turns_lost": 6632,
-   "first": 580,
-   "first_wins": 183,
-   "second": 295,
-   "second_wins": 109,
-   "mulligans": 251,
-   "win_rate": 33.4,
+   "turns_won": 3547,
+   "turns_lost": 6845,
+   "first": 596,
+   "first_wins": 189,
+   "second": 304,
+   "second_wins": 111,
+   "mulligans": 260,
+   "win_rate": 33.3,
    "interval": [
     30.3,
-    36.6
+    36.5
    ],
    "avg_rounds_won": 11.8,
    "avg_rounds_lost": 11.4
@@ -1275,23 +1275,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 75,
-   "wins_a": 38,
-   "wins_b": 37,
+   "games": 100,
+   "wins_a": 55,
+   "wins_b": 45,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1872,
-   "a_first": 36,
-   "a_first_wins": 19,
-   "b_first": 39,
-   "b_first_wins": 20,
+   "turns": 2467,
+   "a_first": 45,
+   "a_first_wins": 26,
+   "b_first": 55,
+   "b_first_wins": 26,
    "problems": 0,
-   "win_rate_a": 50.7,
+   "win_rate_a": 55.0,
    "interval_a": [
-    39.6,
-    61.7
+    45.2,
+    64.4
    ],
-   "avg_rounds": 12.5
+   "avg_rounds": 12.3
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
