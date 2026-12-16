@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:07:07+01:00",
+ "updated": "2026-12-16T10:07:25+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 600,
+ "games_done": 625,
  "games_planned": 6600,
- "runs_done": 24,
+ "runs_done": 25,
  "runs_planned": 264,
  "decks": [
   {
@@ -32,27 +32,6 @@
    "avg_rounds_lost": 10.6
   },
   {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 75,
-   "wins": 54,
-   "losses": 21,
-   "draws": 0,
-   "turns_won": 620,
-   "turns_lost": 234,
-   "first": 23,
-   "first_wins": 17,
-   "second": 52,
-   "second_wins": 37,
-   "mulligans": 13,
-   "win_rate": 72.0,
-   "interval": [
-    61.0,
-    80.9
-   ],
-   "avg_rounds_won": 11.5,
-   "avg_rounds_lost": 11.1
-  },
-  {
    "deck": "ELR Precon - Starscourge",
    "games": 100,
    "wins": 71,
@@ -72,6 +51,27 @@
    ],
    "avg_rounds_won": 10.6,
    "avg_rounds_lost": 13.3
+  },
+  {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 100,
+   "wins": 64,
+   "losses": 36,
+   "draws": 0,
+   "turns_won": 708,
+   "turns_lost": 375,
+   "first": 38,
+   "first_wins": 24,
+   "second": 62,
+   "second_wins": 40,
+   "mulligans": 22,
+   "win_rate": 64.0,
+   "interval": [
+    54.2,
+    72.7
+   ],
+   "avg_rounds_won": 11.1,
+   "avg_rounds_lost": 10.4
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 75,
-   "wins": 44,
-   "losses": 31,
+   "games": 100,
+   "wins": 59,
+   "losses": 41,
    "draws": 0,
-   "turns_won": 380,
-   "turns_lost": 361,
-   "first": 34,
-   "first_wins": 21,
-   "second": 41,
-   "second_wins": 23,
-   "mulligans": 20,
-   "win_rate": 58.7,
+   "turns_won": 521,
+   "turns_lost": 449,
+   "first": 44,
+   "first_wins": 28,
+   "second": 56,
+   "second_wins": 31,
+   "mulligans": 26,
+   "win_rate": 59.0,
    "interval": [
-    47.4,
-    69.1
+    49.2,
+    68.1
    ],
-   "avg_rounds_won": 8.6,
-   "avg_rounds_lost": 11.6
+   "avg_rounds_won": 8.8,
+   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -561,23 +561,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 15,
+   "wins_b": 10,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 444,
+   "a_first": 10,
+   "a_first_wins": 7,
+   "b_first": 15,
+   "b_first_wins": 7,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 60.0,
    "interval_a": [
-    0.0,
-    100.0
+    40.7,
+    76.6
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.9
   },
   {
    "a": "ELR Precon - Dragon Cult",
