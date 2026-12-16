@@ -1,0 +1,10 @@
+Name:Scarlet Rot
+ManaCost:B G
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigPut | TriggerDescription$ When CARDNAME enters, put a -1/-1 counter on target creature.
+SVar:TrigPut:DB$ PutCounter | ValidTgts$ Creature | TgtPrompt$ Select target creature | CounterType$ M1M1 | CounterNum$ 1 | IsCurse$ True
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ Opponent | TriggerZones$ Battlefield | Execute$ TrigLose | TriggerDescription$ At the beginning of each opponent's end step, that player loses 1 life for each untapped creature they control with a -1/-1 counter on it.
+SVar:TrigLose:DB$ LoseLife | Defined$ TriggeredPlayer | LifeAmount$ X
+SVar:X:Count$Valid Creature.untapped+counters_GE1_M1M1+ActivePlayerCtrl
+DeckHas:Ability$Counters
+Oracle:When Scarlet Rot enters, put a -1/-1 counter on target creature.\nAt the beginning of each opponent's end step, that player loses 1 life for each untapped creature they control with a -1/-1 counter on it.

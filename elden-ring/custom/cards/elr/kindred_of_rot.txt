@@ -1,5 +1,5 @@
 Name:Kindred of Rot
-ManaCost:2 G
+ManaCost:1 B G
 Types:Creature Insect
 PT:2/4
 K:Reach
