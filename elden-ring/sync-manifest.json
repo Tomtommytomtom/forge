@@ -53,7 +53,7 @@
       "needs_script": false,
       "forge_number": "1211",
       "images": {
-        "Academy Scroll": "2"
+        "Academy Scroll": "2-a6aea15a"
       }
     },
     "adulas-moonblade": {
@@ -91,7 +91,7 @@
       "collector_number": "aeonian-butterflies",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "a1f8627ba003fc14",
       "fields": [
         {
@@ -107,7 +107,7 @@
       "needs_script": false,
       "forge_number": "1260",
       "images": {
-        "Aeonian Butterflies": "1"
+        "Aeonian Butterflies": "2-dd51ac09"
       }
     },
     "ainsel-river": {
@@ -134,7 +134,7 @@
       "needs_script": false,
       "forge_number": "951",
       "images": {
-        "Ainsel River": "2"
+        "Ainsel River": "2-763e2370"
       }
     },
     "alecto-black-knife-ringleader": {
@@ -161,7 +161,7 @@
       "needs_script": false,
       "forge_number": "1006",
       "images": {
-        "Alecto, Black Knife Ringleader": "3"
+        "Alecto, Black Knife Ringleader": "3-51f95aad"
       }
     },
     "alexander-warrior-jar": {
@@ -186,7 +186,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Alexander, Warrior Jar": "8"
+        "Alexander, Warrior Jar": "8-3ece7917"
       },
       "pool": false
     },
@@ -399,7 +399,7 @@
       "needs_script": false,
       "forge_number": "1011",
       "images": {
-        "Black Knife": "3"
+        "Black Knife": "3-1162e4f2"
       }
     },
     "black-knife-assassin": {
@@ -426,7 +426,7 @@
       "needs_script": false,
       "forge_number": "1001",
       "images": {
-        "Black Knife Assassin": "3"
+        "Black Knife Assassin": "3-6a973c08"
       }
     },
     "black-knife-catacombs": {
@@ -506,7 +506,7 @@
       "needs_script": false,
       "forge_number": "1003",
       "images": {
-        "Black Knife Tiche": "5"
+        "Black Knife Tiche": "5-9a16377e"
       }
     },
     "black-knifeprint": {
@@ -533,7 +533,7 @@
       "needs_script": false,
       "forge_number": "1015",
       "images": {
-        "Black Knifeprint": "2"
+        "Black Knifeprint": "2-73060f97"
       }
     },
     "blade-of-death": {
@@ -560,7 +560,7 @@
       "needs_script": false,
       "forge_number": "1009",
       "images": {
-        "Blade of Death": "3"
+        "Blade of Death": "3-7c856773"
       }
     },
     "blaidd-the-half-wolf": {
@@ -587,7 +587,7 @@
       "needs_script": false,
       "forge_number": "1005",
       "images": {
-        "Blaidd the Half-Wolf": "4"
+        "Blaidd the Half-Wolf": "4-1ab38b4a"
       }
     },
     "blasphemous-blade": {
@@ -772,7 +772,7 @@
       "needs_script": false,
       "forge_number": "1213",
       "images": {
-        "Cannon of Haima": "2"
+        "Cannon of Haima": "2-8a739f3d"
       }
     },
     "caria-manor": {
@@ -1090,7 +1090,7 @@
       "needs_script": false,
       "forge_number": "948",
       "images": {
-        "Collapsing Stars": "2"
+        "Collapsing Stars": "2-22653e2b"
       }
     },
     "comet-azur": {
@@ -1117,7 +1117,7 @@
       "needs_script": false,
       "forge_number": "1215",
       "images": {
-        "Comet Azur": "3"
+        "Comet Azur": "3-b27f8baa"
       }
     },
     "crimson-tear": {
@@ -1182,7 +1182,7 @@
       "collector_number": "crystal-miranda-blossom",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "7a9686d6f568faca",
       "fields": [
         {
@@ -1198,7 +1198,7 @@
       "needs_script": false,
       "forge_number": "943",
       "images": {
-        "Crystal Miranda Blossom": "2"
+        "Crystal Miranda Blossom": "3-7884e352"
       }
     },
     "crystal-snail": {
@@ -1209,7 +1209,7 @@
       "collector_number": "crystal-snail",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "f281aba639c94965",
       "fields": [
         {
@@ -1225,7 +1225,7 @@
       "needs_script": false,
       "forge_number": "941",
       "images": {
-        "Crystal Snail": "2"
+        "Crystal Snail": "3-dfff91a2"
       }
     },
     "crystalian": {
@@ -1252,7 +1252,7 @@
       "needs_script": false,
       "forge_number": "1208",
       "images": {
-        "Crystalian": "3"
+        "Crystalian": "3-3ef0dceb"
       }
     },
     "d-hunter-of-the-dead": {
@@ -1358,7 +1358,7 @@
       "needs_script": false,
       "forge_number": "1218",
       "images": {
-        "Debate Parlor": "2"
+        "Debate Parlor": "2-f0322115"
       }
     },
     "decaying-ekzykes": {
@@ -1385,7 +1385,7 @@
       "needs_script": false,
       "forge_number": "1257",
       "images": {
-        "Decaying Ekzykes": "5"
+        "Decaying Ekzykes": "5-fc9bc52e"
       }
     },
     "demi-human-pack": {
@@ -1412,7 +1412,7 @@
       "needs_script": false,
       "forge_number": "1051",
       "images": {
-        "Demi-Human Pack": "4"
+        "Demi-Human Pack": "4-e4d43287"
       }
     },
     "dragon-illusion-token": {
@@ -1440,7 +1440,7 @@
       "needs_script": false,
       "forge_number": "1202",
       "images": {
-        "Dragon Illusion": "2"
+        "Dragon Illusion": "2-c0970d7b"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1504,9 +1504,25 @@
       "collector_number": "erdtree-avatar",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "b0ee54bbae431e7b",
+      "rev": 3,
+      "rules_hash": "d6ebc054b9245e1e",
       "fields": [
+        {
+          "name": "Erdtree Avatar",
+          "mana_cost": "{4}{G}{W}",
+          "type_line": "Creature — Avatar",
+          "oracle_text": "Trample\nWhen this creature enters or dies, create two Crimson Tear tokens.\nGrace — As long as you gained life this turn, other creatures you control get +1/+0.",
+          "power": "6",
+          "toughness": "6",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "forge_number": "1111",
+      "images": {
+        "Erdtree Avatar": "3"
+      },
+      "reviewed_fields": [
         {
           "name": "Erdtree Avatar",
           "mana_cost": "{4}{G}{W}",
@@ -1516,12 +1532,7 @@
           "toughness": "6",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "forge_number": "1111",
-      "images": {
-        "Erdtree Avatar": "2-fe565e0e"
-      }
+      ]
     },
     "erdtree-burial-watchdog": {
       "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
@@ -1573,7 +1584,7 @@
       "needs_script": false,
       "forge_number": "938",
       "images": {
-        "Fallingstar Beast": "2"
+        "Fallingstar Beast": "2-807f526c"
       }
     },
     "fallingstar-crater": {
@@ -1600,7 +1611,7 @@
       "needs_script": false,
       "forge_number": "950",
       "images": {
-        "Fallingstar Crater": "2"
+        "Fallingstar Crater": "2-b12f0fa4"
       }
     },
     "finlay-cleanrot-knight": {
@@ -1611,7 +1622,7 @@
       "collector_number": "finlay-cleanrot-knight",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
+      "rev": 5,
       "rules_hash": "414e3265406bb7da",
       "fields": [
         {
@@ -1627,7 +1638,7 @@
       "needs_script": false,
       "forge_number": "1108",
       "images": {
-        "Finlay, Cleanrot Knight": "3-e53fa97c"
+        "Finlay, Cleanrot Knight": "5-9261873a"
       }
     },
     "flame-chariot": {
@@ -1815,7 +1826,7 @@
       "needs_script": false,
       "forge_number": "940",
       "images": {
-        "Glintstone Dragon Smarag": "3"
+        "Glintstone Dragon Smarag": "3-749cbf7d"
       }
     },
     "glintstone-miner": {
@@ -1842,7 +1853,7 @@
       "needs_script": false,
       "forge_number": "1204",
       "images": {
-        "Glintstone Miner": "3"
+        "Glintstone Miner": "3-5586589e"
       }
     },
     "glintstone-pebble": {
@@ -1869,7 +1880,7 @@
       "needs_script": false,
       "forge_number": "1210",
       "images": {
-        "Glintstone Pebble": "3"
+        "Glintstone Pebble": "3-03ef6add"
       }
     },
     "glintstone-sorcerer": {
@@ -1923,7 +1934,7 @@
       "needs_script": false,
       "forge_number": "1200",
       "images": {
-        "Glintstone": "2"
+        "Glintstone": "2-5c6bc082"
       }
     },
     "god-devouring-serpent": {
@@ -2092,7 +2103,7 @@
       "needs_script": false,
       "forge_number": "949",
       "images": {
-        "Grand Cloister": "2"
+        "Grand Cloister": "2-29dc3191"
       }
     },
     "gravity-well": {
@@ -2119,7 +2130,7 @@
       "needs_script": false,
       "forge_number": "947",
       "images": {
-        "Gravity Well": "2"
+        "Gravity Well": "2-0ad4cc7e"
       }
     },
     "great-glintstone-shard": {
@@ -2146,7 +2157,7 @@
       "needs_script": false,
       "forge_number": "1212",
       "images": {
-        "Great Glintstone Shard": "2"
+        "Great Glintstone Shard": "2-3bad6d1f"
       }
     },
     "haligtree-knight": {
@@ -2200,7 +2211,7 @@
       "needs_script": false,
       "forge_number": "1102",
       "images": {
-        "Haligtree Soldier": "3"
+        "Haligtree Soldier": "3-537045cd"
       }
     },
     "hero-class": {
@@ -2414,7 +2425,7 @@
       "needs_script": false,
       "forge_number": "1203",
       "images": {
-        "Juvenile Scholar": "2"
+        "Juvenile Scholar": "2-fd4429d6"
       }
     },
     "kindness-of-gold": {
@@ -2495,7 +2506,7 @@
       "needs_script": false,
       "forge_number": "1205",
       "images": {
-        "Knight of the Cuckoo": "2"
+        "Knight of the Cuckoo": "2-2934204f"
       }
     },
     "lady-tanith": {
@@ -2603,7 +2614,7 @@
       "needs_script": false,
       "forge_number": "1050",
       "images": {
-        "Leonard, Radahn's Steed": "5"
+        "Leonard, Radahn's Steed": "5-d285956d"
       }
     },
     "lesser-kindred-of-rot": {
@@ -3009,7 +3020,7 @@
       "needs_script": false,
       "forge_number": "944",
       "images": {
-        "Malformed Star": "3"
+        "Malformed Star": "3-281e48b9"
       }
     },
     "mausoleum-knight": {
@@ -3098,7 +3109,7 @@
       "collector_number": "millicent-unalloyed",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "60a4d548e8febf86",
       "fields": [
         {
@@ -3114,7 +3125,7 @@
       "needs_script": false,
       "forge_number": "1254",
       "images": {
-        "Millicent, Unalloyed": "1"
+        "Millicent, Unalloyed": "2-31f0f11d"
       }
     },
     "mimic-tear": {
@@ -3193,7 +3204,7 @@
       "needs_script": false,
       "forge_number": "1106",
       "images": {
-        "Miquella the Unalloyed": "3"
+        "Miquella the Unalloyed": "3-ae7566de"
       }
     },
     "miquellas-great-rune": {
@@ -3272,7 +3283,7 @@
       "needs_script": false,
       "forge_number": "1059",
       "images": {
-        "Mistwood": "2"
+        "Mistwood": "2-4246bb47"
       }
     },
     "mohg-lord-of-blood": {
@@ -3484,7 +3495,7 @@
       "needs_script": false,
       "forge_number": "936",
       "images": {
-        "Nepheli Loux, Warrior": "4"
+        "Nepheli Loux, Warrior": "4-871e5cfd"
       }
     },
     "night-of-the-black-knives": {
@@ -3682,7 +3693,7 @@
       "collector_number": "pest-threads",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "cca2ec360b5d657a",
       "fields": [
         {
@@ -3698,7 +3709,7 @@
       "needs_script": false,
       "forge_number": "1259",
       "images": {
-        "Pest Threads": "1"
+        "Pest Threads": "2-5c2f499d"
       }
     },
     "piteous-igon": {
@@ -3904,7 +3915,7 @@
       "collector_number": "putrid-avatar",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "ed77cc88b6c1c048",
       "fields": [
         {
@@ -3920,7 +3931,7 @@
       "needs_script": false,
       "forge_number": "1258",
       "images": {
-        "Putrid Avatar": "1"
+        "Putrid Avatar": "2-418ad0d9"
       }
     },
     "putrid-corpse": {
@@ -3999,7 +4010,7 @@
       "needs_script": false,
       "forge_number": "1055",
       "images": {
-        "Radahn's Rain": "2"
+        "Radahn's Rain": "2-ac7d41dc"
       }
     },
     "ranni-the-witch": {
@@ -4026,7 +4037,7 @@
       "needs_script": false,
       "forge_number": "1004",
       "images": {
-        "Ranni the Witch": "4"
+        "Ranni the Witch": "4-1e1c6303"
       }
     },
     "rannis-dark-moon": {
@@ -4133,7 +4144,7 @@
       "needs_script": false,
       "forge_number": "1217",
       "images": {
-        "Raya Lucaria Grand Library": "2"
+        "Raya Lucaria Grand Library": "2-03ee2e2a"
       }
     },
     "red-wolf-of-radagon": {
@@ -4214,7 +4225,7 @@
       "needs_script": false,
       "forge_number": "1209",
       "images": {
-        "Rennala, Queen of the Full Moon": "4"
+        "Rennala, Queen of the Full Moon": "4-73010b7b"
       }
     },
     "rock-sling": {
@@ -4241,7 +4252,7 @@
       "needs_script": false,
       "forge_number": "946",
       "images": {
-        "Rock Sling": "2"
+        "Rock Sling": "2-a317b10b"
       }
     },
     "romina-saint-of-the-bud": {
@@ -4252,7 +4263,7 @@
       "collector_number": "romina-saint-of-the-bud",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "7ef8b6a954de3679",
       "fields": [
         {
@@ -4268,7 +4279,7 @@
       "needs_script": false,
       "forge_number": "1256",
       "images": {
-        "Romina, Saint of the Bud": "1"
+        "Romina, Saint of the Bud": "2-4e8a248e"
       }
     },
     "roots-of-the-haligtree": {
@@ -4279,7 +4290,7 @@
       "collector_number": "roots-of-the-haligtree",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "8dc1b4e511d798d8",
       "fields": [
         {
@@ -4295,7 +4306,7 @@
       "needs_script": false,
       "forge_number": "1263",
       "images": {
-        "Roots of the Haligtree": "1"
+        "Roots of the Haligtree": "2-6dff2728"
       }
     },
     "rot-pot": {
@@ -4376,7 +4387,7 @@
       "needs_script": false,
       "forge_number": "945",
       "images": {
-        "Ruin Fragments": "2"
+        "Ruin Fragments": "2-3989a2d8"
       }
     },
     "rykard-lord-of-blasphemy": {
@@ -4466,7 +4477,7 @@
       "collector_number": "scarlet-aeonia",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "f3a15a4836eca569",
       "fields": [
         {
@@ -4482,7 +4493,7 @@
       "needs_script": false,
       "forge_number": "1261",
       "images": {
-        "Scarlet Aeonia": "1"
+        "Scarlet Aeonia": "2-f2c17d2e"
       }
     },
     "scarlet-rot": {
@@ -4509,7 +4520,7 @@
       "needs_script": false,
       "forge_number": "1264",
       "images": {
-        "Scarlet Rot": "2"
+        "Scarlet Rot": "2-759fdbe8"
       }
     },
     "sellian-sorcerer": {
@@ -4574,7 +4585,7 @@
       "collector_number": "servant-of-rot",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "15b7a3f12eda3cdd",
       "fields": [
         {
@@ -4590,7 +4601,7 @@
       "needs_script": false,
       "forge_number": "1252",
       "images": {
-        "Servant of Rot": "1"
+        "Servant of Rot": "2-4f13ed8e"
       }
     },
     "shabriri": {
@@ -4670,7 +4681,7 @@
       "needs_script": false,
       "forge_number": "1000",
       "images": {
-        "Silver Tear": "3"
+        "Silver Tear": "3-2f5ffc19"
       }
     },
     "sir-ansbach-pureblood-knight": {
@@ -4828,7 +4839,7 @@
       "needs_script": false,
       "forge_number": "1002",
       "images": {
-        "Sorcerer Rogier": "4"
+        "Sorcerer Rogier": "4-be1f3614"
       }
     },
     "sorceress-sellen": {
@@ -4891,7 +4902,7 @@
       "needs_script": false,
       "forge_number": "942",
       "images": {
-        "Spiritcaller Snail": "2"
+        "Spiritcaller Snail": "2-8876bfb4"
       }
     },
     "starcaller-cry": {
@@ -4918,7 +4929,7 @@
       "needs_script": false,
       "forge_number": "1056",
       "images": {
-        "Starcaller Cry": "3"
+        "Starcaller Cry": "3-0fb8bcb6"
       }
     },
     "starlight": {
@@ -4972,7 +4983,7 @@
       "needs_script": false,
       "forge_number": "1214",
       "images": {
-        "Stars of Ruin": "3"
+        "Stars of Ruin": "3-5fdf913a"
       }
     },
     "starscourge-greatsword": {
@@ -4999,7 +5010,7 @@
       "needs_script": false,
       "forge_number": "1057",
       "images": {
-        "Starscourge Greatsword": "2"
+        "Starscourge Greatsword": "2-977cb313"
       }
     },
     "starscourge-radahn": {
@@ -5062,7 +5073,7 @@
       "collector_number": "swamp-of-aeonia",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "717aefbe75ec13b4",
       "fields": [
         {
@@ -5078,7 +5089,7 @@
       "needs_script": false,
       "forge_number": "1262",
       "images": {
-        "Swamp of Aeonia": "1"
+        "Swamp of Aeonia": "2-598515ef"
       }
     },
     "takers-cameo": {
@@ -5184,7 +5195,7 @@
       "needs_script": false,
       "forge_number": "1054",
       "images": {
-        "The Great-Jar": "2"
+        "The Great-Jar": "2-7c227b76"
       }
     },
     "the-shattering": {
@@ -5263,7 +5274,7 @@
       "needs_script": false,
       "forge_number": "1206",
       "images": {
-        "Thops": "2"
+        "Thops": "2-fe9eea51"
       }
     },
     "tibia-mariner": {
@@ -5344,7 +5355,7 @@
       "needs_script": false,
       "forge_number": "1201",
       "images": {
-        "Troll Illusion": "2"
+        "Troll Illusion": "2-12f55fad"
       }
     },
     "twinsage-glintstone-crown": {
@@ -5371,7 +5382,7 @@
       "needs_script": false,
       "forge_number": "1216",
       "images": {
-        "Twinsage Glintstone Crown": "2"
+        "Twinsage Glintstone Crown": "2-1485ef07"
       }
     },
     "twinsage-sorcerer": {
@@ -5398,7 +5409,7 @@
       "needs_script": false,
       "forge_number": "1207",
       "images": {
-        "Twinsage Sorcerer": "4"
+        "Twinsage Sorcerer": "4-4e4f4f63"
       }
     },
     "uchigatana": {
@@ -5435,7 +5446,7 @@
       "collector_number": "unalloyed-gold-needle",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "299947d05251838b",
       "fields": [
         {
@@ -5451,7 +5462,7 @@
       "needs_script": false,
       "forge_number": "1117",
       "images": {
-        "Unalloyed Gold Needle": "2"
+        "Unalloyed Gold Needle": "3-8ac15ea5"
       }
     },
     "unseen-form": {
@@ -5532,7 +5543,7 @@
       "needs_script": false,
       "forge_number": "1058",
       "images": {
-        "Wailing Dunes": "2"
+        "Wailing Dunes": "2-e0cfca0e"
       }
     },
     "war-counselor-iji": {
@@ -5559,7 +5570,7 @@
       "needs_script": false,
       "forge_number": "1008",
       "images": {
-        "War Counselor Iji": "3"
+        "War Counselor Iji": "3-7c679e81"
       }
     },
     "warhawk": {

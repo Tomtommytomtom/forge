@@ -231,8 +231,8 @@ Fingercreeper:Fingercreepers
 Mimic:Mimics
 Misbegotten:Misbegottens
 Numen:Numens
-Puppet:Puppets
 Perfumer:Perfumers
+Puppet:Puppets
 
 [EnchantmentTypes]
 Glintblade:Glintblades
