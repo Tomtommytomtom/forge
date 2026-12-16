@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:11:52+01:00",
+ "updated": "2026-12-16T10:12:21+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1050,
+ "games_done": 1075,
  "games_planned": 6600,
- "runs_done": 42,
+ "runs_done": 43,
  "runs_planned": 264,
  "decks": [
   {
@@ -75,24 +75,24 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 150,
-   "wins": 89,
-   "losses": 61,
+   "games": 175,
+   "wins": 102,
+   "losses": 73,
    "draws": 0,
-   "turns_won": 746,
-   "turns_lost": 604,
-   "first": 65,
-   "first_wins": 37,
-   "second": 85,
-   "second_wins": 52,
-   "mulligans": 32,
-   "win_rate": 59.3,
+   "turns_won": 878,
+   "turns_lost": 716,
+   "first": 77,
+   "first_wins": 45,
+   "second": 98,
+   "second_wins": 57,
+   "mulligans": 38,
+   "win_rate": 58.3,
    "interval": [
-    51.3,
-    66.9
+    50.9,
+    65.3
    ],
-   "avg_rounds_won": 8.4,
-   "avg_rounds_lost": 9.9
+   "avg_rounds_won": 8.6,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 175,
-   "wins": 92,
-   "losses": 83,
+   "games": 200,
+   "wins": 104,
+   "losses": 96,
    "draws": 0,
-   "turns_won": 976,
-   "turns_lost": 924,
-   "first": 82,
-   "first_wins": 40,
-   "second": 93,
-   "second_wins": 52,
-   "mulligans": 37,
-   "win_rate": 52.6,
+   "turns_won": 1088,
+   "turns_lost": 1056,
+   "first": 95,
+   "first_wins": 48,
+   "second": 105,
+   "second_wins": 56,
+   "mulligans": 44,
+   "win_rate": 52.0,
    "interval": [
-    45.2,
-    59.8
+    45.1,
+    58.8
    ],
-   "avg_rounds_won": 10.6,
-   "avg_rounds_lost": 11.1
+   "avg_rounds_won": 10.5,
+   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -1065,23 +1065,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 13,
+   "wins_b": 12,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 473,
+   "a_first": 12,
+   "a_first_wins": 8,
+   "b_first": 13,
+   "b_first_wins": 8,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 52.0,
    "interval_a": [
-    0.0,
-    100.0
+    33.5,
+    70.0
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.5
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
