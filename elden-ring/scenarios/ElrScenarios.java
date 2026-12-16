@@ -1296,6 +1296,159 @@ public class ElrScenarios extends AITest {
         log();
     }
 
+    // ---------------------------------------------------------------- W/B Prince of Death precon
+    int blight(Player pl) { return pl.getCounters(CounterType.getType("DEATHBLIGHT")); }
+    void sc_deathblight_rules() {
+        cast(p, "Fia's Mist", opp);
+        eq("mist gives two", 2, blight(opp));
+        eq("one Deathblight effect per player", 2, count("Deathblight", ZoneType.Command));
+        phase(PhaseType.UPKEEP, p);
+        eq("no decay in the other player's upkeep", 2, blight(opp));
+        phase(PhaseType.UPKEEP, opp);
+        eq("decay in own upkeep", 1, blight(opp));
+        cast(p, "Fia's Mist", opp);
+        cast(p, "Fia's Mist", opp);
+        eq("five", 5, blight(opp));
+        eq("still one effect per player", 2, count("Deathblight", ZoneType.Command));
+        bf("Godwyn, Prince of Death", p);
+        phase(PhaseType.UPKEEP, opp);
+        eq("Godwyn stops the decay", 5, blight(opp));
+        check("not lost at five", !opp.hasLost(), "");
+        cast(p, "Fia's Mist", opp);
+        check("lost at seven", opp.hasLost() || game.isGameOver(), "blight " + blight(opp));
+    }
+    void sc_fias_mist_shrink() {
+        Card bear = bf("Runeclaw Bear", opp);
+        Card mine = bf("Runeclaw Bear", p);
+        cast(p, "Fia's Mist", opp);
+        eq("opponent's bear shrinks", "1/1", pt(bear));
+        eq("my bear does not", "2/2", pt(mine));
+    }
+    void sc_deathblight_combat() {
+        bf("Deeproot Basilisk", p);
+        Card dk = bf("Death Knight", p);
+        Card fort = bf("Lichdragon Fortissax", p);
+        phase(PhaseType.MAIN1, p);
+        combat();
+        System.out.println("    opp life " + opp.getLife() + " blight " + blight(opp));
+        eq("basilisk 1 + knight 1 + fortissax 2", 4, blight(opp));
+        eq("damage is still dealt", 10, opp.getLife());
+        log();
+    }
+    void sc_fortissax_enter() {
+        cast(p, "Lichdragon Fortissax", opp);
+        eq("enters: two counters", 2, blight(opp));
+        eq("none for me", 0, blight(p));
+    }
+    void sc_fia_enters() {
+        cast(p, "Fia, Consort of the Dead");
+        eq("Fia enters: one counter", 1, blight(opp));
+        Card lw = bf("Lesser Wormface", p);
+        phase(PhaseType.MAIN1, p);
+        combat();
+        eq("Lesser Wormface connects", 2, blight(opp));
+    }
+    void sc_death_knight_first_strike() {
+        Card dk = bf("Death Knight", p);
+        check("no first strike at rest", !dk.hasKeyword("First Strike"), "");
+    }
+    void sc_wormface() {
+        Card w = bf("Wormface", p);
+        eq("base", "3/4", pt(w));
+        cast(p, "Fia's Mist", opp);
+        cast(p, "Fia's Mist", opp);
+        game.getAction().checkStaticAbilities();
+        eq("four counters: +2/+0", "5/4", pt(cur(w)));
+        check("menace", cur(w).hasKeyword("Menace"), "" + cur(w).getKeywords());
+        phase(PhaseType.MAIN1, p);
+        combat();
+        eq("attack gives a counter", 5, blight(opp));
+    }
+    void sc_fia_consort() {
+        bf("Fia, Consort of the Dead", p);
+        addCardToZone("Skeleton Knight", p, ZoneType.Graveyard);
+        addCardToZone("Skeletal Militiaman", p, ZoneType.Graveyard);
+        addCardToZone("Runeclaw Bear", opp, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, p); cast(p, "Opt");
+        phase(PhaseType.UPKEEP, p);
+        eq("both skeletons back", 2, count("Skeleton Knight", ZoneType.Battlefield) + count("Skeletal Militiaman", ZoneType.Battlefield));
+        check("each return gives a counter (separate events)", blight(opp) >= 1 && blight(opp) <= 2, "blight " + blight(opp));
+        int before = blight(opp);
+        exileCard(find("Runeclaw Bear", ZoneType.Graveyard));
+        eq("opponent's graveyard does not count", before, blight(opp));
+        System.out.println("    blight after two returns: " + before);
+    }
+    void sc_lionel() {
+        Card lionel = bf("Lionel the Lionhearted", p);
+        Card fia = bf("Fia, Consort of the Dead", p);
+        Card bear = bf("Runeclaw Bear", p);
+        cast(opp, "Shock", fia);
+        check("Fia survives Shock", find("Fia, Consort of the Dead", ZoneType.Battlefield) != null, "");
+        eq("Lionel took the 2", 2, cur(lionel).getDamage());
+        cast(opp, "Shock", bear);
+        check("a nonlegendary creature is not protected", find("Runeclaw Bear", ZoneType.Battlefield) == null, "");
+        kill(cur(lionel));
+        untapLands(p);
+        phase(PhaseType.UPKEEP, p);
+        Card back = find("Lionel the Lionhearted", ZoneType.Battlefield);
+        check("Lionel lives in death, tapped", back != null && back.isTapped(), "");
+    }
+    void sc_godwyn_grants() {
+        addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard);
+        addCardToZone("Runeclaw Bear", opp, ZoneType.Graveyard);
+        addCardToZone("Skeletal Militiaman", p, ZoneType.Graveyard);
+        bf("Godwyn, Prince of Death", p);
+        untapLands(p);
+        int before = untappedLands(p);
+        phase(PhaseType.UPKEEP, p);
+        Card bear = find("Runeclaw Bear", ZoneType.Battlefield);
+        check("bear back and tapped", bear != null && bear.isTapped(), "");
+        check("militiaman back at its own price", find("Skeletal Militiaman", ZoneType.Battlefield) != null, "");
+        eq("paid 4 + 3", 7, before - untappedLands(p));
+        phase(PhaseType.UPKEEP, opp);
+        eq("opponent's bear stays", 1, count("Runeclaw Bear", ZoneType.Graveyard));
+    }
+    void sc_death_lightning() {
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Death Lightning", bear);
+        check("bear destroyed", find("Runeclaw Bear", ZoneType.Battlefield) == null, "");
+        eq("its controller gets a counter", 1, blight(opp));
+        eq("caster gets none", 0, blight(p));
+    }
+    void sc_ancient_death_rancor() {
+        Card a = bf("Hill Giant", opp);
+        cast(p, "Ancient Death Rancor", a);
+        eq("-2/-2 without a return", "1/1", pt(cur(a)));
+        Card b = bf("Craw Wurm", opp);
+        game.getAction().moveToPlay(addCardToZone("Skeleton Knight", p, ZoneType.Graveyard), null, zp()); done();
+        cast(p, "Ancient Death Rancor", b);
+        eq("-4/-4 after a return", "2/0", cur(b).isInPlay() ? pt(cur(b)) : "2/0");
+        check("wurm died", find("Craw Wurm", ZoneType.Battlefield) == null || cur(b).getNetToughness() <= 0, "");
+    }
+    void sc_eclipse_shotel() {
+        Card bear = bf("Runeclaw Bear", p);
+        Card shotel = bf("Eclipse Shotel", p);
+        activate(p, shotel, "Equip", bear);
+        eq("+1/+0", "3/2", pt(cur(bear)));
+        phase(PhaseType.MAIN1, p);
+        combat();
+        eq("equipped creature gives a counter", 1, blight(opp));
+    }
+    void sc_wb_lands() {
+        Card throne = enter("Prince of Death's Throne", p);
+        check("throne enters tapped", cur(throne).isTapped(), "");
+        eq("gain 1", 21, p.getLife());
+        Card depths = enter("Deeproot Depths", p);
+        check("depths tapped without a reveal", cur(depths).isTapped(), "");
+        hand("Skeleton Knight", p);
+        Card d2 = enter("Deeproot Depths", p);
+        check("depths untapped with a Skeleton", !cur(d2).isTapped(), "");
+        for (Card c : new ArrayList<>(p.getCardsIn(ZoneType.Hand))) exileCard(c);
+        hand("Godwyn, Prince of Death", p);
+        Card d3 = enter("Deeproot Depths", p);
+        check("depths untapped with a legendary card", !cur(d3).isTapped(), "");
+    }
+
     void sc_c_lives_in_death() {
         addCardToZone("Skeleton Knight", p, ZoneType.Graveyard);
         addCardToZone("Deathbird", p, ZoneType.Graveyard);

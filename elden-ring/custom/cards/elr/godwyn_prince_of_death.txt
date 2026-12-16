@@ -1,0 +1,8 @@
+Name:Godwyn, Prince of Death
+ManaCost:2 W B
+Types:Legendary Enchantment
+K:Deathblight endures
+S:Mode$ Continuous | Affected$ Creature.YouOwn+withoutLives in Death | AffectedZone$ Graveyard | AddTrigger$ GodwynLiD | AddSVar$ TrigGodwynLiD | Description$ Each creature card in your graveyard without Lives in Death has Lives in Death {3}{B}. (At the beginning of your upkeep, if that card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)
+SVar:GodwynLiD:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigGodwynLiD | TriggerDescription$ Lives in Death {3}{B} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)
+SVar:TrigGodwynLiD:AB$ ChangeZone | Named$ LivesInDeath | Cost$ 3 B | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:Players can't remove deathblight counters.\nEach creature card in your graveyard without Lives in Death has Lives in Death {3}{B}. (At the beginning of your upkeep, if that card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)
