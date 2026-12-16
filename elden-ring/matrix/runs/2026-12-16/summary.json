@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:01:41+01:00",
+ "updated": "2026-12-16T10:01:51+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 175,
+ "games_done": 200,
  "games_planned": 6600,
- "runs_done": 7,
+ "runs_done": 8,
  "runs_planned": 264,
  "decks": [
   {
@@ -53,6 +53,27 @@
    "avg_rounds_lost": 9.1
   },
   {
+   "deck": "ELR Precon - Mohgwyn Dynasty",
+   "games": 50,
+   "wins": 35,
+   "losses": 15,
+   "draws": 0,
+   "turns_won": 297,
+   "turns_lost": 153,
+   "first": 16,
+   "first_wins": 9,
+   "second": 34,
+   "second_wins": 26,
+   "mulligans": 8,
+   "win_rate": 70.0,
+   "interval": [
+    56.2,
+    80.9
+   ],
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 10.2
+  },
+  {
    "deck": "ELR Precon - Astel Starfall",
    "games": 25,
    "wins": 17,
@@ -72,27 +93,6 @@
    ],
    "avg_rounds_won": 9.7,
    "avg_rounds_lost": 8.5
-  },
-  {
-   "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 25,
-   "wins": 17,
-   "losses": 8,
-   "draws": 0,
-   "turns_won": 153,
-   "turns_lost": 84,
-   "first": 9,
-   "first_wins": 4,
-   "second": 16,
-   "second_wins": 13,
-   "mulligans": 6,
-   "win_rate": 68.0,
-   "interval": [
-    48.4,
-    82.8
-   ],
-   "avg_rounds_won": 9.0,
-   "avg_rounds_lost": 10.5
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -138,24 +138,24 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 50,
-   "wins": 13,
-   "losses": 37,
+   "games": 75,
+   "wins": 20,
+   "losses": 55,
    "draws": 0,
-   "turns_won": 113,
-   "turns_lost": 367,
-   "first": 38,
-   "first_wins": 12,
-   "second": 12,
-   "second_wins": 1,
-   "mulligans": 37,
-   "win_rate": 26.0,
+   "turns_won": 182,
+   "turns_lost": 511,
+   "first": 56,
+   "first_wins": 17,
+   "second": 19,
+   "second_wins": 3,
+   "mulligans": 60,
+   "win_rate": 26.7,
    "interval": [
-    15.9,
-    39.6
+    18.0,
+    37.6
    ],
-   "avg_rounds_won": 8.7,
-   "avg_rounds_lost": 9.9
+   "avg_rounds_won": 9.1,
+   "avg_rounds_lost": 9.3
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
@@ -1128,23 +1128,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 18,
+   "wins_b": 7,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 415,
+   "a_first": 7,
+   "a_first_wins": 5,
+   "b_first": 18,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 72.0,
    "interval_a": [
-    0.0,
-    100.0
+    52.4,
+    85.7
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.3
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
