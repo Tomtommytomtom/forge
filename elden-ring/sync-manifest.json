@@ -463,14 +463,14 @@
       "collector_number": "black-knife-tiche",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "d35b3a9278923e70",
+      "rev": 5,
+      "rules_hash": "460270a783307a21",
       "fields": [
         {
           "name": "Black Knife Tiche",
           "mana_cost": "{1}{B}",
           "type_line": "Legendary Creature — Numen Assassin",
-          "oracle_text": "Menace\nSacrifice Black Knife Tiche: Another target creature you control gains indestructible until end of turn.\nWhen Black Knife Tiche dies, create a 1/1 black Spirit creature token with flying and deathtouch.",
+          "oracle_text": "Menace\nSacrifice Black Knife Tiche: Another target creature you control gains indestructible until end of turn.\nWhen Black Knife Tiche dies, create a 1/1 black Spirit Assassin creature token with menace and deathtouch.",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -479,7 +479,34 @@
       "needs_script": false,
       "forge_number": "1003",
       "images": {
-        "Black Knife Tiche": "3"
+        "Black Knife Tiche": "5"
+      }
+    },
+    "black-knifeprint": {
+      "script": "custom/cards/elr/black_knifeprint.txt",
+      "pool": true,
+      "id": "6c1eb343-82bb-55e8-9c1f-399c1a8b50b7",
+      "oracle_id": "14cbe9be-5281-5f0e-b784-0f278b8bb179",
+      "collector_number": "black-knifeprint",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "6bfab53e953ff255",
+      "fields": [
+        {
+          "name": "Black Knifeprint",
+          "mana_cost": "{1}{U}",
+          "type_line": "Artifact",
+          "oracle_text": "When this artifact enters, surveil 1.\nBlack Knives — At the beginning of your end step, if two or more creatures you control dealt combat damage to a player this turn, draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1015",
+      "images": {
+        "Black Knifeprint": "2"
       }
     },
     "blade-of-death": {
@@ -4298,14 +4325,14 @@
       "collector_number": "sorcerer-rogier",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "4b49bd731baf7848",
+      "rev": 4,
+      "rules_hash": "fe4915c48f31033c",
       "fields": [
         {
           "name": "Sorcerer Rogier",
           "mana_cost": "{1}{U}",
           "type_line": "Legendary Creature — Human Wizard",
-          "oracle_text": "When Sorcerer Rogier enters, surveil 2.\nBlack Knives — At the beginning of your end step, if two or more creatures you control dealt combat damage to a player this turn, draw a card.",
+          "oracle_text": "When Sorcerer Rogier enters, surveil 2.\nWhenever another creature dies, surveil 1.",
           "power": "1",
           "toughness": "3",
           "loyalty": ""
@@ -4314,7 +4341,7 @@
       "needs_script": false,
       "forge_number": "1002",
       "images": {
-        "Sorcerer Rogier": "3"
+        "Sorcerer Rogier": "4"
       }
     },
     "sorceress-sellen": {

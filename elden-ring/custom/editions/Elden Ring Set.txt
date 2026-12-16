@@ -147,6 +147,7 @@ Type=Custom
 1012 C Unseen Form
 1013 R Ranni's Rise
 1014 U Black Knife Catacombs
+1015 U Black Knifeprint
 1050 U Leonard, Radahn's Steed
 1051 C Demi-Human Pack
 1052 C Monstrous Dog
