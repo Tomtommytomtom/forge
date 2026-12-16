@@ -664,7 +664,8 @@ def cards(args):
                     entry["flags"].append("rarely played (%d%% of games where seen)" % round(100 * row["played_games"] / row["seen_games"]))
                 if entry["stuck_share"] is not None and entry["stuck_share"] > 0.5:
                     entry["flags"].append("stuck in hand (%d%% of copies)" % round(100 * entry["stuck_share"]))
-            if in_deck and plays >= 20 and not row["activated"] and not row["triggered"] and not row["damage"]:
+            basic = card in ("Plains", "Island", "Swamp", "Mountain", "Forest")
+            if in_deck and not basic and plays >= 20 and not row["activated"] and not row["triggered"] and not row["damage"]:
                 entry["flags"].append("played but never activates, triggers or damages a player (may be fine for a spell or land)")
             top = phases[card].most_common(1)
             if row["activated"] >= 20 and top and top[0][0] in ("a:UP", "a:DR") and top[0][1] / row["activated"] > 0.4:

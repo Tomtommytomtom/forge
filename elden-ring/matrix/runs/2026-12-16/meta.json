@@ -1,0 +1,25 @@
+{
+ "id": "2026-12-16",
+ "decks": [
+  "ELR Precon - Astel Starfall",
+  "ELR Precon - Dragon Cult",
+  "ELR Precon - Glintstone Academy",
+  "ELR Precon - Haligtree Sanctuary",
+  "ELR Precon - Mohgwyn Dynasty",
+  "ELR Precon - Night of the Black Knives",
+  "ELR Precon - Omen King's Vigil",
+  "ELR Precon - Prince of Death",
+  "ELR Precon - Raya Lucaria",
+  "ELR Precon - Scarlet Rot",
+  "ELR Precon - Starscourge",
+  "ELR Precon - Volcano Manor"
+ ],
+ "games": 100,
+ "run_size": 25,
+ "runs": 4,
+ "clock": 120,
+ "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
+ "dirty": false,
+ "started": "2026-12-16T09:58:09+01:00",
+ "problems": []
+}
