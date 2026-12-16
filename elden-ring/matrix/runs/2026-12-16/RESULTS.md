@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**6025 of 6600 games (91%), 241 of 264 runs.** Updated 2026-12-16 11:16. Forge commit `cd39cd35d0`.
+**6050 of 6600 games (91%), 242 of 264 runs.** Updated 2026-12-16 11:16. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -10,7 +10,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **69.5%** | 66-72% | 673-295 | 66% | 71% | 10.8 | 11.1 |
 | 2 | Dragon Cult | DC | **63.6%** | 60-66% | 636-364 | 67% | 62% | 8.2 | 9.3 |
-| 3 | Starscourge | ST | **60.3%** | 57-63% | 587-387 | 63% | 58% | 10.0 | 9.5 |
+| 3 | Starscourge | ST | **60.7%** | 57-63% | 606-393 | 63% | 59% | 10.0 | 9.6 |
 | 4 | Astel Starfall | AS | **57.3%** | 54-60% | 602-448 | 57% | 58% | 10.5 | 9.8 |
 | 5 | Glintstone Academy | GA | **53.2%** | 50-56% | 585-515 | 48% | 58% | 10.0 | 11.0 |
 | 6 | Night of the Black Knives | NB | **52.4%** | 49-55% | 511-464 | 49% | 55% | 10.2 | 11.3 |
@@ -19,7 +19,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 9 | Mohgwyn Dynasty | MD | **43.6%** | 40-46% | 447-578 | 44% | 44% | 8.5 | 9.8 |
 | 10 | Volcano Manor | VM | **37.7%** | 34-40% | 386-639 | 35% | 41% | 9.7 | 9.5 |
 | 11 | Raya Lucaria | RL | **34.0%** | 31-37% | 340-659 | 33% | 36% | 9.4 | 9.3 |
-| 12 | Scarlet Rot | SR | **33.2%** | 30-36% | 324-651 | 32% | 36% | 11.8 | 11.5 |
+| 12 | Scarlet Rot | SR | **33.0%** | 30-36% | 330-670 | 32% | 35% | 11.8 | 11.4 |
 
 ## Matrix
 
@@ -29,7 +29,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 46 | 53 (75) | 49 | **72** | **85** (75) | **74** (75) | **67** (75) | **77** | **87** | **78** | **80** (75) |
 | **DC** Dragon Cult | 54 | · | 50 | **64** (75) | 56 | **65** (75) | 45 (75) | **76** (75) | **69** | **70** | **74** | **75** |
-| **ST** Starscourge | 47 (75) | 50 | · | 58 | **61** | 41 | **73** | **76** (75) | **64** | 53 (75) | **72** (75) | **73** (75) |
+| **ST** Starscourge | 47 (75) | 50 | · | 58 | **61** | 41 | **73** | **76** (75) | **64** | 53 (75) | **72** (75) | **74** |
 | **AS** Astel Starfall | 51 | **36** (75) | 42 | · | 51 | 60 (75) | 59 | **70** | 45 | **73** | **65** | **74** |
 | **GA** Glintstone Academy | **28** | 44 | **39** | 49 | · | 48 | 56 | 45 | **69** | **66** | **70** | **71** |
 | **NB** Night of the Black Knives | **15** (75) | **35** (75) | 59 | 40 (75) | 52 | · | 51 | **61** | 53 (75) | **73** | **71** (75) | 55 |
@@ -38,7 +38,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **MD** Mohgwyn Dynasty | **23** | **31** | **36** | 55 | **31** | 47 (75) | **35** (75) | **63** (75) | · | 50 | 57 | 56 |
 | **VM** Volcano Manor | **13** | **30** | 47 (75) | **27** | **34** | **27** | **27** (75) | 46 | 50 | · | **64** | 53 (75) |
 | **RL** Raya Lucaria | **22** | **26** | **28** (75) | **35** | **30** | **29** (75) | **30** (75) | 43 | 43 | **36** | · | 53 (75) |
-| **SR** Scarlet Rot | **20** (75) | **25** | **27** (75) | **26** | **29** | 45 | **12** (75) | 41 | 44 | 47 (75) | 47 (75) | · |
+| **SR** Scarlet Rot | **20** (75) | **25** | **26** | **26** | **29** | 45 | **12** (75) | 41 | 44 | 47 (75) | 47 (75) | · |
 
 ## Lopsided pairings so far
 
@@ -53,9 +53,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Dragon Cult beats Scarlet Rot 75-25 (75%)
 - Astel Starfall beats Scarlet Rot 74-26 (74%)
 - Dragon Cult beats Raya Lucaria 74-26 (74%)
+- Starscourge beats Scarlet Rot 74-26 (74%)
 - Omen King's Vigil beats Haligtree Sanctuary 50-18 (74%)
 - Haligtree Sanctuary beats Volcano Manor 55-20 (73%)
-- Starscourge beats Scarlet Rot 55-20 (73%)
 - Astel Starfall beats Volcano Manor 73-27 (73%)
 - Night of the Black Knives beats Volcano Manor 73-27 (73%)
 - Starscourge beats Haligtree Sanctuary 72-27 (73%)
