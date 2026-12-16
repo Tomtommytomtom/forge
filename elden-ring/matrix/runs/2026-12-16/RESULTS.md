@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**675 of 6600 games (10%), 27 of 264 runs.** Updated 2026-12-16 10:08. Forge commit `cd39cd35d0`.
+**700 of 6600 games (10%), 28 of 264 runs.** Updated 2026-12-16 10:08. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,11 +8,11 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Starscourge | ST | **71.7%** | 62-79% | 71-28 | 81% | 68% | 10.6 | 13.3 |
-| 2 | Omen King's Vigil | OK | **67.0%** | 57-75% | 67-33 | 69% | 66% | 10.1 | 9.4 |
+| 1 | Omen King's Vigil | OK | **67.0%** | 57-75% | 67-33 | 69% | 66% | 10.1 | 9.4 |
+| 2 | Starscourge | ST | **66.9%** | 58-74% | 83-41 | 69% | 66% | 10.4 | 11.5 |
 | 3 | Night of the Black Knives | NB | **64.0%** | 54-72% | 64-36 | 63% | 65% | 11.1 | 10.4 |
 | 4 | Dragon Cult | DC | **62.7%** | 54-70% | 94-56 | 68% | 59% | 8.6 | 10.4 |
-| 5 | Mohgwyn Dynasty | MD | **60.0%** | 50-69% | 60-40 | 58% | 61% | 8.5 | 9.9 |
+| 5 | Mohgwyn Dynasty | MD | **58.4%** | 49-66% | 73-52 | 55% | 61% | 8.4 | 9.8 |
 | 6 | Astel Starfall | AS | **53.6%** | 44-62% | 67-58 | 58% | 50% | 9.7 | 8.6 |
 | 7 | Prince of Death | PD | **44.0%** | 34-53% | 44-56 | 31% | 60% | 12.5 | 10.8 |
 | 8 | Glintstone Academy | GA | **41.1%** | 34-48% | 72-103 | 36% | 49% | 9.3 | 10.0 |
@@ -25,20 +25,20 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 Win rate in percent of the deck in the row against the deck in the column. **Bold** = the 95 % range does not include 50, so the matchup is lopsided beyond chance. A number in brackets is the count of games so far when the pairing is not finished.
 
-| | ST | OK | NB | DC | MD | AS | PD | GA | HS | SR | VM | RL |
+| | OK | ST | NB | DC | MD | AS | PD | GA | HS | SR | VM | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **ST** Starscourge | · |  |  |  |  |  | **76** (25) | **72** (25) | 67 (25) | **72** (25) |  |  |
-| **OK** Omen King's Vigil |  | · |  | 36 (25) |  |  | **72** (25) | **80** (25) |  |  |  | **80** (25) |
+| **OK** Omen King's Vigil | · |  |  | 36 (25) |  |  | **72** (25) | **80** (25) |  |  |  | **80** (25) |
+| **ST** Starscourge |  | · |  |  | 48 (25) |  | **76** (25) | **72** (25) | 67 (25) | **72** (25) |  |  |
 | **NB** Night of the Black Knives |  |  | · | 40 (25) |  |  |  | **80** (25) |  | 56 (25) |  | **80** (25) |
-| **DC** Dragon Cult |  | 64 (25) | 60 (25) | · |  | 64 (25) |  | 68 (25) | 44 (25) |  |  | **76** (25) |
-| **MD** Mohgwyn Dynasty |  |  |  |  | · | 60 (25) |  |  |  | 68 (25) | 40 (25) | **72** (25) |
+| **DC** Dragon Cult | 64 (25) |  | 60 (25) | · |  | 64 (25) |  | 68 (25) | 44 (25) |  |  | **76** (25) |
+| **MD** Mohgwyn Dynasty |  | 52 (25) |  |  | · | 60 (25) |  |  |  | 68 (25) | 40 (25) | **72** (25) |
 | **AS** Astel Starfall |  |  |  | 36 (25) | 40 (25) | · |  | 48 (25) |  |  | **76** (25) | 68 (25) |
-| **PD** Prince of Death | **24** (25) | **28** (25) |  |  |  |  | · |  | **72** (25) | 52 (25) |  |  |
-| **GA** Glintstone Academy | **28** (25) | **20** (25) | **20** (25) | 32 (25) |  | 52 (25) |  | · |  |  | **72** (25) | 64 (25) |
-| **HS** Haligtree Sanctuary | 33 (25) |  |  | 56 (25) |  |  | **28** (25) |  | · |  |  |  |
-| **SR** Scarlet Rot | **28** (25) |  | 44 (25) |  | 32 (25) |  | 48 (25) |  |  | · |  |  |
+| **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  |  | · |  | **72** (25) | 52 (25) |  |  |
+| **GA** Glintstone Academy | **20** (25) | **28** (25) | **20** (25) | 32 (25) |  | 52 (25) |  | · |  |  | **72** (25) | 64 (25) |
+| **HS** Haligtree Sanctuary |  | 33 (25) |  | 56 (25) |  |  | **28** (25) |  | · |  |  |  |
+| **SR** Scarlet Rot |  | **28** (25) | 44 (25) |  | 32 (25) |  | 48 (25) |  |  | · |  |  |
 | **VM** Volcano Manor |  |  |  |  | 60 (25) | **24** (25) |  | **28** (25) |  |  | · |  |
-| **RL** Raya Lucaria |  | **20** (25) | **20** (25) | **24** (25) | **28** (25) | 32 (25) |  | 36 (25) |  |  |  | · |
+| **RL** Raya Lucaria | **20** (25) |  | **20** (25) | **24** (25) | **28** (25) | 32 (25) |  | 36 (25) |  |  |  | · |
 
 ## Lopsided pairings so far
 

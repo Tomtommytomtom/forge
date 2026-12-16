@@ -2,35 +2,14 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:08:01+01:00",
+ "updated": "2026-12-16T10:08:14+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 675,
+ "games_done": 700,
  "games_planned": 6600,
- "runs_done": 27,
+ "runs_done": 28,
  "runs_planned": 264,
  "decks": [
-  {
-   "deck": "ELR Precon - Starscourge",
-   "games": 100,
-   "wins": 71,
-   "losses": 28,
-   "draws": 1,
-   "turns_won": 756,
-   "turns_lost": 372,
-   "first": 27,
-   "first_wins": 22,
-   "second": 72,
-   "second_wins": 49,
-   "mulligans": 20,
-   "win_rate": 71.7,
-   "interval": [
-    62.2,
-    79.6
-   ],
-   "avg_rounds_won": 10.6,
-   "avg_rounds_lost": 13.3
-  },
   {
    "deck": "ELR Precon - Omen King's Vigil",
    "games": 100,
@@ -51,6 +30,27 @@
    ],
    "avg_rounds_won": 10.1,
    "avg_rounds_lost": 9.4
+  },
+  {
+   "deck": "ELR Precon - Starscourge",
+   "games": 125,
+   "wins": 83,
+   "losses": 41,
+   "draws": 1,
+   "turns_won": 867,
+   "turns_lost": 471,
+   "first": 39,
+   "first_wins": 27,
+   "second": 85,
+   "second_wins": 56,
+   "mulligans": 24,
+   "win_rate": 66.9,
+   "interval": [
+    58.3,
+    74.6
+   ],
+   "avg_rounds_won": 10.4,
+   "avg_rounds_lost": 11.5
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 100,
-   "wins": 60,
-   "losses": 40,
+   "games": 125,
+   "wins": 73,
+   "losses": 52,
    "draws": 0,
-   "turns_won": 512,
-   "turns_lost": 396,
-   "first": 43,
-   "first_wins": 25,
-   "second": 57,
-   "second_wins": 35,
-   "mulligans": 24,
-   "win_rate": 60.0,
+   "turns_won": 611,
+   "turns_lost": 507,
+   "first": 56,
+   "first_wins": 31,
+   "second": 69,
+   "second_wins": 42,
+   "mulligans": 27,
+   "win_rate": 58.4,
    "interval": [
-    50.2,
-    69.1
+    49.6,
+    66.7
    ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.9
+   "avg_rounds_won": 8.4,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -1170,23 +1170,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Starscourge",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 13,
+   "wins_b": 12,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 408,
+   "a_first": 13,
+   "a_first_wins": 6,
+   "b_first": 12,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 52.0,
    "interval_a": [
-    0.0,
-    100.0
+    33.5,
+    70.0
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.2
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
