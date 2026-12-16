@@ -1044,14 +1044,14 @@
       "collector_number": "dragonbolt-squire",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "6b3f3c4b465c9d31",
+      "rev": 4,
+      "rules_hash": "425f15f105efcb2c",
       "fields": [
         {
           "name": "Dragonbolt Squire",
           "mana_cost": "{R}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nHaste\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 until end of turn.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it gets +2/+0 and gains haste until end of turn.",
           "power": "1",
           "toughness": "1",
           "loyalty": ""
@@ -1060,7 +1060,7 @@
       "needs_script": false,
       "forge_number": "1300",
       "images": {
-        "Dragonbolt Squire": "3"
+        "Dragonbolt Squire": "4"
       }
     },
     "dragonlord-placidusax": {
@@ -2077,14 +2077,14 @@
       "collector_number": "lightning-spear",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "694da3b8d66671f0",
+      "rev": 3,
+      "rules_hash": "6627183ca89d055f",
       "fields": [
         {
           "name": "Lightning Spear",
           "mana_cost": "{R}",
           "type_line": "Instant",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead if that target is a creature.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -2093,7 +2093,7 @@
       "needs_script": false,
       "forge_number": "1310",
       "images": {
-        "Lightning Spear": "2-50d901fb"
+        "Lightning Spear": "3"
       }
     },
     "living-jar-warrior": {
@@ -3152,14 +3152,14 @@
       "collector_number": "roundtable-knight-vyke",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "9d282a73b26a22d1",
+      "rev": 3,
+      "rules_hash": "c20fc535fab98912",
       "fields": [
         {
           "name": "Roundtable Knight Vyke",
           "mana_cost": "{1}{R}{W}",
           "type_line": "Legendary Creature — Human Knight",
-          "oracle_text": "First strike\nWhen Roundtable Knight Vyke enters, look at the top five cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nRoundtable Knight Vyke gets +2/+0 as long as you control a Dragon.",
+          "oracle_text": "First strike\nWhen Roundtable Knight Vyke enters, look at the top five cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nRoundtable Knight Vyke gets +1/+0 as long as you control a Dragon.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -3168,7 +3168,7 @@
       "needs_script": false,
       "forge_number": "1304",
       "images": {
-        "Roundtable Knight Vyke": "2-36cd9a10"
+        "Roundtable Knight Vyke": "3"
       }
     },
     "royal-knight-loretta": {

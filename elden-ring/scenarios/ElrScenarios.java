@@ -1139,14 +1139,17 @@ public class ElrScenarios extends AITest {
         eq("Knight counter with a Dragon in play", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
         int life = opp.getLife();
         cast(p, "Lightning Spear", opp);
-        eq("Lightning Spear deals 3", life - 3, opp.getLife());
+        eq("Lightning Spear with Reverence still deals 2 to a player", life - 2, opp.getLife());
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Lightning Spear", giant);
+        check("Lightning Spear with Reverence deals 3 to a creature", !cur(giant).isInPlay(), "damage " + cur(giant).getDamage());
         cast(p, "Dragonbolt Squire");
         Card sq = find("Dragonbolt Squire", ZoneType.Battlefield);
         eq("Squire +2/+0 until end of turn", 3, sq.getNetPower());
         check("Squire has haste", sq.hasKeyword("Haste"), "");
         Card bear = bf("Runeclaw Bear", opp);
         cast(p, "Gravel Stone Priest");
-        check("Priest's lightning hit something", !cur(bear).isInPlay() || opp.getLife() == life - 4, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+        check("Priest's lightning hit something", !cur(bear).isInPlay() || opp.getLife() == life - 3, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
     }
 
     void sc_reverence_without_dragon() {
@@ -1156,6 +1159,11 @@ public class ElrScenarios extends AITest {
         int life = opp.getLife();
         cast(p, "Lightning Spear", opp);
         eq("Lightning Spear deals 2", life - 2, opp.getLife());
+        Card ogre = bf("Hill Giant", opp);
+        cast(p, "Lightning Spear", ogre);
+        check("Lightning Spear without a Dragon: 2 to a creature", cur(ogre).isInPlay() && cur(ogre).getDamage() == 2, "damage " + cur(ogre).getDamage());
+        cast(p, "Dragonbolt Squire");
+        check("Squire without a Dragon: 1/1, no haste", find("Dragonbolt Squire", ZoneType.Battlefield).getNetPower() == 1 && !find("Dragonbolt Squire", ZoneType.Battlefield).hasKeyword("Haste"), "");
         cast(p, "Gravel Stone Priest");
         eq("Priest without a Dragon: no damage", life - 2, opp.getLife());
         Card bear = bf("Runeclaw Bear", p);
@@ -1173,7 +1181,7 @@ public class ElrScenarios extends AITest {
         eq("Knight counter with a revealed Dragon", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
         int life = opp.getLife();
         castRevering(p, "Lightning Spear", 0, opp);
-        eq("Lightning Spear deals 3 with a revealed Dragon", life - 3, opp.getLife());
+        eq("Lightning Spear with a revealed Dragon: 2 to a player", life - 2, opp.getLife());
         Card bear = bf("Runeclaw Bear", p);
         castRevering(p, "Electrify Armament", 0, bear);
         check("Electrify Armament: double strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
@@ -1189,7 +1197,7 @@ public class ElrScenarios extends AITest {
         Card vyke = bf("Roundtable Knight Vyke", p);
         check("Lansseax gives Knights first strike", cur(knight).hasKeyword("First Strike"), "");
         check("Lansseax is a Dragon: Sentinel has trample", cur(sentinel).hasKeyword("Trample"), "");
-        eq("Vyke +2/+0 with a Dragon", 5, cur(vyke).getNetPower());
+        eq("Vyke +1/+0 with a Dragon", 4, cur(vyke).getNetPower());
         activate(p, lan, "Transform");
         eq("Lansseax transformed", "Ancient Dragon Lansseax", cur(lan).getName());
         check("back face flies", cur(lan).hasKeyword("Flying"), "");
