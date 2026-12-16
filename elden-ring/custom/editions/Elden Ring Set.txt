@@ -132,6 +132,22 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+1300 C Dragonbolt Squire
+1301 C Knight of the Dragon Cult
+1302 C Gravel Stone Priest
+1303 U Draconic Tree Sentinel
+1304 R Roundtable Knight Vyke
+1305 M Godwyn the Golden
+1306 R Lansseax, Dragon Priestess
+1307 U Farum Azula Dragon
+1308 M Ancient Dragon Fortissax
+1309 M Dragonlord Placidusax
+1310 C Lightning Spear
+1311 C Electrify Armament
+1312 U Ancient Dragons' Lightning Strike
+1313 R Bolt of Gransax
+1314 R Dragon Temple
+1315 U Crumbling Farum Azula
 
 [tokens]
 52 glintblade
