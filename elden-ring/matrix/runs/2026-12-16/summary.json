@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:04:56+01:00",
+ "updated": "2026-12-16T10:05:31+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 450,
+ "games_done": 475,
  "games_planned": 6600,
- "runs_done": 18,
+ "runs_done": 19,
  "runs_planned": 264,
  "decks": [
   {
@@ -53,27 +53,6 @@
    "avg_rounds_lost": 13.3
   },
   {
-   "deck": "ELR Precon - Dragon Cult",
-   "games": 25,
-   "wins": 17,
-   "losses": 8,
-   "draws": 0,
-   "turns_won": 151,
-   "turns_lost": 83,
-   "first": 9,
-   "first_wins": 6,
-   "second": 16,
-   "second_wins": 11,
-   "mulligans": 6,
-   "win_rate": 68.0,
-   "interval": [
-    48.4,
-    82.8
-   ],
-   "avg_rounds_won": 8.9,
-   "avg_rounds_lost": 10.4
-  },
-  {
    "deck": "ELR Precon - Night of the Black Knives",
    "games": 50,
    "wins": 34,
@@ -116,25 +95,46 @@
    "avg_rounds_lost": 10.0
   },
   {
-   "deck": "ELR Precon - Astel Starfall",
-   "games": 75,
-   "wins": 46,
-   "losses": 29,
+   "deck": "ELR Precon - Dragon Cult",
+   "games": 50,
+   "wins": 33,
+   "losses": 17,
    "draws": 0,
-   "turns_won": 433,
-   "turns_lost": 249,
-   "first": 27,
-   "first_wins": 19,
-   "second": 48,
-   "second_wins": 27,
-   "mulligans": 22,
-   "win_rate": 61.3,
+   "turns_won": 270,
+   "turns_lost": 172,
+   "first": 19,
+   "first_wins": 14,
+   "second": 31,
+   "second_wins": 19,
+   "mulligans": 10,
+   "win_rate": 66.0,
    "interval": [
-    50.0,
-    71.5
+    52.2,
+    77.6
    ],
-   "avg_rounds_won": 9.4,
-   "avg_rounds_lost": 8.6
+   "avg_rounds_won": 8.2,
+   "avg_rounds_lost": 10.1
+  },
+  {
+   "deck": "ELR Precon - Astel Starfall",
+   "games": 100,
+   "wins": 55,
+   "losses": 45,
+   "draws": 0,
+   "turns_won": 522,
+   "turns_lost": 368,
+   "first": 42,
+   "first_wins": 26,
+   "second": 58,
+   "second_wins": 29,
+   "mulligans": 30,
+   "win_rate": 55.0,
+   "interval": [
+    45.2,
+    64.4
+   ],
+   "avg_rounds_won": 9.5,
+   "avg_rounds_lost": 8.2
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -267,23 +267,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Dragon Cult",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 9,
+   "wins_b": 16,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 401,
+   "a_first": 15,
+   "a_first_wins": 7,
+   "b_first": 10,
+   "b_first_wins": 8,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 36.0,
    "interval_a": [
-    0.0,
-    100.0
+    20.2,
+    55.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.0
   },
   {
    "a": "ELR Precon - Astel Starfall",
