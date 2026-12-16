@@ -6,7 +6,7 @@ K:Trample
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTear | TriggerDescription$ When this creature enters or dies, create two Crimson Tear tokens. (They're artifacts with "{T}, Sacrifice this artifact: You gain 1 life.")
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigTear | Secondary$ True | TriggerDescription$ When this creature enters or dies, create two Crimson Tear tokens.
 SVar:TrigTear:DB$ Token | TokenAmount$ 2 | TokenScript$ crimson_tear | TokenOwner$ You
-S:Mode$ Continuous | Affected$ Creature.YouCtrl+Other | AddPower$ 1 | AddToughness$ 1 | CheckSVar$ GraceX | SVarCompare$ GE1 | Description$ Grace — As long as you gained life this turn, other creatures you control get +1/+1.
+S:Mode$ Continuous | Affected$ Creature.YouCtrl+Other | AddPower$ 1 | CheckSVar$ GraceX | SVarCompare$ GE1 | Description$ Grace — As long as you gained life this turn, other creatures you control get +1/+0.
 SVar:GraceX:Count$LifeYouGainedThisTurn
 DeckHas:Ability$Token|LifeGain & Type$Tear
-Oracle:Trample\nWhen this creature enters or dies, create two Crimson Tear tokens. (They're artifacts with "{T}, Sacrifice this artifact: You gain 1 life.")\nGrace — As long as you gained life this turn, other creatures you control get +1/+1.
+Oracle:Trample\nWhen this creature enters or dies, create two Crimson Tear tokens. (They're artifacts with "{T}, Sacrifice this artifact: You gain 1 life.")\nGrace — As long as you gained life this turn, other creatures you control get +1/+0.

@@ -1332,7 +1332,7 @@ public class ElrScenarios extends AITest {
         eq("no Grace: Memnite 1/1", "1/1", pt(cur(mem)));
         activate(p, find("Crimson Tear", ZoneType.Battlefield), "You gain 1 life");
         game.getAction().checkStaticAbilities();
-        eq("Grace: Memnite 2/2", "2/2", pt(cur(mem)));
+        eq("Grace: Memnite 2/1", "2/1", pt(cur(mem)));
         eq("Avatar itself stays 6/6", "6/6", pt(cur(av)));
         kill(av);
         eq("two more Tears on death", 3, count("Crimson Tear", ZoneType.Battlefield));
