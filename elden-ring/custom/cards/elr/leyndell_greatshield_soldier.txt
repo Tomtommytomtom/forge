@@ -2,9 +2,10 @@ Name:Leyndell Greatshield Soldier
 ManaCost:1 W
 Types:Creature Human Soldier
 PT:1/3
-T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature enters, tap target creature an opponent controls.
-SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBStun
+SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ 1
 K:Spirit Ashes
 A:AB$ CopyPermanent | Cost$ 4 W ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | AddTypes$ Spirit | Defined$ Self | Named$ SpiritAshes | PrecostDesc$ Spirit Ashes | CostDesc$ {4}{W} | StackDescription$ Spirit Ashes - CARDNAME | SpellDescription$ ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)
 DeckHas:Ability$Token|Graveyard
-Oracle:When this creature enters, tap target creature an opponent controls.\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)
+Oracle:When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)

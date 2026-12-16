@@ -2387,7 +2387,7 @@ public class ElrScenarios extends AITest {
         Card bear = bf("Runeclaw Bear", opp);
         enter("Leyndell Greatshield Soldier", p);
         check("bear tapped", cur(bear).isTapped(), "");
-        eq("no stun counter", 0, cur(bear).getCounters(CounterEnumType.STUN));
+        eq("stun counter", 1, cur(bear).getCounters(CounterEnumType.STUN));
     }
 
     void sc_cursed_blood_slice() {
