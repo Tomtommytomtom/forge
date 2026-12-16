@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:08:48+01:00",
+ "updated": "2026-12-16T10:08:54+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 750,
+ "games_done": 775,
  "games_planned": 6600,
- "runs_done": 30,
+ "runs_done": 31,
  "runs_planned": 264,
  "decks": [
   {
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Astel Starfall",
-   "games": 125,
-   "wins": 67,
-   "losses": 58,
+   "games": 150,
+   "wins": 86,
+   "losses": 64,
    "draws": 0,
-   "turns_won": 651,
-   "turns_lost": 496,
-   "first": 55,
-   "first_wins": 32,
-   "second": 70,
-   "second_wins": 35,
-   "mulligans": 36,
-   "win_rate": 53.6,
+   "turns_won": 868,
+   "turns_lost": 617,
+   "first": 62,
+   "first_wins": 37,
+   "second": 88,
+   "second_wins": 49,
+   "mulligans": 39,
+   "win_rate": 57.3,
    "interval": [
-    44.9,
-    62.1
+    49.3,
+    65.0
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 8.6
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -179,27 +179,6 @@
    "avg_rounds_lost": 10.0
   },
   {
-   "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 75,
-   "wins": 29,
-   "losses": 45,
-   "draws": 1,
-   "turns_won": 461,
-   "turns_lost": 554,
-   "first": 44,
-   "first_wins": 17,
-   "second": 30,
-   "second_wins": 12,
-   "mulligans": 17,
-   "win_rate": 39.2,
-   "interval": [
-    28.9,
-    50.6
-   ],
-   "avg_rounds_won": 15.9,
-   "avg_rounds_lost": 12.3
-  },
-  {
    "deck": "ELR Precon - Volcano Manor",
    "games": 100,
    "wins": 39,
@@ -240,6 +219,27 @@
    ],
    "avg_rounds_won": 11.5,
    "avg_rounds_lost": 11.3
+  },
+  {
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 100,
+   "wins": 35,
+   "losses": 64,
+   "draws": 1,
+   "turns_won": 582,
+   "turns_lost": 771,
+   "first": 62,
+   "first_wins": 21,
+   "second": 37,
+   "second_wins": 14,
+   "mulligans": 22,
+   "win_rate": 35.4,
+   "interval": [
+    26.6,
+    45.2
+   ],
+   "avg_rounds_won": 16.6,
+   "avg_rounds_lost": 12.0
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
@@ -309,23 +309,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Haligtree Sanctuary",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 19,
+   "wins_b": 6,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 667,
+   "a_first": 7,
+   "a_first_wins": 5,
+   "b_first": 18,
+   "b_first_wins": 4,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 76.0,
    "interval_a": [
-    0.0,
-    100.0
+    56.6,
+    88.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 13.3
   },
   {
    "a": "ELR Precon - Astel Starfall",
