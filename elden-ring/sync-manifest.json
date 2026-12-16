@@ -486,14 +486,14 @@
       "collector_number": "bolt-of-gransax",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "2e50aa02fffaa159",
+      "rev": 3,
+      "rules_hash": "c45ea750aa3acdc4",
       "fields": [
         {
           "name": "Bolt of Gransax",
           "mana_cost": "{1}{R}",
           "type_line": "Legendary Artifact — Equipment",
-          "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, Bolt of Gransax deals 2 damage to any target.\nEquip {3}",
+          "oracle_text": "Equipped creature gets +2/+0.\nWhenever equipped creature attacks, Bolt of Gransax deals 1 damage to any target.\nEquip {3}",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -502,7 +502,7 @@
       "needs_script": false,
       "forge_number": "1313",
       "images": {
-        "Bolt of Gransax": "2"
+        "Bolt of Gransax": "3"
       }
     },
     "caria-manor": {
@@ -1909,8 +1909,8 @@
       "collector_number": "lansseax-dragon-priestess",
       "rarity": "rare",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "e7141185cb32bd5b",
+      "rev": 5,
+      "rules_hash": "11abaa92b8bccf11",
       "fields": [
         {
           "name": "Lansseax, Dragon Priestess",
@@ -1918,7 +1918,7 @@
           "type_line": "Legendary Creature — Dragon Cleric",
           "oracle_text": "Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
           "power": "2",
-          "toughness": "3",
+          "toughness": "2",
           "loyalty": ""
         },
         {
@@ -1934,8 +1934,8 @@
       "needs_script": false,
       "forge_number": "1306",
       "images": {
-        "Lansseax, Dragon Priestess": "4",
-        "Ancient Dragon Lansseax": "4"
+        "Lansseax, Dragon Priestess": "5",
+        "Ancient Dragon Lansseax": "5"
       }
     },
     "lazuli-sorcerer": {

@@ -1,7 +1,7 @@
 Name:Lansseax, Dragon Priestess
 ManaCost:1 R W
 Types:Legendary Creature Dragon Cleric
-PT:2/3
+PT:2/2
 AlternateMode:DoubleFaced
 S:Mode$ Continuous | Affected$ Knight.YouCtrl | AddKeyword$ First Strike | Description$ Knights you control have first strike.
 A:AB$ SetState | Cost$ 5 R | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform CARDNAME. Activate only as a sorcery.
