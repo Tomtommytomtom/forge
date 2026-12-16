@@ -249,7 +249,7 @@
       "collector_number": "bewitching-branch",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "9e7f2bfc3124dbfa",
       "fields": [
         {
@@ -265,7 +265,7 @@
       "needs_script": false,
       "forge_number": "1112",
       "images": {
-        "Bewitching Branch": "1"
+        "Bewitching Branch": "2-55f2301b"
       }
     },
     "black-flame": {
@@ -355,7 +355,7 @@
       "collector_number": "blessed-dew-talisman",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "c9e839e09ceeab65",
       "fields": [
         {
@@ -371,7 +371,7 @@
       "needs_script": false,
       "forge_number": "1114",
       "images": {
-        "Blessed Dew Talisman": "1"
+        "Blessed Dew Talisman": "2-2eeb57cd"
       }
     },
     "bloodflame-talons": {
@@ -778,7 +778,7 @@
       "collector_number": "crimson-tear",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "0c5f702e09203f2c",
       "fields": [
         {
@@ -794,7 +794,7 @@
       "needs_script": false,
       "forge_number": "1100",
       "images": {
-        "Crimson Tear": "1"
+        "Crimson Tear": "2-cb6869cd"
       }
     },
     "crucible-knight": {
@@ -990,7 +990,7 @@
       "collector_number": "elphael-brace-of-the-haligtree",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "536e82ec9bfd9b99",
       "fields": [
         {
@@ -1006,7 +1006,7 @@
       "needs_script": false,
       "forge_number": "1115",
       "images": {
-        "Elphael, Brace of the Haligtree": "1"
+        "Elphael, Brace of the Haligtree": "2-db035441"
       }
     },
     "erdtree-avatar": {
@@ -1017,7 +1017,7 @@
       "collector_number": "erdtree-avatar",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "b0ee54bbae431e7b",
       "fields": [
         {
@@ -1033,7 +1033,7 @@
       "needs_script": false,
       "forge_number": "1111",
       "images": {
-        "Erdtree Avatar": "1"
+        "Erdtree Avatar": "2-fe565e0e"
       }
     },
     "erdtree-burial-watchdog": {
@@ -1124,7 +1124,7 @@
       "collector_number": "finlay-cleanrot-knight",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 3,
       "rules_hash": "414e3265406bb7da",
       "fields": [
         {
@@ -1140,7 +1140,7 @@
       "needs_script": false,
       "forge_number": "1108",
       "images": {
-        "Finlay, Cleanrot Knight": "1"
+        "Finlay, Cleanrot Knight": "3-e53fa97c"
       }
     },
     "flame-chariot": {
@@ -1534,7 +1534,7 @@
       "collector_number": "haligtree-knight",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "3935fbf8237cf2b8",
       "fields": [
         {
@@ -1550,7 +1550,7 @@
       "needs_script": false,
       "forge_number": "1105",
       "images": {
-        "Haligtree Knight": "1"
+        "Haligtree Knight": "2-e994c04f"
       }
     },
     "haligtree-soldier": {
@@ -1561,14 +1561,14 @@
       "collector_number": "haligtree-soldier",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "1f9a60a8a7c30422",
+      "rev": 3,
+      "rules_hash": "601ad7dcbe1017ac",
       "fields": [
         {
           "name": "Haligtree Soldier",
           "mana_cost": "{1}{W}",
           "type_line": "Creature — Human Soldier",
-          "oracle_text": "When this creature dies, it deals 1 damage to target attacking or blocking creature and you gain 1 life.",
+          "oracle_text": "When this creature dies, it deals 1 damage to up to one target attacking or blocking creature and you gain 1 life.",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -1577,7 +1577,7 @@
       "needs_script": false,
       "forge_number": "1102",
       "images": {
-        "Haligtree Soldier": "1"
+        "Haligtree Soldier": "3"
       }
     },
     "hero-class": {
@@ -1748,7 +1748,7 @@
       "collector_number": "kindness-of-gold",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "a02964941c9b4729",
       "fields": [
         {
@@ -1764,7 +1764,7 @@
       "needs_script": false,
       "forge_number": "1113",
       "images": {
-        "Kindness of Gold": "1"
+        "Kindness of Gold": "2-8b59f930"
       }
     },
     "lady-tanith": {
@@ -1802,7 +1802,7 @@
       "collector_number": "latenna-the-albinauric",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "2818877cc5a9afb5",
       "fields": [
         {
@@ -1818,7 +1818,7 @@
       "needs_script": false,
       "forge_number": "1104",
       "images": {
-        "Latenna the Albinauric": "1"
+        "Latenna the Albinauric": "2-602d57ab"
       }
     },
     "lazuli-sorcerer": {
@@ -2012,7 +2012,7 @@
       "collector_number": "loretta-knight-of-the-haligtree",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "40a50f771d334b14",
       "fields": [
         {
@@ -2028,7 +2028,7 @@
       "needs_script": false,
       "forge_number": "1109",
       "images": {
-        "Loretta, Knight of the Haligtree": "1"
+        "Loretta, Knight of the Haligtree": "2-cc915e0f"
       }
     },
     "lorettas-greatbow": {
@@ -2365,14 +2365,14 @@
       "collector_number": "miquella-the-unalloyed",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "f986406aa3b89370",
+      "rev": 3,
+      "rules_hash": "2a76d5c0f2e90086",
       "fields": [
         {
           "name": "Miquella the Unalloyed",
           "mana_cost": "{1}{G}{W}",
           "type_line": "Legendary Creature — Demigod",
-          "oracle_text": "Counters can't be put on Miquella the Unalloyed.\nOther creatures you control with power 2 or less have ward {2}.\nGrace — At the beginning of your end step, if you gained life this turn, put a +1/+1 counter on each other creature you control.",
+          "oracle_text": "Counters can't be put on Miquella the Unalloyed.\nOther creatures you control with power 2 or less have ward {2}.\nGrace — At the beginning of your end step, if you gained life this turn, put a +1/+1 counter on each other creature you control with power 2 or less.",
           "power": "1",
           "toughness": "3",
           "loyalty": ""
@@ -2381,7 +2381,7 @@
       "needs_script": false,
       "forge_number": "1106",
       "images": {
-        "Miquella the Unalloyed": "1"
+        "Miquella the Unalloyed": "3"
       }
     },
     "miquellas-great-rune": {
@@ -2681,7 +2681,7 @@
       "collector_number": "oracle-envoy",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "a924edc9e27df040",
       "fields": [
         {
@@ -2697,7 +2697,7 @@
       "needs_script": false,
       "forge_number": "1101",
       "images": {
-        "Oracle Envoy": "1"
+        "Oracle Envoy": "2-dea3bd83"
       }
     },
     "ordina-liturgical-town": {
@@ -2708,7 +2708,7 @@
       "collector_number": "ordina-liturgical-town",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "03c0d0af6bdb5624",
       "fields": [
         {
@@ -2724,7 +2724,7 @@
       "needs_script": false,
       "forge_number": "1116",
       "images": {
-        "Ordina, Liturgical Town": "1"
+        "Ordina, Liturgical Town": "2-42ad7154"
       }
     },
     "patches": {
@@ -2762,7 +2762,7 @@
       "collector_number": "perfumer-tricia",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 4,
       "rules_hash": "f4d4b359ee7d7e66",
       "fields": [
         {
@@ -2778,7 +2778,7 @@
       "needs_script": false,
       "forge_number": "1107",
       "images": {
-        "Perfumer Tricia": "1"
+        "Perfumer Tricia": "4-a13a61e2"
       }
     },
     "piteous-igon": {
@@ -3356,7 +3356,7 @@
       "collector_number": "sheltered-misbegotten",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "0add688f42b635e9",
       "fields": [
         {
@@ -3372,7 +3372,7 @@
       "needs_script": false,
       "forge_number": "1103",
       "images": {
-        "Sheltered Misbegotten": "1"
+        "Sheltered Misbegotten": "2-7a2fcbb2"
       }
     },
     "sir-ansbach-pureblood-knight": {
@@ -3813,7 +3813,7 @@
       "collector_number": "tree-sentinel",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "3618bcdc8e629e3d",
       "fields": [
         {
@@ -3829,7 +3829,7 @@
       "needs_script": false,
       "forge_number": "1110",
       "images": {
-        "Tree Sentinel": "1"
+        "Tree Sentinel": "2-59e2d074"
       }
     },
     "uchigatana": {

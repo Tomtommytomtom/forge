@@ -1237,12 +1237,12 @@ public class ElrScenarios extends AITest {
         activate(p, tear(), "You gain 1 life");
         phase(PhaseType.END_OF_TURN, p);
         eq("Grace: counter on the small one", 1, n(cur(small), CounterEnumType.P1P1));
-        eq("Grace: counter on the big one", 1, n(cur(big), CounterEnumType.P1P1));
+        eq("Grace: none on the big one", 0, n(cur(big), CounterEnumType.P1P1));
         eq("Miquella gets none", 0, n(cur(miq), CounterEnumType.P1P1));
         cast(p, "Kindness of Gold");
         eq("Kindness of Gold: no counter on Miquella", 0, n(cur(miq), CounterEnumType.P1P1));
         eq("Kindness of Gold: Memnite (2/2 now) grows", 2, n(cur(small), CounterEnumType.P1P1));
-        eq("Kindness of Gold: not the Hill Giant", 1, n(cur(big), CounterEnumType.P1P1));
+        eq("Kindness of Gold: not the Hill Giant", 0, n(cur(big), CounterEnumType.P1P1));
     }
 
     void sc_haligtree_knight() {
