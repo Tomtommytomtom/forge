@@ -608,15 +608,37 @@ public class ElrScenarios extends AITest {
         attackReal(d2);
         eq("with a power 4 creature: 3/1", "3/1", pt(cur(d2)));
     }
+    void sc_leonard_saddle() {
+        Card l = bf("Leonard, Radahn's Steed", p);
+        Card runebear = bf("Lesser Runebear", p);
+        Card giant = bf("Runeclaw Bear", opp);
+        cur(runebear).setSickness(true);
+        activate(p, cur(l), "Saddle");
+        check("a summoning-sick power-4 creature saddles Leonard", cur(l).isSaddled() && cur(runebear).isTapped(), "saddled=" + cur(l).isSaddled());
+        attackReal(cur(l));
+        check("the rider fights and kills the bear", !cur(giant).isInPlay(), "");
+        check("the rider took the bear's damage", cur(runebear).getDamage() == 2 || !cur(runebear).isInPlay(), "dmg=" + cur(runebear).getDamage());
+        check("Leonard himself is unhurt and still 1/3", cur(l).getDamage() == 0 && cur(l).getNetPower() == 1, "");
+    }
+    void sc_leonard_saddle_small() {
+        Card l = bf("Leonard, Radahn's Steed", p);
+        Card pack = bf("Demi-Human Pack", p);
+        Card giant = bf("Hill Giant", opp);
+        SpellAbility sa = ability(cur(l), "Saddle");
+        sa.setActivatingPlayer(p);
+        check("a single power-2 creature cannot saddle Leonard", !sa.canPlay() || !ComputerUtil.handlePlayingSpellAbility(p, sa, null) || !cur(l).isSaddled(), "");
+        resolveAll();
+        attackReal(cur(l));
+        check("unsaddled Leonard triggers nothing", cur(giant).isInPlay() && cur(giant).getDamage() == 0, "");
+    }
     void sc_leonard() {
         Card l = bf("Leonard, Radahn's Steed", p);
         Card bear = bf("Runeclaw Bear", opp);
         cast(p, "Radahn's Rain", l, bear);
         check("own Rain does not hurt Leonard", cur(l).isInPlay() && cur(l).getDamage() == 0, "");
         check("Rain kills the bear", !cur(bear).isInPlay(), "");
-        check("Leonard taps for mana", ability(cur(l), "Add {R} or {G}") != null, "");
-        cast(opp, "Shock", cur(l));
-        check("an opponent's Shock kills Leonard", !cur(l).isInPlay(), "");
+        cast(opp, "Lightning Bolt", cur(l));
+        check("an opponent's Bolt kills Leonard", !cur(l).isInPlay(), "");
     }
     void sc_rain_on_radahn() {
         Card r = bf("Starscourge Radahn", p);
@@ -629,7 +651,7 @@ public class ElrScenarios extends AITest {
         check("Radahn launched and came back undamaged", r2 != null && r2.getDamage() == 0, "");
         check("crash kills the giant", !cur(giant).isInPlay(), "");
         check("crash kills my own dog", !cur(dog).isInPlay(), "");
-        check("Leonard is spared", cur(l).isInPlay(), "");
+        check("Leonard is spared by the crash", cur(l).isInPlay() && cur(l).getDamage() == 0, "");
         check("stack is empty (no loop)", game.getStack().isEmpty(), "");
     }
     void sc_starscourge_greatsword() {

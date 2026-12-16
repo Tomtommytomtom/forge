@@ -1637,25 +1637,25 @@
       "id": "2940867e-9fe5-5278-954c-41366fe14b8b",
       "oracle_id": "3ab0b436-92d6-542a-ab0a-57d80ccb8cc2",
       "collector_number": "leonard-radahns-steed",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "003b6762b5b598a6",
+      "rev": 5,
+      "rules_hash": "24513fe19ef7b1fc",
       "fields": [
         {
           "name": "Leonard, Radahn's Steed",
-          "mana_cost": "{G}",
-          "type_line": "Legendary Creature — Horse",
-          "oracle_text": "{T}: Add {R} or {G}.\nPrevent all damage that would be dealt to Leonard by sources you control.",
+          "mana_cost": "{1}{G}",
+          "type_line": "Legendary Creature — Horse Mount",
+          "oracle_text": "Prevent all damage that would be dealt to Leonard by sources you control.\nWhenever Leonard attacks while saddled, target creature that saddled it this turn fights up to one target creature defending player controls.\nSaddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
           "power": "1",
-          "toughness": "1",
+          "toughness": "3",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1050",
       "images": {
-        "Leonard, Radahn's Steed": "3"
+        "Leonard, Radahn's Steed": "5"
       }
     },
     "lesser-runebear": {

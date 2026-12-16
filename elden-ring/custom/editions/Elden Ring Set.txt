@@ -132,7 +132,7 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
-1050 U Leonard, Radahn's Steed
+1050 R Leonard, Radahn's Steed
 1051 C Demi-Human Pack
 1052 C Monstrous Dog
 1053 R Hoarah Loux, Chieftain of the Badlands
