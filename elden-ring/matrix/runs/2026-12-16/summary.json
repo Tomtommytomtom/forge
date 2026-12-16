@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:23:32+01:00",
+ "updated": "2026-12-16T11:24:01+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 6475,
+ "games_done": 6500,
  "games_planned": 6600,
- "runs_done": 259,
+ "runs_done": 260,
  "runs_planned": 264,
  "decks": [
   {
@@ -54,23 +54,23 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 1075,
-   "wins": 651,
-   "losses": 423,
+   "games": 1100,
+   "wins": 666,
+   "losses": 433,
    "draws": 1,
-   "turns_won": 6483,
-   "turns_lost": 4106,
-   "first": 418,
-   "first_wins": 264,
-   "second": 656,
-   "second_wins": 387,
-   "mulligans": 225,
+   "turns_won": 6623,
+   "turns_lost": 4196,
+   "first": 427,
+   "first_wins": 269,
+   "second": 672,
+   "second_wins": 397,
+   "mulligans": 231,
    "win_rate": 60.6,
    "interval": [
     57.7,
-    63.5
+    63.4
    ],
-   "avg_rounds_won": 10.0,
+   "avg_rounds_won": 9.9,
    "avg_rounds_lost": 9.7
   },
   {
@@ -180,23 +180,23 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 1050,
-   "wins": 461,
-   "losses": 589,
+   "games": 1075,
+   "wins": 471,
+   "losses": 604,
    "draws": 0,
-   "turns_won": 5109,
-   "turns_lost": 6005,
-   "first": 591,
-   "first_wins": 244,
-   "second": 459,
-   "second_wins": 217,
-   "mulligans": 271,
-   "win_rate": 43.9,
+   "turns_won": 5199,
+   "turns_lost": 6145,
+   "first": 607,
+   "first_wins": 250,
+   "second": 468,
+   "second_wins": 221,
+   "mulligans": 279,
+   "win_rate": 43.8,
    "interval": [
     40.9,
-    46.9
+    46.8
    ],
-   "avg_rounds_won": 11.1,
+   "avg_rounds_won": 11.0,
    "avg_rounds_lost": 10.2
   },
   {
@@ -1485,23 +1485,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Starscourge",
-   "games": 75,
-   "wins_a": 18,
-   "wins_b": 57,
+   "games": 100,
+   "wins_a": 28,
+   "wins_b": 72,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1493,
-   "a_first": 56,
-   "a_first_wins": 15,
-   "b_first": 19,
-   "b_first_wins": 16,
+   "turns": 1942,
+   "a_first": 72,
+   "a_first_wins": 21,
+   "b_first": 28,
+   "b_first_wins": 21,
    "problems": 0,
-   "win_rate_a": 24.0,
+   "win_rate_a": 28.0,
    "interval_a": [
-    15.8,
-    34.8
+    20.1,
+    37.5
    ],
-   "avg_rounds": 10.0
+   "avg_rounds": 9.7
   },
   {
    "a": "ELR Precon - Prince of Death",
