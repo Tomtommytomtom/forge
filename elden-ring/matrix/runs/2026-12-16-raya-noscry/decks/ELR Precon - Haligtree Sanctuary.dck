@@ -1,0 +1,27 @@
+[metadata]
+Name=ELR Precon - Haligtree Sanctuary
+Description=Green-white Grace precon: Crimson Tears, lifelink and blessed dew switch on "if you gained life this turn" payoffs that grow and shield a board of small creatures under Erdtree guardians. Face card: Miquella the Unalloyed.
+Deck Type=constructed
+
+[Main]
+4 Oracle Envoy|ELR
+4 Haligtree Soldier|ELR
+4 Sheltered Misbegotten|ELR
+2 Latenna the Albinauric|ELR
+3 Haligtree Knight|ELR
+3 Miquella the Unalloyed|ELR
+1 Perfumer Tricia|ELR
+2 Finlay, Cleanrot Knight|ELR
+2 Loretta, Knight of the Haligtree|ELR
+1 Tree Sentinel|ELR
+2 Erdtree Avatar|ELR
+3 Loretta's Greatbow|ELR
+3 Bewitching Branch|ELR
+1 Kindness of Gold|ELR
+2 Blessed Dew Talisman|ELR
+4 Elphael, Brace of the Haligtree|ELR
+4 Ordina, Liturgical Town|ELR
+8 Plains
+7 Forest
+[Sideboard]
+2 Unalloyed Gold Needle|ELR

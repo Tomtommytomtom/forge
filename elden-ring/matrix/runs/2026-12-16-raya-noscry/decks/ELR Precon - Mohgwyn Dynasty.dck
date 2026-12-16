@@ -1,0 +1,24 @@
+[metadata]
+Name=ELR Precon - Mohgwyn Dynasty
+Description=Black-red Blood precon: Blood tokens fuel Mohg, Sir Ansbach and Bloody Finger, hits of 3 or more trigger Blood loss. Face card: Mohg, Nihil Ascendant.
+Deck Type=constructed
+
+[Main]
+4 Putrid Corpse|ELR
+4 Bloody Albinauric|ELR
+4 Bloodflame Talons|ELR
+3 Bloody Finger|ELR
+3 Sir Ansbach, Pureblood Knight|ELR
+2 Audience with the Lord of Blood|ELR
+4 Pureblood Knight|ELR
+4 Bloody Crow|ELR
+4 Sanguine Noble|ELR
+2 White Mask Varré|ELR
+2 Mohg, Nihil Ascendant|ELR
+4 Blood Crypt
+4 Dragonskull Summit
+8 Swamp
+8 Mountain
+
+[Sideboard]
+1 White Mask Varré|ELR

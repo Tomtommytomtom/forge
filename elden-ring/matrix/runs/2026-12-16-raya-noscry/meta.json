@@ -1,0 +1,26 @@
+{
+ "id": "2026-12-16-raya-noscry",
+ "decks": [
+  "ELR Precon - Astel Starfall",
+  "ELR Precon - Dragon Cult",
+  "ELR Precon - Glintstone Academy",
+  "ELR Precon - Haligtree Sanctuary",
+  "ELR Precon - Mohgwyn Dynasty",
+  "ELR Precon - Night of the Black Knives",
+  "ELR Precon - Omen King's Vigil",
+  "ELR Precon - Prince of Death",
+  "ELR Precon - Raya Lucaria",
+  "ELR Precon - Scarlet Rot",
+  "ELR Precon - Starscourge",
+  "ELR Precon - Volcano Manor"
+ ],
+ "games": 100,
+ "run_size": 25,
+ "runs": 4,
+ "clock": 120,
+ "versus": "Raya",
+ "commit": "ebbd1016dacbaa1b709b994f56b1e8d1aecf370f",
+ "dirty": false,
+ "started": "2026-12-16T11:29:20+00:00",
+ "problems": []
+}

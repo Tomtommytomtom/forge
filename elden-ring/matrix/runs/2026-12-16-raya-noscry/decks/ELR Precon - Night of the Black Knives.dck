@@ -1,0 +1,28 @@
+[metadata]
+Name=ELR Precon - Night of the Black Knives
+Description=Blue-black tempo precon: unseen attackers and surveil, with Black Knives bonuses when two or more of your creatures hit a player in the same turn. Face card: Ranni the Witch.
+Deck Type=constructed
+
+[Main]
+4 Silver Tear|ELR
+4 Black Knife Assassin|ELR
+4 Black Knife Conspirator|ELR
+2 Black Knifeprint|ELR
+2 Sorcerer Rogier|ELR
+2 Black Knife Tiche|ELR
+3 Ranni the Witch|ELR
+3 Blaidd the Half-Wolf|ELR
+2 Alecto, Black Knife Ringleader|ELR
+2 Preceptor Seluvis|ELR
+3 Blade of Death|ELR
+2 Night of the Black Knives|ELR
+2 Black Knife|ELR
+3 Unseen Form|ELR
+4 Ranni's Rise|ELR
+4 Black Knife Catacombs|ELR
+7 Island
+7 Swamp
+
+[Sideboard]
+1 War Counselor Iji|ELR
+2 Ranni's Dark Moon|ELR
