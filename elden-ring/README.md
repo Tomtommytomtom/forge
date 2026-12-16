@@ -21,6 +21,9 @@ Headless check that a deck loads and plays (AI vs AI):
 
     ./run-forge.sh sim -d "elden-ring/ELR Precon - Volcano Manor.dck" "elden-ring/ELR Precon - Raya Lucaria.dck" -n 1
 
+For a whole playtest of one precon against the others (win rates, card usage, one log per game), use
+`.claude/skills/elr-precon-deck/scripts/playtest.py "<deck>"`. The skill next to it describes how a precon is made.
+
 ## Syncing with the design tool
 
 `sync.py` reads the tool's public API and keeps `sync-manifest.json`, which maps each tool card (slug, ids)
