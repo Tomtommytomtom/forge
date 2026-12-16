@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1375 of 6600 games (20%), 55 of 264 runs.** Updated 2026-12-16 10:15. Forge commit `cd39cd35d0`.
+**1400 of 6600 games (21%), 56 of 264 runs.** Updated 2026-12-16 10:15. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -12,12 +12,12 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 2 | Dragon Cult | DC | **65.2%** | 59-70% | 163-87 | 72% | 61% | 8.6 | 9.7 |
 | 3 | Starscourge | ST | **60.7%** | 54-66% | 136-88 | 65% | 58% | 10.0 | 10.4 |
 | 4 | Astel Starfall | AS | **57.2%** | 51-63% | 143-107 | 57% | 57% | 10.5 | 9.8 |
-| 5 | Haligtree Sanctuary | HS | **53.3%** | 46-60% | 106-93 | 43% | 62% | 14.8 | 12.3 |
+| 5 | Haligtree Sanctuary | HS | **55.8%** | 49-62% | 125-99 | 47% | 63% | 14.8 | 12.2 |
 | 6 | Night of the Black Knives | NB | **52.0%** | 45-58% | 104-96 | 51% | 53% | 10.5 | 11.0 |
 | 7 | Mohgwyn Dynasty | MD | **48.7%** | 42-54% | 134-141 | 46% | 52% | 8.7 | 10.0 |
 | 8 | Glintstone Academy | GA | **48.0%** | 41-54% | 120-130 | 39% | 57% | 9.7 | 10.5 |
 | 9 | Prince of Death | PD | **45.8%** | 39-52% | 103-122 | 37% | 56% | 11.5 | 10.5 |
-| 10 | Volcano Manor | VM | **37.0%** | 30-43% | 74-126 | 34% | 42% | 9.4 | 9.2 |
+| 10 | Volcano Manor | VM | **35.6%** | 29-42% | 80-145 | 34% | 38% | 9.5 | 9.9 |
 | 11 | Scarlet Rot | SR | **32.4%** | 26-38% | 73-152 | 27% | 43% | 11.9 | 11.6 |
 | 12 | Raya Lucaria | RL | **31.2%** | 25-37% | 78-172 | 30% | 34% | 9.6 | 9.7 |
 
@@ -31,12 +31,12 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **DC** Dragon Cult | 64 (25) | · | 52 (25) | 64 (25) | 44 (25) | 60 (25) | 64 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
 | **ST** Starscourge | 48 (25) | 48 (25) | · | 64 (25) | 67 (25) |  | 48 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
 | **AS** Astel Starfall |  | 36 (25) | 36 (25) | · | **76** (25) | 48 (25) | 40 (25) | 48 (25) | **72** (25) | **76** (25) | **72** (25) | 68 (25) |
-| **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) | · |  | **76** (25) | 48 (25) | **28** (25) |  | **88** (25) | **72** (25) |
+| **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) | · |  | **76** (25) | 48 (25) | **28** (25) | **76** (25) | **88** (25) | **72** (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) |  | 52 (25) |  | · | 48 (25) | **80** (25) | 44 (25) |  | 56 (25) | **80** (25) |
 | **MD** Mohgwyn Dynasty | 36 (25) | 36 (25) | 52 (25) | 60 (25) | **24** (25) | 52 (25) | · | 32 (25) | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) | 52 (25) | 52 (25) | **20** (25) | 68 (25) | · |  | **72** (25) | **72** (25) | 64 (25) |
 | **PD** Prince of Death | **28** (25) |  | **24** (25) | **28** (25) | **72** (25) | 56 (25) | 36 (25) |  | · | 56 (25) | 52 (25) | 60 (25) |
-| **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) |  |  | 60 (25) | **28** (25) | 44 (25) | · |  | 64 (25) |
+| **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) | **24** (25) |  | 60 (25) | **28** (25) | 44 (25) | · |  | 64 (25) |
 | **SR** Scarlet Rot |  | **20** (25) | **28** (25) | **28** (25) | **12** (25) | 44 (25) | 32 (25) | **28** (25) | 48 (25) |  | · | 52 (25) |
 | **RL** Raya Lucaria | **20** (25) | **24** (25) |  | 32 (25) | **28** (25) | **20** (25) | **28** (25) | 36 (25) | 40 (25) | 36 (25) | 48 (25) | · |
 
@@ -55,6 +55,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Astel Starfall beats Volcano Manor 19-6 (76%)
 - Dragon Cult beats Raya Lucaria 19-6 (76%)
 - Haligtree Sanctuary beats Mohgwyn Dynasty 19-6 (76%)
+- Haligtree Sanctuary beats Volcano Manor 19-6 (76%)
 - Starscourge beats Prince of Death 19-6 (76%)
 - Astel Starfall beats Prince of Death 18-7 (72%)
 - Astel Starfall beats Scarlet Rot 18-7 (72%)
