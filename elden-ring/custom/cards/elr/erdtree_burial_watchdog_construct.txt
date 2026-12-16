@@ -1,7 +1,7 @@
 Name:Erdtree Burial Watchdog
 ManaCost:2
 Types:Artifact Creature Construct
-PT:1/4
+PT:0/4
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When this creature enters, mill three cards.
 SVar:TrigMill:DB$ Mill | Defined$ You | NumCards$ 3
 S:Mode$ ReduceCost | ValidCard$ Creature.YouOwn | Type$ Ability | Activator$ You | Amount$ 1 | AffectedZone$ Graveyard | Description$ Activated abilities of creature cards in your graveyard cost {1} less to activate.

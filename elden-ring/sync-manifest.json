@@ -961,15 +961,15 @@
       "collector_number": "erdtree-burial-watchdog-construct",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "b6592a35618aae3e",
+      "rev": 4,
+      "rules_hash": "b89a598414be8e1b",
       "fields": [
         {
           "name": "Erdtree Burial Watchdog",
           "mana_cost": "{2}",
           "type_line": "Artifact Creature — Construct",
           "oracle_text": "When this creature enters, mill three cards.\nActivated abilities of creature cards in your graveyard cost {1} less to activate.",
-          "power": "1",
+          "power": "0",
           "toughness": "4",
           "loyalty": ""
         }
@@ -977,7 +977,7 @@
       "needs_script": false,
       "forge_number": "1152",
       "images": {
-        "Erdtree Burial Watchdog": "1"
+        "Erdtree Burial Watchdog": "4-4dddaa01"
       }
     },
     "fallingstar-beast": {
@@ -1042,14 +1042,14 @@
       "collector_number": "fanged-imp",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "b4e52a69f1e0af47",
+      "rev": 3,
+      "rules_hash": "541991d0b53409b4",
       "fields": [
         {
           "name": "Fanged Imp",
           "mana_cost": "{B}",
           "type_line": "Creature — Imp",
-          "oracle_text": "When this creature enters, each opponent loses 1 life and you gain 1 life.\nSpirit Ashes {1}{B} ({1}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "oracle_text": "When this creature enters, each opponent loses 1 life and you gain 1 life.\nSpirit Ashes {3}{B} ({3}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
           "power": "1",
           "toughness": "1",
           "loyalty": ""
@@ -1058,7 +1058,7 @@
       "needs_script": false,
       "forge_number": "1150",
       "images": {
-        "Fanged Imp": "1"
+        "Fanged Imp": "3-024e3fbd"
       }
     },
     "fell-twins": {
@@ -1069,14 +1069,14 @@
       "collector_number": "fell-twins",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "5bb6b1ab70e79344",
+      "rev": 4,
+      "rules_hash": "242553776343b844",
       "fields": [
         {
           "name": "Fell Twins",
           "mana_cost": "{3}{B}{B}",
           "type_line": "Creature — Omenborn",
-          "oracle_text": "Menace\nSpirit Ashes {3}{B} ({3}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "oracle_text": "Menace\nSpirit Ashes {4}{B}{B} ({4}{B}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
           "power": "5",
           "toughness": "4",
           "loyalty": ""
@@ -1085,7 +1085,7 @@
       "needs_script": false,
       "forge_number": "1158",
       "images": {
-        "Fell Twins": "2"
+        "Fell Twins": "4-0e2b607b"
       }
     },
     "flame-chariot": {
@@ -1799,14 +1799,14 @@
       "collector_number": "leyndell-greatshield-soldier",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "aae72f0ee284ecaa",
+      "rev": 6,
+      "rules_hash": "bfe5ad944e9afa3d",
       "fields": [
         {
           "name": "Leyndell Greatshield Soldier",
           "mana_cost": "{1}{W}",
           "type_line": "Creature — Human Soldier",
-          "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nSpirit Ashes {3}{W} ({3}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
           "power": "1",
           "toughness": "3",
           "loyalty": ""
@@ -1815,7 +1815,7 @@
       "needs_script": false,
       "forge_number": "1151",
       "images": {
-        "Leyndell Greatshield Soldier": "2"
+        "Leyndell Greatshield Soldier": "6-b9089bc5"
       }
     },
     "leyndell-knight": {
@@ -2521,15 +2521,15 @@
       "collector_number": "morgott-the-omen-king",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "3736fccd2b36ef09",
+      "rev": 4,
+      "rules_hash": "f2e3272e77b96ef3",
       "fields": [
         {
           "name": "Morgott, the Omen King",
           "mana_cost": "{2}{W}{B}",
           "type_line": "Legendary Creature — Omenborn Demigod",
           "oracle_text": "Vigilance\nWhenever a Spirit enters under your control, Morgott, the Omen King deals 1 damage to any target.",
-          "power": "4",
+          "power": "3",
           "toughness": "4",
           "loyalty": ""
         }
@@ -2537,7 +2537,7 @@
       "needs_script": false,
       "forge_number": "1155",
       "images": {
-        "Morgott, the Omen King": "2"
+        "Morgott, the Omen King": "4-cc912eb5"
       }
     },
     "morgotts-great-rune": {
@@ -3274,15 +3274,15 @@
       "collector_number": "shunning-grounds-omen",
       "rarity": "common",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "8c007b3ed38054f1",
+      "rev": 4,
+      "rules_hash": "1837c929dd45d7d4",
       "fields": [
         {
           "name": "Shunning-Grounds Omen",
           "mana_cost": "{2}{B}",
           "type_line": "Creature — Omenborn",
           "oracle_text": "Whenever a Spirit enters under your control, put a +1/+1 counter on this creature.",
-          "power": "3",
+          "power": "2",
           "toughness": "2",
           "loyalty": ""
         }
@@ -3290,7 +3290,7 @@
       "needs_script": false,
       "forge_number": "1153",
       "images": {
-        "Shunning-Grounds Omen": "2"
+        "Shunning-Grounds Omen": "4-9ce0cf8f"
       }
     },
     "sir-ansbach-pureblood-knight": {

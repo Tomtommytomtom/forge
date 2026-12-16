@@ -1220,7 +1220,7 @@ public class ElrScenarios extends AITest {
             check("token stays black", tok.getColor().hasBlack(), tok.getColor().toString());
         }
         eq("copy's enter trigger drains", oppLife - 1, opp.getLife());
-        eq("two lands paid ({1}{B})", 2, tappedLands(p));
+        eq("four lands paid ({3}{B})", 4, tappedLands(p));
         eq("Omen grows from the Spirit", 1, n(cur(omen), CounterEnumType.P1P1));
         eq("Duelist grows from the exile", 1, n(cur(duelist), CounterEnumType.P1P1));
     }
@@ -1235,7 +1235,7 @@ public class ElrScenarios extends AITest {
         activate(p, twins, "Exile this card");
         Card tok = find("Fell Twins", ZoneType.Battlefield);
         check("Fell Twins token", tok != null && tok.isToken() && tok.getType().hasCreatureType("Spirit"), "");
-        eq("three lands paid ({3}{B} minus {1})", 3, tappedLands(p));
+        eq("five lands paid ({4}{B}{B} minus {1})", 5, tappedLands(p));
     }
 
     void sc_spirit_ashes_sorcery_speed() {
