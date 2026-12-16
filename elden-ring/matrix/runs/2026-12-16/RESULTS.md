@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1175 of 6600 games (17%), 47 of 264 runs.** Updated 2026-12-16 10:13. Forge commit `cd39cd35d0`.
+**1200 of 6600 games (18%), 48 of 264 runs.** Updated 2026-12-16 10:13. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -9,7 +9,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **70.0%** | 63-75% | 140-60 | 65% | 72% | 10.5 | 9.4 |
-| 2 | Dragon Cult | DC | **65.1%** | 57-71% | 114-61 | 69% | 63% | 8.5 | 10.2 |
+| 2 | Dragon Cult | DC | **67.0%** | 60-73% | 134-66 | 72% | 64% | 8.7 | 10.3 |
 | 3 | Starscourge | ST | **62.3%** | 55-68% | 124-75 | 65% | 61% | 10.2 | 10.8 |
 | 4 | Astel Starfall | AS | **55.6%** | 49-61% | 125-100 | 55% | 56% | 10.4 | 9.7 |
 | 5 | Mohgwyn Dynasty | MD | **55.5%** | 48-62% | 111-89 | 54% | 57% | 8.7 | 9.8 |
@@ -18,7 +18,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 8 | Glintstone Academy | GA | **45.8%** | 39-52% | 103-122 | 37% | 56% | 9.8 | 10.6 |
 | 9 | Prince of Death | PD | **45.8%** | 39-52% | 103-122 | 37% | 56% | 11.5 | 10.5 |
 | 10 | Volcano Manor | VM | **37.0%** | 30-43% | 74-126 | 34% | 42% | 9.4 | 9.2 |
-| 11 | Scarlet Rot | SR | **32.0%** | 25-39% | 48-102 | 26% | 44% | 11.8 | 12.3 |
+| 11 | Scarlet Rot | SR | **30.3%** | 24-37% | 53-122 | 26% | 39% | 11.7 | 11.9 |
 | 12 | Raya Lucaria | RL | **29.5%** | 23-36% | 59-141 | 30% | 29% | 9.1 | 9.2 |
 
 ## Matrix
@@ -28,7 +28,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | | OK | DC | ST | AS | MD | NB | HS | GA | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  | 64 (25) | **84** (25) |  | **80** (25) | **72** (25) | **92** (25) |  | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | · |  | 64 (25) |  | 60 (25) | 44 (25) | 68 (25) |  | **80** (25) |  | **76** (25) |
+| **DC** Dragon Cult | 64 (25) | · |  | 64 (25) |  | 60 (25) | 44 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
 | **ST** Starscourge | 48 (25) |  | · | 64 (25) | 48 (25) |  | 67 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
 | **AS** Astel Starfall |  | 36 (25) | 36 (25) | · | 40 (25) | 48 (25) | **76** (25) | 48 (25) | **72** (25) | **76** (25) |  | 68 (25) |
 | **MD** Mohgwyn Dynasty | 36 (25) |  | 52 (25) | 60 (25) | · | 52 (25) |  |  | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
@@ -37,7 +37,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) | 52 (25) |  | **20** (25) | 52 (25) | · |  | **72** (25) | **72** (25) | 64 (25) |
 | **PD** Prince of Death | **28** (25) |  | **24** (25) | **28** (25) | 36 (25) | 56 (25) | **72** (25) |  | · | 56 (25) | 52 (25) | 60 (25) |
 | **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) | 60 (25) |  |  | **28** (25) | 44 (25) | · |  | 64 (25) |
-| **SR** Scarlet Rot |  |  | **28** (25) |  | 32 (25) | 44 (25) | **12** (25) | **28** (25) | 48 (25) |  | · |  |
+| **SR** Scarlet Rot |  | **20** (25) | **28** (25) |  | 32 (25) | 44 (25) | **12** (25) | **28** (25) | 48 (25) |  | · |  |
 | **RL** Raya Lucaria | **20** (25) | **24** (25) |  | 32 (25) | **28** (25) | **20** (25) |  | 36 (25) | 40 (25) | 36 (25) |  | · |
 
 ## Lopsided pairings so far
@@ -45,6 +45,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Omen King's Vigil beats Volcano Manor 23-2 (92%)
 - Haligtree Sanctuary beats Scarlet Rot 22-3 (88%)
 - Omen King's Vigil beats Night of the Black Knives 21-4 (84%)
+- Dragon Cult beats Scarlet Rot 20-5 (80%)
 - Dragon Cult beats Volcano Manor 20-5 (80%)
 - Night of the Black Knives beats Glintstone Academy 20-5 (80%)
 - Night of the Black Knives beats Raya Lucaria 20-5 (80%)
