@@ -29,6 +29,33 @@
       },
       "forge_number": "901"
     },
+    "academy-scroll": {
+      "script": "custom/cards/elr/academy_scroll.txt",
+      "pool": true,
+      "id": "e6993c2c-bdf5-5d25-8194-86aee12f2f16",
+      "oracle_id": "493c5981-1e87-5f3d-93a6-542a1b860cda",
+      "collector_number": "academy-scroll",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "da1802e0beb6c322",
+      "fields": [
+        {
+          "name": "Academy Scroll",
+          "mana_cost": "{U}",
+          "type_line": "Instant",
+          "oracle_text": "Draw a card. Then if you've cast another spell this turn, create a Glintstone token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\")",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1211",
+      "images": {
+        "Academy Scroll": "2"
+      }
+    },
     "adulas-moonblade": {
       "script": "custom/cards/elr/adulas_moonblade.txt",
       "pool": true,
@@ -424,6 +451,33 @@
         "Bloody Finger": "2-c300c421"
       }
     },
+    "cannon-of-haima": {
+      "script": "custom/cards/elr/cannon_of_haima.txt",
+      "pool": true,
+      "id": "7a7dd2a8-213f-55f5-ab17-fdca11fe0d63",
+      "oracle_id": "9060ba19-b56b-58a4-8fca-26bca8aef007",
+      "collector_number": "cannon-of-haima",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "6a8784f2d164299c",
+      "fields": [
+        {
+          "name": "Cannon of Haima",
+          "mana_cost": "{2}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Cannon of Haima deals 3 damage to target creature and 1 damage to each other creature that creature's controller controls.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1213",
+      "images": {
+        "Cannon of Haima": "2"
+      }
+    },
     "caria-manor": {
       "script": "custom/cards/elr/caria_manor.txt",
       "pool": true,
@@ -715,6 +769,33 @@
         "Collapsing Stars": "2"
       }
     },
+    "comet-azur": {
+      "script": "custom/cards/elr/comet_azur.txt",
+      "pool": true,
+      "id": "feeb6384-e4c6-5124-855a-b70c6bad4657",
+      "oracle_id": "49bb9fb9-5329-50c3-90ff-56e909857094",
+      "collector_number": "comet-azur",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "bad3c859fa1f7a32",
+      "fields": [
+        {
+          "name": "Comet Azur",
+          "mana_cost": "{X}{U}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Comet Azur deals X damage to any target. If it's a creature, excess damage is dealt to that creature's controller instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1215",
+      "images": {
+        "Comet Azur": "3"
+      }
+    },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",
       "id": "04d260dd-b973-558c-b048-756b285968f8",
@@ -795,6 +876,33 @@
         "Crystal Snail": "2"
       }
     },
+    "crystalian": {
+      "script": "custom/cards/elr/crystalian.txt",
+      "pool": true,
+      "id": "6b8d6256-aea2-5ccc-847b-b2f44fbeb6d2",
+      "oracle_id": "2054ec72-0e54-584e-bfd2-c2bfc54e7a8e",
+      "collector_number": "crystalian",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "af9043c14482b2fa",
+      "fields": [
+        {
+          "name": "Crystalian",
+          "mana_cost": "{3}",
+          "type_line": "Artifact Creature — Crystalian",
+          "oracle_text": "This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\nWhen this creature dies, create a Glintstone token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\")",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1208",
+      "images": {
+        "Crystalian": "3"
+      }
+    },
     "d-hunter-of-the-dead": {
       "script": "custom/cards/elr/d_hunter_of_the_dead.txt",
       "id": "fbe4f5e4-456f-550d-8ec9-6ebd8a5872bf",
@@ -873,6 +981,61 @@
         "Deathbird": "6-9bca61af"
       },
       "pool": false
+    },
+    "debate-parlor": {
+      "script": "custom/cards/elr/debate_parlor.txt",
+      "pool": true,
+      "id": "07c6602b-837c-5d8e-8d9a-1c3734eee6a8",
+      "oracle_id": "323b1555-93f2-5742-8153-0b28748f1635",
+      "collector_number": "debate-parlor",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "05de04ec9073fd77",
+      "fields": [
+        {
+          "name": "Debate Parlor",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you may discard a card. If you do, draw a card.\n{T}: Add {U} or {R}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1218",
+      "images": {
+        "Debate Parlor": "2"
+      }
+    },
+    "dragon-illusion-token": {
+      "script": "custom/tokens/elr/dragon_illusion_token.txt",
+      "token": true,
+      "pool": true,
+      "id": "5ab3614c-8953-5a26-9031-6549882281e3",
+      "oracle_id": "8b3ae390-a339-50db-960c-8a20d8af0fac",
+      "collector_number": "dragon-illusion-token",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5ad680b34bf2e33e",
+      "fields": [
+        {
+          "name": "Dragon Illusion",
+          "mana_cost": "",
+          "type_line": "Token Creature — Dragon Illusion",
+          "oracle_text": "Flying, haste",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1202",
+      "images": {
+        "Dragon Illusion": "2"
+      }
     },
     "dung-eater-scourge-upon-the-living": {
       "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
@@ -1168,6 +1331,60 @@
         "Glintstone Dragon Smarag": "3"
       }
     },
+    "glintstone-miner": {
+      "script": "custom/cards/elr/glintstone_miner.txt",
+      "pool": true,
+      "id": "1229369d-05f3-5f16-b3e9-978e8a54b68e",
+      "oracle_id": "2970e856-6d9f-5a4d-8123-b7f26383129e",
+      "collector_number": "glintstone-miner",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "0dcef19201da8aec",
+      "fields": [
+        {
+          "name": "Glintstone Miner",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human",
+          "oracle_text": "When this creature enters, create a Glintstone token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\")",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1204",
+      "images": {
+        "Glintstone Miner": "3"
+      }
+    },
+    "glintstone-pebble": {
+      "script": "custom/cards/elr/glintstone_pebble.txt",
+      "pool": true,
+      "id": "d0a3f675-dbef-596a-9aaf-4d2cd49d96c3",
+      "oracle_id": "b45921fb-5c73-5dda-a0a5-862191ea8330",
+      "collector_number": "glintstone-pebble",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "d58b91efb7fbda6b",
+      "fields": [
+        {
+          "name": "Glintstone Pebble",
+          "mana_cost": "{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Glintstone Pebble deals 2 damage to any target. If that target is a creature and you've cast another spell this turn, Glintstone Pebble deals 3 damage instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1210",
+      "images": {
+        "Glintstone Pebble": "3"
+      }
+    },
     "glintstone-sorcerer": {
       "script": "custom/cards/elr/glintstone_sorcerer.txt",
       "id": "60d53ab1-c0ab-551f-ab6c-18c405469029",
@@ -1193,6 +1410,34 @@
         "Glintstone Sorcerer": "7-00cf3cca"
       },
       "pool": false
+    },
+    "glintstone-token": {
+      "script": "custom/tokens/elr/glintstone_token.txt",
+      "token": true,
+      "pool": true,
+      "id": "710be04b-689d-5428-9f31-bcdbb795f2e1",
+      "oracle_id": "b5a61432-a1e3-59a8-a828-3571f6b5410a",
+      "collector_number": "glintstone-token",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "2d407a73d81aa165",
+      "fields": [
+        {
+          "name": "Glintstone",
+          "mana_cost": "",
+          "type_line": "Token Artifact — Glintstone",
+          "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1200",
+      "images": {
+        "Glintstone": "2"
+      }
     },
     "god-devouring-serpent": {
       "script": "custom/cards/elr/god_devouring_serpent.txt",
@@ -1363,6 +1608,33 @@
         "Gravity Well": "2"
       }
     },
+    "great-glintstone-shard": {
+      "script": "custom/cards/elr/great_glintstone_shard.txt",
+      "pool": true,
+      "id": "f9631c5e-528b-5f4c-98a7-09fe2c7d6769",
+      "oracle_id": "401fe9a1-33d5-5b50-ab0c-2a7a675d52b0",
+      "collector_number": "great-glintstone-shard",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "79efcfd6e360afb2",
+      "fields": [
+        {
+          "name": "Great Glintstone Shard",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "Great Glintstone Shard deals 3 damage to target creature. When that creature dies this turn, create a Glintstone token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\")",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1212",
+      "images": {
+        "Great Glintstone Shard": "2"
+      }
+    },
     "hero-class": {
       "script": "custom/cards/elr/hero_class.txt",
       "id": "b5b9c8c1-c064-5643-ae16-e5588f1ba82f",
@@ -1522,6 +1794,60 @@
         "Inescapable Frenzy": "6-fc161a2c"
       },
       "pool": false
+    },
+    "juvenile-scholar": {
+      "script": "custom/cards/elr/juvenile_scholar.txt",
+      "pool": true,
+      "id": "652859ae-d5fc-5c8a-b428-482dd15d9585",
+      "oracle_id": "6547912e-34c0-5c69-9dda-5855cdb92917",
+      "collector_number": "juvenile-scholar",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "add1190ec22aad58",
+      "fields": [
+        {
+          "name": "Juvenile Scholar",
+          "mana_cost": "{U}",
+          "type_line": "Creature — Human Wizard",
+          "oracle_text": "Whenever you cast your second spell each turn, create a Glintstone token. (It's an artifact with \"{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.\")",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1203",
+      "images": {
+        "Juvenile Scholar": "2"
+      }
+    },
+    "knight-of-the-cuckoo": {
+      "script": "custom/cards/elr/knight_of_the_cuckoo.txt",
+      "pool": true,
+      "id": "24c52180-9f56-59b6-968e-913a4c9704b7",
+      "oracle_id": "51e4aca1-d620-5d43-9a1a-69f0fb32de2d",
+      "collector_number": "knight-of-the-cuckoo",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c6eb68624bc79c4d",
+      "fields": [
+        {
+          "name": "Knight of the Cuckoo",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Whenever you cast an instant or sorcery spell, this creature gains first strike until end of turn.\nWhenever you cast your second spell each turn, put a +1/+1 counter on this creature.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1205",
+      "images": {
+        "Knight of the Cuckoo": "2"
+      }
     },
     "lady-tanith": {
       "script": "custom/cards/elr/lady_tanith.txt",
@@ -2648,6 +2974,33 @@
       },
       "pool": false
     },
+    "raya-lucaria-grand-library": {
+      "script": "custom/cards/elr/raya_lucaria_grand_library.txt",
+      "pool": true,
+      "id": "cdf3eeca-48aa-5d15-b469-dcdfe26d8eaf",
+      "oracle_id": "c9959388-d2c1-5f89-860b-b561d7265b80",
+      "collector_number": "raya-lucaria-grand-library",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "b7dbabcf119bc6c9",
+      "fields": [
+        {
+          "name": "Raya Lucaria Grand Library",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As this land enters, you may reveal an instant or sorcery card from your hand. If you don't, it enters tapped.\n{T}: Add {U} or {R}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1217",
+      "images": {
+        "Raya Lucaria Grand Library": "2"
+      }
+    },
     "red-wolf-of-radagon": {
       "script": "custom/cards/elr/red_wolf_of_radagon.txt",
       "pool": true,
@@ -2700,6 +3053,33 @@
       "needs_script": false,
       "images": {
         "Rellana, Twin Moon Knight": "8-9589e517"
+      }
+    },
+    "rennala-queen-of-the-full-moon": {
+      "script": "custom/cards/elr/rennala_queen_of_the_full_moon.txt",
+      "pool": true,
+      "id": "12933585-ebc8-5b1e-8974-c78a463c18fd",
+      "oracle_id": "10d83c24-2c4c-532c-86fd-2d90783f111f",
+      "collector_number": "rennala-queen-of-the-full-moon",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "854e9180890d5625",
+      "fields": [
+        {
+          "name": "Rennala, Queen of the Full Moon",
+          "mana_cost": "{2}{U}{U}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "Whenever you cast a noncreature spell, you may pay {U} or {R}. If you paid {U}, create a 3/3 blue Troll Illusion creature token. If you paid {R}, create a 2/2 red Dragon Illusion creature token with flying and haste. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1209",
+      "images": {
+        "Rennala, Queen of the Full Moon": "3"
       }
     },
     "rock-sling": {
@@ -3163,6 +3543,33 @@
       },
       "forge_number": "921"
     },
+    "stars-of-ruin": {
+      "script": "custom/cards/elr/stars_of_ruin.txt",
+      "pool": true,
+      "id": "da34702f-954d-56f7-8d5b-73ae8fba13dc",
+      "oracle_id": "ccd8f54a-1d66-5e8c-9820-c322c071d759",
+      "collector_number": "stars-of-ruin",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "47d907baf1965fa0",
+      "fields": [
+        {
+          "name": "Stars of Ruin",
+          "mana_cost": "{2}{U}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Stars of Ruin deals X damage divided as you choose among any number of targets, where X is 3 plus the number of other spells you've cast this turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1214",
+      "images": {
+        "Stars of Ruin": "3"
+      }
+    },
     "starscourge-radahn": {
       "script": "custom/cards/elr/starscourge_radahn.txt",
       "id": "2f1bb3d0-99ba-5e9f-906e-449b6ebde6a9",
@@ -3346,6 +3753,33 @@
       },
       "pool": false
     },
+    "thops": {
+      "script": "custom/cards/elr/thops.txt",
+      "pool": true,
+      "id": "27edadbe-4e75-544e-86f9-851f14764cfa",
+      "oracle_id": "716d0477-564e-5f06-85cd-bec7ce56c33f",
+      "collector_number": "thops",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "14d2f69a70c1c91a",
+      "fields": [
+        {
+          "name": "Thops",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "Thops's Barrier — Other Wizards you control have ward {1}.\nAt the beginning of your upkeep, look at the top card of your library. If it's an instant or sorcery card, you may reveal it and put it into your hand.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1206",
+      "images": {
+        "Thops": "2"
+      }
+    },
     "tibia-mariner": {
       "script": "custom/cards/elr/tibia_mariner.txt",
       "pool": false,
@@ -3370,6 +3804,88 @@
       "needs_script": false,
       "images": {
         "Tibia Mariner": "3-142e02d5"
+      }
+    },
+    "troll-illusion-token": {
+      "script": "custom/tokens/elr/troll_illusion_token.txt",
+      "token": true,
+      "pool": true,
+      "id": "c620edcd-1437-5f03-8188-69a696e60199",
+      "oracle_id": "10a1144c-1cd4-5b94-8d9e-e456d95a592a",
+      "collector_number": "troll-illusion-token",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "e67be7a7c2109601",
+      "fields": [
+        {
+          "name": "Troll Illusion",
+          "mana_cost": "",
+          "type_line": "Token Creature — Troll Illusion",
+          "oracle_text": "",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1201",
+      "images": {
+        "Troll Illusion": "2"
+      }
+    },
+    "twinsage-glintstone-crown": {
+      "script": "custom/cards/elr/twinsage_glintstone_crown.txt",
+      "pool": true,
+      "id": "b052bbac-b32e-5597-955c-db9405d8e816",
+      "oracle_id": "c4387721-8273-5e55-afec-8a49774bc26d",
+      "collector_number": "twinsage-glintstone-crown",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a5c0a23db0cca9e3",
+      "fields": [
+        {
+          "name": "Twinsage Glintstone Crown",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Equipped creature gets +1/-1 and has \"Instant and sorcery spells you cast cost {1} less to cast.\"\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1216",
+      "images": {
+        "Twinsage Glintstone Crown": "2"
+      }
+    },
+    "twinsage-sorcerer": {
+      "script": "custom/cards/elr/twinsage_sorcerer.txt",
+      "pool": true,
+      "id": "e2011a8f-6056-57ae-9bc1-b594626f9281",
+      "oracle_id": "13fdabe4-62c5-56da-94dd-1ed32b1323b9",
+      "collector_number": "twinsage-sorcerer",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "c51afa7e43ac1da4",
+      "fields": [
+        {
+          "name": "Twinsage Sorcerer",
+          "mana_cost": "{2}{U}",
+          "type_line": "Creature — Human Wizard",
+          "oracle_text": "Whenever you cast your second spell each turn, return target instant or sorcery card with mana value 2 or less from your graveyard to your hand.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1207",
+      "images": {
+        "Twinsage Sorcerer": "4"
       }
     },
     "uchigatana": {

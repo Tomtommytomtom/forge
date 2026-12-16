@@ -1,0 +1,7 @@
+Name:Academy Scroll
+ManaCost:U
+Types:Instant
+A:SP$ Draw | NumCards$ 1 | SubAbility$ DBToken | SpellDescription$ Draw a card. Then if you've cast another spell this turn, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
+SVar:DBToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintstone_token | TokenOwner$ You | ConditionCheckSVar$ Y | ConditionSVarCompare$ GE2
+SVar:Y:Count$ThisTurnCast_Card.YouCtrl
+Oracle:Draw a card. Then if you've cast another spell this turn, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")

@@ -1,0 +1,7 @@
+Name:Twinsage Glintstone Crown
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | AddToughness$ -1 | AddStaticAbility$ SReduce | Description$ Equipped creature gets +1/-1 and has "Instant and sorcery spells you cast cost {1} less to cast."
+SVar:SReduce:Mode$ ReduceCost | ValidCard$ Instant,Sorcery | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Instant and sorcery spells you cast cost {1} less to cast.
+K:Equip:1
+Oracle:Equipped creature gets +1/-1 and has "Instant and sorcery spells you cast cost {1} less to cast."\nEquip {1}

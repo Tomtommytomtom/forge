@@ -1,0 +1,7 @@
+Name:Stars of Ruin
+ManaCost:2 U R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select any number of targets to distribute damage to | NumDmg$ X | TargetMin$ 0 | TargetMax$ X | DividedAsYouChoose$ X | SpellDescription$ CARDNAME deals X damage divided as you choose among any number of targets, where X is 3 plus the number of other spells you've cast this turn.
+SVar:X:Count$ThisTurnCast_Card.YouCtrl/Plus.2
+SVar:PlayMain1:FALSE
+Oracle:Stars of Ruin deals X damage divided as you choose among any number of targets, where X is 3 plus the number of other spells you've cast this turn.

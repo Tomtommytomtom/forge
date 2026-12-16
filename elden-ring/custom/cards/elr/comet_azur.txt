@@ -1,0 +1,6 @@
+Name:Comet Azur
+ManaCost:X U R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | ExcessDamage$ TargetedController | SpellDescription$ CARDNAME deals X damage to any target. If it's a creature, excess damage is dealt to that creature's controller instead.
+SVar:X:Count$xPaid
+Oracle:Comet Azur deals X damage to any target. If it's a creature, excess damage is dealt to that creature's controller instead.

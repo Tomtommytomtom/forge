@@ -1,0 +1,9 @@
+Name:Juvenile Scholar
+ManaCost:U
+Types:Creature Human Wizard
+PT:1/1
+T:Mode$ SpellCast | ValidCard$ Card.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigToken | TriggerDescription$ Whenever you cast your second spell each turn, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintstone_token | TokenOwner$ You
+SVar:BuffedBy:Instant,Sorcery
+DeckHints:Type$Instant|Sorcery
+Oracle:Whenever you cast your second spell each turn, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
