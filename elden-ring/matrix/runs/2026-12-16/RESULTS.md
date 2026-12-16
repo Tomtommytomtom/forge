@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**400 of 6600 games (6%), 16 of 264 runs.** Updated 2026-12-16 10:04. Forge commit `cd39cd35d0`.
+**425 of 6600 games (6%), 17 of 264 runs.** Updated 2026-12-16 10:04. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -15,30 +15,30 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 5 | Mohgwyn Dynasty | MD | **66.7%** | 55-76% | 50-25 | 63% | 69% | 8.5 | 10.0 |
 | 6 | Astel Starfall | AS | **61.3%** | 50-71% | 46-29 | 70% | 56% | 9.4 | 8.6 |
 | 7 | Prince of Death | PD | **41.3%** | 30-52% | 31-44 | 30% | 58% | 12.7 | 10.6 |
-| 8 | Scarlet Rot | SR | **34.7%** | 24-45% | 26-49 | 34% | 36% | 11.7 | 11.1 |
-| 9 | Glintstone Academy | GA | **34.4%** | 26-43% | 43-82 | 29% | 44% | 9.0 | 10.1 |
-| 10 | Haligtree Sanctuary | HS | **28.0%** | 14-47% | 7-18 | 22% | 43% | 12.9 | 13.6 |
-| 11 | Raya Lucaria | RL | **26.7%** | 18-37% | 20-55 | 30% | 16% | 9.1 | 9.3 |
+| 8 | Glintstone Academy | GA | **39.3%** | 31-47% | 59-91 | 34% | 47% | 9.2 | 10.0 |
+| 9 | Scarlet Rot | SR | **34.7%** | 24-45% | 26-49 | 34% | 36% | 11.7 | 11.1 |
+| 10 | Raya Lucaria | RL | **29.0%** | 21-38% | 29-71 | 33% | 18% | 9.1 | 9.4 |
+| 11 | Haligtree Sanctuary | HS | **28.0%** | 14-47% | 7-18 | 22% | 43% | 12.9 | 13.6 |
 | 12 | Volcano Manor | VM | **26.0%** | 15-39% | 13-37 | 22% | 36% | 8.6 | 8.8 |
 
 ## Matrix
 
 Win rate in percent of the deck in the row against the deck in the column. **Bold** = the 95 % range does not include 50, so the matchup is lopsided beyond chance. A number in brackets is the count of games so far when the pairing is not finished.
 
-| | OK | ST | DC | NB | MD | AS | PD | SR | GA | HS | RL | VM |
+| | OK | ST | DC | NB | MD | AS | PD | GA | SR | RL | HS | VM |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · |  |  |  |  |  | **72** (25) |  | **80** (25) |  | **80** (25) |  |
+| **OK** Omen King's Vigil | · |  |  |  |  |  | **72** (25) | **80** (25) |  | **80** (25) |  |  |
 | **ST** Starscourge |  | · |  |  |  |  | **76** (25) | **72** (25) | **72** (25) |  |  |  |
-| **DC** Dragon Cult |  |  | · |  |  |  |  |  | 68 (25) |  |  |  |
-| **NB** Night of the Black Knives |  |  |  | · |  |  |  | 56 (25) | **80** (25) |  |  |  |
-| **MD** Mohgwyn Dynasty |  |  |  |  | · | 60 (25) |  | 68 (25) |  |  | **72** (25) |  |
-| **AS** Astel Starfall |  |  |  |  | 40 (25) | · |  |  |  |  | 68 (25) | **76** (25) |
-| **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  |  | · |  |  | **72** (25) |  |  |
-| **SR** Scarlet Rot |  | **28** (25) |  | 44 (25) | 32 (25) |  |  | · |  |  |  |  |
-| **GA** Glintstone Academy | **20** (25) | **28** (25) | 32 (25) | **20** (25) |  |  |  |  | · |  |  | **72** (25) |
-| **HS** Haligtree Sanctuary |  |  |  |  |  |  | **28** (25) |  |  | · |  |  |
-| **RL** Raya Lucaria | **20** (25) |  |  |  | **28** (25) | 32 (25) |  |  |  |  | · |  |
-| **VM** Volcano Manor |  |  |  |  |  | **24** (25) |  |  | **28** (25) |  |  | · |
+| **DC** Dragon Cult |  |  | · |  |  |  |  | 68 (25) |  |  |  |  |
+| **NB** Night of the Black Knives |  |  |  | · |  |  |  | **80** (25) | 56 (25) |  |  |  |
+| **MD** Mohgwyn Dynasty |  |  |  |  | · | 60 (25) |  |  | 68 (25) | **72** (25) |  |  |
+| **AS** Astel Starfall |  |  |  |  | 40 (25) | · |  |  |  | 68 (25) |  | **76** (25) |
+| **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  |  | · |  |  |  | **72** (25) |  |
+| **GA** Glintstone Academy | **20** (25) | **28** (25) | 32 (25) | **20** (25) |  |  |  | · |  | 64 (25) |  | **72** (25) |
+| **SR** Scarlet Rot |  | **28** (25) |  | 44 (25) | 32 (25) |  |  |  | · |  |  |  |
+| **RL** Raya Lucaria | **20** (25) |  |  |  | **28** (25) | 32 (25) |  | 36 (25) |  | · |  |  |
+| **HS** Haligtree Sanctuary |  |  |  |  |  |  | **28** (25) |  |  |  | · |  |
+| **VM** Volcano Manor |  |  |  |  |  | **24** (25) |  | **28** (25) |  |  |  | · |
 
 ## Lopsided pairings so far
 

@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:04:43+01:00",
+ "updated": "2026-12-16T10:04:48+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 400,
+ "games_done": 425,
  "games_planned": 6600,
- "runs_done": 16,
+ "runs_done": 17,
  "runs_planned": 264,
  "decks": [
   {
@@ -158,6 +158,27 @@
    "avg_rounds_lost": 10.6
   },
   {
+   "deck": "ELR Precon - Glintstone Academy",
+   "games": 150,
+   "wins": 59,
+   "losses": 91,
+   "draws": 0,
+   "turns_won": 541,
+   "turns_lost": 906,
+   "first": 91,
+   "first_wins": 31,
+   "second": 59,
+   "second_wins": 28,
+   "mulligans": 45,
+   "win_rate": 39.3,
+   "interval": [
+    31.9,
+    47.3
+   ],
+   "avg_rounds_won": 9.2,
+   "avg_rounds_lost": 10.0
+  },
+  {
    "deck": "ELR Precon - Scarlet Rot",
    "games": 75,
    "wins": 26,
@@ -179,25 +200,25 @@
    "avg_rounds_lost": 11.1
   },
   {
-   "deck": "ELR Precon - Glintstone Academy",
-   "games": 125,
-   "wins": 43,
-   "losses": 82,
+   "deck": "ELR Precon - Raya Lucaria",
+   "games": 100,
+   "wins": 29,
+   "losses": 71,
    "draws": 0,
-   "turns_won": 386,
-   "turns_lost": 825,
-   "first": 82,
+   "turns_won": 263,
+   "turns_lost": 666,
+   "first": 72,
    "first_wins": 24,
-   "second": 43,
-   "second_wins": 19,
-   "mulligans": 40,
-   "win_rate": 34.4,
+   "second": 28,
+   "second_wins": 5,
+   "mulligans": 69,
+   "win_rate": 29.0,
    "interval": [
-    26.6,
-    43.1
+    21.0,
+    38.5
    ],
-   "avg_rounds_won": 9.0,
-   "avg_rounds_lost": 10.1
+   "avg_rounds_won": 9.1,
+   "avg_rounds_lost": 9.4
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -219,27 +240,6 @@
    ],
    "avg_rounds_won": 12.9,
    "avg_rounds_lost": 13.6
-  },
-  {
-   "deck": "ELR Precon - Raya Lucaria",
-   "games": 75,
-   "wins": 20,
-   "losses": 55,
-   "draws": 0,
-   "turns_won": 182,
-   "turns_lost": 511,
-   "first": 56,
-   "first_wins": 17,
-   "second": 19,
-   "second_wins": 3,
-   "mulligans": 60,
-   "win_rate": 26.7,
-   "interval": [
-    18.0,
-    37.6
-   ],
-   "avg_rounds_won": 9.1,
-   "avg_rounds_lost": 9.3
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -813,23 +813,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 16,
+   "wins_b": 9,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 458,
+   "a_first": 9,
+   "a_first_wins": 7,
+   "b_first": 16,
+   "b_first_wins": 7,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 64.0,
    "interval_a": [
-    0.0,
-    100.0
+    44.5,
+    79.8
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.2
   },
   {
    "a": "ELR Precon - Glintstone Academy",
