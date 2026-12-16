@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:01:51+01:00",
+ "updated": "2026-12-16T10:02:27+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 200,
+ "games_done": 225,
  "games_planned": 6600,
- "runs_done": 8,
+ "runs_done": 9,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 25,
-   "wins": 18,
-   "losses": 7,
+   "games": 50,
+   "wins": 37,
+   "losses": 13,
    "draws": 0,
-   "turns_won": 170,
-   "turns_lost": 64,
-   "first": 6,
-   "first_wins": 5,
-   "second": 19,
-   "second_wins": 13,
-   "mulligans": 6,
-   "win_rate": 72.0,
+   "turns_won": 362,
+   "turns_lost": 119,
+   "first": 12,
+   "first_wins": 9,
+   "second": 38,
+   "second_wins": 28,
+   "mulligans": 12,
+   "win_rate": 74.0,
    "interval": [
-    52.4,
-    85.7
+    60.4,
+    84.1
    ],
-   "avg_rounds_won": 9.4,
-   "avg_rounds_lost": 9.1
+   "avg_rounds_won": 9.8,
+   "avg_rounds_lost": 9.2
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -158,6 +158,27 @@
    "avg_rounds_lost": 9.3
   },
   {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 25,
+   "wins": 6,
+   "losses": 19,
+   "draws": 0,
+   "turns_won": 55,
+   "turns_lost": 192,
+   "first": 19,
+   "first_wins": 4,
+   "second": 6,
+   "second_wins": 2,
+   "mulligans": 4,
+   "win_rate": 24.0,
+   "interval": [
+    11.5,
+    43.4
+   ],
+   "avg_rounds_won": 9.2,
+   "avg_rounds_lost": 10.1
+  },
+  {
    "deck": "ELR Precon - Glintstone Academy",
    "games": 75,
    "wins": 17,
@@ -201,27 +222,6 @@
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 0,
-   "wins": 0,
-   "losses": 0,
-   "draws": 0,
-   "turns_won": 0,
-   "turns_lost": 0,
-   "first": 0,
-   "first_wins": 0,
-   "second": 0,
-   "second_wins": 0,
-   "mulligans": 0,
-   "win_rate": null,
-   "interval": [
-    0.0,
-    100.0
-   ],
-   "avg_rounds_won": null,
-   "avg_rounds_lost": null
-  },
-  {
-   "deck": "ELR Precon - Prince of Death",
    "games": 0,
    "wins": 0,
    "losses": 0,
@@ -1485,23 +1485,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Starscourge",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 6,
+   "wins_b": 19,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 486,
+   "a_first": 19,
+   "a_first_wins": 4,
+   "b_first": 6,
+   "b_first_wins": 4,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 24.0,
    "interval_a": [
-    0.0,
-    100.0
+    11.5,
+    43.4
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.7
   },
   {
    "a": "ELR Precon - Prince of Death",
