@@ -56,6 +56,33 @@
       },
       "forge_number": "918"
     },
+    "aeonian-butterflies": {
+      "script": "custom/cards/elr/aeonian_butterflies.txt",
+      "pool": true,
+      "id": "a288bd50-585e-5e42-bc11-357b97e4df4f",
+      "oracle_id": "103c7d77-74fa-51a0-a18c-44da2e385b68",
+      "collector_number": "aeonian-butterflies",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "a1f8627ba003fc14",
+      "fields": [
+        {
+          "name": "Aeonian Butterflies",
+          "mana_cost": "{1}{G}",
+          "type_line": "Instant",
+          "oracle_text": "Put a -1/-1 counter on up to one target creature you control. Proliferate.\nDraw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1260",
+      "images": {
+        "Aeonian Butterflies": "1"
+      }
+    },
     "ainsel-river": {
       "script": "custom/cards/elr/ainsel_river.txt",
       "pool": true,
@@ -877,6 +904,33 @@
       },
       "forge_number": "923"
     },
+    "cleanrot-knight": {
+      "script": "custom/cards/elr/cleanrot_knight.txt",
+      "pool": true,
+      "id": "f68ac624-7f05-5ff8-bfbe-0eee77c0b73e",
+      "oracle_id": "545e4c8a-545c-567d-bd79-82e9fbde30ea",
+      "collector_number": "cleanrot-knight",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "69a652769d03b4fe",
+      "fields": [
+        {
+          "name": "Cleanrot Knight",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, each opponent loses 1 life and you gain 1 life.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1251",
+      "images": {
+        "Cleanrot Knight": "4"
+      }
+    },
     "collapsing-stars": {
       "script": "custom/cards/elr/collapsing_stars.txt",
       "pool": true,
@@ -1062,6 +1116,33 @@
         "Deathbird": "6-9bca61af"
       },
       "pool": false
+    },
+    "decaying-ekzykes": {
+      "script": "custom/cards/elr/decaying_ekzykes.txt",
+      "pool": true,
+      "id": "4c1b3e3c-8d61-5af1-a69b-0eb32d54e9d3",
+      "oracle_id": "7bf8a88d-4c1e-5203-995a-206dafcecb33",
+      "collector_number": "decaying-ekzykes",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "acee09f794343ead",
+      "fields": [
+        {
+          "name": "Decaying Ekzykes",
+          "mana_cost": "{4}{B}{G}",
+          "type_line": "Legendary Creature — Dragon",
+          "oracle_text": "Flying\nWhen Decaying Ekzykes enters, put a -1/-1 counter on each other creature.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1257",
+      "images": {
+        "Decaying Ekzykes": "5"
+      }
     },
     "demi-human-pack": {
       "script": "custom/cards/elr/demi_human_pack.txt",
@@ -1525,6 +1606,33 @@
       },
       "pool": false
     },
+    "gowry-sage-of-rot": {
+      "script": "custom/cards/elr/gowry_sage_of_rot.txt",
+      "pool": true,
+      "id": "f3ec1294-9210-5d50-812c-957c8c916fc3",
+      "oracle_id": "11767ca5-3771-5581-8bd2-bd5d7dc66adc",
+      "collector_number": "gowry-sage-of-rot",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "4e248978bc0fdb1d",
+      "fields": [
+        {
+          "name": "Gowry, Sage of Rot",
+          "mana_cost": "{B}{G}",
+          "type_line": "Legendary Creature — Insect Wizard",
+          "oracle_text": "At the beginning of combat on your turn, put a -1/-1 counter on another target creature with no -1/-1 counters on it.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1253",
+      "images": {
+        "Gowry, Sage of Rot": "4"
+      }
+    },
     "grand-cloister": {
       "script": "custom/cards/elr/grand_cloister.txt",
       "pool": true,
@@ -1766,6 +1874,33 @@
       },
       "pool": false
     },
+    "kindred-of-rot": {
+      "script": "custom/cards/elr/kindred_of_rot.txt",
+      "pool": true,
+      "id": "39cfea22-c76f-55d3-b465-ab87e96640cc",
+      "oracle_id": "c8e95273-3fe6-58ef-b207-d0133d94b853",
+      "collector_number": "kindred-of-rot",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "4eb93ab92d097169",
+      "fields": [
+        {
+          "name": "Kindred of Rot",
+          "mana_cost": "{2}{G}",
+          "type_line": "Creature — Insect",
+          "oracle_text": "Reach\nBloom — Whenever one or more -1/-1 counters are put on this creature, put a -1/-1 counter on target creature an opponent controls.",
+          "power": "2",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1255",
+      "images": {
+        "Kindred of Rot": "3"
+      }
+    },
     "lady-tanith": {
       "script": "custom/cards/elr/lady_tanith.txt",
       "pool": true,
@@ -1845,6 +1980,33 @@
       "forge_number": "1050",
       "images": {
         "Leonard, Radahn's Steed": "3"
+      }
+    },
+    "lesser-kindred-of-rot": {
+      "script": "custom/cards/elr/lesser_kindred_of_rot.txt",
+      "pool": true,
+      "id": "17f416c6-7e23-5277-b44f-b6f1190ba252",
+      "oracle_id": "03514b1f-f39a-5fd4-abc4-eb4487a4bfc5",
+      "collector_number": "lesser-kindred-of-rot",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "9ccbd612ba2b6cf2",
+      "fields": [
+        {
+          "name": "Lesser Kindred of Rot",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Insect",
+          "oracle_text": "Bloom — Whenever one or more -1/-1 counters are put on this creature, create a 1/1 black and green Insect creature token.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1250",
+      "images": {
+        "Lesser Kindred of Rot": "1"
       }
     },
     "lesser-runebear": {
@@ -2276,6 +2438,33 @@
         "Midra's Flame of Frenzy": "5-577e97fa"
       },
       "pool": false
+    },
+    "millicent-unalloyed": {
+      "script": "custom/cards/elr/millicent_unalloyed.txt",
+      "pool": true,
+      "id": "64cb6484-c278-5124-83b6-02e519510afc",
+      "oracle_id": "82642ac5-5dc4-533e-97a6-5bc24b2d9291",
+      "collector_number": "millicent-unalloyed",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "60a4d548e8febf86",
+      "fields": [
+        {
+          "name": "Millicent, Unalloyed",
+          "mana_cost": "{1}{G}",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "First strike\nWhenever Millicent attacks, remove a -1/-1 counter from each creature you control. Millicent gets +1/+1 until end of turn for each counter removed this way.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1254",
+      "images": {
+        "Millicent, Unalloyed": "1"
+      }
     },
     "mimic-tear": {
       "script": "custom/cards/elr/mimic_tear.txt",
@@ -2726,6 +2915,33 @@
       },
       "forge_number": "909"
     },
+    "pest-threads": {
+      "script": "custom/cards/elr/pest_threads.txt",
+      "pool": true,
+      "id": "1d55b3b6-d311-5910-84f6-6d7a17f78e4b",
+      "oracle_id": "bc30dcb2-03d4-5dd9-89b6-588ef5e4a534",
+      "collector_number": "pest-threads",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "cca2ec360b5d657a",
+      "fields": [
+        {
+          "name": "Pest Threads",
+          "mana_cost": "{1}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Distribute two -1/-1 counters among one or two target creatures.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1259",
+      "images": {
+        "Pest Threads": "1"
+      }
+    },
     "piteous-igon": {
       "script": "custom/cards/elr/piteous_igon.txt",
       "id": "eade3df5-c817-5ad5-b2f7-aa7e075803ab",
@@ -2919,6 +3135,33 @@
       "needs_script": false,
       "images": {
         "Pureblood Knight's Medal": "2-fcd02c10"
+      }
+    },
+    "putrid-avatar": {
+      "script": "custom/cards/elr/putrid_avatar.txt",
+      "pool": true,
+      "id": "c6a3bcd3-c991-50cc-aa7b-18c699175c80",
+      "oracle_id": "4a5a306a-2b0a-5782-92c4-4295fc83b63e",
+      "collector_number": "putrid-avatar",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "ed77cc88b6c1c048",
+      "fields": [
+        {
+          "name": "Putrid Avatar",
+          "mana_cost": "{2}{G}{G}",
+          "type_line": "Creature — Treefolk Avatar",
+          "oracle_text": "Bloom — Whenever one or more -1/-1 counters are put on this creature, draw a card.",
+          "power": "4",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1258",
+      "images": {
+        "Putrid Avatar": "1"
       }
     },
     "putrid-corpse": {
@@ -3188,6 +3431,60 @@
         "Rock Sling": "2"
       }
     },
+    "romina-saint-of-the-bud": {
+      "script": "custom/cards/elr/romina_saint_of_the_bud.txt",
+      "pool": true,
+      "id": "331fdb71-569d-59ba-b588-01a920020e27",
+      "oracle_id": "fb6000ef-f539-56f3-8d31-6a189bb84141",
+      "collector_number": "romina-saint-of-the-bud",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "7ef8b6a954de3679",
+      "fields": [
+        {
+          "name": "Romina, Saint of the Bud",
+          "mana_cost": "{3}{B}{G}",
+          "type_line": "Legendary Creature — Insect Cleric",
+          "oracle_text": "When Romina enters and whenever it attacks, proliferate.\nWhenever a creature with a -1/-1 counter on it dies, create a 1/1 black and green Insect creature token.",
+          "power": "4",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1256",
+      "images": {
+        "Romina, Saint of the Bud": "1"
+      }
+    },
+    "roots-of-the-haligtree": {
+      "script": "custom/cards/elr/roots_of_the_haligtree.txt",
+      "pool": true,
+      "id": "17647b79-b8e1-5a30-b100-1632456ad535",
+      "oracle_id": "55f109f9-82e0-511a-9d76-3099a5dfdb80",
+      "collector_number": "roots-of-the-haligtree",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "8dc1b4e511d798d8",
+      "fields": [
+        {
+          "name": "Roots of the Haligtree",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, remove a -1/-1 counter from up to one target creature you control.\n{T}: Add {W}, {B}, or {G}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1263",
+      "images": {
+        "Roots of the Haligtree": "1"
+      }
+    },
     "royal-knight-loretta": {
       "script": "custom/cards/elr/royal_knight_loretta.txt",
       "pool": true,
@@ -3321,6 +3618,33 @@
         "Sanguine Noble": "2-c71fa30d"
       }
     },
+    "scarlet-aeonia": {
+      "script": "custom/cards/elr/scarlet_aeonia.txt",
+      "pool": true,
+      "id": "72797cdc-d189-5111-830d-e72dfcccaf17",
+      "oracle_id": "7100cf9e-897f-5df6-8b40-41391ef818d9",
+      "collector_number": "scarlet-aeonia",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "f3a15a4836eca569",
+      "fields": [
+        {
+          "name": "Scarlet Aeonia",
+          "mana_cost": "{2}{B}{G}",
+          "type_line": "Sorcery",
+          "oracle_text": "Put a -1/-1 counter on each creature, then proliferate.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1261",
+      "images": {
+        "Scarlet Aeonia": "1"
+      }
+    },
     "sellian-sorcerer": {
       "script": "custom/cards/elr/sellian_sorcerer.txt",
       "id": "d91ef528-d825-5ec9-8e4b-a29dd560ca19",
@@ -3373,6 +3697,33 @@
       "forge_number": "934",
       "images": {
         "Serpent": "3-d324a066"
+      }
+    },
+    "servant-of-rot": {
+      "script": "custom/cards/elr/servant_of_rot.txt",
+      "pool": true,
+      "id": "c6274abb-b4b8-55be-9ee1-c4f5d92348d7",
+      "oracle_id": "3a1b7964-ae6a-5963-b745-154e6a8c1bb9",
+      "collector_number": "servant-of-rot",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "15b7a3f12eda3cdd",
+      "fields": [
+        {
+          "name": "Servant of Rot",
+          "mana_cost": "{1}{G}",
+          "type_line": "Creature — Fungus Shaman",
+          "oracle_text": "{T}: Add one mana of any color.\n{3}, {T}: Proliferate.",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1252",
+      "images": {
+        "Servant of Rot": "1"
       }
     },
     "shabriri": {
@@ -3781,6 +4132,33 @@
         "Govern Grace": "7-e69a1cd6"
       },
       "pool": false
+    },
+    "swamp-of-aeonia": {
+      "script": "custom/cards/elr/swamp_of_aeonia.txt",
+      "pool": true,
+      "id": "ba74ce39-0706-598c-974c-2281618cfdaa",
+      "oracle_id": "cdf15f59-20f9-59c0-b005-10566a5574ff",
+      "collector_number": "swamp-of-aeonia",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "717aefbe75ec13b4",
+      "fields": [
+        {
+          "name": "Swamp of Aeonia",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped unless you control a Swamp or a Forest.\n{T}: Add {B} or {G}.\n{2}, {T}, Sacrifice a creature with a -1/-1 counter on it: Draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1262",
+      "images": {
+        "Swamp of Aeonia": "1"
+      }
     },
     "takers-cameo": {
       "script": "custom/cards/elr/takers_cameo.txt",

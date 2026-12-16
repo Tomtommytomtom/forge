@@ -1,0 +1,12 @@
+Name:Millicent, Unalloyed
+ManaCost:1 G
+Types:Legendary Creature Human Warrior
+PT:2/2
+K:First Strike
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ Whenever NICKNAME attacks, remove a -1/-1 counter from each creature you control. NICKNAME gets +1/+1 until end of turn for each counter removed this way.
+SVar:TrigRemove:DB$ RemoveCounterAll | ValidCards$ Creature.YouCtrl | CounterType$ M1M1 | CounterNum$ 1 | RememberAmount$ True | SubAbility$ DBPump
+SVar:DBPump:DB$ Pump | Defined$ Self | NumAtt$ +X | NumDef$ +X | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$RememberedNumber
+SVar:HasAttackEffect:TRUE
+Oracle:First strike\nWhenever Millicent attacks, remove a -1/-1 counter from each creature you control. Millicent gets +1/+1 until end of turn for each counter removed this way.
