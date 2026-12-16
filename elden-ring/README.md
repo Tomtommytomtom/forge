@@ -7,7 +7,7 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty` and `ELR Precon - Astel Starfall`;
+- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty`, `ELR Precon - Astel Starfall` and `ELR Precon - Night of the Black Knives`;
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 

@@ -1,0 +1,8 @@
+Name:War Counselor Iji
+ManaCost:2 U
+Types:Legendary Creature Giant Artificer
+PT:1/5
+S:Mode$ Continuous | Affected$ Creature.Legendary+YouCtrl+Other | AddKeyword$ Ward:2 | Description$ Other legendary creatures you control have ward {2}.
+A:AB$ Surveil | Cost$ 1 T | Amount$ 1 | SpellDescription$ Surveil 1.
+DeckHas:Ability$Surveil|Graveyard
+Oracle:Other legendary creatures you control have ward {2}.\n{1}, {T}: Surveil 1.

@@ -1,0 +1,9 @@
+Name:Alecto, Black Knife Ringleader
+ManaCost:2 B B
+Types:Legendary Creature Numen Assassin
+PT:3/3
+K:Menace
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigDestroy | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, destroy target creature that player controls.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.ControlledBy TriggeredTarget | TgtPrompt$ Select target creature damaged player controls
+SVar:MustBeBlocked:True
+Oracle:Menace\nWhenever Alecto, Black Knife Ringleader deals combat damage to a player, destroy target creature that player controls.

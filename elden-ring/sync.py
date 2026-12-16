@@ -39,7 +39,7 @@ ROOT = os.path.dirname(HERE)
 API = os.environ.get("ELDEN_API", "https://elden.tomtommytom.com/api")
 SET_CODE = "elr"
 POOL_CODE = "elden"  # cards of the design pool that are in no set yet
-POOL_FIRST_NUMBER = 901
+POOL_FIRST_NUMBER = int(os.environ.get("ELR_POOL_FIRST", "901"))
 FORGE_CODE = "ELR"
 MANIFEST = os.path.join(HERE, "sync-manifest.json")
 CARDS_DIR = os.path.join(HERE, "custom", "cards", SET_CODE)
@@ -318,6 +318,16 @@ def write_edition(manifest):
                 for word in words:
                     if word not in MAIN_TYPES and word not in known:
                         custom_types.setdefault(section, set()).add(word)
+    # Subtypes a script grants with AddType$ (Preceptor Seluvis's Puppets) are declared as creature types.
+    for entry in manifest["cards"].values():
+        path = os.path.join(HERE, entry.get("script", ""))
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as handle:
+            for granted in re.findall(r"AddType\$ ([^|\n]+)", handle.read()):
+                for word in granted.replace("&", " ").split():
+                    if word not in MAIN_TYPES and word not in known:
+                        custom_types.setdefault("CreatureTypes", set()).add(word)
     lines = ["[metadata]", "Code=" + FORGE_CODE, "Name=Elden Ring Set", "Date=2026-12-11", "Type=Custom", "", "[cards]"]
     lines += [row for _, row in sorted(rows)]
     if token_rows:

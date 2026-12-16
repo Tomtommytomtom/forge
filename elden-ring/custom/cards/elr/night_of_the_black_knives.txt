@@ -1,0 +1,13 @@
+Name:Night of the Black Knives
+ManaCost:1 U B
+Types:Enchantment Saga
+K:Chapter:3:DBSurveil,DBEffect,DBDestroy
+SVar:DBSurveil:DB$ Surveil | Amount$ 2 | SpellDescription$ Surveil 2.
+SVar:DBEffect:DB$ Effect | StaticAbilities$ Unblockable | SpellDescription$ Creatures you control can't be blocked this turn.
+SVar:Unblockable:Mode$ CantBlockBy | ValidAttacker$ Creature.YouCtrl | Description$ Creatures you control can't be blocked this turn.
+SVar:DBDestroy:DB$ Destroy | ValidTgts$ Creature | TgtPrompt$ Select target creature | SubAbility$ DBSac | SpellDescription$ Destroy target creature. You may sacrifice a creature. If you do, draw two cards.
+SVar:DBSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature | SacMessage$ creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 2 | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Surveil|Graveyard|Sacrifice
+Oracle:I — Surveil 2.\nII — Creatures you control can't be blocked this turn.\nIII — Destroy target creature. You may sacrifice a creature. If you do, draw two cards.

@@ -1,0 +1,9 @@
+Name:Unseen Form
+ManaCost:U
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ Hexproof | SubAbility$ DBEffect | SpellDescription$ Target creature you control gains hexproof until end of turn and can't be blocked this turn.
+SVar:DBEffect:DB$ Effect | RememberObjects$ Targeted | ForgetOnMoved$ Battlefield | StaticAbilities$ Unblockable | SubAbility$ DBSurveil
+SVar:Unblockable:Mode$ CantBlockBy | ValidAttacker$ Card.IsRemembered | Description$ This creature can't be blocked this turn.
+SVar:DBSurveil:DB$ Surveil | Amount$ 1 | SpellDescription$ Surveil 1.
+DeckHas:Ability$Surveil|Graveyard
+Oracle:Target creature you control gains hexproof until end of turn and can't be blocked this turn.\nSurveil 1.

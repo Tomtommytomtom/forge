@@ -83,6 +83,33 @@
         "Ainsel River": "2"
       }
     },
+    "alecto-black-knife-ringleader": {
+      "script": "custom/cards/elr/alecto_black_knife_ringleader.txt",
+      "pool": true,
+      "id": "a1ec1b6b-5fc0-5d7c-9868-ce44a1b5d1b0",
+      "oracle_id": "86632444-163e-5cd3-ad0f-323bcb7e1440",
+      "collector_number": "alecto-black-knife-ringleader",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "9034896e50fb09cb",
+      "fields": [
+        {
+          "name": "Alecto, Black Knife Ringleader",
+          "mana_cost": "{2}{B}{B}",
+          "type_line": "Legendary Creature — Numen Assassin",
+          "oracle_text": "Menace\nWhenever Alecto, Black Knife Ringleader deals combat damage to a player, destroy target creature that player controls.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1006",
+      "images": {
+        "Alecto, Black Knife Ringleader": "3"
+      }
+    },
     "alexander-warrior-jar": {
       "script": "custom/cards/elr/alexander_warrior_jar.txt",
       "id": "0c0aee27-468c-54bb-9141-37142072cb80",
@@ -267,6 +294,87 @@
       },
       "pool": false
     },
+    "black-knife": {
+      "script": "custom/cards/elr/black_knife.txt",
+      "pool": true,
+      "id": "40605ccf-c8ba-5ba4-971b-805abd76b04a",
+      "oracle_id": "ac90c075-3c7f-5aaa-8e3e-3ae94027bddf",
+      "collector_number": "black-knife",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "479bbc976965d28e",
+      "fields": [
+        {
+          "name": "Black Knife",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Equipped creature gets +1/+0.\nBlack Knives — Whenever equipped creature deals combat damage to a player, that player loses 1 life. If two or more creatures you control dealt combat damage to a player this turn, that player loses 3 life instead.\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1011",
+      "images": {
+        "Black Knife": "2-e4c2c210"
+      }
+    },
+    "black-knife-assassin": {
+      "script": "custom/cards/elr/black_knife_assassin.txt",
+      "pool": true,
+      "id": "e3328b8d-9b1f-5afb-ac0f-92102398df9e",
+      "oracle_id": "76b3b4b1-5c1a-5a5b-8dcb-dad1618eb021",
+      "collector_number": "black-knife-assassin",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "979faa6504edd300",
+      "fields": [
+        {
+          "name": "Black Knife Assassin",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Numen Assassin",
+          "oracle_text": "Flash\nBlack Knives — When this creature enters, if two or more creatures you control dealt combat damage to a player this turn, target creature an opponent controls gets -3/-3 until end of turn.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1001",
+      "images": {
+        "Black Knife Assassin": "3"
+      }
+    },
+    "black-knife-catacombs": {
+      "script": "custom/cards/elr/black_knife_catacombs.txt",
+      "pool": true,
+      "id": "01e693a8-1e55-5981-9bbb-96ca1276d3c9",
+      "oracle_id": "0c6bfa02-4f98-5739-b215-30d45828b1e4",
+      "collector_number": "black-knife-catacombs",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "21dabf168e28c84b",
+      "fields": [
+        {
+          "name": "Black Knife Catacombs",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\n{T}: Add {U} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1014",
+      "images": {
+        "Black Knife Catacombs": "2-9f8f8488"
+      }
+    },
     "black-knife-conspirator": {
       "script": "custom/cards/elr/black_knife_conspirator.txt",
       "id": "bcfc22ef-a696-5864-839d-c7eed3702c71",
@@ -292,6 +400,87 @@
         "Black Knife Conspirator": "6-461fb4b6"
       },
       "pool": false
+    },
+    "black-knife-tiche": {
+      "script": "custom/cards/elr/black_knife_tiche.txt",
+      "pool": true,
+      "id": "12f6068e-8fe7-510f-aa75-3321fb23483a",
+      "oracle_id": "a85df49f-7837-55e9-822e-a7d5f36b2384",
+      "collector_number": "black-knife-tiche",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "d35b3a9278923e70",
+      "fields": [
+        {
+          "name": "Black Knife Tiche",
+          "mana_cost": "{1}{B}",
+          "type_line": "Legendary Creature — Numen Assassin",
+          "oracle_text": "Menace\nSacrifice Black Knife Tiche: Another target creature you control gains indestructible until end of turn.\nWhen Black Knife Tiche dies, create a 1/1 black Spirit creature token with flying and deathtouch.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1003",
+      "images": {
+        "Black Knife Tiche": "3"
+      }
+    },
+    "blade-of-death": {
+      "script": "custom/cards/elr/blade_of_death.txt",
+      "pool": true,
+      "id": "afb8ea00-2574-5583-9f4e-2a0eaf2b1457",
+      "oracle_id": "a0a22c13-8d5e-5575-a3d6-a0dc509780b6",
+      "collector_number": "blade-of-death",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "028ec5f3e46cda77",
+      "fields": [
+        {
+          "name": "Blade of Death",
+          "mana_cost": "{1}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets -3/-3 until end of turn.\nBlack Knives — If two or more creatures you control dealt combat damage to a player this turn, exile that creature instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1009",
+      "images": {
+        "Blade of Death": "3"
+      }
+    },
+    "blaidd-the-half-wolf": {
+      "script": "custom/cards/elr/blaidd_the_half_wolf.txt",
+      "pool": true,
+      "id": "36bf3c94-a130-51c5-a5f8-bb6838caaf64",
+      "oracle_id": "c2e94b5c-9129-5a43-a6ee-ed244f8af554",
+      "collector_number": "blaidd-the-half-wolf",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "8fb0ef478804be90",
+      "fields": [
+        {
+          "name": "Blaidd the Half-Wolf",
+          "mana_cost": "{2}{U}{B}",
+          "type_line": "Legendary Creature — Wolf Knight",
+          "oracle_text": "Flash\nWhen Blaidd the Half-Wolf enters, tap target creature an opponent controls and put a stun counter on it.\nAs long as you control another legendary creature, Blaidd the Half-Wolf gets +1/+1 and has menace.",
+          "power": "4",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1005",
+      "images": {
+        "Blaidd the Half-Wolf": "3"
+      }
     },
     "blasphemous-blade": {
       "script": "custom/cards/elr/blasphemous_blade.txt",
@@ -2296,6 +2485,33 @@
         "Nepheli Loux, Warrior": "1-e13c2888"
       }
     },
+    "night-of-the-black-knives": {
+      "script": "custom/cards/elr/night_of_the_black_knives.txt",
+      "pool": true,
+      "id": "892e4b3d-fd73-5cfc-8b0f-bc7dfe966f07",
+      "oracle_id": "7bb2efa8-27d3-55ce-8be5-e858da8ab8d0",
+      "collector_number": "night-of-the-black-knives",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "383c7398137805f5",
+      "fields": [
+        {
+          "name": "Night of the Black Knives",
+          "mana_cost": "{1}{U}{B}",
+          "type_line": "Enchantment — Saga",
+          "oracle_text": "I — Surveil 2.\nII — Creatures you control can't be blocked this turn.\nIII — Destroy target creature. You may sacrifice a creature. If you do, draw two cards.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1010",
+      "images": {
+        "Night of the Black Knives": "2-31b3de1b"
+      }
+    },
     "noble-page": {
       "script": "custom/cards/elr/noble_page.txt",
       "id": "7b46f0db-68e7-5f41-b8c5-c23234818a68",
@@ -2410,6 +2626,33 @@
         "Igon, True Drake Warrior": "12-d510bfff"
       },
       "pool": false
+    },
+    "preceptor-seluvis": {
+      "script": "custom/cards/elr/preceptor_seluvis.txt",
+      "pool": true,
+      "id": "5a1c806a-c822-5e7b-bfbe-72863583df3d",
+      "oracle_id": "a65172df-d875-5d67-96be-718ebb39d930",
+      "collector_number": "preceptor-seluvis",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "4af65924a4925800",
+      "fields": [
+        {
+          "name": "Preceptor Seluvis",
+          "mana_cost": "{3}{U}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "Whenever a creature an opponent controls dies, you may pay {2}. If you do, return it to the battlefield under your control. It's a Puppet artifact in addition to its other types.",
+          "power": "2",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1007",
+      "images": {
+        "Preceptor Seluvis": "3-493b7dd4"
+      }
     },
     "prison-town": {
       "script": "custom/cards/elr/prison_town.txt",
@@ -2595,6 +2838,33 @@
       },
       "pool": false
     },
+    "ranni-the-witch": {
+      "script": "custom/cards/elr/ranni_the_witch.txt",
+      "pool": true,
+      "id": "29fa4c23-2b0f-589b-a744-7948089f511a",
+      "oracle_id": "075d00b8-b38d-55b2-89a3-39564c36cf75",
+      "collector_number": "ranni-the-witch",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "b8605919ea137929",
+      "fields": [
+        {
+          "name": "Ranni the Witch",
+          "mana_cost": "{1}{U}{B}",
+          "type_line": "Legendary Creature — Demigod Wizard",
+          "oracle_text": "Whenever you surveil, target creature an opponent controls gets -1/-1 until end of turn.\nWhen Ranni the Witch dies, return it to its owner's hand at the beginning of the next end step.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1004",
+      "images": {
+        "Ranni the Witch": "3-7722d324"
+      }
+    },
     "rannis-dark-moon": {
       "script": "custom/cards/elr/rannis_dark_moon.txt",
       "pool": true,
@@ -2621,6 +2891,33 @@
         "Ranni's Dark Moon": "2-5e5c52a1"
       },
       "forge_number": "920"
+    },
+    "rannis-rise": {
+      "script": "custom/cards/elr/rannis_rise.txt",
+      "pool": true,
+      "id": "f6421c2d-6e27-5194-9795-22f83da0867b",
+      "oracle_id": "7def45ab-a45d-5b34-8147-164ce824a0f0",
+      "collector_number": "rannis-rise",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c8dd0c69aead278b",
+      "fields": [
+        {
+          "name": "Ranni's Rise",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As Ranni's Rise enters, you may reveal a legendary card from your hand. If you don't, it enters tapped.\n{T}: Add {U} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1013",
+      "images": {
+        "Ranni's Rise": "2-34b27ddf"
+      }
     },
     "raya-lucaria": {
       "script": "custom/cards/elr/raya_lucaria.txt",
@@ -2942,6 +3239,33 @@
       },
       "pool": false
     },
+    "silver-tear": {
+      "script": "custom/cards/elr/silver_tear.txt",
+      "pool": true,
+      "id": "774c7524-a649-5520-a5ad-4c1505648718",
+      "oracle_id": "5cb201b4-7427-5c04-bf92-4f9a34a05625",
+      "collector_number": "silver-tear",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "0b9e6443b9d1e6e7",
+      "fields": [
+        {
+          "name": "Silver Tear",
+          "mana_cost": "{U}",
+          "type_line": "Creature — Ooze Shapeshifter",
+          "oracle_text": "This creature can't be blocked by creatures with power 2 or greater.\nWhenever this creature deals combat damage to a player, surveil 1.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1000",
+      "images": {
+        "Silver Tear": "3"
+      }
+    },
     "sir-ansbach-pureblood-knight": {
       "script": "custom/cards/elr/sir_ansbach_pureblood_knight.txt",
       "id": "884ea2ef-0e65-5b2f-9247-76a3a4f49e69",
@@ -3072,6 +3396,33 @@
         "Smithing Master Hewg": "3-d5bbe4e6"
       },
       "forge_number": "911"
+    },
+    "sorcerer-rogier": {
+      "script": "custom/cards/elr/sorcerer_rogier.txt",
+      "pool": true,
+      "id": "67a6f8c1-6633-5a60-b354-f811dd0e01ce",
+      "oracle_id": "2805ed74-d7ce-5af7-b242-4a9b80899215",
+      "collector_number": "sorcerer-rogier",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "4b49bd731baf7848",
+      "fields": [
+        {
+          "name": "Sorcerer Rogier",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "When Sorcerer Rogier enters, surveil 2.\nBlack Knives — At the beginning of your end step, if two or more creatures you control dealt combat damage to a player this turn, draw a card.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1002",
+      "images": {
+        "Sorcerer Rogier": "3"
+      }
     },
     "sorceress-sellen": {
       "script": "custom/cards/elr/sorceress_sellen.txt",
@@ -3398,6 +3749,33 @@
       },
       "pool": false
     },
+    "unseen-form": {
+      "script": "custom/cards/elr/unseen_form.txt",
+      "pool": true,
+      "id": "de529b2c-fcaa-53c3-91f5-2d6e10b76936",
+      "oracle_id": "fa1333bb-de8e-5f88-a24f-67ea285688e0",
+      "collector_number": "unseen-form",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "fb39f348c9b2891e",
+      "fields": [
+        {
+          "name": "Unseen Form",
+          "mana_cost": "{U}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature you control gains hexproof until end of turn and can't be blocked this turn.\nSurveil 1.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1012",
+      "images": {
+        "Unseen Form": "3-eae19da5"
+      }
+    },
     "volcano-manor": {
       "script": "custom/cards/elr/volcano_manor.txt",
       "pool": true,
@@ -3424,6 +3802,33 @@
         "Volcano Manor": "2-e6b78163"
       },
       "forge_number": "928"
+    },
+    "war-counselor-iji": {
+      "script": "custom/cards/elr/war_counselor_iji.txt",
+      "pool": true,
+      "id": "b09e9bea-9522-5145-a1d8-695cea5d546d",
+      "oracle_id": "5ab18511-1816-5787-9ade-0144135ff0b2",
+      "collector_number": "war-counselor-iji",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "3ac3e2aad03ec015",
+      "fields": [
+        {
+          "name": "War Counselor Iji",
+          "mana_cost": "{2}{U}",
+          "type_line": "Legendary Creature — Giant Artificer",
+          "oracle_text": "Other legendary creatures you control have ward {2}.\n{1}, {T}: Surveil 1.",
+          "power": "1",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1008",
+      "images": {
+        "War Counselor Iji": "3"
+      }
     },
     "warhawk": {
       "script": "custom/cards/elr/warhawk.txt",

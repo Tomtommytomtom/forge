@@ -1,0 +1,9 @@
+Name:Black Knife Assassin
+ManaCost:1 B
+Types:Creature Numen Assassin
+PT:2/1
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ BlackKnives | SVarCompare$ GE2 | Named$ BlackKnives | Execute$ TrigPump | TriggerDescription$ Black Knives — When CARDNAME enters, if two or more creatures you control dealt combat damage to a player this turn, target creature an opponent controls gets -3/-3 until end of turn.
+SVar:TrigPump:DB$ Pump | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumAtt$ -3 | NumDef$ -3 | IsCurse$ True
+SVar:BlackKnives:Count$Valid Creature.YouCtrl+dealtCombatDamageThisTurn Player
+Oracle:Flash\nBlack Knives — When this creature enters, if two or more creatures you control dealt combat damage to a player this turn, target creature an opponent controls gets -3/-3 until end of turn.

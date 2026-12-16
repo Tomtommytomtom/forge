@@ -1,0 +1,11 @@
+Name:Black Knife Tiche
+ManaCost:1 B
+Types:Legendary Creature Numen Assassin
+PT:2/1
+K:Menace
+A:AB$ Pump | Cost$ Sac<1/CARDNAME> | ValidTgts$ Creature.Other+YouCtrl | TgtPrompt$ Select another target creature you control | KW$ Indestructible | SpellDescription$ Another target creature you control gains indestructible until end of turn.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME dies, create a 1/1 black Spirit creature token with flying and deathtouch.
+SVar:TrigToken:DB$ Token | TokenScript$ b_1_1_spirit_flying_deathtouch | TokenOwner$ You
+SVar:SacMe:1
+DeckHas:Ability$Token|Sacrifice
+Oracle:Menace\nSacrifice Black Knife Tiche: Another target creature you control gains indestructible until end of turn.\nWhen Black Knife Tiche dies, create a 1/1 black Spirit creature token with flying and deathtouch.

@@ -132,6 +132,21 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+1000 C Silver Tear
+1001 C Black Knife Assassin
+1002 U Sorcerer Rogier
+1003 R Black Knife Tiche
+1004 M Ranni the Witch
+1005 R Blaidd the Half-Wolf
+1006 R Alecto, Black Knife Ringleader
+1007 R Preceptor Seluvis
+1008 U War Counselor Iji
+1009 U Blade of Death
+1010 R Night of the Black Knives
+1011 U Black Knife
+1012 C Unseen Form
+1013 R Ranni's Rise
+1014 U Black Knife Catacombs
 
 [tokens]
 52 glintblade
@@ -144,6 +159,7 @@ Dancer:Dancers
 Fingercreeper:Fingercreepers
 Mimic:Mimics
 Numen:Numens
+Puppet:Puppets
 
 [EnchantmentTypes]
 Glintblade:Glintblades

@@ -1,0 +1,7 @@
+Name:Blade of Death
+ManaCost:1 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -3 | NumDef$ -3 | IsCurse$ True | ConditionCheckSVar$ BlackKnives | ConditionSVarCompare$ LT2 | SubAbility$ DBExile | SpellDescription$ Target creature gets -3/-3 until end of turn. Black Knives — If two or more creatures you control dealt combat damage to a player this turn, exile that creature instead.
+SVar:DBExile:DB$ ChangeZone | Defined$ Targeted | Origin$ Battlefield | Destination$ Exile | ConditionCheckSVar$ BlackKnives | ConditionSVarCompare$ GE2
+SVar:BlackKnives:Count$Valid Creature.YouCtrl+dealtCombatDamageThisTurn Player
+Oracle:Target creature gets -3/-3 until end of turn.\nBlack Knives — If two or more creatures you control dealt combat damage to a player this turn, exile that creature instead.

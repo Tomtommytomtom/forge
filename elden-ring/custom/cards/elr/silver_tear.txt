@@ -1,0 +1,9 @@
+Name:Silver Tear
+ManaCost:U
+Types:Creature Ooze Shapeshifter
+PT:1/1
+S:Mode$ CantBlockBy | ValidAttacker$ Creature.Self | ValidBlocker$ Creature.powerGE2 | Description$ CARDNAME can't be blocked by creatures with power 2 or greater.
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigSurveil | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+DeckHas:Ability$Surveil|Graveyard
+Oracle:This creature can't be blocked by creatures with power 2 or greater.\nWhenever this creature deals combat damage to a player, surveil 1.

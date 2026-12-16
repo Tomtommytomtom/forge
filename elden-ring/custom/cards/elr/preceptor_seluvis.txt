@@ -1,0 +1,8 @@
+Name:Preceptor Seluvis
+ManaCost:3 U
+Types:Legendary Creature Human Wizard
+PT:2/4
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.OppCtrl | TriggerZones$ Battlefield | Execute$ TrigReturn | TriggerDescription$ Whenever a creature an opponent controls dies, you may pay {2}. If you do, return it to the battlefield under your control. It's a Puppet artifact in addition to its other types.
+SVar:TrigReturn:AB$ ChangeZone | Cost$ 2 | Defined$ TriggeredNewCardLKICopy | Origin$ Graveyard | Destination$ Battlefield | GainControl$ True | StaticEffect$ Animate
+SVar:Animate:Mode$ Continuous | Affected$ Card.IsRemembered | AddType$ Artifact & Puppet
+Oracle:Whenever a creature an opponent controls dies, you may pay {2}. If you do, return it to the battlefield under your control. It's a Puppet artifact in addition to its other types.

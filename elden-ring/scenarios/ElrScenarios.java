@@ -1200,4 +1200,143 @@ public class ElrScenarios extends AITest {
         eq("Spirit token", 1, count("Spirit Token", ZoneType.Battlefield));
         check("Miranda added mana", p.getManaPool().totalMana() >= 1, "pool " + p.getManaPool().totalMana());
     }
+
+    // ---------------------------------------------------------------- Night of the Black Knives (U/B precon)
+    void sc_bk_blade_of_death_base() {
+        bf("Hill Giant", opp);
+        cast(p, "Blade of Death", find("Hill Giant", ZoneType.Battlefield));
+        eq("no Black Knives: giant dies from -3/-3", 1, count("Hill Giant", ZoneType.Graveyard));
+        eq("nothing exiled", 0, count("Hill Giant", ZoneType.Exile));
+    }
+    void sc_bk_blade_of_death_exile() {
+        bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        combat();
+        eq("both sorcerers connected", 16, opp.getLife());
+        Card wurm = bf("Wall of Stone", opp);
+        cast(p, "Blade of Death", cur(wurm));
+        eq("Black Knives: wall exiled", 1, count("Wall of Stone", ZoneType.Exile));
+    }
+    void sc_bk_assassin() {
+        Card giant = bf("Wall of Wood", opp);
+        enter("Black Knife Assassin", p);
+        eq("no Black Knives: wall untouched", "0/3", pt(cur(giant)));
+        bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        kill(giant);
+        phase(PhaseType.MAIN1, p);
+        combat();
+        bf("Wall of Wood", opp);
+        enter("Black Knife Assassin", p);
+        eq("Black Knives: wall dies", 0, count("Wall of Wood", ZoneType.Battlefield));
+    }
+    void sc_bk_rogier() {
+        bf("Sorcerer Rogier", p); bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        combat();
+        playUntilPhase(game, PhaseType.CLEANUP);
+        eq("Black Knives: Rogier draws at the end step", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_bk_rogier_single_hit() {
+        bf("Sorcerer Rogier", p); bf("Sellian Sorcerer", p);
+        Card wall = bf("Wall of Stone", opp);
+        int hand0 = p.getCardsIn(ZoneType.Hand).size();
+        combat();
+        playUntilPhase(game, PhaseType.CLEANUP);
+        eq("one hit: no card", hand0, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_bk_black_knife() {
+        Card s1 = bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        Card k = bf("Black Knife", p);
+        activate(p, cur(k), "Equip", s1);
+        eq("equipped creature gets +1/+0", "3/2", pt(cur(s1)));
+        combat();
+        eq("3 + 2 combat damage and 3 life from the knife", 12, opp.getLife());
+    }
+    void sc_bk_black_knife_alone() {
+        Card s1 = bf("Sellian Sorcerer", p);
+        Card k = bf("Black Knife", p);
+        activate(p, cur(k), "Equip", s1);
+        combat();
+        eq("3 combat damage and 1 life from the knife", 16, opp.getLife());
+    }
+    void sc_bk_ranni() {
+        Card r = bf("Ranni the Witch", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Unseen Form", cur(r));
+        check("Unseen Form: hexproof", cur(r).hasKeyword("Hexproof"), "" + cur(r).getKeywords());
+        eq("surveil shrinks the bear", "1/1", pt(cur(bear)));
+        kill(r);
+        eq("Ranni in the graveyard first", 1, count("Ranni the Witch", ZoneType.Graveyard));
+        playUntilPhase(game, PhaseType.CLEANUP);
+        eq("Ranni back in hand at the end step", 1, count("Ranni the Witch", ZoneType.Hand));
+    }
+    void sc_bk_silver_tear() {
+        Card tear = bf("Silver Tear", p);
+        Card giant = bf("Hill Giant", opp);
+        Card small = bf("Savannah Lions", opp);
+        check("power 3 can't block it", !forge.game.combat.CombatUtil.canBlock(cur(tear), cur(giant)), "");
+        Card weak = bf("Wall of Wood", opp);
+        check("power 0 can block it", forge.game.combat.CombatUtil.canBlock(cur(tear), cur(weak)), "");
+    }
+    void sc_bk_blaidd() {
+        Card giant = bf("Hill Giant", opp);
+        Card b = enter("Blaidd the Half-Wolf", p);
+        check("giant tapped", cur(giant).isTapped(), "");
+        eq("stun counter", 1, n(cur(giant), CounterEnumType.STUN));
+        eq("alone 4/3", "4/3", pt(cur(b)));
+        bf("Ranni the Witch", p);
+        eq("with another legend 5/4", "5/4", pt(cur(b)));
+        check("and menace", cur(b).hasKeyword("Menace"), "" + cur(b).getKeywords());
+    }
+    void sc_bk_alecto() {
+        bf("Alecto, Black Knife Ringleader", p);
+        bf("Runeclaw Bear", opp);
+        combat();
+        eq("Alecto connects", 17, opp.getLife());
+        eq("and destroys the bear", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+    }
+    void sc_bk_tiche() {
+        Card t = bf("Black Knife Tiche", p);
+        Card s = bf("Sellian Sorcerer", p);
+        check("activated", activate(p, cur(t), "Sacrifice", s), "");
+        check("sorcerer indestructible", cur(s).hasKeyword("Indestructible"), "" + cur(s).getKeywords());
+        Card sp = find("Spirit Token", ZoneType.Battlefield);
+        check("Spirit token with flying and deathtouch", sp != null && sp.hasKeyword("Flying") && sp.hasKeyword("Deathtouch") && sp.getColor().hasBlack() && pt(sp).equals("1/1"), "" + sp);
+    }
+    void sc_bk_seluvis() {
+        bf("Preceptor Seluvis", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        kill(bear);
+        Card back = find("Runeclaw Bear", ZoneType.Battlefield);
+        System.out.println("    bear after Seluvis's trigger: " + (back == null ? "not returned (AI did not pay)" : "controller " + back.getController() + ", types " + back.getType()));
+        check("if returned, it is our Puppet artifact", back == null || (back.getController() == p && back.getType().isArtifact() && back.getType().hasSubtype("Puppet") && back.isCreature()), "" + back);
+        log();
+    }
+    void sc_bk_iji() {
+        Card i = bf("War Counselor Iji", p);
+        Card r = bf("Ranni the Witch", p);
+        Card s = bf("Sellian Sorcerer", p);
+        check("legend has ward", cur(r).hasKeyword("Ward:2"), "" + cur(r).getKeywords());
+        check("nonlegend has none", !cur(s).hasKeyword("Ward:2"), "" + cur(s).getKeywords());
+        check("Iji himself has none", !cur(i).hasKeyword("Ward:2"), "" + cur(i).getKeywords());
+        Card bear = bf("Runeclaw Bear", opp);
+        check("surveil ability", activate(p, cur(i), "Surveil"), "");
+        eq("Ranni sees the surveil", "1/1", pt(cur(bear)));
+    }
+    void sc_bk_saga() {
+        Card bear = bf("Runeclaw Bear", opp);
+        bf("Ranni the Witch", p);
+        Card saga = enter("Night of the Black Knives", p);
+        eq("chapter I surveils (Ranni trigger)", "1/1", pt(cur(bear)));
+        System.out.println("    lore counters " + n(cur(saga), CounterEnumType.LORE));
+        log();
+    }
+    void sc_bk_catacombs() {
+        Card bear = bf("Runeclaw Bear", opp);
+        bf("Ranni the Witch", p);
+        Card land = hand("Black Knife Catacombs", p);
+        p.playLand(land, null);
+        resolveAll();
+        check("enters tapped", cur(land).isTapped(), "");
+        eq("surveil on enter (Ranni trigger)", "1/1", pt(cur(bear)));
+    }
 }
