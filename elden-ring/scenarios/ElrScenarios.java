@@ -1045,6 +1045,17 @@ public class ElrScenarios extends AITest {
         tokens = p.getCreaturesInPlay().stream().filter(c -> c.getName().equals("Human Serpent")).count();
         check("{2}{B} makes a second one", ok && tokens == 2L, ok + " " + tokens);
     }
+    void sc_blade_after_rykard() {
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        Card blade = bf("Blasphemous Blade", p);
+        bf("Magma Blade Man-Serpent", p);
+        activate(p, cur(blade), "Equip", r);
+        untapLands(p);
+        attackReal(cur(r));
+        System.out.println("    blade+rykard: opponent life " + opp.getLife() + ", own life " + p.getLife() + ", pool B " + p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK));
+        check("Man-Serpent was sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
+        check("Blade is paid with the lands and Rykard's two mana (7 or more damage)", opp.getLife() <= 20 - 1 - 7, "opponent life " + opp.getLife());
+    }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);
         kill(g);
