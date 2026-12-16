@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:24:05+01:00",
+ "updated": "2026-12-16T11:24:29+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 6525,
+ "games_done": 6550,
  "games_planned": 6600,
- "runs_done": 261,
+ "runs_done": 262,
  "runs_planned": 264,
  "decks": [
   {
@@ -138,24 +138,24 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 1075,
-   "wins": 548,
-   "losses": 527,
+   "games": 1100,
+   "wins": 564,
+   "losses": 536,
    "draws": 0,
-   "turns_won": 5575,
-   "turns_lost": 5843,
-   "first": 526,
-   "first_wins": 258,
-   "second": 549,
-   "second_wins": 290,
-   "mulligans": 237,
-   "win_rate": 51.0,
+   "turns_won": 5719,
+   "turns_lost": 5921,
+   "first": 535,
+   "first_wins": 262,
+   "second": 565,
+   "second_wins": 302,
+   "mulligans": 241,
+   "win_rate": 51.3,
    "interval": [
-    48.0,
-    54.0
+    48.3,
+    54.2
    ],
-   "avg_rounds_won": 10.2,
-   "avg_rounds_lost": 11.1
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -222,23 +222,23 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 1075,
-   "wins": 364,
-   "losses": 710,
+   "games": 1100,
+   "wins": 373,
+   "losses": 726,
    "draws": 1,
-   "turns_won": 3482,
-   "turns_lost": 6692,
-   "first": 710,
-   "first_wins": 232,
-   "second": 364,
-   "second_wins": 132,
-   "mulligans": 819,
+   "turns_won": 3560,
+   "turns_lost": 6836,
+   "first": 726,
+   "first_wins": 236,
+   "second": 373,
+   "second_wins": 137,
+   "mulligans": 842,
    "win_rate": 33.9,
    "interval": [
-    31.1,
+    31.2,
     36.8
    ],
-   "avg_rounds_won": 9.6,
+   "avg_rounds_won": 9.5,
    "avg_rounds_lost": 9.4
   },
   {
@@ -1254,23 +1254,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 75,
-   "wins_a": 53,
-   "wins_b": 22,
+   "games": 100,
+   "wins_a": 69,
+   "wins_b": 31,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1418,
-   "a_first": 22,
-   "a_first_wins": 14,
-   "b_first": 53,
-   "b_first_wins": 14,
+   "turns": 1854,
+   "a_first": 31,
+   "a_first_wins": 18,
+   "b_first": 69,
+   "b_first_wins": 18,
    "problems": 0,
-   "win_rate_a": 70.7,
+   "win_rate_a": 69.0,
    "interval_a": [
-    59.6,
-    79.8
+    59.4,
+    77.2
    ],
-   "avg_rounds": 9.5
+   "avg_rounds": 9.3
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
