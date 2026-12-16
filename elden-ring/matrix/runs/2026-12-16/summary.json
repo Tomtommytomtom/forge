@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:46:03+01:00",
+ "updated": "2026-12-16T10:46:24+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 3650,
+ "games_done": 3675,
  "games_planned": 6600,
- "runs_done": 146,
+ "runs_done": 147,
  "runs_planned": 264,
  "decks": [
   {
@@ -201,44 +201,44 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 575,
-   "wins": 208,
-   "losses": 367,
+   "games": 600,
+   "wins": 217,
+   "losses": 383,
    "draws": 0,
-   "turns_won": 2028,
-   "turns_lost": 3531,
-   "first": 361,
-   "first_wins": 122,
-   "second": 214,
-   "second_wins": 86,
-   "mulligans": 204,
+   "turns_won": 2122,
+   "turns_lost": 3699,
+   "first": 377,
+   "first_wins": 129,
+   "second": 223,
+   "second_wins": 88,
+   "mulligans": 208,
    "win_rate": 36.2,
    "interval": [
     32.4,
-    40.2
+    40.1
    ],
    "avg_rounds_won": 9.8,
-   "avg_rounds_lost": 9.6
+   "avg_rounds_lost": 9.7
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 625,
-   "wins": 203,
-   "losses": 422,
+   "games": 650,
+   "wins": 219,
+   "losses": 431,
    "draws": 0,
-   "turns_won": 2454,
-   "turns_lost": 4955,
-   "first": 419,
-   "first_wins": 126,
-   "second": 206,
-   "second_wins": 77,
-   "mulligans": 179,
-   "win_rate": 32.5,
+   "turns_won": 2622,
+   "turns_lost": 5049,
+   "first": 428,
+   "first_wins": 133,
+   "second": 222,
+   "second_wins": 86,
+   "mulligans": 184,
+   "win_rate": 33.7,
    "interval": [
-    28.9,
-    36.2
+    30.2,
+    37.4
    ],
-   "avg_rounds_won": 12.1,
+   "avg_rounds_won": 12.0,
    "avg_rounds_lost": 11.7
   },
   {
@@ -1611,23 +1611,23 @@
   {
    "a": "ELR Precon - Scarlet Rot",
    "b": "ELR Precon - Volcano Manor",
-   "games": 50,
-   "wins_a": 19,
-   "wins_b": 31,
+   "games": 75,
+   "wins_a": 35,
+   "wins_b": 40,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1062,
-   "a_first": 32,
-   "a_first_wins": 11,
-   "b_first": 18,
-   "b_first_wins": 10,
+   "turns": 1568,
+   "a_first": 41,
+   "a_first_wins": 18,
+   "b_first": 34,
+   "b_first_wins": 17,
    "problems": 0,
-   "win_rate_a": 38.0,
+   "win_rate_a": 46.7,
    "interval_a": [
-    25.9,
-    51.8
+    35.8,
+    57.8
    ],
-   "avg_rounds": 10.6
+   "avg_rounds": 10.5
   },
   {
    "a": "ELR Precon - Starscourge",
