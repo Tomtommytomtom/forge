@@ -1,4 +1,3 @@
-
 [metadata]
 Code=ELR
 Name=Elden Ring Set
@@ -252,6 +251,10 @@ Type=Custom
 1361 R Deeproot Depths
 1362 U Prince of Death's Throne
 1363 C Lesser Wormface
+1400 C Manor Recusant
+1401 U Man-Serpent Sorcerer
+1402 R Recusant Bernahl
+1403 U Prison Town Jailer
 
 [tokens]
 52 glintblade
@@ -262,23 +265,23 @@ Type=Custom
 1201 troll_illusion_token
 1202 dragon_illusion_token
 
+[ArtifactTypes]
+Glintstone:Glintstones
+Tear:Tears
+
 [CreatureTypes]
 Albinauric:Albinaurics
+Crystalian:Crystalians
 Dancer:Dancers
-Fingercreeper:Fingercreepers
-Mimic:Mimics
-Numen:Numens
-Puppet:Puppets
 Demi-Human:Demi-Humans
 Envoy:Envoys
+Fingercreeper:Fingercreepers
+Mimic:Mimics
 Misbegotten:Misbegottens
-Perfumer:Perfumers
+Numen:Numens
 Omenborn:Omenborns
-Crystalian:Crystalians
+Perfumer:Perfumers
+Puppet:Puppets
 
 [EnchantmentTypes]
 Glintblade:Glintblades
-
-[ArtifactTypes]
-Tear:Tears
-Glintstone:Glintstones

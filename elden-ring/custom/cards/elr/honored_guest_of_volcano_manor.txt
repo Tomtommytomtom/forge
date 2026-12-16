@@ -2,7 +2,7 @@ Name:Honored Guest of Volcano Manor
 ManaCost:2 B
 Types:Creature Human Knight
 PT:3/2
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | TriggerDescription$ Whenever CARDNAME attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Named$ Feast | TriggerDescription$ Feast — Whenever CARDNAME attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on CARDNAME, where X is the sacrificed creature's power.
 SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBPutCounter
 SVar:DBPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ X | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
@@ -12,4 +12,4 @@ SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ serpent_token_variable 
 SVar:Y:TriggeredCard$CardPower
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Sacrifice|Counters|Token
-Oracle:Whenever this creature attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on this creature, where X is the sacrificed creature's power.\nWhen this creature dies, create an X/X black Serpent creature token, where X is this creature's power.
+Oracle:Feast — Whenever this creature attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on this creature, where X is the sacrificed creature's power.\nWhen this creature dies, create an X/X black Serpent creature token, where X is this creature's power.

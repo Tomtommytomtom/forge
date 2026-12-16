@@ -2993,14 +2993,14 @@
       "collector_number": "honored-guest-of-volcano-manor",
       "rarity": "rare",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "bcaec40b2ea6a53a",
+      "rev": 7,
+      "rules_hash": "60292fb50291751f",
       "fields": [
         {
           "name": "Honored Guest of Volcano Manor",
           "mana_cost": "{2}{B}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "Whenever this creature attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on this creature, where X is the sacrificed creature's power.\nWhen this creature dies, create an X/X black Serpent creature token, where X is this creature's power.",
+          "oracle_text": "Feast — Whenever this creature attacks, you may sacrifice another creature. If you do, put X +1/+1 counters on this creature, where X is the sacrificed creature's power.\nWhen this creature dies, create an X/X black Serpent creature token, where X is this creature's power.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -3008,7 +3008,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Honored Guest of Volcano Manor": "6-f3f92055"
+        "Honored Guest of Volcano Manor": "7"
       },
       "forge_number": "930"
     },
@@ -3994,6 +3994,60 @@
         "Malformed Star": "3"
       }
     },
+    "man-serpent-sorcerer": {
+      "script": "custom/cards/elr/man_serpent_sorcerer.txt",
+      "pool": true,
+      "id": "b3aafb6d-c55f-5e4d-8068-94af8d3cdfb3",
+      "oracle_id": "875a0791-1b22-54c3-b26f-79b373f3a423",
+      "collector_number": "man-serpent-sorcerer",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c85cabd432079f9b",
+      "fields": [
+        {
+          "name": "Man-Serpent Sorcerer",
+          "mana_cost": "{2}{R}",
+          "type_line": "Creature — Serpent Shaman",
+          "oracle_text": "Feast — Whenever this creature attacks, you may sacrifice another creature. If you do, this creature deals 2 damage to any target.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1401",
+      "images": {
+        "Man-Serpent Sorcerer": "2"
+      }
+    },
+    "manor-recusant": {
+      "script": "custom/cards/elr/manor_recusant.txt",
+      "pool": true,
+      "id": "ee4270a3-6e90-52b9-9769-9d466fccf992",
+      "oracle_id": "275de571-6722-50bc-8a9c-8fdce6a540af",
+      "collector_number": "manor-recusant",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "fa6eb090e543326d",
+      "fields": [
+        {
+          "name": "Manor Recusant",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Feast — Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1400",
+      "images": {
+        "Manor Recusant": "2"
+      }
+    },
     "margit-the-fell-omen": {
       "script": "custom/cards/elr/margit_the_fell_omen.txt",
       "pool": true,
@@ -4891,6 +4945,33 @@
       },
       "forge_number": "912"
     },
+    "prison-town-jailer": {
+      "script": "custom/cards/elr/prison_town_jailer.txt",
+      "pool": true,
+      "id": "6de530fb-eb2a-5f8b-8576-385c86452776",
+      "oracle_id": "8814de7f-d59b-5e69-8c99-35f0969bbbcc",
+      "collector_number": "prison-town-jailer",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "2496bf0142aaafd6",
+      "fields": [
+        {
+          "name": "Prison Town Jailer",
+          "mana_cost": "{2}{B}",
+          "type_line": "Creature — Serpent Warrior",
+          "oracle_text": "When this creature enters, create a 1/1 black Human Serpent creature token.\n{2}{B}: Create a 1/1 black Human Serpent creature token. Activate only as a sorcery.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1403",
+      "images": {
+        "Prison Town Jailer": "2"
+      }
+    },
     "prophet-class": {
       "script": "custom/cards/elr/prophet_class.txt",
       "id": "972b0f0a-a70c-50f4-a75b-e58638e58d55",
@@ -5209,6 +5290,33 @@
         "Raya Lucaria Grand Library": "2"
       }
     },
+    "recusant-bernahl": {
+      "script": "custom/cards/elr/recusant_bernahl.txt",
+      "pool": true,
+      "id": "0a7079b2-47e8-59a3-8c6c-e4524383bc82",
+      "oracle_id": "cce13f97-fb17-504c-87eb-53b51226f59e",
+      "collector_number": "recusant-bernahl",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "6e6344cc37891bbf",
+      "fields": [
+        {
+          "name": "Recusant Bernahl",
+          "mana_cost": "{1}{B}{R}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "First strike\nFeast — Whenever Recusant Bernahl attacks, you may sacrifice another creature. If you do, Recusant Bernahl deals damage equal to the sacrificed creature's power to target creature an opponent controls.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1402",
+      "images": {
+        "Recusant Bernahl": "3"
+      }
+    },
     "red-wolf-of-radagon": {
       "script": "custom/cards/elr/red_wolf_of_radagon.txt",
       "pool": true,
@@ -5515,14 +5623,14 @@
       "collector_number": "rykard-lord-of-blasphemy",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "383edf814c44f731",
+      "rev": 4,
+      "rules_hash": "f1ec5b4456d21af2",
       "fields": [
         {
           "name": "Rykard, Lord of Blasphemy",
           "mana_cost": "{2}{R}{B}",
           "type_line": "Legendary Creature — Demigod Serpent",
-          "oracle_text": "Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.",
+          "oracle_text": "Feast — Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -5530,7 +5638,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Rykard, Lord of Blasphemy": "3-d0d55244"
+        "Rykard, Lord of Blasphemy": "4"
       },
       "forge_number": "910"
     },

@@ -992,6 +992,59 @@ public class ElrScenarios extends AITest {
         Card t = find("Human Serpent", ZoneType.Battlefield);
         check("Daedicar: black 1/1 Human Serpent", t != null && pt(t).equals("1/1") && t.getColor().hasBlack(), "" + t);
     }
+    void sc_feast_recusant() {
+        Card r = bf("Manor Recusant", p);
+        bf("Prison Town Captive", p);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        attackReal(cur(r));
+        resolveAll();
+        check("AI sacrifices the Captive", find("Prison Town Captive", ZoneType.Battlefield) == null, "still there");
+        eq("Feast draws one, the Captive one more", handBefore + 2, p.getCardsIn(ZoneType.Hand).size());
+        Card r2 = cur(r);
+        int hand2 = p.getCardsIn(ZoneType.Hand).size();
+        attackReal(r2);
+        resolveAll();
+        eq("alone: nothing to sacrifice, no card", hand2, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_feast_sorcerer() {
+        Card s = bf("Man-Serpent Sorcerer", p);
+        bf("Prison Town Captive", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        attackReal(cur(s));
+        resolveAll();
+        check("AI sacrifices the Captive", find("Prison Town Captive", ZoneType.Battlefield) == null, "still there");
+        check("2 damage went to the Bear or the opponent", find("Runeclaw Bear", ZoneType.Battlefield) == null || opp.getLife() == 18, "bear " + find("Runeclaw Bear", ZoneType.Battlefield) + " life " + opp.getLife());
+        System.out.println("    Sorcerer: bear " + find("Runeclaw Bear", ZoneType.Battlefield) + ", opponent life " + opp.getLife());
+    }
+    void sc_feast_bernahl() {
+        Card b = bf("Recusant Bernahl", p);
+        check("first strike", b.hasKeyword("First Strike"), "" + b.getKeywords());
+        bf("Magma Blade Man-Serpent", p);
+        bf("Runeclaw Bear", opp);
+        attackReal(cur(b));
+        resolveAll();
+        check("AI sacrifices the Man-Serpent", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
+        check("2 damage (the Man-Serpent's power) kills the Bear", find("Runeclaw Bear", ZoneType.Battlefield) == null, "bear alive");
+    }
+    void sc_feast_bernahl_no_enemy_creature() {
+        Card b = bf("Recusant Bernahl", p);
+        bf("Magma Blade Man-Serpent", p);
+        attackReal(cur(b));
+        resolveAll();
+        check("no opposing creature: Bernahl survives", find("Recusant Bernahl", ZoneType.Battlefield) != null, "Bernahl is gone");
+        check("no opposing creature: nothing is sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) != null, "Man-Serpent was sacrificed");
+    }
+    void sc_prison_town_jailer() {
+        Card j = enter("Prison Town Jailer", p);
+        long tokens = p.getCreaturesInPlay().stream().filter(c -> c.getName().equals("Human Serpent")).count();
+        eq("enters with one Human Serpent", 1L, tokens);
+        untapLands(p);
+        phase(PhaseType.MAIN2, p);
+        boolean ok = activate(p, cur(j), "Create a 1/1 black Human Serpent");
+        resolveAll();
+        tokens = p.getCreaturesInPlay().stream().filter(c -> c.getName().equals("Human Serpent")).count();
+        check("{2}{B} makes a second one", ok && tokens == 2L, ok + " " + tokens);
+    }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);
         kill(g);
