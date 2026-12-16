@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:51:17+01:00",
+ "updated": "2026-12-16T10:51:26+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4125,
+ "games_done": 4150,
  "games_planned": 6600,
- "runs_done": 165,
+ "runs_done": 166,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 625,
-   "wins": 344,
-   "losses": 281,
+   "games": 650,
+   "wins": 355,
+   "losses": 295,
    "draws": 0,
-   "turns_won": 3364,
-   "turns_lost": 3087,
-   "first": 282,
-   "first_wins": 142,
-   "second": 343,
-   "second_wins": 202,
-   "mulligans": 148,
-   "win_rate": 55.0,
+   "turns_won": 3461,
+   "turns_lost": 3206,
+   "first": 296,
+   "first_wins": 150,
+   "second": 354,
+   "second_wins": 205,
+   "mulligans": 154,
+   "win_rate": 54.6,
    "interval": [
-    51.1,
-    58.9
+    50.8,
+    58.4
    ],
-   "avg_rounds_won": 9.8,
-   "avg_rounds_lost": 11.0
+   "avg_rounds_won": 9.7,
+   "avg_rounds_lost": 10.9
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -201,24 +201,24 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 700,
-   "wins": 266,
-   "losses": 434,
+   "games": 725,
+   "wins": 280,
+   "losses": 445,
    "draws": 0,
-   "turns_won": 2570,
-   "turns_lost": 4105,
-   "first": 429,
-   "first_wins": 154,
-   "second": 271,
-   "second_wins": 112,
-   "mulligans": 233,
-   "win_rate": 38.0,
+   "turns_won": 2689,
+   "turns_lost": 4202,
+   "first": 440,
+   "first_wins": 162,
+   "second": 285,
+   "second_wins": 118,
+   "mulligans": 240,
+   "win_rate": 38.6,
    "interval": [
-    34.5,
-    41.7
+    35.1,
+    42.2
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 9.5
+   "avg_rounds_won": 9.6,
+   "avg_rounds_lost": 9.4
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
@@ -876,23 +876,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Volcano Manor",
-   "games": 50,
-   "wins_a": 36,
-   "wins_b": 14,
+   "games": 75,
+   "wins_a": 47,
+   "wins_b": 28,
    "draws": 0,
    "timeouts": 0,
-   "turns": 855,
-   "a_first": 16,
-   "a_first_wins": 11,
-   "b_first": 34,
-   "b_first_wins": 9,
+   "turns": 1273,
+   "a_first": 30,
+   "a_first_wins": 19,
+   "b_first": 45,
+   "b_first_wins": 17,
    "problems": 0,
-   "win_rate_a": 72.0,
+   "win_rate_a": 62.7,
    "interval_a": [
-    58.3,
-    82.5
+    51.4,
+    72.7
    ],
-   "avg_rounds": 8.6
+   "avg_rounds": 8.5
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
