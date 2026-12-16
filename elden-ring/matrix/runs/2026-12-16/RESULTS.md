@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**300 of 6600 games (4%), 12 of 264 runs.** Updated 2026-12-16 10:03. Forge commit `cd39cd35d0`.
+**325 of 6600 games (4%), 13 of 264 runs.** Updated 2026-12-16 10:03. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -12,32 +12,32 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 2 | Starscourge | ST | **73.3%** | 62-82% | 55-20 | 79% | 71% | 10.1 | 9.5 |
 | 3 | Mohgwyn Dynasty | MD | **70.0%** | 56-80% | 35-15 | 56% | 76% | 8.5 | 10.2 |
 | 4 | Astel Starfall | AS | **68.0%** | 48-82% | 17-8 | 100% | 56% | 9.7 | 8.5 |
-| 5 | Night of the Black Knives | NB | **68.0%** | 54-79% | 34-16 | 72% | 66% | 12.9 | 12.1 |
-| 6 | Prince of Death | PD | **41.3%** | 30-52% | 31-44 | 30% | 58% | 12.7 | 10.6 |
-| 7 | Scarlet Rot | SR | **34.7%** | 24-45% | 26-49 | 34% | 36% | 11.7 | 11.1 |
-| 8 | Haligtree Sanctuary | HS | **28.0%** | 14-47% | 7-18 | 22% | 43% | 12.9 | 13.6 |
-| 9 | Raya Lucaria | RL | **26.7%** | 18-37% | 20-55 | 30% | 16% | 9.1 | 9.3 |
-| 10 | Glintstone Academy | GA | **22.7%** | 14-33% | 17-58 | 26% | 12% | 8.8 | 10.6 |
-| 11 | Dragon Cult | DC | - | 0-100% | 0-0 | - | - | - | - |
+| 5 | Dragon Cult | DC | **68.0%** | 48-82% | 17-8 | 67% | 69% | 8.9 | 10.4 |
+| 6 | Night of the Black Knives | NB | **68.0%** | 54-79% | 34-16 | 72% | 66% | 12.9 | 12.1 |
+| 7 | Prince of Death | PD | **41.3%** | 30-52% | 31-44 | 30% | 58% | 12.7 | 10.6 |
+| 8 | Scarlet Rot | SR | **34.7%** | 24-45% | 26-49 | 34% | 36% | 11.7 | 11.1 |
+| 9 | Haligtree Sanctuary | HS | **28.0%** | 14-47% | 7-18 | 22% | 43% | 12.9 | 13.6 |
+| 10 | Raya Lucaria | RL | **26.7%** | 18-37% | 20-55 | 30% | 16% | 9.1 | 9.3 |
+| 11 | Glintstone Academy | GA | **25.0%** | 17-34% | 25-75 | 27% | 19% | 9.3 | 10.2 |
 | 12 | Volcano Manor | VM | - | 0-100% | 0-0 | - | - | - | - |
 
 ## Matrix
 
 Win rate in percent of the deck in the row against the deck in the column. **Bold** = the 95 % range does not include 50, so the matchup is lopsided beyond chance. A number in brackets is the count of games so far when the pairing is not finished.
 
-| | OK | ST | MD | AS | NB | PD | SR | HS | RL | GA | DC | VM |
+| | OK | ST | MD | AS | DC | NB | PD | SR | HS | RL | GA | VM |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · |  |  |  |  | **72** (25) |  |  | **80** (25) | **80** (25) |  |  |
-| **ST** Starscourge |  | · |  |  |  | **76** (25) | **72** (25) |  |  | **72** (25) |  |  |
-| **MD** Mohgwyn Dynasty |  |  | · |  |  |  | 68 (25) |  | **72** (25) |  |  |  |
-| **AS** Astel Starfall |  |  |  | · |  |  |  |  | 68 (25) |  |  |  |
-| **NB** Night of the Black Knives |  |  |  |  | · |  | 56 (25) |  |  | **80** (25) |  |  |
-| **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  | · |  | **72** (25) |  |  |  |  |
-| **SR** Scarlet Rot |  | **28** (25) | 32 (25) |  | 44 (25) |  | · |  |  |  |  |  |
-| **HS** Haligtree Sanctuary |  |  |  |  |  | **28** (25) |  | · |  |  |  |  |
-| **RL** Raya Lucaria | **20** (25) |  | **28** (25) | 32 (25) |  |  |  |  | · |  |  |  |
-| **GA** Glintstone Academy | **20** (25) | **28** (25) |  |  | **20** (25) |  |  |  |  | · |  |  |
-| **DC** Dragon Cult |  |  |  |  |  |  |  |  |  |  | · |  |
+| **OK** Omen King's Vigil | · |  |  |  |  |  | **72** (25) |  |  | **80** (25) | **80** (25) |  |
+| **ST** Starscourge |  | · |  |  |  |  | **76** (25) | **72** (25) |  |  | **72** (25) |  |
+| **MD** Mohgwyn Dynasty |  |  | · |  |  |  |  | 68 (25) |  | **72** (25) |  |  |
+| **AS** Astel Starfall |  |  |  | · |  |  |  |  |  | 68 (25) |  |  |
+| **DC** Dragon Cult |  |  |  |  | · |  |  |  |  |  | 68 (25) |  |
+| **NB** Night of the Black Knives |  |  |  |  |  | · |  | 56 (25) |  |  | **80** (25) |  |
+| **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  |  | · |  | **72** (25) |  |  |  |
+| **SR** Scarlet Rot |  | **28** (25) | 32 (25) |  |  | 44 (25) |  | · |  |  |  |  |
+| **HS** Haligtree Sanctuary |  |  |  |  |  |  | **28** (25) |  | · |  |  |  |
+| **RL** Raya Lucaria | **20** (25) |  | **28** (25) | 32 (25) |  |  |  |  |  | · |  |  |
+| **GA** Glintstone Academy | **20** (25) | **28** (25) |  |  | 32 (25) | **20** (25) |  |  |  |  | · |  |
 | **VM** Volcano Manor |  |  |  |  |  |  |  |  |  |  |  | · |
 
 ## Lopsided pairings so far

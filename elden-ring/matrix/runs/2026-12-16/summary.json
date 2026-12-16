@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:03:36+01:00",
+ "updated": "2026-12-16T10:03:43+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 300,
+ "games_done": 325,
  "games_planned": 6600,
- "runs_done": 12,
+ "runs_done": 13,
  "runs_planned": 264,
  "decks": [
   {
@@ -93,6 +93,27 @@
    ],
    "avg_rounds_won": 9.7,
    "avg_rounds_lost": 8.5
+  },
+  {
+   "deck": "ELR Precon - Dragon Cult",
+   "games": 25,
+   "wins": 17,
+   "losses": 8,
+   "draws": 0,
+   "turns_won": 151,
+   "turns_lost": 83,
+   "first": 9,
+   "first_wins": 6,
+   "second": 16,
+   "second_wins": 11,
+   "mulligans": 6,
+   "win_rate": 68.0,
+   "interval": [
+    48.4,
+    82.8
+   ],
+   "avg_rounds_won": 8.9,
+   "avg_rounds_lost": 10.4
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -201,45 +222,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 75,
-   "wins": 17,
-   "losses": 58,
+   "games": 100,
+   "wins": 25,
+   "losses": 75,
    "draws": 0,
-   "turns_won": 150,
-   "turns_lost": 615,
-   "first": 58,
-   "first_wins": 15,
-   "second": 17,
-   "second_wins": 2,
-   "mulligans": 23,
-   "win_rate": 22.7,
+   "turns_won": 233,
+   "turns_lost": 766,
+   "first": 74,
+   "first_wins": 20,
+   "second": 26,
+   "second_wins": 5,
+   "mulligans": 32,
+   "win_rate": 25.0,
    "interval": [
-    14.7,
-    33.3
+    17.5,
+    34.3
    ],
-   "avg_rounds_won": 8.8,
-   "avg_rounds_lost": 10.6
-  },
-  {
-   "deck": "ELR Precon - Dragon Cult",
-   "games": 0,
-   "wins": 0,
-   "losses": 0,
-   "draws": 0,
-   "turns_won": 0,
-   "turns_lost": 0,
-   "first": 0,
-   "first_wins": 0,
-   "second": 0,
-   "second_wins": 0,
-   "mulligans": 0,
-   "win_rate": null,
-   "interval": [
-    0.0,
-    100.0
-   ],
-   "avg_rounds_won": null,
-   "avg_rounds_lost": null
+   "avg_rounds_won": 9.3,
+   "avg_rounds_lost": 10.2
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -498,23 +498,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Glintstone Academy",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 17,
+   "wins_b": 8,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 457,
+   "a_first": 9,
+   "a_first_wins": 6,
+   "b_first": 16,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 68.0,
    "interval_a": [
-    0.0,
-    100.0
+    48.4,
+    82.8
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.1
   },
   {
    "a": "ELR Precon - Dragon Cult",
