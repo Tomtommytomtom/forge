@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:08:44+01:00",
+ "updated": "2026-12-16T10:08:48+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 725,
+ "games_done": 750,
  "games_planned": 6600,
- "runs_done": 29,
+ "runs_done": 30,
  "runs_planned": 264,
  "decks": [
   {
@@ -138,23 +138,23 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 125,
-   "wins": 53,
-   "losses": 72,
+   "games": 150,
+   "wins": 67,
+   "losses": 83,
    "draws": 0,
-   "turns_won": 645,
-   "turns_lost": 737,
-   "first": 71,
-   "first_wins": 23,
-   "second": 54,
-   "second_wins": 30,
-   "mulligans": 22,
-   "win_rate": 42.4,
+   "turns_won": 803,
+   "turns_lost": 850,
+   "first": 82,
+   "first_wins": 31,
+   "second": 68,
+   "second_wins": 36,
+   "mulligans": 28,
+   "win_rate": 44.7,
    "interval": [
-    34.1,
-    51.2
+    36.9,
+    52.7
    ],
-   "avg_rounds_won": 12.2,
+   "avg_rounds_won": 12.0,
    "avg_rounds_lost": 10.2
   },
   {
@@ -200,6 +200,27 @@
    "avg_rounds_lost": 12.3
   },
   {
+   "deck": "ELR Precon - Volcano Manor",
+   "games": 100,
+   "wins": 39,
+   "losses": 61,
+   "draws": 0,
+   "turns_won": 371,
+   "turns_lost": 569,
+   "first": 59,
+   "first_wins": 23,
+   "second": 41,
+   "second_wins": 16,
+   "mulligans": 35,
+   "win_rate": 39.0,
+   "interval": [
+    30.0,
+    48.8
+   ],
+   "avg_rounds_won": 9.5,
+   "avg_rounds_lost": 9.3
+  },
+  {
    "deck": "ELR Precon - Scarlet Rot",
    "games": 100,
    "wins": 38,
@@ -219,27 +240,6 @@
    ],
    "avg_rounds_won": 11.5,
    "avg_rounds_lost": 11.3
-  },
-  {
-   "deck": "ELR Precon - Volcano Manor",
-   "games": 75,
-   "wins": 28,
-   "losses": 47,
-   "draws": 0,
-   "turns_won": 258,
-   "turns_lost": 411,
-   "first": 45,
-   "first_wins": 15,
-   "second": 30,
-   "second_wins": 13,
-   "mulligans": 29,
-   "win_rate": 37.3,
-   "interval": [
-    27.3,
-    48.6
-   ],
-   "avg_rounds_won": 9.2,
-   "avg_rounds_lost": 8.7
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
@@ -1506,23 +1506,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Volcano Manor",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 14,
+   "wins_b": 11,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 527,
+   "a_first": 11,
+   "a_first_wins": 8,
+   "b_first": 14,
+   "b_first_wins": 8,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 56.0,
    "interval_a": [
-    0.0,
-    100.0
+    37.1,
+    73.3
    ],
-   "avg_rounds": null
+   "avg_rounds": 10.5
   },
   {
    "a": "ELR Precon - Raya Lucaria",
