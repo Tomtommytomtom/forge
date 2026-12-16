@@ -1,0 +1,14 @@
+Name:Wormface
+ManaCost:3 B
+Types:Creature Horror
+PT:3/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDeathblight | TriggerDescription$ Whenever CARDNAME attacks, defending player gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)
+SVar:TrigDeathblight:DB$ PutCounter | Defined$ TriggeredDefendingPlayer | CounterType$ DEATHBLIGHT | CounterNum$ 1 | SubAbility$ DBBlightFx
+SVar:DBBlightFx:DB$ Effect | Name$ Deathblight | Unique$ True | EffectOwner$ Player | Duration$ Permanent | Triggers$ BlightDecay | SubAbility$ DBBlightLose
+SVar:DBBlightLose:DB$ LosesGame | Defined$ Player.counters_GE7_DEATHBLIGHT
+SVar:BlightDecay:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Card.withDeathblight endures | PresentCompare$ EQ0 | Execute$ TrigBlightDecay | TriggerDescription$ At the beginning of your upkeep, remove a deathblight counter from yourself.
+SVar:TrigBlightDecay:DB$ RemoveCounter | Defined$ You | CounterType$ DEATHBLIGHT | CounterNum$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 2 | AddKeyword$ Menace | CheckSVar$ X | SVarCompare$ GE4 | Description$ As long as an opponent has four or more deathblight counters, CARDNAME gets +2/+0 and has menace.
+SVar:X:PlayerCountOpponents$HighestCounters.DEATHBLIGHT
+SVar:HasAttackEffect:TRUE
+Oracle:Whenever this creature attacks, defending player gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)\nAs long as an opponent has four or more deathblight counters, this creature gets +2/+0 and has menace.
