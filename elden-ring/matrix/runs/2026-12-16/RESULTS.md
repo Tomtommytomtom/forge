@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**3550 of 6600 games (53%), 142 of 264 runs.** Updated 2026-12-16 10:44. Forge commit `cd39cd35d0`.
+**3575 of 6600 games (54%), 143 of 264 runs.** Updated 2026-12-16 10:44. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -9,11 +9,11 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **69.2%** | 65-72% | 414-184 | 66% | 71% | 10.5 | 10.7 |
-| 2 | Dragon Cult | DC | **62.7%** | 58-66% | 392-233 | 69% | 59% | 8.3 | 9.6 |
+| 2 | Dragon Cult | DC | **63.1%** | 59-66% | 410-240 | 68% | 60% | 8.3 | 9.6 |
 | 3 | Starscourge | ST | **60.3%** | 56-64% | 376-248 | 64% | 58% | 10.0 | 9.8 |
 | 4 | Astel Starfall | AS | **56.8%** | 52-60% | 355-270 | 57% | 56% | 10.3 | 9.7 |
 | 5 | Glintstone Academy | GA | **54.4%** | 50-58% | 313-262 | 49% | 59% | 9.7 | 10.9 |
-| 6 | Night of the Black Knives | NB | **52.9%** | 48-56% | 304-271 | 50% | 56% | 10.1 | 11.2 |
+| 6 | Night of the Black Knives | NB | **51.8%** | 47-55% | 311-289 | 48% | 55% | 10.1 | 11.0 |
 | 7 | Haligtree Sanctuary | HS | **51.0%** | 46-55% | 291-280 | 46% | 56% | 15.1 | 12.0 |
 | 8 | Mohgwyn Dynasty | MD | **45.7%** | 41-49% | 274-326 | 45% | 47% | 8.6 | 9.8 |
 | 9 | Prince of Death | PD | **42.3%** | 38-46% | 243-332 | 40% | 46% | 10.8 | 10.1 |
@@ -28,11 +28,11 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | | OK | DC | ST | AS | GA | NB | HS | MD | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 45 (75) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | 70 (25) | **74** (50) | **66** (50) | **88** (75) | **78** (50) | **77** (75) |
-| **DC** Dragon Cult | 55 (75) | · | 48 (50) | **64** (50) | 52 (50) | 62 (50) | 45 (75) | **64** (50) | **76** (50) | **78** (50) | **76** (75) | **76** (50) |
+| **DC** Dragon Cult | 55 (75) | · | 48 (50) | **64** (50) | 52 (50) | **65** (75) | 45 (75) | **64** (50) | **76** (50) | **78** (50) | **76** (75) | **76** (50) |
 | **ST** Starscourge | 42 (50) | 52 (50) | · | 59 (75) | 58 (50) | 40 (75) | **73** (75) | 58 (50) | **76** (50) | 60 (50) | **72** (50) | **78** (50) |
 | **AS** Astel Starfall | 56 (50) | **36** (50) | 41 (75) | · | 44 (50) | 60 (50) | **70** (50) | 47 (75) | **69** (75) | **68** (50) | **72** (50) | **68** (50) |
 | **GA** Glintstone Academy | **22** (50) | 48 (50) | 42 (50) | 56 (50) | · | 40 (50) | 60 (50) | **67** (75) | 54 (50) | **72** (50) | 62 (50) | **70** (50) |
-| **NB** Night of the Black Knives | **18** (50) | 38 (50) | 60 (75) | 40 (50) | 60 (50) | · | 54 (50) | 52 (50) | 56 (50) | **76** (50) | 50 (50) | **74** (50) |
+| **NB** Night of the Black Knives | **18** (50) | **35** (75) | 60 (75) | 40 (50) | 60 (50) | · | 54 (50) | 52 (50) | 56 (50) | **76** (50) | 50 (50) | **74** (50) |
 | **HS** Haligtree Sanctuary | 30 (25) | 55 (75) | **27** (75) | **30** (50) | 40 (50) | 46 (50) | · | **68** (50) | **36** (50) | **72** (50) | **88** (50) | **67** (50) |
 | **MD** Mohgwyn Dynasty | **26** (50) | **36** (50) | 42 (50) | 53 (75) | **33** (75) | 48 (50) | **32** (50) | · | **66** (50) | 48 (50) | 58 (50) | 62 (50) |
 | **PD** Prince of Death | **34** (50) | **24** (50) | **24** (50) | **31** (75) | 46 (50) | 44 (50) | **64** (50) | **34** (50) | · | 58 (50) | 58 (50) | 54 (50) |
@@ -73,6 +73,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Glintstone Academy beats Mohgwyn Dynasty 50-25 (67%)
 - Mohgwyn Dynasty beats Prince of Death 33-17 (66%)
 - Omen King's Vigil beats Prince of Death 33-17 (66%)
+- Dragon Cult beats Night of the Black Knives 49-26 (65%)
 - Dragon Cult beats Astel Starfall 32-18 (64%)
 - Dragon Cult beats Mohgwyn Dynasty 32-18 (64%)
 - Prince of Death beats Haligtree Sanctuary 32-18 (64%)

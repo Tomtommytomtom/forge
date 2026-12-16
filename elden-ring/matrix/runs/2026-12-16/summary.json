@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:44:11+01:00",
+ "updated": "2026-12-16T10:44:42+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 3550,
+ "games_done": 3575,
  "games_planned": 6600,
- "runs_done": 142,
+ "runs_done": 143,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,21 +33,21 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 625,
-   "wins": 392,
-   "losses": 233,
+   "games": 650,
+   "wins": 410,
+   "losses": 240,
    "draws": 0,
-   "turns_won": 3258,
-   "turns_lost": 2239,
-   "first": 236,
-   "first_wins": 162,
-   "second": 389,
-   "second_wins": 230,
-   "mulligans": 137,
-   "win_rate": 62.7,
+   "turns_won": 3396,
+   "turns_lost": 2305,
+   "first": 244,
+   "first_wins": 167,
+   "second": 406,
+   "second_wins": 243,
+   "mulligans": 144,
+   "win_rate": 63.1,
    "interval": [
-    58.9,
-    66.4
+    59.3,
+    66.7
    ],
    "avg_rounds_won": 8.3,
    "avg_rounds_lost": 9.6
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 575,
-   "wins": 304,
-   "losses": 271,
+   "games": 600,
+   "wins": 311,
+   "losses": 289,
    "draws": 0,
-   "turns_won": 3073,
-   "turns_lost": 3044,
-   "first": 271,
-   "first_wins": 135,
-   "second": 304,
-   "second_wins": 169,
-   "mulligans": 124,
-   "win_rate": 52.9,
+   "turns_won": 3139,
+   "turns_lost": 3182,
+   "first": 288,
+   "first_wins": 139,
+   "second": 312,
+   "second_wins": 172,
+   "mulligans": 127,
+   "win_rate": 51.8,
    "interval": [
-    48.8,
-    56.9
+    47.8,
+    55.8
    ],
    "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 11.2
+   "avg_rounds_lost": 11.0
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -561,23 +561,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 50,
-   "wins_a": 31,
-   "wins_b": 19,
+   "games": 75,
+   "wins_a": 49,
+   "wins_b": 26,
    "draws": 0,
    "timeouts": 0,
-   "turns": 830,
-   "a_first": 19,
-   "a_first_wins": 10,
-   "b_first": 31,
-   "b_first_wins": 10,
+   "turns": 1229,
+   "a_first": 27,
+   "a_first_wins": 15,
+   "b_first": 48,
+   "b_first_wins": 14,
    "problems": 0,
-   "win_rate_a": 62.0,
+   "win_rate_a": 65.3,
    "interval_a": [
-    48.2,
-    74.1
+    54.1,
+    75.1
    ],
-   "avg_rounds": 8.3
+   "avg_rounds": 8.2
   },
   {
    "a": "ELR Precon - Dragon Cult",
