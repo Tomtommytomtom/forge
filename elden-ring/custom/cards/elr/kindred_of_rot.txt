@@ -1,0 +1,9 @@
+Name:Kindred of Rot
+ManaCost:2 G
+Types:Creature Insect
+PT:3/3
+K:Reach
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ M1M1 | TriggerZones$ Battlefield | Named$ Bloom | Execute$ TrigRot | TriggerDescription$ Bloom — Whenever one or more -1/-1 counters are put on CARDNAME, put a -1/-1 counter on target creature an opponent controls.
+SVar:TrigRot:DB$ PutCounter | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | CounterType$ M1M1 | CounterNum$ 1 | IsCurse$ True
+DeckHas:Ability$Counters
+Oracle:Reach\nBloom — Whenever one or more -1/-1 counters are put on this creature, put a -1/-1 counter on target creature an opponent controls.

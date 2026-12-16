@@ -1,0 +1,11 @@
+Name:Decaying Ekzykes
+ManaCost:4 B G
+Types:Legendary Creature Dragon
+PT:5/5
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRot | TriggerDescription$ When CARDNAME enters and whenever it attacks, put a -1/-1 counter on each other creature.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigRot | Secondary$ True | TriggerDescription$ When CARDNAME enters and whenever it attacks, put a -1/-1 counter on each other creature.
+SVar:TrigRot:DB$ PutCounterAll | ValidCards$ Creature.Other | CounterType$ M1M1 | CounterNum$ 1
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Counters
+Oracle:Flying\nWhen Decaying Ekzykes enters and whenever it attacks, put a -1/-1 counter on each other creature.

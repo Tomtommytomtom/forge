@@ -1,0 +1,9 @@
+Name:Roots of the Haligtree
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRemove | TriggerDescription$ When CARDNAME enters, remove a -1/-1 counter from up to one target creature you control.
+SVar:TrigRemove:DB$ RemoveCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select up to one target creature you control | TargetMin$ 0 | TargetMax$ 1 | CounterType$ M1M1 | CounterNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo W B G | SpellDescription$ Add {W}, {B}, or {G}.
+Oracle:This land enters tapped.\nWhen this land enters, remove a -1/-1 counter from up to one target creature you control.\n{T}: Add {W}, {B}, or {G}.
