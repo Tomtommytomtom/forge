@@ -1636,4 +1636,181 @@ public class ElrScenarios extends AITest {
         activate(p, cur(s2), "Draw a card", cur(k));
         check("Swamp of Aeonia sacrificed a rotten creature and drew", p.getCardsIn(ZoneType.Hand).size() >= hand + 1, "");
     }
+
+    // ---------------------------------------------------------------- Glintstone Academy (U/R precon)
+    int glint() { int k = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getType().hasSubtype("Glintstone")) k++; return k; }
+    void sc_glintstone_pebble() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Glintstone Pebble", opp);
+        eq("first spell: 2 damage", 18, opp.getLife());
+        cast(p, "Glintstone Pebble", opp);
+        eq("second spell at a player: still 2 damage", 16, opp.getLife());
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Glintstone Pebble", giant);
+        eq("later spell at a creature: 3 damage", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+    void sc_glintstone_pebble_first_spell_creature() {
+        phase(PhaseType.MAIN1, p);
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Glintstone Pebble", giant);
+        eq("first spell at a creature: 2 damage", 2, cur(giant).getDamage());
+    }
+    void sc_academy_scroll_juvenile_scholar() {
+        phase(PhaseType.MAIN1, p);
+        bf("Juvenile Scholar", p);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        eq("first spell: no Glintstone", 0, glint());
+        eq("scroll draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+        cast(p, "Academy Scroll");
+        eq("second spell: one from the scroll, one from the scholar", 2, glint());
+        cast(p, "Academy Scroll");
+        eq("third spell: scroll only", 3, glint());
+    }
+    void sc_glintstone_token_mana() {
+        phase(PhaseType.MAIN1, p);
+        enter("Glintstone Miner", p);
+        eq("miner makes a Glintstone", 1, glint());
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.setTapped(true);
+        Card bear = hand("Runeclaw Bear", p);
+        SpellAbility cr = bear.getFirstSpellAbility(); cr.setActivatingPlayer(p);
+        check("Glintstone mana cannot pay for a creature", !forge.ai.ComputerUtilMana.canPayManaCost(cr, p, 0, false), "");
+        Card peb = hand("Glintstone Pebble", p);
+        SpellAbility sa = peb.getFirstSpellAbility(); sa.setActivatingPlayer(p); sa.resetTargets(); sa.getTargets().add(opp);
+        check("Glintstone alone pays for a sorcery", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("pebble resolved", 18, opp.getLife());
+        eq("Glintstone was sacrificed", 0, glint());
+    }
+    void sc_knight_of_the_cuckoo() {
+        phase(PhaseType.MAIN1, p);
+        Card k = bf("Knight of the Cuckoo", p);
+        cast(p, "Glintstone Pebble", opp);
+        check("first strike after a sorcery", cur(k).hasKeyword("First Strike"), "");
+        eq("no counter after the first spell", 0, n(cur(k), CounterEnumType.P1P1));
+        cast(p, "Glintstone Pebble", opp);
+        eq("counter on the second spell", 1, n(cur(k), CounterEnumType.P1P1));
+        cast(p, "Glintstone Pebble", opp);
+        eq("no counter on the third spell", 1, n(cur(k), CounterEnumType.P1P1));
+    }
+    void sc_thops() {
+        bf("Thops", p);
+        Card s = bf("Glintstone Sorcerer", p);
+        check("other Wizard has ward", cur(s).hasKeyword("Ward:1"), "" + cur(s).getKeywords());
+        Card topBear = addCardToZone("Runeclaw Bear", p, ZoneType.Library);
+        game.getAction().moveToLibrary(topBear, 0, null);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        phase(PhaseType.UPKEEP, p);
+        eq("creature on top stays", handBefore, p.getCardsIn(ZoneType.Hand).size());
+        Card peb = addCardToZone("Glintstone Pebble", p, ZoneType.Library);
+        game.getAction().moveToLibrary(peb, 0, null);
+        eq("pebble is on top", "Glintstone Pebble", p.getCardsIn(ZoneType.Library).get(0).getName());
+        phase(PhaseType.UPKEEP, p);
+        eq("sorcery on top goes to hand", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_twinsage_sorcerer() {
+        phase(PhaseType.MAIN1, p);
+        bf("Twinsage Sorcerer", p);
+        cast(p, "Glintstone Pebble", opp);
+        eq("pebble in graveyard", 1, count("Glintstone Pebble", ZoneType.Graveyard));
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        check("second spell returns an instant or sorcery", p.getCardsIn(ZoneType.Hand).size() == handBefore + 2, "hand " + (p.getCardsIn(ZoneType.Hand).size() - handBefore) + ", gy " + p.getCardsIn(ZoneType.Graveyard));
+    }
+    void sc_twinsage_sorcerer_mana_value_limit() {
+        phase(PhaseType.MAIN1, p);
+        bf("Twinsage Sorcerer", p);
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Cannon of Haima", giant);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        eq("a mana value 3 sorcery is not returned", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("cannon stays in the graveyard", 1, count("Cannon of Haima", ZoneType.Graveyard));
+    }
+    void sc_crystalian() {
+        phase(PhaseType.MAIN1, p);
+        Card c = enter("Crystalian", p);
+        eq("shield counter", 1, n(cur(c), CounterEnumType.SHIELD));
+        cast(p, "Great Glintstone Shard", cur(c));
+        eq("shield removed", 0, n(cur(c), CounterEnumType.SHIELD));
+        eq("still alive", 1, count("Crystalian", ZoneType.Battlefield));
+        cast(p, "Great Glintstone Shard", cur(c));
+        eq("dies to the second shard", 0, count("Crystalian", ZoneType.Battlefield));
+        eq("Glintstone from Crystalian and from both shards (both delayed triggers see it die)", 3, glint());
+    }
+    void sc_rennala() {
+        phase(PhaseType.MAIN1, p);
+        bf("Rennala, Queen of the Full Moon", p);
+        int before = p.getCreaturesInPlay().size();
+        cast(p, "Glintstone Pebble", opp);
+        eq("one illusion for one spell", before + 1, p.getCreaturesInPlay().size());
+        cast(p, "Runeclaw Bear");
+        eq("no illusion for a creature spell", before + 2, p.getCreaturesInPlay().size());
+        cast(p, "Glintstone Pebble", opp);
+        eq("only once each turn", before + 2, p.getCreaturesInPlay().size());
+        log();
+    }
+    void sc_cannon_of_haima() {
+        phase(PhaseType.MAIN1, p);
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        bf("Memnite", opp);
+        Card mine = bf("Memnite", p);
+        cast(p, "Cannon of Haima", giant);
+        eq("target dies", 0, count("Hill Giant", ZoneType.Battlefield));
+        eq("bear takes 1", 1, cur(bear).getDamage());
+        eq("only the opponent's Memnite dies", 1, count("Memnite", ZoneType.Battlefield));
+    }
+    void sc_stars_of_ruin() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Glintstone Pebble", opp);
+        Card c = hand("Stars of Ruin", p);
+        SpellAbility sa = spellOf(c, p, opp);
+        sa.addDividedAllocation(opp, 4);
+        check("cast", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("3 plus 1 for one other spell", 14, opp.getLife());
+    }
+    void sc_comet_azur() {
+        phase(PhaseType.MAIN1, p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card c = hand("Comet Azur", p);
+        SpellAbility sa = spellOf(c, p, bear);
+        sa.setXManaCostPaid(5);
+        check("cast with X=5", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("bear dies", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("3 excess damage to its controller", 17, opp.getLife());
+        Card c2 = hand("Comet Azur", p);
+        SpellAbility sa2 = spellOf(c2, p, opp);
+        sa2.setXManaCostPaid(4);
+        check("cast at the player", ComputerUtil.handlePlayingSpellAbility(p, sa2, null), "");
+        resolveAll();
+        eq("4 to the player", 13, opp.getLife());
+    }
+    void sc_twinsage_glintstone_crown() {
+        phase(PhaseType.MAIN1, p);
+        Card crown = bf("Twinsage Glintstone Crown", p);
+        Card s = bf("Glintstone Sorcerer", p);
+        activate(p, cur(crown), "Equip", s);
+        eq("power", 2, cur(s).getNetPower());
+        eq("toughness", 2, cur(s).getNetToughness());
+        untapLands(p); int lands = untappedLands(p);
+        cast(p, "Great Glintstone Shard", bf("Runeclaw Bear", opp));
+        eq("shard costs one less", 1, lands - untappedLands(p));
+        Card crown2 = bf("Twinsage Glintstone Crown", p);
+        Card sch = bf("Juvenile Scholar", p);
+        activate(p, cur(crown2), "Equip", sch);
+        eq("a 1/1 dies under the crown", 0, count("Juvenile Scholar", ZoneType.Battlefield));
+    }
+    void sc_ur_lands() {
+        Card lib = enter("Raya Lucaria Grand Library", p);
+        check("no instant or sorcery in hand: tapped", cur(lib).isTapped(), "");
+        hand("Glintstone Pebble", p);
+        Card lib2 = enter("Raya Lucaria Grand Library", p);
+        check("sorcery revealed: untapped", !cur(lib2).isTapped(), "");
+        Card parlor = enter("Debate Parlor", p);
+        check("Debate Parlor enters tapped", cur(parlor).isTapped(), "");
+        log();
+    }
 }

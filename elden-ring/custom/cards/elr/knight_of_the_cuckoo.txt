@@ -1,0 +1,11 @@
+Name:Knight of the Cuckoo
+ManaCost:1 R
+Types:Creature Human Knight
+PT:2/2
+T:Mode$ SpellCast | ValidCard$ Instant,Sorcery | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you cast an instant or sorcery spell, CARDNAME gains first strike until end of turn.
+SVar:TrigPump:DB$ Pump | Defined$ Self | KW$ First Strike
+T:Mode$ SpellCast | ValidCard$ Card.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigPutCounter | TriggerDescription$ Whenever you cast your second spell each turn, put a +1/+1 counter on CARDNAME.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+SVar:BuffedBy:Instant,Sorcery
+DeckHas:Ability$Counters
+Oracle:Whenever you cast an instant or sorcery spell, this creature gains first strike until end of turn.\nWhenever you cast your second spell each turn, put a +1/+1 counter on this creature.

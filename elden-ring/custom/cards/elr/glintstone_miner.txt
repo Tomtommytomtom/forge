@@ -1,0 +1,7 @@
+Name:Glintstone Miner
+ManaCost:1 R
+Types:Creature Human
+PT:2/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintstone_token | TokenOwner$ You
+Oracle:When this creature enters, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")

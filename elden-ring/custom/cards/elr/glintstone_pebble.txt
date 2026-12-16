@@ -1,0 +1,9 @@
+Name:Glintstone Pebble
+ManaCost:R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | SpellDescription$ CARDNAME deals 2 damage to any target. If that target is a creature and you've cast another spell this turn, CARDNAME deals 3 damage instead.
+SVar:X:Count$Compare Y GE2.W.2
+SVar:W:Count$Compare Z GE1.3.2
+SVar:Z:Targeted$Valid Creature
+SVar:Y:Count$ThisTurnCast_Card.YouCtrl
+Oracle:Glintstone Pebble deals 2 damage to any target. If that target is a creature and you've cast another spell this turn, Glintstone Pebble deals 3 damage instead.

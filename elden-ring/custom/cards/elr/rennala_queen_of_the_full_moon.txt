@@ -1,0 +1,11 @@
+Name:Rennala, Queen of the Full Moon
+ManaCost:2 U U
+Types:Legendary Creature Human Noble Wizard
+PT:2/5
+T:Mode$ SpellCast | ValidCard$ Card.nonCreature | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigChoice | TriggerDescription$ Whenever you cast a noncreature spell, you may pay {U} or {R}. If you paid {U}, create a 3/3 blue Troll Illusion creature token. If you paid {R}, create a 2/2 red Dragon Illusion creature token with flying and haste. This ability triggers only once each turn.
+SVar:TrigChoice:DB$ GenericChoice | Choices$ PayU,PayR | AILogic$ PayUnlessCost
+SVar:PayU:DB$ Token | TokenAmount$ 1 | TokenScript$ troll_illusion_token | TokenOwner$ You | UnlessCost$ U | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ {U}: Create a 3/3 blue Troll Illusion creature token.
+SVar:PayR:DB$ Token | TokenAmount$ 1 | TokenScript$ dragon_illusion_token | TokenOwner$ You | UnlessCost$ R | UnlessPayer$ You | UnlessSwitched$ True | SpellDescription$ {R}: Create a 2/2 red Dragon Illusion creature token with flying and haste.
+SVar:BuffedBy:Card.nonCreature
+DeckHas:Ability$Token
+Oracle:Whenever you cast a noncreature spell, you may pay {U} or {R}. If you paid {U}, create a 3/3 blue Troll Illusion creature token. If you paid {R}, create a 2/2 red Dragon Illusion creature token with flying and haste. This ability triggers only once each turn.

@@ -171,14 +171,37 @@ Type=Custom
 1261 R Scarlet Aeonia
 1262 R Swamp of Aeonia
 1263 U Roots of the Haligtree
+1203 C Juvenile Scholar
+1204 C Glintstone Miner
+1205 U Knight of the Cuckoo
+1206 U Thops
+1207 U Twinsage Sorcerer
+1208 U Crystalian
+1209 M Rennala, Queen of the Full Moon
+1210 C Glintstone Pebble
+1211 C Academy Scroll
+1212 U Great Glintstone Shard
+1213 U Cannon of Haima
+1214 R Stars of Ruin
+1215 R Comet Azur
+1216 U Twinsage Glintstone Crown
+1217 R Raya Lucaria Grand Library
+1218 U Debate Parlor
 
 [tokens]
 52 glintblade
 933 human_serpent_token
 934 serpent_token_variable
+1200 glintstone_token
+1201 troll_illusion_token
+1202 dragon_illusion_token
+
+[ArtifactTypes]
+Glintstone:Glintstones
 
 [CreatureTypes]
 Albinauric:Albinaurics
+Crystalian:Crystalians
 Dancer:Dancers
 Demi-Human:Demi-Humans
 Fingercreeper:Fingercreepers

@@ -1,0 +1,5 @@
+Name:Glintstone
+ManaCost:no cost
+Types:Artifact Glintstone
+A:AB$ Mana | Cost$ T Sac<1/CARDNAME/this artifact> | Produced$ Any | RestrictValid$ Spell.Instant,Spell.Sorcery | SpellDescription$ Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.
+Oracle:{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.
