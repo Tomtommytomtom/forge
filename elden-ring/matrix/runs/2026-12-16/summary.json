@@ -2,14 +2,35 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:00:15+01:00",
+ "updated": "2026-12-16T10:00:28+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 50,
+ "games_done": 75,
  "games_planned": 6600,
- "runs_done": 2,
+ "runs_done": 3,
  "runs_planned": 264,
  "decks": [
+  {
+   "deck": "ELR Precon - Omen King's Vigil",
+   "games": 25,
+   "wins": 20,
+   "losses": 5,
+   "draws": 0,
+   "turns_won": 202,
+   "turns_lost": 45,
+   "first": 5,
+   "first_wins": 4,
+   "second": 20,
+   "second_wins": 16,
+   "mulligans": 0,
+   "win_rate": 80.0,
+   "interval": [
+    60.9,
+    91.1
+   ],
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 9.0
+  },
   {
    "deck": "ELR Precon - Astel Starfall",
    "games": 25,
@@ -75,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 25,
-   "wins": 8,
-   "losses": 17,
+   "games": 50,
+   "wins": 13,
+   "losses": 37,
    "draws": 0,
-   "turns_won": 68,
-   "turns_lost": 165,
-   "first": 18,
-   "first_wins": 8,
-   "second": 7,
-   "second_wins": 0,
-   "mulligans": 19,
-   "win_rate": 32.0,
+   "turns_won": 113,
+   "turns_lost": 367,
+   "first": 38,
+   "first_wins": 12,
+   "second": 12,
+   "second_wins": 1,
+   "mulligans": 37,
+   "win_rate": 26.0,
    "interval": [
-    17.2,
-    51.6
+    15.9,
+    39.6
    ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 8.7,
+   "avg_rounds_lost": 9.9
   },
   {
    "deck": "ELR Precon - Dragon Cult",
@@ -159,27 +180,6 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 0,
-   "wins": 0,
-   "losses": 0,
-   "draws": 0,
-   "turns_won": 0,
-   "turns_lost": 0,
-   "first": 0,
-   "first_wins": 0,
-   "second": 0,
-   "second_wins": 0,
-   "mulligans": 0,
-   "win_rate": null,
-   "interval": [
-    0.0,
-    100.0
-   ],
-   "avg_rounds_won": null,
-   "avg_rounds_lost": null
-  },
-  {
-   "deck": "ELR Precon - Omen King's Vigil",
    "games": 0,
    "wins": 0,
    "losses": 0,
@@ -1359,23 +1359,23 @@
   {
    "a": "ELR Precon - Omen King's Vigil",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 20,
+   "wins_b": 5,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 486,
+   "a_first": 5,
+   "a_first_wins": 4,
+   "b_first": 20,
+   "b_first_wins": 4,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 80.0,
    "interval_a": [
-    0.0,
-    100.0
+    60.9,
+    91.1
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.7
   },
   {
    "a": "ELR Precon - Omen King's Vigil",
