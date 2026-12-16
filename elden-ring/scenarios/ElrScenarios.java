@@ -1128,6 +1128,10 @@ public class ElrScenarios extends AITest {
         check("Raya grants scry to other lands", land.getSpellAbilities().toString().contains("Scry 1"), land.getSpellAbilities().toString());
         check("Raya itself has no scry", !cur(raya).getSpellAbilities().toString().contains("Scry 1"), cur(raya).getSpellAbilities().toString());
         check("Raya has no mana ability", cur(raya).getManaAbilities().isEmpty(), cur(raya).getManaAbilities().toString());
+        // the granted scry carries AILogic$ Never (the AI tapped its lands for it in upkeep); a player can still use it
+        check("granted scry is forbidden to the AI only", "Never".equals(ability(land, "Scry 1").getParam("AILogic")), "");
+        check("granted scry can be activated", activate(p, land, "Scry 1"), "");
+        check("land tapped for the scry", cur(land).isTapped(), "");
         Card lk = enter("Leyndell Soldier", p);
         Card jar = enter("Living Jar Warrior", p);
         kill(cur(jar));
