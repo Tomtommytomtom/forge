@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:30:51+01:00",
+ "updated": "2026-12-16T10:31:12+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2550,
+ "games_done": 2575,
  "games_planned": 6600,
- "runs_done": 102,
+ "runs_done": 103,
  "runs_planned": 264,
  "decks": [
   {
@@ -222,45 +222,45 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 425,
-   "wins": 138,
-   "losses": 287,
+   "games": 450,
+   "wins": 152,
+   "losses": 298,
    "draws": 0,
-   "turns_won": 1621,
-   "turns_lost": 3397,
-   "first": 281,
-   "first_wins": 84,
-   "second": 144,
-   "second_wins": 54,
-   "mulligans": 121,
-   "win_rate": 32.5,
+   "turns_won": 1785,
+   "turns_lost": 3502,
+   "first": 292,
+   "first_wins": 90,
+   "second": 158,
+   "second_wins": 62,
+   "mulligans": 134,
+   "win_rate": 33.8,
    "interval": [
-    28.2,
-    37.1
+    29.6,
+    38.3
    ],
    "avg_rounds_won": 11.7,
    "avg_rounds_lost": 11.8
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 375,
-   "wins": 107,
-   "losses": 268,
+   "games": 400,
+   "wins": 118,
+   "losses": 282,
    "draws": 0,
-   "turns_won": 1054,
-   "turns_lost": 2509,
-   "first": 268,
-   "first_wins": 72,
-   "second": 107,
-   "second_wins": 35,
-   "mulligans": 295,
-   "win_rate": 28.5,
+   "turns_won": 1159,
+   "turns_lost": 2673,
+   "first": 282,
+   "first_wins": 78,
+   "second": 118,
+   "second_wins": 40,
+   "mulligans": 318,
+   "win_rate": 29.5,
    "interval": [
-    24.2,
-    33.3
+    25.2,
+    34.1
    ],
-   "avg_rounds_won": 9.9,
-   "avg_rounds_lost": 9.4
+   "avg_rounds_won": 9.8,
+   "avg_rounds_lost": 9.5
   }
  ],
  "pairings": [
@@ -1527,23 +1527,23 @@
   {
    "a": "ELR Precon - Raya Lucaria",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 25,
-   "wins_a": 12,
-   "wins_b": 13,
+   "games": 50,
+   "wins_a": 23,
+   "wins_b": 27,
    "draws": 0,
    "timeouts": 0,
-   "turns": 547,
-   "a_first": 13,
-   "a_first_wins": 4,
-   "b_first": 12,
-   "b_first_wins": 4,
+   "turns": 1073,
+   "a_first": 27,
+   "a_first_wins": 10,
+   "b_first": 23,
+   "b_first_wins": 10,
    "problems": 0,
-   "win_rate_a": 48.0,
+   "win_rate_a": 46.0,
    "interval_a": [
-    30.0,
-    66.5
+    33.0,
+    59.6
    ],
-   "avg_rounds": 10.9
+   "avg_rounds": 10.7
   },
   {
    "a": "ELR Precon - Raya Lucaria",
