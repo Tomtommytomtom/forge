@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:09:16+01:00",
+ "updated": "2026-12-16T11:09:40+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5525,
+ "games_done": 5550,
  "games_planned": 6600,
- "runs_done": 221,
+ "runs_done": 222,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,21 +96,21 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 925,
-   "wins": 495,
-   "losses": 430,
+   "games": 950,
+   "wins": 514,
+   "losses": 436,
    "draws": 0,
-   "turns_won": 4948,
-   "turns_lost": 4684,
-   "first": 433,
-   "first_wins": 207,
-   "second": 492,
-   "second_wins": 288,
-   "mulligans": 232,
-   "win_rate": 53.5,
+   "turns_won": 5161,
+   "turns_lost": 4747,
+   "first": 439,
+   "first_wins": 211,
+   "second": 511,
+   "second_wins": 303,
+   "mulligans": 240,
+   "win_rate": 54.1,
    "interval": [
-    50.3,
-    56.7
+    50.9,
+    57.3
    ],
    "avg_rounds_won": 10.0,
    "avg_rounds_lost": 10.9
@@ -158,27 +158,6 @@
    "avg_rounds_lost": 12.7
   },
   {
-   "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 975,
-   "wins": 425,
-   "losses": 550,
-   "draws": 0,
-   "turns_won": 3587,
-   "turns_lost": 5344,
-   "first": 552,
-   "first_wins": 243,
-   "second": 423,
-   "second_wins": 182,
-   "mulligans": 217,
-   "win_rate": 43.6,
-   "interval": [
-    40.5,
-    46.7
-   ],
-   "avg_rounds_won": 8.4,
-   "avg_rounds_lost": 9.7
-  },
-  {
    "deck": "ELR Precon - Prince of Death",
    "games": 900,
    "wins": 390,
@@ -198,6 +177,27 @@
    ],
    "avg_rounds_won": 10.9,
    "avg_rounds_lost": 10.1
+  },
+  {
+   "deck": "ELR Precon - Mohgwyn Dynasty",
+   "games": 1000,
+   "wins": 431,
+   "losses": 569,
+   "draws": 0,
+   "turns_won": 3650,
+   "turns_lost": 5557,
+   "first": 571,
+   "first_wins": 247,
+   "second": 429,
+   "second_wins": 184,
+   "mulligans": 219,
+   "win_rate": 43.1,
+   "interval": [
+    40.1,
+    46.2
+   ],
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -729,23 +729,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Mohgwyn Dynasty",
-   "games": 75,
-   "wins_a": 50,
-   "wins_b": 25,
+   "games": 100,
+   "wins_a": 69,
+   "wins_b": 31,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1355,
-   "a_first": 25,
-   "a_first_wins": 16,
-   "b_first": 50,
-   "b_first_wins": 16,
+   "turns": 1900,
+   "a_first": 31,
+   "a_first_wins": 20,
+   "b_first": 69,
+   "b_first_wins": 20,
    "problems": 0,
-   "win_rate_a": 66.7,
+   "win_rate_a": 69.0,
    "interval_a": [
-    55.4,
-    76.3
+    59.4,
+    77.2
    ],
-   "avg_rounds": 9.0
+   "avg_rounds": 9.5
   },
   {
    "a": "ELR Precon - Glintstone Academy",
