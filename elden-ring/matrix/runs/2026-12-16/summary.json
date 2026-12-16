@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:12:21+01:00",
+ "updated": "2026-12-16T10:12:26+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1075,
+ "games_done": 1100,
  "games_planned": 6600,
- "runs_done": 43,
+ "runs_done": 44,
  "runs_planned": 264,
  "decks": [
   {
@@ -200,6 +200,27 @@
    "avg_rounds_lost": 10.6
   },
   {
+   "deck": "ELR Precon - Volcano Manor",
+   "games": 175,
+   "wins": 62,
+   "losses": 113,
+   "draws": 0,
+   "turns_won": 575,
+   "turns_lost": 1037,
+   "first": 110,
+   "first_wins": 33,
+   "second": 65,
+   "second_wins": 29,
+   "mulligans": 65,
+   "win_rate": 35.4,
+   "interval": [
+    28.7,
+    42.8
+   ],
+   "avg_rounds_won": 9.3,
+   "avg_rounds_lost": 9.2
+  },
+  {
    "deck": "ELR Precon - Scarlet Rot",
    "games": 150,
    "wins": 48,
@@ -221,45 +242,24 @@
    "avg_rounds_lost": 12.3
   },
   {
-   "deck": "ELR Precon - Volcano Manor",
-   "games": 150,
-   "wins": 46,
-   "losses": 104,
-   "draws": 0,
-   "turns_won": 434,
-   "turns_lost": 966,
-   "first": 101,
-   "first_wins": 28,
-   "second": 49,
-   "second_wins": 18,
-   "mulligans": 61,
-   "win_rate": 30.7,
-   "interval": [
-    23.8,
-    38.5
-   ],
-   "avg_rounds_won": 9.4,
-   "avg_rounds_lost": 9.3
-  },
-  {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 175,
-   "wins": 50,
-   "losses": 125,
+   "games": 200,
+   "wins": 59,
+   "losses": 141,
    "draws": 0,
-   "turns_won": 467,
-   "turns_lost": 1154,
-   "first": 126,
-   "first_wins": 37,
-   "second": 49,
-   "second_wins": 13,
-   "mulligans": 122,
-   "win_rate": 28.6,
+   "turns_won": 538,
+   "turns_lost": 1295,
+   "first": 142,
+   "first_wins": 42,
+   "second": 58,
+   "second_wins": 17,
+   "mulligans": 139,
+   "win_rate": 29.5,
    "interval": [
-    22.4,
-    35.7
+    23.6,
+    36.2
    ],
-   "avg_rounds_won": 9.3,
+   "avg_rounds_won": 9.1,
    "avg_rounds_lost": 9.2
   }
  ],
@@ -1569,23 +1569,23 @@
   {
    "a": "ELR Precon - Raya Lucaria",
    "b": "ELR Precon - Volcano Manor",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 9,
+   "wins_b": 16,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 415,
+   "a_first": 16,
+   "a_first_wins": 5,
+   "b_first": 9,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 36.0,
    "interval_a": [
-    0.0,
-    100.0
+    20.2,
+    55.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 8.3
   },
   {
    "a": "ELR Precon - Scarlet Rot",
