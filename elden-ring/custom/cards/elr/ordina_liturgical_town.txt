@@ -1,0 +1,10 @@
+Name:Ordina, Liturgical Town
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTear | TriggerDescription$ When this land enters, create a Crimson Tear token. (It's an artifact with "{T}, Sacrifice this artifact: You gain 1 life.")
+SVar:TrigTear:DB$ Token | TokenAmount$ 1 | TokenScript$ crimson_tear | TokenOwner$ You
+A:AB$ Mana | Cost$ T | Produced$ Combo G W | SpellDescription$ Add {G} or {W}.
+DeckHas:Ability$Token|LifeGain & Type$Tear
+Oracle:This land enters tapped.\nWhen this land enters, create a Crimson Tear token. (It's an artifact with "{T}, Sacrifice this artifact: You gain 1 life.")\n{T}: Add {G} or {W}.

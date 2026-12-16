@@ -1,0 +1,10 @@
+Name:Finlay, Cleanrot Knight
+ManaCost:2 W
+Types:Legendary Creature Human Knight
+PT:2/5
+K:Vigilance
+K:ETBReplacement:Other:ChooseC
+SVar:ChooseC:DB$ ChooseCard | Defined$ You | Choices$ Creature.YouCtrl+Other | Mandatory$ True | SpellDescription$ As CARDNAME enters, choose another creature you control.
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.ChosenCardStrict | ReplaceWith$ DmgSelf | DamageTarget$ Self | Description$ All damage that would be dealt to the chosen creature is dealt to CARDNAME instead.
+SVar:DmgSelf:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Self | VarType$ Card
+Oracle:Vigilance\nAs Finlay, Cleanrot Knight enters, choose another creature you control.\nAll damage that would be dealt to the chosen creature is dealt to Finlay, Cleanrot Knight instead.

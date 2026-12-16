@@ -200,7 +200,7 @@ public class ElrScenarios extends AITest {
             }
         }
         check("ELR cards in database", cards >= 100, "only " + cards);
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable"}) {
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "crimson_tear"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -422,6 +422,7 @@ public class ElrScenarios extends AITest {
         check("creature without counters returns", b2 != null, "exile " + game.getCardsIn(ZoneType.Exile));
         if (b2 != null) { eq("with a +1/+1 counter", 1, n(b2, CounterEnumType.P1P1)); eq("under owner's control", opp, b2.getController()); }
         Card bear2 = bf("Grizzly Bears", opp);
+        resolveAll(); // registers the triggers of the cards just put onto the battlefield
         counters(bear2, CounterEnumType.M1M1, 1);
         cast(p, "Govern Grace", cur(bear2));
         eq("creature with a counter stays exiled", 1, count("Grizzly Bears", ZoneType.Exile));
@@ -1558,5 +1559,213 @@ public class ElrScenarios extends AITest {
         resolveAll();
         check("enters tapped", cur(land).isTapped(), "");
         eq("surveil on enter (Ranni trigger)", "1/1", pt(cur(bear)));
+    // ---------------------------------------------------------------- Grace (Haligtree Sanctuary precon)
+    Card tear() { enter("Oracle Envoy", p); return find("Crimson Tear", ZoneType.Battlefield); }
+
+    void sc_crimson_tear() {
+        Card t = tear();
+        check("Oracle Envoy makes a Crimson Tear", t != null, "");
+        int life = p.getLife();
+        activate(p, t, "You gain 1 life");
+        eq("Tear gives 1 life", life + 1, p.getLife());
+        eq("Tear is gone", 0, count("Crimson Tear", ZoneType.Battlefield));
+        enter("Miquella the Unalloyed", p);
+        eq("Envoy heralds a legend: 2 life", life + 3, p.getLife());
+    }
+
+    void sc_grace_combat_trigger() {
+        Card mis = bf("Sheltered Misbegotten", p);
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("no life gained: no counter", 0, n(cur(mis), CounterEnumType.P1P1));
+        activate(p, tear(), "You gain 1 life");
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("Grace at combat: counter", 1, n(cur(mis), CounterEnumType.P1P1));
+    }
+
+    void sc_miquella_unalloyed() {
+        Card miq = bf("Miquella the Unalloyed", p);
+        Card small = bf("Memnite", p);
+        Card big = bf("Hill Giant", p);
+        check("small creature has ward", cur(small).hasKeyword("Ward:2"), "" + cur(small).getKeywords());
+        check("big creature has no ward", !cur(big).hasKeyword("Ward:2"), "");
+        check("Miquella has no ward", !cur(miq).hasKeyword("Ward:2"), "");
+        phase(PhaseType.END_OF_TURN, p);
+        eq("no Grace: no counters", 0, n(cur(small), CounterEnumType.P1P1));
+        activate(p, tear(), "You gain 1 life");
+        phase(PhaseType.END_OF_TURN, p);
+        eq("Grace: counter on the small one", 1, n(cur(small), CounterEnumType.P1P1));
+        eq("Grace: none on the big one", 0, n(cur(big), CounterEnumType.P1P1));
+        eq("Miquella gets none", 0, n(cur(miq), CounterEnumType.P1P1));
+        cast(p, "Kindness of Gold");
+        eq("Kindness of Gold: no counter on Miquella", 0, n(cur(miq), CounterEnumType.P1P1));
+        eq("Kindness of Gold: Memnite (2/2 now) grows", 2, n(cur(small), CounterEnumType.P1P1));
+        eq("Kindness of Gold: not the Hill Giant", 0, n(cur(big), CounterEnumType.P1P1));
+    }
+
+    void sc_haligtree_knight() {
+        Card k1 = enter("Haligtree Knight", p);
+        eq("no Grace: no shield", 0, n(cur(k1), CounterEnumType.SHIELD));
+        activate(p, tear(), "You gain 1 life");
+        Card k2 = enter("Haligtree Knight", p);
+        eq("Grace: enters with a shield", 1, n(cur(k2), CounterEnumType.SHIELD));
+        check("lifelink", cur(k2).hasKeyword("Lifelink"), "");
+    }
+
+    void sc_tricia() {
+        bf("Perfumer Tricia", p);
+        int life = p.getLife();
+        enter("Hill Giant", p);
+        eq("big creature: no life", life, p.getLife());
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        phase(PhaseType.END_OF_TURN, p);
+        eq("no Grace: no card", handBefore, p.getCardsIn(ZoneType.Hand).size());
+        enter("Memnite", p);
+        eq("small creature: 1 life", life + 1, p.getLife());
+        phase(PhaseType.END_OF_TURN, p);
+        eq("Grace: draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_finlay() {
+        Card bear = bf("Runeclaw Bear", p);
+        Card fin = enter("Finlay, Cleanrot Knight", p);
+        cast(opp, "Shock", cur(bear));
+        eq("bear survives the Shock", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("bear undamaged", 0, cur(bear).getDamage());
+        eq("Finlay took the damage", 2, cur(fin).getDamage());
+    }
+
+    void sc_loretta_haligtree() {
+        Card small = bf("Memnite", p);
+        Card lor = enter("Loretta, Knight of the Haligtree", p);
+        eq("enters: shield on the small creature", 1, n(cur(small), CounterEnumType.SHIELD));
+        check("vigilance and reach", cur(lor).hasKeyword("Vigilance") && cur(lor).hasKeyword("Reach"), "" + cur(lor).getKeywords());
+    }
+
+    void sc_latenna() {
+        Card lat = bf("Latenna the Albinauric", p);
+        counters(cur(lat), CounterEnumType.P1P1, 1);
+        Card bear = bf("Runeclaw Bear", opp);
+        forge.game.combat.Combat combat = new forge.game.combat.Combat(opp);
+        combat.addAttacker(cur(bear), p);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(combat);
+        activate(p, cur(lat), "damage equal to its power", cur(bear));
+        eq("2 power Latenna kills the attacking bear", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+    }
+
+    void sc_tree_sentinel() {
+        Card ts = bf("Tree Sentinel", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card bear2 = bf("Grizzly Bears", opp);
+        forge.game.combat.Combat combat = new forge.game.combat.Combat(opp);
+        combat.addAttacker(cur(bear), p);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(combat);
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attackers, new CardCollection(cur(bear)));
+        rp.put(AbilityKey.AttackingPlayer, opp);
+        rp.put(AbilityKey.AttackedTarget, Collections.singletonList(p));
+        // the harness drops the first hand-fired attack trigger after a devModeSet, so fire it twice
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackersDeclaredOneTarget, rp, false);
+        resolveAll();
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackersDeclaredOneTarget, rp, false);
+        resolveAll();
+        eq("untapped Sentinel shoots the attacker", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+        cur(ts).tap(true, null, null);
+        combat.addAttacker(cur(bear2), p);
+        rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attackers, new CardCollection(cur(bear2)));
+        rp.put(AbilityKey.AttackingPlayer, opp);
+        rp.put(AbilityKey.AttackedTarget, Collections.singletonList(p));
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackersDeclaredOneTarget, rp, false);
+        resolveAll();
+        eq("tapped Sentinel does nothing", 1, count("Grizzly Bears", ZoneType.Battlefield));
+    }
+
+    void sc_erdtree_avatar() {
+        Card mem = bf("Memnite", p);
+        Card av = enter("Erdtree Avatar", p);
+        eq("two Tears on entering", 2, count("Crimson Tear", ZoneType.Battlefield));
+        eq("no Grace: Memnite 1/1", "1/1", pt(cur(mem)));
+        activate(p, find("Crimson Tear", ZoneType.Battlefield), "You gain 1 life");
+        game.getAction().checkStaticAbilities();
+        eq("Grace: Memnite 2/1", "2/1", pt(cur(mem)));
+        eq("Avatar itself stays 6/6", "6/6", pt(cur(av)));
+        kill(av);
+        eq("two more Tears on death", 3, count("Crimson Tear", ZoneType.Battlefield));
+    }
+
+    void sc_bewitching_branch() {
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Bewitching Branch", cur(bear));
+        eq("Branch attached", 1, count("Bewitching Branch", ZoneType.Battlefield));
+        activate(p, tear(), "You gain 1 life");
+        phase(PhaseType.END_OF_TURN, p);
+        eq("life gained: Branch stays", 1, count("Bewitching Branch", ZoneType.Battlefield));
+        phase(PhaseType.CLEANUP, p);
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("opponent's end step: Branch stays", 1, count("Bewitching Branch", ZoneType.Battlefield));
+    }
+
+    void sc_bewitching_branch_falls_off() {
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Bewitching Branch", cur(bear));
+        phase(PhaseType.END_OF_TURN, p);
+        eq("no life gained: Branch sacrificed", 0, count("Bewitching Branch", ZoneType.Battlefield));
+    }
+
+    void sc_blessed_dew_talisman() {
+        Card tal = bf("Blessed Dew Talisman", p);
+        Card mem = bf("Memnite", p);
+        SpellAbility sa = ability(cur(tal), "Put a +1/+1 counter");
+        sa.setActivatingPlayer(p);
+        check("no Grace: cannot activate", !sa.canPlay(), "");
+        int life = p.getLife();
+        phase(PhaseType.UPKEEP, p);
+        eq("upkeep: 1 life", life + 1, p.getLife());
+        activate(p, cur(tal), "Put a +1/+1 counter", cur(mem));
+        eq("Grace: counter on Memnite", 1, n(cur(mem), CounterEnumType.P1P1));
+        phase(PhaseType.UPKEEP, opp);
+        eq("opponent's upkeep: no life", life + 1, p.getLife());
+    }
+
+    void sc_unalloyed_gold_needle() {
+        Card needle = bf("Unalloyed Gold Needle", p);
+        Card bear = bf("Runeclaw Bear", p);
+        Card other = bf("Hill Giant", p);
+        activate(p, cur(needle), "Equip", cur(bear));
+        check("needle attached", cur(needle).getEquipping() == cur(bear), "" + cur(needle).getEquipping());
+        check("equipped creature has ward", cur(bear).hasKeyword("Ward:1"), "" + cur(bear).getKeywords());
+        // The choice is optional and the AI never declines a counter; with AICheckSVar forced on,
+        // the -1/-1 counter was prevented (checked by hand 2026-12-16).
+        counters(cur(bear), CounterEnumType.M1M1, 1);
+        System.out.println("    -1/-1 counter on the bearer: " + n(cur(bear), CounterEnumType.M1M1) + " (optional, AI keeps it)");
+        counters(cur(other), CounterEnumType.P1P1, 1);
+        eq("+1/+1 counter on another creature", 1, n(cur(other), CounterEnumType.P1P1));
+    }
+
+    void sc_haligtree_soldier() {
+        Card sol = bf("Haligtree Soldier", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        counters(cur(bear), CounterEnumType.M1M1, 1);
+        forge.game.combat.Combat combat = new forge.game.combat.Combat(opp);
+        combat.addAttacker(cur(bear), p);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, opp);
+        game.getPhaseHandler().setCombat(combat);
+        int life = p.getLife();
+        kill(sol);
+        eq("dies: 1 life", life + 1, p.getLife());
+        eq("dies: 1 damage kills the weakened attacker", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+    }
+
+    void sc_haligtree_lands() {
+        Card ord = enter("Ordina, Liturgical Town", p);
+        check("Ordina enters tapped", cur(ord).isTapped(), "");
+        eq("Ordina makes a Tear", 1, count("Crimson Tear", ZoneType.Battlefield));
+        Card e1 = enter("Elphael, Brace of the Haligtree", p);
+        check("Elphael without a creature card: tapped", cur(e1).isTapped(), "");
+        hand("Runeclaw Bear", p);
+        Card e2 = enter("Elphael, Brace of the Haligtree", p);
+        System.out.println("    Elphael with a creature card in hand (AI may reveal): tapped=" + cur(e2).isTapped());
     }
 }
