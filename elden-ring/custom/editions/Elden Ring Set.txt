@@ -158,22 +158,23 @@ Type=Custom
 1057 R Starscourge Greatsword
 1058 R Wailing Dunes
 1059 U Mistwood
-1250 C Lesser Kindred of Rot
-1251 C Cleanrot Knight
-1252 U Servant of Rot
-1253 R Gowry, Sage of Rot
-1254 R Millicent, Unalloyed
-1255 U Kindred of Rot
-1256 M Romina, Saint of the Bud
-1257 R Decaying Ekzykes
-1258 U Putrid Avatar
-1259 C Pest Threads
-1260 C Aeonian Butterflies
-1261 R Scarlet Aeonia
-1262 R Swamp of Aeonia
-1263 U Roots of the Haligtree
-1264 R Scarlet Rot
-1265 U Rot Pot
+1101 C Oracle Envoy
+1102 C Haligtree Soldier
+1103 C Sheltered Misbegotten
+1104 U Latenna the Albinauric
+1105 U Haligtree Knight
+1106 M Miquella the Unalloyed
+1107 R Perfumer Tricia
+1108 R Finlay, Cleanrot Knight
+1109 R Loretta, Knight of the Haligtree
+1110 R Tree Sentinel
+1111 R Erdtree Avatar
+1112 U Bewitching Branch
+1113 U Kindness of Gold
+1114 U Blessed Dew Talisman
+1115 R Elphael, Brace of the Haligtree
+1116 U Ordina, Liturgical Town
+1117 R Unalloyed Gold Needle
 1203 C Juvenile Scholar
 1204 C Glintstone Miner
 1205 U Knight of the Cuckoo
@@ -190,27 +191,48 @@ Type=Custom
 1216 U Twinsage Glintstone Crown
 1217 R Raya Lucaria Grand Library
 1218 U Debate Parlor
+1250 C Lesser Kindred of Rot
+1251 C Cleanrot Knight
+1252 U Servant of Rot
+1253 R Gowry, Sage of Rot
+1254 R Millicent, Unalloyed
+1255 U Kindred of Rot
+1256 M Romina, Saint of the Bud
+1257 R Decaying Ekzykes
+1258 U Putrid Avatar
+1259 C Pest Threads
+1260 C Aeonian Butterflies
+1261 R Scarlet Aeonia
+1262 R Swamp of Aeonia
+1263 U Roots of the Haligtree
+1264 R Scarlet Rot
+1265 U Rot Pot
 
 [tokens]
 52 glintblade
 933 human_serpent_token
 934 serpent_token_variable
+1100 crimson_tear
 1200 glintstone_token
 1201 troll_illusion_token
 1202 dragon_illusion_token
 
 [ArtifactTypes]
 Glintstone:Glintstones
+Tear:Tears
 
 [CreatureTypes]
 Albinauric:Albinaurics
 Crystalian:Crystalians
 Dancer:Dancers
 Demi-Human:Demi-Humans
+Envoy:Envoys
 Fingercreeper:Fingercreepers
 Mimic:Mimics
+Misbegotten:Misbegottens
 Numen:Numens
 Puppet:Puppets
+Perfumer:Perfumers
 
 [EnchantmentTypes]
 Glintblade:Glintblades

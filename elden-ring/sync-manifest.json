@@ -322,6 +322,33 @@
       },
       "pool": false
     },
+    "bewitching-branch": {
+      "script": "custom/cards/elr/bewitching_branch.txt",
+      "pool": true,
+      "id": "3cfb6749-06ff-538d-b672-0b3236d091d6",
+      "oracle_id": "f9c0412e-f0db-532c-98e7-4c9a9920ddda",
+      "collector_number": "bewitching-branch",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "9e7f2bfc3124dbfa",
+      "fields": [
+        {
+          "name": "Bewitching Branch",
+          "mana_cost": "{1}{W}",
+          "type_line": "Enchantment — Aura",
+          "oracle_text": "Flash\nEnchant creature an opponent controls\nEnchanted creature can't attack or block.\nAt the beginning of your end step, sacrifice this Aura unless you gained life this turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1112",
+      "images": {
+        "Bewitching Branch": "2-55f2301b"
+      }
+    },
     "black-flame": {
       "script": "custom/cards/elr/black_flame.txt",
       "id": "902bc4d4-91f9-5963-a9e4-4f61239dc2bc",
@@ -589,6 +616,33 @@
         "Blasphemous Blade": "2-def39e3a"
       },
       "forge_number": "902"
+    },
+    "blessed-dew-talisman": {
+      "script": "custom/cards/elr/blessed_dew_talisman.txt",
+      "pool": true,
+      "id": "b12e8782-f908-513a-a909-f457c20d4b9e",
+      "oracle_id": "4ae3c755-6fcd-55de-b93e-62b0fdf4dc1b",
+      "collector_number": "blessed-dew-talisman",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "c9e839e09ceeab65",
+      "fields": [
+        {
+          "name": "Blessed Dew Talisman",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "At the beginning of your upkeep, you gain 1 life.\nGrace — {1}, {T}: Put a +1/+1 counter on target creature with power 2 or less. Activate only if you gained life this turn.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1114",
+      "images": {
+        "Blessed Dew Talisman": "2-2eeb57cd"
+      }
     },
     "bloodflame-talons": {
       "script": "custom/cards/elr/bloodflame_talons.txt",
@@ -1066,6 +1120,34 @@
         "Comet Azur": "3"
       }
     },
+    "crimson-tear": {
+      "script": "custom/tokens/elr/crimson_tear.txt",
+      "token": true,
+      "pool": true,
+      "id": "e84a672b-0bf1-5f47-9fdb-c1afafc99a61",
+      "oracle_id": "06519095-d552-5523-8111-5eda4cd5404f",
+      "collector_number": "crimson-tear",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "0c5f702e09203f2c",
+      "fields": [
+        {
+          "name": "Crimson Tear",
+          "mana_cost": "",
+          "type_line": "Token Artifact — Tear",
+          "oracle_text": "{T}, Sacrifice this artifact: You gain 1 life.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1100",
+      "images": {
+        "Crimson Tear": "2-cb6869cd"
+      }
+    },
     "crucible-knight": {
       "script": "custom/cards/elr/crucible_knight.txt",
       "id": "04d260dd-b973-558c-b048-756b285968f8",
@@ -1387,6 +1469,60 @@
       },
       "pool": false
     },
+    "elphael-brace-of-the-haligtree": {
+      "script": "custom/cards/elr/elphael_brace_of_the_haligtree.txt",
+      "pool": true,
+      "id": "336cd1c5-ba42-54da-8622-336fd7e54c37",
+      "oracle_id": "73a019bc-ab78-5631-9861-605a6f463daf",
+      "collector_number": "elphael-brace-of-the-haligtree",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "536e82ec9bfd9b99",
+      "fields": [
+        {
+          "name": "Elphael, Brace of the Haligtree",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As this land enters, you may reveal a creature card from your hand. If you don't, it enters tapped.\n{T}: Add {G} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1115",
+      "images": {
+        "Elphael, Brace of the Haligtree": "2-db035441"
+      }
+    },
+    "erdtree-avatar": {
+      "script": "custom/cards/elr/erdtree_avatar.txt",
+      "pool": true,
+      "id": "84c3e6c7-4e8e-505d-a912-29cdf7b6cc33",
+      "oracle_id": "df0d456c-a336-53e4-bfaf-64d6e8c7caca",
+      "collector_number": "erdtree-avatar",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "b0ee54bbae431e7b",
+      "fields": [
+        {
+          "name": "Erdtree Avatar",
+          "mana_cost": "{4}{G}{W}",
+          "type_line": "Creature — Avatar",
+          "oracle_text": "Trample\nWhen this creature enters or dies, create two Crimson Tear tokens. (They're artifacts with \"{T}, Sacrifice this artifact: You gain 1 life.\")\nGrace — As long as you gained life this turn, other creatures you control get +1/+1.",
+          "power": "6",
+          "toughness": "6",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1111",
+      "images": {
+        "Erdtree Avatar": "2-fe565e0e"
+      }
+    },
     "erdtree-burial-watchdog": {
       "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
       "id": "180f63ea-2424-5e0b-b5c0-ccb857694885",
@@ -1465,6 +1601,33 @@
       "forge_number": "950",
       "images": {
         "Fallingstar Crater": "2"
+      }
+    },
+    "finlay-cleanrot-knight": {
+      "script": "custom/cards/elr/finlay_cleanrot_knight.txt",
+      "pool": true,
+      "id": "81b6b0e5-1545-5657-b821-1a28bbda4234",
+      "oracle_id": "4f12655e-ff51-5010-9198-af67e3c2bfd1",
+      "collector_number": "finlay-cleanrot-knight",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "414e3265406bb7da",
+      "fields": [
+        {
+          "name": "Finlay, Cleanrot Knight",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Vigilance\nAs Finlay, Cleanrot Knight enters, choose another creature you control.\nAll damage that would be dealt to the chosen creature is dealt to Finlay, Cleanrot Knight instead.",
+          "power": "2",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1108",
+      "images": {
+        "Finlay, Cleanrot Knight": "3-e53fa97c"
       }
     },
     "flame-chariot": {
@@ -1986,6 +2149,60 @@
         "Great Glintstone Shard": "2"
       }
     },
+    "haligtree-knight": {
+      "script": "custom/cards/elr/haligtree_knight.txt",
+      "pool": true,
+      "id": "c19dbfbb-81ca-58ce-bc31-5834b494a037",
+      "oracle_id": "9f9f5fae-4bb3-549c-bfbd-6723c77dd665",
+      "collector_number": "haligtree-knight",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3935fbf8237cf2b8",
+      "fields": [
+        {
+          "name": "Haligtree Knight",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Lifelink\nGrace — When this creature enters, if you gained life this turn, put a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1105",
+      "images": {
+        "Haligtree Knight": "2-e994c04f"
+      }
+    },
+    "haligtree-soldier": {
+      "script": "custom/cards/elr/haligtree_soldier.txt",
+      "pool": true,
+      "id": "e10a75c9-4de1-5bc2-9086-ca3bf3f54524",
+      "oracle_id": "d78a7689-882c-5219-9572-aff3ef1a0edb",
+      "collector_number": "haligtree-soldier",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "601ad7dcbe1017ac",
+      "fields": [
+        {
+          "name": "Haligtree Soldier",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Soldier",
+          "oracle_text": "When this creature dies, it deals 1 damage to up to one target attacking or blocking creature and you gain 1 life.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1102",
+      "images": {
+        "Haligtree Soldier": "3"
+      }
+    },
     "hero-class": {
       "script": "custom/cards/elr/hero_class.txt",
       "id": "b5b9c8c1-c064-5643-ae16-e5588f1ba82f",
@@ -2200,6 +2417,33 @@
         "Juvenile Scholar": "2"
       }
     },
+    "kindness-of-gold": {
+      "script": "custom/cards/elr/kindness_of_gold.txt",
+      "pool": true,
+      "id": "ceb8b89f-f0b0-5892-9419-717312eaeddf",
+      "oracle_id": "4840119e-9e24-5aae-af10-0b3bd5af5b2f",
+      "collector_number": "kindness-of-gold",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a02964941c9b4729",
+      "fields": [
+        {
+          "name": "Kindness of Gold",
+          "mana_cost": "{1}{G}",
+          "type_line": "Instant",
+          "oracle_text": "You gain 2 life, then put a +1/+1 counter on each creature you control with power 2 or less.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1113",
+      "images": {
+        "Kindness of Gold": "2-8b59f930"
+      }
+    },
     "kindred-of-rot": {
       "script": "custom/cards/elr/kindred_of_rot.txt",
       "pool": true,
@@ -2280,6 +2524,33 @@
         "Lady Tanith": "4-25182a89"
       },
       "forge_number": "907"
+    },
+    "latenna-the-albinauric": {
+      "script": "custom/cards/elr/latenna_the_albinauric.txt",
+      "pool": true,
+      "id": "4aba7d6a-e06f-5aec-bc40-56fb06c513ce",
+      "oracle_id": "73abf286-9e8c-5a9c-afbd-9c833b3886d1",
+      "collector_number": "latenna-the-albinauric",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "2818877cc5a9afb5",
+      "fields": [
+        {
+          "name": "Latenna the Albinauric",
+          "mana_cost": "{1}{G}",
+          "type_line": "Legendary Creature — Albinauric Archer",
+          "oracle_text": "Defender, reach\n{1}, {T}: Latenna the Albinauric deals damage equal to its power to target attacking or blocking creature.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1104",
+      "images": {
+        "Latenna the Albinauric": "2-602d57ab"
+      }
     },
     "lazuli-sorcerer": {
       "script": "custom/cards/elr/lazuli_sorcerer.txt",
@@ -2517,6 +2788,33 @@
         "Lone Wolf Ashes": "3-2a1652bc"
       },
       "pool": false
+    },
+    "loretta-knight-of-the-haligtree": {
+      "script": "custom/cards/elr/loretta_knight_of_the_haligtree.txt",
+      "pool": true,
+      "id": "7219f8fe-5d69-54ad-8592-697388ec2342",
+      "oracle_id": "f77b00b7-a850-5dd7-b4c6-452842f920f5",
+      "collector_number": "loretta-knight-of-the-haligtree",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "40a50f771d334b14",
+      "fields": [
+        {
+          "name": "Loretta, Knight of the Haligtree",
+          "mana_cost": "{2}{G}{W}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Vigilance, reach\nWhenever Loretta, Knight of the Haligtree enters or attacks, put a shield counter on target creature you control with power 2 or less. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1109",
+      "images": {
+        "Loretta, Knight of the Haligtree": "2-cc915e0f"
+      }
     },
     "lorettas-greatbow": {
       "script": "custom/cards/elr/lorettas_greatbow.txt",
@@ -2870,6 +3168,33 @@
         "Miquella of the Haligtree": "3-59de1614"
       },
       "pool": false
+    },
+    "miquella-the-unalloyed": {
+      "script": "custom/cards/elr/miquella_the_unalloyed.txt",
+      "pool": true,
+      "id": "3abd28d6-79ba-5971-98e0-a763cb61e3b1",
+      "oracle_id": "27934a09-3420-5088-bf30-2186ca149c46",
+      "collector_number": "miquella-the-unalloyed",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "2a76d5c0f2e90086",
+      "fields": [
+        {
+          "name": "Miquella the Unalloyed",
+          "mana_cost": "{1}{G}{W}",
+          "type_line": "Legendary Creature — Demigod",
+          "oracle_text": "Counters can't be put on Miquella the Unalloyed.\nOther creatures you control with power 2 or less have ward {2}.\nGrace — At the beginning of your end step, if you gained life this turn, put a +1/+1 counter on each other creature you control with power 2 or less.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1106",
+      "images": {
+        "Miquella the Unalloyed": "3"
+      }
     },
     "miquellas-great-rune": {
       "script": "custom/cards/elr/miquellas_great_rune.txt",
@@ -3241,6 +3566,60 @@
       },
       "pool": false
     },
+    "oracle-envoy": {
+      "script": "custom/cards/elr/oracle_envoy.txt",
+      "pool": true,
+      "id": "31ce53a0-6c14-5354-a8ef-9a6ae8dac0a3",
+      "oracle_id": "5cab539e-eef0-5c0e-bec5-03c465c10287",
+      "collector_number": "oracle-envoy",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a924edc9e27df040",
+      "fields": [
+        {
+          "name": "Oracle Envoy",
+          "mana_cost": "{W}",
+          "type_line": "Creature — Envoy",
+          "oracle_text": "When this creature enters, create a Crimson Tear token. (It's an artifact with \"{T}, Sacrifice this artifact: You gain 1 life.\")\nWhenever a legendary creature enters under your control, you gain 2 life.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1101",
+      "images": {
+        "Oracle Envoy": "2-dea3bd83"
+      }
+    },
+    "ordina-liturgical-town": {
+      "script": "custom/cards/elr/ordina_liturgical_town.txt",
+      "pool": true,
+      "id": "f89a2445-0d3b-5c85-9eb6-eca4b87f2b1f",
+      "oracle_id": "612a16f0-09bc-5bea-a747-8ad54977c924",
+      "collector_number": "ordina-liturgical-town",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "03c0d0af6bdb5624",
+      "fields": [
+        {
+          "name": "Ordina, Liturgical Town",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, create a Crimson Tear token. (It's an artifact with \"{T}, Sacrifice this artifact: You gain 1 life.\")\n{T}: Add {G} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1116",
+      "images": {
+        "Ordina, Liturgical Town": "2-42ad7154"
+      }
+    },
     "patches": {
       "script": "custom/cards/elr/patches.txt",
       "pool": true,
@@ -3267,6 +3646,33 @@
         "Patches": "2-6bba066c"
       },
       "forge_number": "909"
+    },
+    "perfumer-tricia": {
+      "script": "custom/cards/elr/perfumer_tricia.txt",
+      "pool": true,
+      "id": "3ebb681d-2380-5e56-8ce9-e88913f541a5",
+      "oracle_id": "1de29100-8032-5e8e-9bd5-af3fbdc6d54e",
+      "collector_number": "perfumer-tricia",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "f4d4b359ee7d7e66",
+      "fields": [
+        {
+          "name": "Perfumer Tricia",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Human Perfumer",
+          "oracle_text": "Whenever another creature with power 2 or less enters under your control, you gain 1 life.\nGrace — At the beginning of your end step, if you gained life this turn, draw a card.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1107",
+      "images": {
+        "Perfumer Tricia": "4-a13a61e2"
+      }
     },
     "pest-threads": {
       "script": "custom/cards/elr/pest_threads.txt",
@@ -4213,6 +4619,33 @@
       },
       "pool": false
     },
+    "sheltered-misbegotten": {
+      "script": "custom/cards/elr/sheltered_misbegotten.txt",
+      "pool": true,
+      "id": "d9f9ad3e-dc8e-583e-97c6-5338643661de",
+      "oracle_id": "8f5e0218-ed33-5235-ad80-0298d4b9421c",
+      "collector_number": "sheltered-misbegotten",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "0add688f42b635e9",
+      "fields": [
+        {
+          "name": "Sheltered Misbegotten",
+          "mana_cost": "{1}{G}",
+          "type_line": "Creature — Misbegotten",
+          "oracle_text": "Grace — At the beginning of combat on your turn, if you gained life this turn, put a +1/+1 counter on this creature.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1103",
+      "images": {
+        "Sheltered Misbegotten": "2-7a2fcbb2"
+      }
+    },
     "silver-tear": {
       "script": "custom/cards/elr/silver_tear.txt",
       "pool": true,
@@ -4859,6 +5292,33 @@
         "Tibia Mariner": "3-142e02d5"
       }
     },
+    "tree-sentinel": {
+      "script": "custom/cards/elr/tree_sentinel.txt",
+      "pool": true,
+      "id": "da4b3d8f-8c4a-52cb-a6d6-659451a40318",
+      "oracle_id": "96156a74-e619-57b7-a85d-3a5dec52d1fb",
+      "collector_number": "tree-sentinel",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3618bcdc8e629e3d",
+      "fields": [
+        {
+          "name": "Tree Sentinel",
+          "mana_cost": "{3}{W}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "Vigilance\nWhenever one or more creatures attack you, if this creature is untapped, it deals 3 damage to target attacking creature.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1110",
+      "images": {
+        "Tree Sentinel": "2-59e2d074"
+      }
+    },
     "troll-illusion-token": {
       "script": "custom/tokens/elr/troll_illusion_token.txt",
       "token": true,
@@ -4966,6 +5426,33 @@
         "Uchigatana": "5-7d924998"
       },
       "pool": false
+    },
+    "unalloyed-gold-needle": {
+      "script": "custom/cards/elr/unalloyed_gold_needle.txt",
+      "pool": true,
+      "id": "47d273cd-847a-5e21-ba36-7ef6ee5893e6",
+      "oracle_id": "d60abe06-691b-56e3-ba48-bba5ba1bc665",
+      "collector_number": "unalloyed-gold-needle",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "299947d05251838b",
+      "fields": [
+        {
+          "name": "Unalloyed Gold Needle",
+          "mana_cost": "{1}",
+          "type_line": "Legendary Artifact — Equipment",
+          "oracle_text": "If one or more counters would be put on equipped creature, you may have none of them be put on it instead.\nEquipped creature has ward {1}.\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1117",
+      "images": {
+        "Unalloyed Gold Needle": "2"
+      }
     },
     "unseen-form": {
       "script": "custom/cards/elr/unseen_form.txt",

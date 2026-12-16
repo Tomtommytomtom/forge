@@ -1,0 +1,12 @@
+Name:Loretta, Knight of the Haligtree
+ManaCost:2 G W
+Types:Legendary Creature Human Knight
+PT:3/4
+K:Vigilance
+K:Reach
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigShield | TriggerDescription$ Whenever CARDNAME enters or attacks, put a shield counter on target creature you control with power 2 or less. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigShield | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, put a shield counter on target creature you control with power 2 or less.
+SVar:TrigShield:DB$ PutCounter | ValidTgts$ Creature.YouCtrl+powerLE2 | TgtPrompt$ Select target creature you control with power 2 or less | CounterType$ SHIELD | CounterNum$ 1
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Counters
+Oracle:Vigilance, reach\nWhenever Loretta, Knight of the Haligtree enters or attacks, put a shield counter on target creature you control with power 2 or less. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

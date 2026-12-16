@@ -1,0 +1,12 @@
+Name:Bewitching Branch
+ManaCost:1 W
+Types:Enchantment Aura
+K:Flash
+K:Enchant:Creature.OppCtrl:creature an opponent controls
+SVar:AttachAILogic:Curse
+S:Mode$ CantAttack,CantBlock | ValidCard$ Creature.EnchantedBy | Description$ Enchanted creature can't attack or block.
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ GraceX | SVarCompare$ EQ0 | Execute$ TrigSac | TriggerDescription$ At the beginning of your end step, sacrifice this Aura unless you gained life this turn.
+SVar:TrigSac:DB$ Sacrifice | SacValid$ Self
+SVar:GraceX:Count$LifeYouGainedThisTurn
+DeckHints:Ability$LifeGain
+Oracle:Flash\nEnchant creature an opponent controls\nEnchanted creature can't attack or block.\nAt the beginning of your end step, sacrifice this Aura unless you gained life this turn.
