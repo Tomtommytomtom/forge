@@ -1,0 +1,26 @@
+[metadata]
+Name=ELR Precon - Starscourge
+Description=Red-green combat precon: challengers drag the enemy's creatures into duels, Radahn crashes back down when he is hurt, and power 4 or greater is rewarded. Face card: Starscourge Radahn.
+Deck Type=constructed
+
+[Main]
+3 Leonard, Radahn's Steed|ELR
+4 Demi-Human Pack|ELR
+3 Radahn's Rain|ELR
+2 Hero Class|ELR
+2 Starscourge Greatsword|ELR
+3 Alexander, Warrior Jar|ELR
+3 Monstrous Dog|ELR
+2 Nepheli Loux, Warrior|ELR
+2 The Great-Jar|ELR
+2 Starcaller Cry|ELR
+2 Hoarah Loux, Chieftain of the Badlands|ELR
+3 Lesser Runebear|ELR
+3 Starscourge Radahn|ELR
+2 Golden Hippopotamus|ELR
+4 Wailing Dunes|ELR
+4 Mistwood|ELR
+9 Forest
+7 Mountain
+
+[Sideboard]
