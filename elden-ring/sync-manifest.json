@@ -3063,13 +3063,13 @@
       "collector_number": "rennala-queen-of-the-full-moon",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "854e9180890d5625",
+      "rev": 4,
+      "rules_hash": "d8bf631e2a813b01",
       "fields": [
         {
           "name": "Rennala, Queen of the Full Moon",
           "mana_cost": "{2}{U}{U}",
-          "type_line": "Legendary Creature — Human Wizard",
+          "type_line": "Legendary Creature — Human Noble Wizard",
           "oracle_text": "Whenever you cast a noncreature spell, you may pay {U} or {R}. If you paid {U}, create a 3/3 blue Troll Illusion creature token. If you paid {R}, create a 2/2 red Dragon Illusion creature token with flying and haste. This ability triggers only once each turn.",
           "power": "2",
           "toughness": "5",
@@ -3079,7 +3079,7 @@
       "needs_script": false,
       "forge_number": "1209",
       "images": {
-        "Rennala, Queen of the Full Moon": "3"
+        "Rennala, Queen of the Full Moon": "4"
       }
     },
     "rock-sling": {
