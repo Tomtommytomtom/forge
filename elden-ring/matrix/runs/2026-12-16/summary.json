@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:26:05+01:00",
+ "updated": "2026-12-16T10:26:32+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2125,
+ "games_done": 2150,
  "games_planned": 6600,
- "runs_done": 85,
+ "runs_done": 86,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 350,
-   "wins": 181,
-   "losses": 169,
+   "games": 375,
+   "wins": 197,
+   "losses": 178,
    "draws": 0,
-   "turns_won": 1765,
-   "turns_lost": 1789,
-   "first": 169,
-   "first_wins": 74,
-   "second": 181,
-   "second_wins": 107,
-   "mulligans": 89,
-   "win_rate": 51.7,
+   "turns_won": 1908,
+   "turns_lost": 1875,
+   "first": 179,
+   "first_wins": 79,
+   "second": 196,
+   "second_wins": 118,
+   "mulligans": 91,
+   "win_rate": 52.5,
    "interval": [
-    46.5,
-    56.9
+    47.5,
+    57.5
    ],
-   "avg_rounds_won": 9.8,
-   "avg_rounds_lost": 10.6
+   "avg_rounds_won": 9.7,
+   "avg_rounds_lost": 10.5
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -159,24 +159,24 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 325,
-   "wins": 162,
-   "losses": 163,
+   "games": 350,
+   "wins": 171,
+   "losses": 179,
    "draws": 0,
-   "turns_won": 1390,
-   "turns_lost": 1635,
-   "first": 169,
-   "first_wins": 79,
-   "second": 156,
-   "second_wins": 83,
-   "mulligans": 79,
-   "win_rate": 49.8,
+   "turns_won": 1476,
+   "turns_lost": 1778,
+   "first": 184,
+   "first_wins": 83,
+   "second": 166,
+   "second_wins": 88,
+   "mulligans": 83,
+   "win_rate": 48.9,
    "interval": [
-    44.4,
-    55.3
+    43.7,
+    54.1
    ],
    "avg_rounds_won": 8.6,
-   "avg_rounds_lost": 10.0
+   "avg_rounds_lost": 9.9
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -729,23 +729,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Mohgwyn Dynasty",
-   "games": 25,
-   "wins_a": 17,
-   "wins_b": 8,
+   "games": 50,
+   "wins_a": 33,
+   "wins_b": 17,
    "draws": 0,
    "timeouts": 0,
-   "turns": 439,
-   "a_first": 7,
-   "a_first_wins": 5,
-   "b_first": 18,
-   "b_first_wins": 6,
+   "turns": 887,
+   "a_first": 17,
+   "a_first_wins": 10,
+   "b_first": 33,
+   "b_first_wins": 10,
    "problems": 0,
-   "win_rate_a": 68.0,
+   "win_rate_a": 66.0,
    "interval_a": [
-    48.4,
-    82.8
+    52.2,
+    77.6
    ],
-   "avg_rounds": 8.8
+   "avg_rounds": 8.9
   },
   {
    "a": "ELR Precon - Glintstone Academy",
