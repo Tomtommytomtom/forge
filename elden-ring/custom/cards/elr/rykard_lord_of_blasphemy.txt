@@ -2,14 +2,15 @@ Name:Rykard, Lord of Blasphemy
 ManaCost:2 R B
 Types:Legendary Creature Demigod Serpent
 PT:4/4
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFirst | Named$ Feast | TriggerDescription$ Feast — Whenever NICKNAME attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigFirst | Named$ Feast | TriggerDescription$ Feast — Whenever NICKNAME attacks, you may sacrifice any number of other creatures. If you do, add an amount of {B} equal to the total power of the sacrificed creatures. Until end of turn, you don't lose this mana as steps and phases end.
 SVar:TrigFirst:DB$ Pump | Defined$ Self | SubAbility$ TrigSac
-SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBMana
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ other creatures | Amount$ N | Optional$ True | RememberSacrificed$ True | SubAbility$ DBMana
 SVar:DBMana:DB$ Mana | Produced$ B | Amount$ X | PersistentMana$ True | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:RememberedLKI$CardPower
+SVar:N:Count$Valid Creature.Other+YouCtrl
 S:Mode$ Continuous | Affected$ Card.Self | AddPower$ Y | AddToughness$ Y | Description$ NICKNAME gets +1/+1 for each unspent black mana you have.
 SVar:Y:Count$ManaPool:black
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Sacrifice
-Oracle:Feast — Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.
+Oracle:Feast — Whenever Rykard attacks, you may sacrifice any number of other creatures. If you do, add an amount of {B} equal to the total power of the sacrificed creatures. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.

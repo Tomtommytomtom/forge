@@ -1056,6 +1056,34 @@ public class ElrScenarios extends AITest {
         check("Man-Serpent was sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
         check("Blade is paid with the lands and Rykard's two mana (7 or more damage)", opp.getLife() <= 20 - 1 - 7, "opponent life " + opp.getLife());
     }
+    void sc_rykard_any_number() {
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        Card g = bf("Gelmir Glutton", p);
+        bf("Prison Town Captive", p); bf("Prison Town Captive", p); bf("Magma Blade Man-Serpent", p);
+        attackReal(cur(r));
+        int black = p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK);
+        System.out.println("    any number: left " + p.getCreaturesInPlay() + ", black " + black + ", Rykard " + pt(cur(r)) + ", Glutton " + pt(cur(g)));
+        check("AI sacrifices the three fodder creatures", find("Prison Town Captive", ZoneType.Battlefield) == null && find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "" + p.getCreaturesInPlay());
+        if (find("Gelmir Glutton", ZoneType.Battlefield) != null) {
+            eq("mana = total power 1+1+2", 4, black);
+            eq("Rykard grows by the mana", "8/8", pt(cur(r)));
+            eq("Glutton: one counter per sacrificed creature", "4/5", pt(cur(g)));
+        }
+    }
+    void sc_glutton_other_permanents() {
+        Card g = bf("Gelmir Glutton", p);
+        Card clue = bf("Thraben Inspector", p);
+        resolveAll();
+        Card treasure = bf("Lotus Petal", p);
+        sac(treasure);
+        eq("sacrificed artifact counts", "2/3", pt(cur(g)));
+        Card bear = bf("Runeclaw Bear", p);
+        kill(bear);
+        eq("a creature that is destroyed does not count", "2/3", pt(cur(g)));
+        Card obear = bf("Runeclaw Bear", opp);
+        sac(obear);
+        eq("an opponent's sacrifice does not count", "2/3", pt(cur(g)));
+    }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);
         kill(g);

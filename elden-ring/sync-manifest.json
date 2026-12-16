@@ -2278,6 +2278,33 @@
         "Full-Grown Fallingstar Beast": "4-800664a0"
       }
     },
+    "gelmir-glutton": {
+      "script": "custom/cards/elr/gelmir_glutton.txt",
+      "pool": true,
+      "id": "b71aac2a-0ce2-5351-bf0b-50e1a84b5928",
+      "oracle_id": "c10c1aab-c4e7-5c62-bf4a-254ad46faba0",
+      "collector_number": "gelmir-glutton",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "2164641cc5be67a3",
+      "fields": [
+        {
+          "name": "Gelmir Glutton",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Serpent",
+          "oracle_text": "Whenever you sacrifice a permanent, put a +1/+1 counter on this creature.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1404",
+      "images": {
+        "Gelmir Glutton": "3"
+      }
+    },
     "gelmir-s-fury": {
       "script": "custom/cards/elr/gelmir_s_fury.txt",
       "pool": true,
@@ -5623,14 +5650,14 @@
       "collector_number": "rykard-lord-of-blasphemy",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "f1ec5b4456d21af2",
+      "rev": 5,
+      "rules_hash": "5a10b5255f34d221",
       "fields": [
         {
           "name": "Rykard, Lord of Blasphemy",
           "mana_cost": "{2}{R}{B}",
           "type_line": "Legendary Creature — Demigod Serpent",
-          "oracle_text": "Feast — Whenever Rykard attacks, you may sacrifice another creature. If you do, add an amount of {B} equal to the sacrificed creature's power. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.",
+          "oracle_text": "Feast — Whenever Rykard attacks, you may sacrifice any number of other creatures. If you do, add an amount of {B} equal to the total power of the sacrificed creatures. Until end of turn, you don't lose this mana as steps and phases end.\nRykard gets +1/+1 for each unspent black mana you have.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -5638,7 +5665,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Rykard, Lord of Blasphemy": "4"
+        "Rykard, Lord of Blasphemy": "5"
       },
       "forge_number": "910"
     },
