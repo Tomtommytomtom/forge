@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:03:14+01:00",
+ "updated": "2026-12-16T10:03:36+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 275,
+ "games_done": 300,
  "games_planned": 6600,
- "runs_done": 11,
+ "runs_done": 12,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 50,
-   "wins": 37,
-   "losses": 13,
+   "games": 75,
+   "wins": 55,
+   "losses": 20,
    "draws": 0,
-   "turns_won": 362,
-   "turns_lost": 119,
-   "first": 12,
-   "first_wins": 9,
-   "second": 38,
-   "second_wins": 28,
-   "mulligans": 12,
-   "win_rate": 74.0,
+   "turns_won": 556,
+   "turns_lost": 190,
+   "first": 19,
+   "first_wins": 15,
+   "second": 56,
+   "second_wins": 40,
+   "mulligans": 16,
+   "win_rate": 73.3,
    "interval": [
-    60.4,
-    84.1
+    62.4,
+    82.0
    ],
-   "avg_rounds_won": 9.8,
-   "avg_rounds_lost": 9.2
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 9.5
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -138,24 +138,24 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 50,
-   "wins": 19,
-   "losses": 31,
+   "games": 75,
+   "wins": 26,
+   "losses": 49,
    "draws": 0,
-   "turns_won": 232,
-   "turns_lost": 351,
-   "first": 29,
-   "first_wins": 10,
-   "second": 21,
-   "second_wins": 9,
-   "mulligans": 15,
-   "win_rate": 38.0,
+   "turns_won": 303,
+   "turns_lost": 545,
+   "first": 47,
+   "first_wins": 16,
+   "second": 28,
+   "second_wins": 10,
+   "mulligans": 19,
+   "win_rate": 34.7,
    "interval": [
-    25.9,
-    51.8
+    24.9,
+    45.9
    ],
-   "avg_rounds_won": 12.2,
-   "avg_rounds_lost": 11.3
+   "avg_rounds_won": 11.7,
+   "avg_rounds_lost": 11.1
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -1590,23 +1590,23 @@
   {
    "a": "ELR Precon - Scarlet Rot",
    "b": "ELR Precon - Starscourge",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 7,
+   "wins_b": 18,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 518,
+   "a_first": 18,
+   "a_first_wins": 6,
+   "b_first": 7,
+   "b_first_wins": 6,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 28.0,
    "interval_a": [
-    0.0,
-    100.0
+    14.3,
+    47.6
    ],
-   "avg_rounds": null
+   "avg_rounds": 10.4
   },
   {
    "a": "ELR Precon - Scarlet Rot",
