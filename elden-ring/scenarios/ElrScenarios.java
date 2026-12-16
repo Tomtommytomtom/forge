@@ -1264,6 +1264,8 @@ public class ElrScenarios extends AITest {
         cast(p, "Unseen Form", cur(r));
         check("Unseen Form: hexproof", cur(r).hasKeyword("Hexproof"), "" + cur(r).getKeywords());
         eq("surveil shrinks the bear", "1/1", pt(cur(bear)));
+        cast(p, "Unseen Form", cur(r));
+        eq("second surveil in the turn does not shrink again", "1/1", pt(cur(bear)));
         kill(r);
         eq("Ranni in the graveyard first", 1, count("Ranni the Witch", ZoneType.Graveyard));
         playUntilPhase(game, PhaseType.CLEANUP);
