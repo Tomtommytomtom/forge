@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:34:15+01:00",
+ "updated": "2026-12-16T10:34:37+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2850,
+ "games_done": 2875,
  "games_planned": 6600,
- "runs_done": 114,
+ "runs_done": 115,
  "runs_planned": 264,
  "decks": [
   {
@@ -116,6 +116,27 @@
    "avg_rounds_lost": 10.6
   },
   {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 475,
+   "wins": 245,
+   "losses": 230,
+   "draws": 0,
+   "turns_won": 2435,
+   "turns_lost": 2491,
+   "first": 231,
+   "first_wins": 112,
+   "second": 244,
+   "second_wins": 133,
+   "mulligans": 104,
+   "win_rate": 51.6,
+   "interval": [
+    47.1,
+    56.0
+   ],
+   "avg_rounds_won": 9.9,
+   "avg_rounds_lost": 10.8
+  },
+  {
    "deck": "ELR Precon - Haligtree Sanctuary",
    "games": 475,
    "wins": 242,
@@ -137,46 +158,25 @@
    "avg_rounds_lost": 12.1
   },
   {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 450,
-   "wins": 231,
-   "losses": 219,
-   "draws": 0,
-   "turns_won": 2317,
-   "turns_lost": 2404,
-   "first": 219,
-   "first_wins": 105,
-   "second": 231,
-   "second_wins": 126,
-   "mulligans": 99,
-   "win_rate": 51.3,
-   "interval": [
-    46.7,
-    55.9
-   ],
-   "avg_rounds_won": 10.0,
-   "avg_rounds_lost": 11.0
-  },
-  {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 450,
-   "wins": 209,
-   "losses": 241,
+   "games": 475,
+   "wins": 220,
+   "losses": 255,
    "draws": 0,
-   "turns_won": 1793,
-   "turns_lost": 2378,
-   "first": 244,
-   "first_wins": 103,
-   "second": 206,
-   "second_wins": 106,
-   "mulligans": 102,
-   "win_rate": 46.4,
+   "turns_won": 1880,
+   "turns_lost": 2496,
+   "first": 257,
+   "first_wins": 109,
+   "second": 218,
+   "second_wins": 111,
+   "mulligans": 108,
+   "win_rate": 46.3,
    "interval": [
     41.9,
-    51.1
+    50.8
    ],
-   "avg_rounds_won": 8.6,
-   "avg_rounds_lost": 9.9
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -1065,23 +1065,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 25,
-   "wins_a": 13,
-   "wins_b": 12,
+   "games": 50,
+   "wins_a": 24,
+   "wins_b": 26,
    "draws": 0,
    "timeouts": 0,
-   "turns": 473,
-   "a_first": 12,
-   "a_first_wins": 8,
-   "b_first": 13,
-   "b_first_wins": 8,
+   "turns": 872,
+   "a_first": 25,
+   "a_first_wins": 14,
+   "b_first": 25,
+   "b_first_wins": 15,
    "problems": 0,
-   "win_rate_a": 52.0,
+   "win_rate_a": 48.0,
    "interval_a": [
-    33.5,
-    70.0
+    34.8,
+    61.5
    ],
-   "avg_rounds": 9.5
+   "avg_rounds": 8.7
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
