@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:19:02+01:00",
+ "updated": "2026-12-16T11:19:29+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 6150,
+ "games_done": 6175,
  "games_planned": 6600,
- "runs_done": 246,
+ "runs_done": 247,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,23 +33,23 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 1000,
-   "wins": 636,
-   "losses": 364,
+   "games": 1025,
+   "wins": 652,
+   "losses": 373,
    "draws": 0,
-   "turns_won": 5184,
-   "turns_lost": 3399,
-   "first": 369,
-   "first_wins": 246,
-   "second": 631,
-   "second_wins": 390,
-   "mulligans": 206,
+   "turns_won": 5307,
+   "turns_lost": 3474,
+   "first": 378,
+   "first_wins": 253,
+   "second": 647,
+   "second_wins": 399,
+   "mulligans": 209,
    "win_rate": 63.6,
    "interval": [
     60.6,
     66.5
    ],
-   "avg_rounds_won": 8.2,
+   "avg_rounds_won": 8.1,
    "avg_rounds_lost": 9.3
   },
   {
@@ -116,27 +116,6 @@
    "avg_rounds_lost": 11.0
   },
   {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 1000,
-   "wins": 516,
-   "losses": 484,
-   "draws": 0,
-   "turns_won": 5296,
-   "turns_lost": 5457,
-   "first": 482,
-   "first_wins": 234,
-   "second": 518,
-   "second_wins": 282,
-   "mulligans": 218,
-   "win_rate": 51.6,
-   "interval": [
-    48.5,
-    54.7
-   ],
-   "avg_rounds_won": 10.3,
-   "avg_rounds_lost": 11.3
-  },
-  {
    "deck": "ELR Precon - Haligtree Sanctuary",
    "games": 975,
    "wins": 496,
@@ -156,6 +135,27 @@
    ],
    "avg_rounds_won": 15.1,
    "avg_rounds_lost": 12.8
+  },
+  {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 1025,
+   "wins": 525,
+   "losses": 500,
+   "draws": 0,
+   "turns_won": 5371,
+   "turns_lost": 5580,
+   "first": 498,
+   "first_wins": 241,
+   "second": 527,
+   "second_wins": 284,
+   "mulligans": 225,
+   "win_rate": 51.2,
+   "interval": [
+    48.2,
+    54.3
+   ],
+   "avg_rounds_won": 10.2,
+   "avg_rounds_lost": 11.2
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -561,23 +561,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 75,
-   "wins_a": 49,
-   "wins_b": 26,
+   "games": 100,
+   "wins_a": 65,
+   "wins_b": 35,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1229,
-   "a_first": 27,
-   "a_first_wins": 15,
-   "b_first": 48,
-   "b_first_wins": 14,
+   "turns": 1611,
+   "a_first": 36,
+   "a_first_wins": 22,
+   "b_first": 64,
+   "b_first_wins": 21,
    "problems": 0,
-   "win_rate_a": 65.3,
+   "win_rate_a": 65.0,
    "interval_a": [
-    54.1,
-    75.1
+    55.3,
+    73.6
    ],
-   "avg_rounds": 8.2
+   "avg_rounds": 8.1
   },
   {
    "a": "ELR Precon - Dragon Cult",
