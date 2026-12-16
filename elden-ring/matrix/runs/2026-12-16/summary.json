@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:53:25+01:00",
+ "updated": "2026-12-16T10:53:59+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4350,
+ "games_done": 4375,
  "games_planned": 6600,
- "runs_done": 174,
+ "runs_done": 175,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,21 +96,21 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 725,
-   "wins": 384,
-   "losses": 341,
+   "games": 750,
+   "wins": 393,
+   "losses": 357,
    "draws": 0,
-   "turns_won": 3788,
-   "turns_lost": 3703,
-   "first": 341,
-   "first_wins": 165,
-   "second": 384,
-   "second_wins": 219,
-   "mulligans": 178,
-   "win_rate": 53.0,
+   "turns_won": 3884,
+   "turns_lost": 3890,
+   "first": 356,
+   "first_wins": 171,
+   "second": 394,
+   "second_wins": 222,
+   "mulligans": 182,
+   "win_rate": 52.4,
    "interval": [
-    49.3,
-    56.6
+    48.8,
+    56.0
    ],
    "avg_rounds_won": 9.9,
    "avg_rounds_lost": 10.9
@@ -158,6 +158,27 @@
    "avg_rounds_lost": 12.3
   },
   {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 750,
+   "wins": 335,
+   "losses": 415,
+   "draws": 0,
+   "turns_won": 3695,
+   "turns_lost": 4235,
+   "first": 414,
+   "first_wins": 171,
+   "second": 336,
+   "second_wins": 164,
+   "mulligans": 184,
+   "win_rate": 44.7,
+   "interval": [
+    41.1,
+    48.2
+   ],
+   "avg_rounds_won": 11.0,
+   "avg_rounds_lost": 10.2
+  },
+  {
    "deck": "ELR Precon - Mohgwyn Dynasty",
    "games": 700,
    "wins": 310,
@@ -177,27 +198,6 @@
    ],
    "avg_rounds_won": 8.5,
    "avg_rounds_lost": 9.8
-  },
-  {
-   "deck": "ELR Precon - Prince of Death",
-   "games": 725,
-   "wins": 319,
-   "losses": 406,
-   "draws": 0,
-   "turns_won": 3508,
-   "turns_lost": 4139,
-   "first": 404,
-   "first_wins": 164,
-   "second": 321,
-   "second_wins": 155,
-   "mulligans": 179,
-   "win_rate": 44.0,
-   "interval": [
-    40.4,
-    47.6
-   ],
-   "avg_rounds_won": 11.0,
-   "avg_rounds_lost": 10.2
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -792,23 +792,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Prince of Death",
-   "games": 50,
-   "wins_a": 27,
-   "wins_b": 23,
+   "games": 75,
+   "wins_a": 36,
+   "wins_b": 39,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1029,
-   "a_first": 24,
-   "a_first_wins": 14,
-   "b_first": 26,
-   "b_first_wins": 13,
+   "turns": 1582,
+   "a_first": 39,
+   "a_first_wins": 20,
+   "b_first": 36,
+   "b_first_wins": 20,
    "problems": 0,
-   "win_rate_a": 54.0,
+   "win_rate_a": 48.0,
    "interval_a": [
-    40.4,
-    67.0
+    37.1,
+    59.1
    ],
-   "avg_rounds": 10.3
+   "avg_rounds": 10.5
   },
   {
    "a": "ELR Precon - Glintstone Academy",
