@@ -202,8 +202,7 @@ public class ElrScenarios extends AITest {
             }
         }
         check("ELR cards in database", cards >= 100, "only " + cards);
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "crimson_tear"}) {
-        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "b_1_1_spirit_flying_wraith"}) {
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "crimson_tear", "b_1_1_spirit_flying_wraith"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -1840,6 +1839,8 @@ public class ElrScenarios extends AITest {
         resolveAll();
         check("enters tapped", cur(land).isTapped(), "");
         eq("surveil on enter (Ranni trigger)", "1/1", pt(cur(bear)));
+    }
+
     // ---------------------------------------------------------------- Grace (Haligtree Sanctuary precon)
     Card tear() { enter("Oracle Envoy", p); return find("Crimson Tear", ZoneType.Battlefield); }
 
@@ -2048,6 +2049,8 @@ public class ElrScenarios extends AITest {
         hand("Runeclaw Bear", p);
         Card e2 = enter("Elphael, Brace of the Haligtree", p);
         System.out.println("    Elphael with a creature card in hand (AI may reveal): tapped=" + cur(e2).isTapped());
+    }
+
     // ---------------------------------------------------------------- Spirit Ashes (Omen King's Vigil precon)
     int tappedLands(Player pl) { int k = 0; for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand() && l.isTapped()) k++; return k; }
     void sc_spirit_ashes_imp() {
@@ -2213,6 +2216,8 @@ public class ElrScenarios extends AITest {
         game.getCombat().addAttacker(bear, p);
         cast(p, "Golden Spectral Daggers", bear);
         eq("attacking bear dies", 1, count("Runeclaw Bear", ZoneType.Graveyard));
+    }
+
     // ---------------------------------------------------------------- Glintstone Academy (U/R precon)
     int glint() { int k = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getType().hasSubtype("Glintstone")) k++; return k; }
     void sc_glintstone_pebble() {
@@ -2388,6 +2393,8 @@ public class ElrScenarios extends AITest {
         Card parlor = enter("Debate Parlor", p);
         check("Debate Parlor enters tapped", cur(parlor).isTapped(), "");
         log();
+    }
+
     // ---------------------------------------------------------------- Bloom (Scarlet Rot precon)
     void attackTrigger(Card attacker) {
         Map<AbilityKey, Object> rp = AbilityKey.newMap();
