@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:03:21+01:00",
+ "updated": "2026-12-16T11:03:39+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5025,
+ "games_done": 5050,
  "games_planned": 6600,
- "runs_done": 201,
+ "runs_done": 202,
  "runs_planned": 264,
  "decks": [
   {
@@ -54,21 +54,21 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 850,
-   "wins": 519,
-   "losses": 330,
+   "games": 875,
+   "wins": 536,
+   "losses": 338,
    "draws": 1,
-   "turns_won": 5239,
-   "turns_lost": 3215,
-   "first": 329,
-   "first_wins": 212,
-   "second": 520,
-   "second_wins": 307,
-   "mulligans": 180,
-   "win_rate": 61.1,
+   "turns_won": 5398,
+   "turns_lost": 3274,
+   "first": 336,
+   "first_wins": 218,
+   "second": 538,
+   "second_wins": 318,
+   "mulligans": 186,
+   "win_rate": 61.3,
    "interval": [
-    57.8,
-    64.4
+    58.1,
+    64.5
    ],
    "avg_rounds_won": 10.1,
    "avg_rounds_lost": 9.7
@@ -158,27 +158,6 @@
    "avg_rounds_lost": 11.2
   },
   {
-   "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 850,
-   "wins": 372,
-   "losses": 478,
-   "draws": 0,
-   "turns_won": 3161,
-   "turns_lost": 4644,
-   "first": 479,
-   "first_wins": 214,
-   "second": 371,
-   "second_wins": 158,
-   "mulligans": 189,
-   "win_rate": 43.8,
-   "interval": [
-    40.5,
-    47.1
-   ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.7
-  },
-  {
    "deck": "ELR Precon - Prince of Death",
    "games": 825,
    "wins": 360,
@@ -198,6 +177,27 @@
    ],
    "avg_rounds_won": 11.0,
    "avg_rounds_lost": 10.1
+  },
+  {
+   "deck": "ELR Precon - Mohgwyn Dynasty",
+   "games": 875,
+   "wins": 380,
+   "losses": 495,
+   "draws": 0,
+   "turns_won": 3220,
+   "turns_lost": 4803,
+   "first": 497,
+   "first_wins": 221,
+   "second": 378,
+   "second_wins": 159,
+   "mulligans": 193,
+   "win_rate": 43.4,
+   "interval": [
+    40.2,
+    46.7
+   ],
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.7
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -1170,23 +1170,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Starscourge",
-   "games": 75,
-   "wins_a": 28,
-   "wins_b": 47,
+   "games": 100,
+   "wins_a": 36,
+   "wins_b": 64,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1237,
-   "a_first": 47,
-   "a_first_wins": 17,
-   "b_first": 28,
-   "b_first_wins": 17,
+   "turns": 1661,
+   "a_first": 65,
+   "a_first_wins": 24,
+   "b_first": 35,
+   "b_first_wins": 23,
    "problems": 0,
-   "win_rate_a": 37.3,
+   "win_rate_a": 36.0,
    "interval_a": [
     27.3,
-    48.6
+    45.8
    ],
-   "avg_rounds": 8.2
+   "avg_rounds": 8.3
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
