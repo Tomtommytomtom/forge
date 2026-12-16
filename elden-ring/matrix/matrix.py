@@ -115,7 +115,9 @@ def prepare_profile(work):
     custom = os.path.join(ROOT, "elden-ring", "custom")
     user, cache = os.path.join(work, "user"), os.path.join(work, "cache")
     os.makedirs(os.path.join(work, "cwd"), exist_ok=True)
-    os.makedirs(cache, exist_ok=True)
+    # Forge creates these at start and aborts ("cannot create profile directory") when two sims race for them
+    for folder in (user, cache, os.path.join(cache, "pics", "cards")):
+        os.makedirs(folder, exist_ok=True)
     link(os.path.join(ROOT, "forge-gui", "res"), os.path.join(work, "forge-gui", "res"))
     with open(os.path.join(work, "forge-gui", "forge.profile.properties"), "w", encoding="utf-8") as handle:
         handle.write("userDir=%s\ncacheDir=%s\n" % (user, cache))
@@ -574,6 +576,9 @@ def run(args):
                     meta["id"], summary["runs_done"], total, short(a), short(b)), branch) + "]"
             print(line, flush=True)
 
+    if jobs and not os.path.isdir(os.path.join(out, "work", "user", "decks", "constructed")):
+        # the very first sim creates the folders of the Forge profile; two at once would race and abort
+        handle(run_one(jobs.pop(0), ctx))
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
         for future in concurrent.futures.as_completed([pool.submit(run_one, job, ctx) for job in jobs]):
             handle(future.result())
