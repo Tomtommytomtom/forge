@@ -586,6 +586,7 @@ public class ElrScenarios extends AITest {
         check("slam kills the small blocker", !cur(bear).isInPlay(), "");
         eq("excess 2 hits the blocker's controller", life - 2, opp.getLife());
         eq("Hoarah is 4/4", "4/4", pt(cur(h)));
+        check("Hoarah has trample", cur(h).hasKeyword("Trample"), "");
     }
     void sc_hoarah_slam_big() {
         Card h = bf("Hoarah Loux, Chieftain of the Badlands", p);
