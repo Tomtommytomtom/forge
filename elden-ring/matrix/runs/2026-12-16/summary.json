@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:54:32+01:00",
+ "updated": "2026-12-16T10:54:36+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4425,
+ "games_done": 4450,
  "games_planned": 6600,
- "runs_done": 177,
+ "runs_done": 178,
  "runs_planned": 264,
  "decks": [
   {
@@ -96,23 +96,23 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 750,
-   "wins": 393,
-   "losses": 357,
+   "games": 775,
+   "wins": 416,
+   "losses": 359,
    "draws": 0,
-   "turns_won": 3884,
-   "turns_lost": 3890,
-   "first": 356,
-   "first_wins": 171,
-   "second": 394,
-   "second_wins": 222,
-   "mulligans": 182,
-   "win_rate": 52.4,
+   "turns_won": 4145,
+   "turns_lost": 3913,
+   "first": 359,
+   "first_wins": 174,
+   "second": 416,
+   "second_wins": 242,
+   "mulligans": 188,
+   "win_rate": 53.7,
    "interval": [
-    48.8,
-    56.0
+    50.2,
+    57.2
    ],
-   "avg_rounds_won": 9.9,
+   "avg_rounds_won": 10.0,
    "avg_rounds_lost": 10.9
   },
   {
@@ -222,21 +222,21 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 700,
-   "wins": 242,
-   "losses": 458,
+   "games": 725,
+   "wins": 244,
+   "losses": 481,
    "draws": 0,
-   "turns_won": 2900,
-   "turns_lost": 5347,
-   "first": 456,
-   "first_wins": 146,
-   "second": 244,
+   "turns_won": 2923,
+   "turns_lost": 5608,
+   "first": 478,
+   "first_wins": 148,
+   "second": 247,
    "second_wins": 96,
-   "mulligans": 198,
-   "win_rate": 34.6,
+   "mulligans": 203,
+   "win_rate": 33.7,
    "interval": [
-    31.1,
-    38.2
+    30.3,
+    37.2
    ],
    "avg_rounds_won": 12.0,
    "avg_rounds_lost": 11.7
@@ -834,23 +834,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 50,
-   "wins_a": 31,
-   "wins_b": 19,
+   "games": 75,
+   "wins_a": 54,
+   "wins_b": 21,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1113,
-   "a_first": 18,
-   "a_first_wins": 11,
-   "b_first": 32,
-   "b_first_wins": 12,
+   "turns": 1676,
+   "a_first": 21,
+   "a_first_wins": 14,
+   "b_first": 54,
+   "b_first_wins": 14,
    "problems": 0,
-   "win_rate_a": 62.0,
+   "win_rate_a": 72.0,
    "interval_a": [
-    48.2,
-    74.1
+    61.0,
+    80.9
    ],
-   "avg_rounds": 11.1
+   "avg_rounds": 11.2
   },
   {
    "a": "ELR Precon - Glintstone Academy",
