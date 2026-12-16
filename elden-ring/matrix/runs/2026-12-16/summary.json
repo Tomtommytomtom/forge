@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:39:24+01:00",
+ "updated": "2026-12-16T10:39:50+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 3250,
+ "games_done": 3275,
  "games_planned": 6600,
- "runs_done": 130,
+ "runs_done": 131,
  "runs_planned": 264,
  "decks": [
   {
@@ -117,45 +117,45 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 525,
-   "wins": 277,
-   "losses": 248,
+   "games": 550,
+   "wins": 289,
+   "losses": 261,
    "draws": 0,
-   "turns_won": 2757,
-   "turns_lost": 2711,
-   "first": 249,
-   "first_wins": 122,
-   "second": 276,
-   "second_wins": 155,
-   "mulligans": 114,
-   "win_rate": 52.8,
+   "turns_won": 2933,
+   "turns_lost": 2932,
+   "first": 261,
+   "first_wins": 127,
+   "second": 289,
+   "second_wins": 162,
+   "mulligans": 118,
+   "win_rate": 52.5,
    "interval": [
-    48.5,
-    57.0
+    48.4,
+    56.7
    ],
-   "avg_rounds_won": 10.0,
-   "avg_rounds_lost": 10.9
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 11.2
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 500,
-   "wins": 257,
-   "losses": 239,
+   "games": 525,
+   "wins": 270,
+   "losses": 251,
    "draws": 4,
-   "turns_won": 3882,
-   "turns_lost": 2861,
-   "first": 240,
-   "first_wins": 108,
-   "second": 256,
-   "second_wins": 149,
-   "mulligans": 125,
+   "turns_won": 4103,
+   "turns_lost": 3037,
+   "first": 253,
+   "first_wins": 114,
+   "second": 268,
+   "second_wins": 156,
+   "mulligans": 130,
    "win_rate": 51.8,
    "interval": [
-    47.4,
-    56.2
+    47.5,
+    56.1
    ],
-   "avg_rounds_won": 15.1,
-   "avg_rounds_lost": 12.0
+   "avg_rounds_won": 15.2,
+   "avg_rounds_lost": 12.1
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -918,23 +918,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 25,
-   "wins_a": 10,
-   "wins_b": 15,
+   "games": 50,
+   "wins_a": 23,
+   "wins_b": 27,
    "draws": 0,
    "timeouts": 0,
-   "turns": 763,
-   "a_first": 15,
-   "a_first_wins": 8,
-   "b_first": 10,
-   "b_first_wins": 8,
+   "turns": 1547,
+   "a_first": 28,
+   "a_first_wins": 14,
+   "b_first": 22,
+   "b_first_wins": 13,
    "problems": 0,
-   "win_rate_a": 40.0,
+   "win_rate_a": 46.0,
    "interval_a": [
-    23.4,
-    59.3
+    33.0,
+    59.6
    ],
-   "avg_rounds": 15.3
+   "avg_rounds": 15.5
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
