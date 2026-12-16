@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:13:08+01:00",
+ "updated": "2026-12-16T10:13:12+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1125,
+ "games_done": 1150,
  "games_planned": 6600,
- "runs_done": 45,
+ "runs_done": 46,
  "runs_planned": 264,
  "decks": [
   {
@@ -74,6 +74,27 @@
    "avg_rounds_lost": 11.0
   },
   {
+   "deck": "ELR Precon - Astel Starfall",
+   "games": 225,
+   "wins": 125,
+   "losses": 100,
+   "draws": 0,
+   "turns_won": 1296,
+   "turns_lost": 969,
+   "first": 101,
+   "first_wins": 56,
+   "second": 124,
+   "second_wins": 69,
+   "mulligans": 62,
+   "win_rate": 55.6,
+   "interval": [
+    49.0,
+    61.9
+   ],
+   "avg_rounds_won": 10.4,
+   "avg_rounds_lost": 9.7
+  },
+  {
    "deck": "ELR Precon - Mohgwyn Dynasty",
    "games": 200,
    "wins": 111,
@@ -95,27 +116,6 @@
    "avg_rounds_lost": 9.8
   },
   {
-   "deck": "ELR Precon - Astel Starfall",
-   "games": 200,
-   "wins": 107,
-   "losses": 93,
-   "draws": 0,
-   "turns_won": 1084,
-   "turns_lost": 893,
-   "first": 93,
-   "first_wins": 52,
-   "second": 107,
-   "second_wins": 55,
-   "mulligans": 57,
-   "win_rate": 53.5,
-   "interval": [
-    46.6,
-    60.3
-   ],
-   "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 9.6
-  },
-  {
    "deck": "ELR Precon - Night of the Black Knives",
    "games": 200,
    "wins": 104,
@@ -135,27 +135,6 @@
    ],
    "avg_rounds_won": 10.5,
    "avg_rounds_lost": 11.0
-  },
-  {
-   "deck": "ELR Precon - Prince of Death",
-   "games": 200,
-   "wins": 96,
-   "losses": 104,
-   "draws": 0,
-   "turns_won": 1111,
-   "turns_lost": 1074,
-   "first": 104,
-   "first_wins": 42,
-   "second": 96,
-   "second_wins": 54,
-   "mulligans": 45,
-   "win_rate": 48.0,
-   "interval": [
-    41.2,
-    54.9
-   ],
-   "avg_rounds_won": 11.6,
-   "avg_rounds_lost": 10.3
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -198,6 +177,27 @@
    ],
    "avg_rounds_won": 9.8,
    "avg_rounds_lost": 10.6
+  },
+  {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 225,
+   "wins": 103,
+   "losses": 122,
+   "draws": 0,
+   "turns_won": 1187,
+   "turns_lost": 1286,
+   "first": 121,
+   "first_wins": 45,
+   "second": 104,
+   "second_wins": 58,
+   "mulligans": 49,
+   "win_rate": 45.8,
+   "interval": [
+    39.4,
+    52.3
+   ],
+   "avg_rounds_won": 11.5,
+   "avg_rounds_lost": 10.5
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -393,23 +393,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Prince of Death",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 18,
+   "wins_b": 7,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 569,
+   "a_first": 8,
+   "a_first_wins": 4,
+   "b_first": 17,
+   "b_first_wins": 3,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 72.0,
    "interval_a": [
-    0.0,
-    100.0
+    52.4,
+    85.7
    ],
-   "avg_rounds": null
+   "avg_rounds": 11.4
   },
   {
    "a": "ELR Precon - Astel Starfall",
