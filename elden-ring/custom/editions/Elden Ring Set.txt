@@ -148,6 +148,7 @@ Type=Custom
 1114 U Blessed Dew Talisman
 1115 R Elphael, Brace of the Haligtree
 1116 U Ordina, Liturgical Town
+1117 R Unalloyed Gold Needle
 
 [tokens]
 52 glintblade

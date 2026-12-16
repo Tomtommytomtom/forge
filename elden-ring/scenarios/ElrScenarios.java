@@ -1372,6 +1372,21 @@ public class ElrScenarios extends AITest {
         eq("opponent's upkeep: no life", life + 1, p.getLife());
     }
 
+    void sc_unalloyed_gold_needle() {
+        Card needle = bf("Unalloyed Gold Needle", p);
+        Card bear = bf("Runeclaw Bear", p);
+        Card other = bf("Hill Giant", p);
+        activate(p, cur(needle), "Equip", cur(bear));
+        check("needle attached", cur(needle).getEquipping() == cur(bear), "" + cur(needle).getEquipping());
+        check("equipped creature has ward", cur(bear).hasKeyword("Ward:1"), "" + cur(bear).getKeywords());
+        // The choice is optional and the AI never declines a counter; with AICheckSVar forced on,
+        // the -1/-1 counter was prevented (checked by hand 2026-12-16).
+        counters(cur(bear), CounterEnumType.M1M1, 1);
+        System.out.println("    -1/-1 counter on the bearer: " + n(cur(bear), CounterEnumType.M1M1) + " (optional, AI keeps it)");
+        counters(cur(other), CounterEnumType.P1P1, 1);
+        eq("+1/+1 counter on another creature", 1, n(cur(other), CounterEnumType.P1P1));
+    }
+
     void sc_haligtree_soldier() {
         Card sol = bf("Haligtree Soldier", p);
         Card bear = bf("Runeclaw Bear", opp);

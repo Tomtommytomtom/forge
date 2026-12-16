@@ -3858,6 +3858,33 @@
       },
       "pool": false
     },
+    "unalloyed-gold-needle": {
+      "script": "custom/cards/elr/unalloyed_gold_needle.txt",
+      "pool": true,
+      "id": "47d273cd-847a-5e21-ba36-7ef6ee5893e6",
+      "oracle_id": "d60abe06-691b-56e3-ba48-bba5ba1bc665",
+      "collector_number": "unalloyed-gold-needle",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "299947d05251838b",
+      "fields": [
+        {
+          "name": "Unalloyed Gold Needle",
+          "mana_cost": "{1}",
+          "type_line": "Legendary Artifact — Equipment",
+          "oracle_text": "If one or more counters would be put on equipped creature, you may have none of them be put on it instead.\nEquipped creature has ward {1}.\nEquip {1}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1117",
+      "images": {
+        "Unalloyed Gold Needle": "2"
+      }
+    },
     "volcano-manor": {
       "script": "custom/cards/elr/volcano_manor.txt",
       "pool": true,
