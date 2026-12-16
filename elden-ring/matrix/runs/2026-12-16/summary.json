@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:29:16+01:00",
+ "updated": "2026-12-16T10:29:33+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2400,
+ "games_done": 2425,
  "games_planned": 6600,
- "runs_done": 96,
+ "runs_done": 97,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 400,
-   "wins": 252,
-   "losses": 147,
+   "games": 425,
+   "wins": 274,
+   "losses": 150,
    "draws": 1,
-   "turns_won": 2448,
-   "turns_lost": 1427,
-   "first": 147,
-   "first_wins": 103,
-   "second": 252,
-   "second_wins": 149,
-   "mulligans": 82,
-   "win_rate": 63.2,
+   "turns_won": 2704,
+   "turns_lost": 1468,
+   "first": 151,
+   "first_wins": 105,
+   "second": 273,
+   "second_wins": 169,
+   "mulligans": 86,
+   "win_rate": 64.6,
    "interval": [
-    58.3,
-    67.7
+    60.0,
+    69.0
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 9.9,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Dragon Cult",
@@ -116,27 +116,6 @@
    "avg_rounds_lost": 10.6
   },
   {
-   "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 400,
-   "wins": 207,
-   "losses": 190,
-   "draws": 3,
-   "turns_won": 3274,
-   "turns_lost": 2308,
-   "first": 194,
-   "first_wins": 90,
-   "second": 203,
-   "second_wins": 117,
-   "mulligans": 98,
-   "win_rate": 52.1,
-   "interval": [
-    47.2,
-    57.0
-   ],
-   "avg_rounds_won": 15.8,
-   "avg_rounds_lost": 12.1
-  },
-  {
    "deck": "ELR Precon - Night of the Black Knives",
    "games": 375,
    "wins": 187,
@@ -156,6 +135,27 @@
    ],
    "avg_rounds_won": 10.4,
    "avg_rounds_lost": 11.3
+  },
+  {
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 425,
+   "wins": 210,
+   "losses": 212,
+   "draws": 3,
+   "turns_won": 3315,
+   "turns_lost": 2564,
+   "first": 215,
+   "first_wins": 91,
+   "second": 207,
+   "second_wins": 119,
+   "mulligans": 106,
+   "win_rate": 49.8,
+   "interval": [
+    45.0,
+    54.5
+   ],
+   "avg_rounds_won": 15.8,
+   "avg_rounds_lost": 12.1
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -1023,23 +1023,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Starscourge",
-   "games": 25,
-   "wins_a": 8,
-   "wins_b": 16,
+   "games": 50,
+   "wins_a": 11,
+   "wins_b": 38,
    "draws": 1,
    "timeouts": 1,
-   "turns": 819,
-   "a_first": 16,
-   "a_first_wins": 7,
-   "b_first": 8,
-   "b_first_wins": 7,
+   "turns": 1410,
+   "a_first": 37,
+   "a_first_wins": 8,
+   "b_first": 12,
+   "b_first_wins": 9,
    "problems": 0,
-   "win_rate_a": 33.3,
+   "win_rate_a": 22.4,
    "interval_a": [
-    18.0,
-    53.3
+    13.0,
+    35.9
    ],
-   "avg_rounds": 16.4
+   "avg_rounds": 14.1
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
