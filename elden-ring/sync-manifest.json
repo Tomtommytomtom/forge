@@ -136,6 +136,33 @@
       },
       "forge_number": "914"
     },
+    "ancient-death-rancor": {
+      "script": "custom/cards/elr/ancient_death_rancor.txt",
+      "pool": true,
+      "id": "08fb10b7-79f3-523a-9c51-8f87f7beada8",
+      "oracle_id": "9a45f61c-cfde-5de7-ac4f-17611a8c0a38",
+      "collector_number": "ancient-death-rancor",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4d92fd8b8a5d2a70",
+      "fields": [
+        {
+          "name": "Ancient Death Rancor",
+          "mana_cost": "{1}{B}",
+          "type_line": "Sorcery",
+          "oracle_text": "Target creature gets -2/-2 until end of turn. If a creature entered the battlefield under your control from your graveyard this turn, that creature gets -4/-4 until end of turn instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1359",
+      "images": {
+        "Ancient Death Rancor": "2"
+      }
+    },
     "astel-naturalborn-of-the-void": {
       "script": "custom/cards/elr/astel_naturalborn_of_the_void.txt",
       "pool": true,
@@ -848,6 +875,60 @@
       },
       "forge_number": "903"
     },
+    "death-knight": {
+      "script": "custom/cards/elr/death_knight.txt",
+      "pool": true,
+      "id": "5ba3f71f-416b-5ccc-80ab-241e8cde86d7",
+      "oracle_id": "ea6adaef-c1a8-53a7-9b67-eead76f93812",
+      "collector_number": "death-knight",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "870d416411671497",
+      "fields": [
+        {
+          "name": "Death Knight",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Human Knight",
+          "oracle_text": "This creature has first strike as long as it's attacking.\nDeathblight 1 (Whenever this creature deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1351",
+      "images": {
+        "Death Knight": "2"
+      }
+    },
+    "death-lightning": {
+      "script": "custom/cards/elr/death_lightning.txt",
+      "pool": true,
+      "id": "07f3178b-e2d1-5393-b304-eea7fda34496",
+      "oracle_id": "dff22d89-73dd-5516-a144-45e90ef92397",
+      "collector_number": "death-lightning",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "1c0c1affcadebbe3",
+      "fields": [
+        {
+          "name": "Death Lightning",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Destroy target creature. Its controller gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1358",
+      "images": {
+        "Death Lightning": "2"
+      }
+    },
     "deathbird": {
       "script": "custom/cards/elr/deathbird.txt",
       "id": "bc27f0ef-0560-566b-80d6-53ec5ff077f8",
@@ -874,6 +955,60 @@
       },
       "pool": false
     },
+    "deeproot-basilisk": {
+      "script": "custom/cards/elr/deeproot_basilisk.txt",
+      "pool": true,
+      "id": "8005e020-e231-56eb-8b88-cb7454be7278",
+      "oracle_id": "2e76d07a-ebbd-5b48-bb25-b7faafe83b7e",
+      "collector_number": "deeproot-basilisk",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "39118294b02a534e",
+      "fields": [
+        {
+          "name": "Deeproot Basilisk",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Basilisk",
+          "oracle_text": "Deathblight 1 (Whenever this creature deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1350",
+      "images": {
+        "Deeproot Basilisk": "2"
+      }
+    },
+    "deeproot-depths": {
+      "script": "custom/cards/elr/deeproot_depths.txt",
+      "pool": true,
+      "id": "7a4cd3c8-359e-5307-b430-e0e6185ae6ec",
+      "oracle_id": "c11f104a-966d-5327-ac45-01e7b84a5f38",
+      "collector_number": "deeproot-depths",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3d90d2ea303bc70d",
+      "fields": [
+        {
+          "name": "Deeproot Depths",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As this land enters, you may reveal a Skeleton card or a legendary card from your hand. If you don't, this land enters tapped.\n{T}: Add {W} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1361",
+      "images": {
+        "Deeproot Depths": "2"
+      }
+    },
     "dung-eater-scourge-upon-the-living": {
       "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
       "id": "7f29c6ce-f2c5-5b13-86d8-7310068793d3",
@@ -899,6 +1034,33 @@
         "Dung Eater, Scourge upon the Living": "3-b137b035"
       },
       "pool": false
+    },
+    "eclipse-shotel": {
+      "script": "custom/cards/elr/eclipse_shotel.txt",
+      "pool": true,
+      "id": "fbbef5b4-4dc3-54aa-b4c5-3f9822e41d1e",
+      "oracle_id": "ed2ffec5-6e53-5a26-9f24-2ec4935d05ae",
+      "collector_number": "eclipse-shotel",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "0ef4605d3677b37f",
+      "fields": [
+        {
+          "name": "Eclipse Shotel",
+          "mana_cost": "{1}",
+          "type_line": "Artifact — Equipment",
+          "oracle_text": "Equipped creature gets +1/+0 and has deathblight 1. (Whenever it deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)\nEquip {2}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1360",
+      "images": {
+        "Eclipse Shotel": "2"
+      }
     },
     "erdtree-burial-watchdog": {
       "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
@@ -978,6 +1140,60 @@
       "forge_number": "950",
       "images": {
         "Fallingstar Crater": "2"
+      }
+    },
+    "fia-consort-of-the-dead": {
+      "script": "custom/cards/elr/fia_consort_of_the_dead.txt",
+      "pool": true,
+      "id": "f6f24455-54f3-5369-884a-fd0485f3d7c2",
+      "oracle_id": "6f27a9d0-3874-50cf-991c-d44a30d71a06",
+      "collector_number": "fia-consort-of-the-dead",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "b57cc4061e0e2542",
+      "fields": [
+        {
+          "name": "Fia, Consort of the Dead",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Legendary Creature — Human Cleric",
+          "oracle_text": "Whenever one or more creature cards leave your graveyard, each opponent gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1353",
+      "images": {
+        "Fia, Consort of the Dead": "4"
+      }
+    },
+    "fias-mist": {
+      "script": "custom/cards/elr/fias_mist.txt",
+      "pool": true,
+      "id": "c8421e1d-8c4f-56c5-8b66-28f728f91532",
+      "oracle_id": "d44858cf-ee82-5fd9-b3aa-38a8886df47d",
+      "collector_number": "fias-mist",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "07b44f183ca0cf89",
+      "fields": [
+        {
+          "name": "Fia's Mist",
+          "mana_cost": "{2}{B}",
+          "type_line": "Sorcery",
+          "oracle_text": "Target opponent gets two deathblight counters. Creatures that player controls get -1/-1 until end of turn. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1357",
+      "images": {
+        "Fia's Mist": "2"
       }
     },
     "flame-chariot": {
@@ -1282,6 +1498,33 @@
         "Godrick's Great Rune": "2-eb24a76b"
       },
       "pool": false
+    },
+    "godwyn-prince-of-death": {
+      "script": "custom/cards/elr/godwyn_prince_of_death.txt",
+      "pool": true,
+      "id": "d240eb46-6575-573c-a727-4732c3b25c3f",
+      "oracle_id": "bb24bfba-116a-58b1-ba74-518dcd4abc02",
+      "collector_number": "godwyn-prince-of-death",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "a5995ae4128f8970",
+      "fields": [
+        {
+          "name": "Godwyn, Prince of Death",
+          "mana_cost": "{2}{W}{B}",
+          "type_line": "Legendary Enchantment",
+          "oracle_text": "Players can't remove deathblight counters.\nEach creature card in your graveyard without Lives in Death has Lives in Death {3}{B}. (At the beginning of your upkeep, if that card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1356",
+      "images": {
+        "Godwyn, Prince of Death": "2"
+      }
     },
     "golden-hippopotamus": {
       "script": "custom/cards/elr/golden_hippopotamus.txt",
@@ -1680,6 +1923,60 @@
         "Leyndell Soldier": "7-f7a7b155"
       },
       "pool": false
+    },
+    "lichdragon-fortissax": {
+      "script": "custom/cards/elr/lichdragon_fortissax.txt",
+      "pool": true,
+      "id": "f3c28f2b-6698-5a07-8795-fae186ab5511",
+      "oracle_id": "b60c695b-ee71-5bc2-a5ae-797c5a65098a",
+      "collector_number": "lichdragon-fortissax",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "e7567fb62cf39cbf",
+      "fields": [
+        {
+          "name": "Lichdragon Fortissax",
+          "mana_cost": "{4}{B}{B}",
+          "type_line": "Legendary Creature — Dragon Skeleton",
+          "oracle_text": "Flying\nDeathblight 2 (Whenever this creature deals combat damage to a player, that player gets two deathblight counters. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)\nWhen Lichdragon Fortissax enters, target opponent gets two deathblight counters.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1355",
+      "images": {
+        "Lichdragon Fortissax": "2"
+      }
+    },
+    "lionel-the-lionhearted": {
+      "script": "custom/cards/elr/lionel_the_lionhearted.txt",
+      "pool": true,
+      "id": "80f1898b-e156-5992-8327-786cc26c67b0",
+      "oracle_id": "bedf0997-de3c-54b1-94fe-0e89cef07c4b",
+      "collector_number": "lionel-the-lionhearted",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "17bd71633266fb56",
+      "fields": [
+        {
+          "name": "Lionel the Lionhearted",
+          "mana_cost": "{2}{W}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "If a source would deal damage to another legendary creature you control, it deals that damage to Lionel the Lionhearted instead.\nLives in Death {3}{W} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {3}{W}. If you do, return it to the battlefield tapped.)",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1354",
+      "images": {
+        "Lionel the Lionhearted": "3"
+      }
     },
     "living-jar-warrior": {
       "script": "custom/cards/elr/living_jar_warrior.txt",
@@ -2410,6 +2707,33 @@
         "Igon, True Drake Warrior": "12-d510bfff"
       },
       "pool": false
+    },
+    "prince-of-deaths-throne": {
+      "script": "custom/cards/elr/prince_of_deaths_throne.txt",
+      "pool": true,
+      "id": "9a522d3a-d5ac-51e9-b1fd-4b89be29ab43",
+      "oracle_id": "69f263a7-402a-5bc4-9ffb-e574c82d65d3",
+      "collector_number": "prince-of-deaths-throne",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3d20b3b04cdf7f9b",
+      "fields": [
+        {
+          "name": "Prince of Death's Throne",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {W} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1362",
+      "images": {
+        "Prince of Death's Throne": "2"
+      }
     },
     "prison-town": {
       "script": "custom/cards/elr/prison_town.txt",
@@ -3476,6 +3800,33 @@
         "White Mask Varré": "10-3f11edae"
       },
       "pool": false
+    },
+    "wormface": {
+      "script": "custom/cards/elr/wormface.txt",
+      "pool": true,
+      "id": "4a1f05da-a5dc-53a8-950a-1d96156064a2",
+      "oracle_id": "f5bfaa8e-c271-5dea-874e-59cfb21dc016",
+      "collector_number": "wormface",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "0367d654ba97f8cf",
+      "fields": [
+        {
+          "name": "Wormface",
+          "mana_cost": "{3}{B}",
+          "type_line": "Creature — Horror",
+          "oracle_text": "Whenever this creature attacks, defending player gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)\nAs long as an opponent has four or more deathblight counters, this creature gets +2/+0 and has menace.",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1352",
+      "images": {
+        "Wormface": "3"
+      }
     }
   },
   "skipped": {

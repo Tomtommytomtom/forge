@@ -132,6 +132,19 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+1350 C Deeproot Basilisk
+1351 U Death Knight
+1352 U Wormface
+1353 R Fia, Consort of the Dead
+1354 R Lionel the Lionhearted
+1355 M Lichdragon Fortissax
+1356 M Godwyn, Prince of Death
+1357 U Fia's Mist
+1358 U Death Lightning
+1359 C Ancient Death Rancor
+1360 U Eclipse Shotel
+1361 R Deeproot Depths
+1362 U Prince of Death's Throne
 
 [tokens]
 52 glintblade

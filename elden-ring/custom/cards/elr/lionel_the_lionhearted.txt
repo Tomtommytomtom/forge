@@ -1,0 +1,10 @@
+Name:Lionel the Lionhearted
+ManaCost:2 W
+Types:Legendary Creature Human Knight
+PT:3/3
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Creature.Legendary+Other+YouCtrl | DamageTarget$ Self | ReplaceWith$ DmgMe | Description$ If a source would deal damage to another legendary creature you control, it deals that damage to CARDNAME instead.
+SVar:DmgMe:DB$ ReplaceEffect | VarName$ Affected | VarValue$ Self | VarType$ Card
+K:Lives in Death
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Graveyard | Execute$ TrigLivesInDeath | TriggerDescription$ Lives in Death {3}{W} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {3}{W}. If you do, return it to the battlefield tapped.)
+SVar:TrigLivesInDeath:AB$ ChangeZone | Named$ LivesInDeath | Cost$ 3 W | Defined$ Self | Origin$ Graveyard | Destination$ Battlefield | Tapped$ True
+Oracle:If a source would deal damage to another legendary creature you control, it deals that damage to Lionel the Lionhearted instead.\nLives in Death {3}{W} (At the beginning of your upkeep, if this card is in your graveyard, you may pay {3}{W}. If you do, return it to the battlefield tapped.)

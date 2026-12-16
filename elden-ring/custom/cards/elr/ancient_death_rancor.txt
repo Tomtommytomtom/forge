@@ -1,0 +1,7 @@
+Name:Ancient Death Rancor
+ManaCost:1 B
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -X | NumDef$ -X | IsCurse$ True | SpellDescription$ Target creature gets -2/-2 until end of turn. If a creature entered the battlefield under your control from your graveyard this turn, that creature gets -4/-4 until end of turn instead.
+SVar:X:Count$Compare Y GE1.4.2
+SVar:Y:Count$ThisTurnEntered_Battlefield_from_Graveyard_Creature.YouCtrl
+Oracle:Target creature gets -2/-2 until end of turn. If a creature entered the battlefield under your control from your graveyard this turn, that creature gets -4/-4 until end of turn instead.

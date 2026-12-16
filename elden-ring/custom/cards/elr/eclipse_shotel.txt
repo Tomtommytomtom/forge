@@ -1,0 +1,12 @@
+Name:Eclipse Shotel
+ManaCost:1
+Types:Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 1 | Description$ Equipped creature gets +1/+0 and has deathblight 1.
+T:Mode$ DamageDone | ValidSource$ Card.EquippedBy | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDeathblight | TriggerDescription$ Whenever equipped creature deals combat damage to a player, that player gets a deathblight counter. (A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)
+SVar:TrigDeathblight:DB$ PutCounter | Defined$ TriggeredTarget | CounterType$ DEATHBLIGHT | CounterNum$ 1 | SubAbility$ DBBlightFx
+SVar:DBBlightFx:DB$ Effect | Name$ Deathblight | Unique$ True | EffectOwner$ Player | Duration$ Permanent | Triggers$ BlightDecay | SubAbility$ DBBlightLose
+SVar:DBBlightLose:DB$ LosesGame | Defined$ Player.counters_GE7_DEATHBLIGHT
+SVar:BlightDecay:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | IsPresent$ Card.withDeathblight endures | PresentCompare$ EQ0 | Execute$ TrigBlightDecay | TriggerDescription$ At the beginning of your upkeep, remove a deathblight counter from yourself.
+SVar:TrigBlightDecay:DB$ RemoveCounter | Defined$ You | CounterType$ DEATHBLIGHT | CounterNum$ 1
+K:Equip:2
+Oracle:Equipped creature gets +1/+0 and has deathblight 1. (Whenever it deals combat damage to a player, that player gets a deathblight counter. A player with seven or more deathblight counters loses the game. At the beginning of each player's upkeep, that player removes a deathblight counter.)\nEquip {2}
