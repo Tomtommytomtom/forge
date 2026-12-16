@@ -190,12 +190,31 @@ Type=Custom
 1161 R Regal Omen Bairn
 1162 R Leyndell, Royal Capital
 1163 U Subterranean Shunning-Grounds
+1203 C Juvenile Scholar
+1204 C Glintstone Miner
+1205 U Knight of the Cuckoo
+1206 U Thops
+1207 U Twinsage Sorcerer
+1208 U Crystalian
+1209 M Rennala, Queen of the Full Moon
+1210 C Glintstone Pebble
+1211 C Academy Scroll
+1212 U Great Glintstone Shard
+1213 U Cannon of Haima
+1214 R Stars of Ruin
+1215 R Comet Azur
+1216 U Twinsage Glintstone Crown
+1217 R Raya Lucaria Grand Library
+1218 U Debate Parlor
 
 [tokens]
 52 glintblade
 933 human_serpent_token
 934 serpent_token_variable
 1100 crimson_tear
+1200 glintstone_token
+1201 troll_illusion_token
+1202 dragon_illusion_token
 
 [CreatureTypes]
 Albinauric:Albinaurics
@@ -209,9 +228,11 @@ Envoy:Envoys
 Misbegotten:Misbegottens
 Perfumer:Perfumers
 Omenborn:Omenborns
+Crystalian:Crystalians
 
 [EnchantmentTypes]
 Glintblade:Glintblades
 
 [ArtifactTypes]
 Tear:Tears
+Glintstone:Glintstones

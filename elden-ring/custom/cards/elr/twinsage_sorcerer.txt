@@ -1,0 +1,7 @@
+Name:Twinsage Sorcerer
+ManaCost:2 U
+Types:Creature Human Wizard
+PT:2/3
+T:Mode$ SpellCast | ValidCard$ Card.YouCtrl | ValidActivatingPlayer$ You | TriggerZones$ Battlefield | ActivatorThisTurnCast$ EQ2 | Execute$ TrigReturn | TriggerDescription$ Whenever you cast your second spell each turn, return target instant or sorcery card with mana value 2 or less from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Instant.YouOwn+cmcLE2,Sorcery.YouOwn+cmcLE2 | TgtPrompt$ Select target instant or sorcery card in your graveyard
+Oracle:Whenever you cast your second spell each turn, return target instant or sorcery card with mana value 2 or less from your graveyard to your hand.

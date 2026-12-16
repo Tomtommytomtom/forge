@@ -1,0 +1,6 @@
+Name:Cannon of Haima
+ManaCost:2 R
+Types:Sorcery
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 3 | SubAbility$ DBDamageAll | SpellDescription$ CARDNAME deals 3 damage to target creature and 1 damage to each other creature that creature's controller controls.
+SVar:DBDamageAll:DB$ DamageAll | ValidCards$ Creature.NotDefinedTargeted+ControlledBy TargetedController | NumDmg$ 1
+Oracle:Cannon of Haima deals 3 damage to target creature and 1 damage to each other creature that creature's controller controls.

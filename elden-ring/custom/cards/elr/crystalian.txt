@@ -1,0 +1,8 @@
+Name:Crystalian
+ManaCost:3
+Types:Artifact Creature Crystalian
+PT:3/2
+K:etbCounter:SHIELD:1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME dies, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintstone_token | TokenOwner$ You
+Oracle:This creature enters with a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)\nWhen this creature dies, create a Glintstone token. (It's an artifact with "{T}, Sacrifice this artifact: Add one mana of any color. Spend this mana only to cast an instant or sorcery spell.")
