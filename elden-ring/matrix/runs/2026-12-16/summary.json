@@ -2,31 +2,31 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:00:32+01:00",
+ "updated": "2026-12-16T11:00:36+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4825,
+ "games_done": 4850,
  "games_planned": 6600,
- "runs_done": 193,
+ "runs_done": 194,
  "runs_planned": 264,
  "decks": [
   {
    "deck": "ELR Precon - Omen King's Vigil",
-   "games": 775,
-   "wins": 530,
-   "losses": 241,
+   "games": 800,
+   "wins": 551,
+   "losses": 245,
    "draws": 4,
-   "turns_won": 5687,
-   "turns_lost": 2645,
-   "first": 246,
-   "first_wins": 159,
-   "second": 525,
-   "second_wins": 371,
-   "mulligans": 125,
-   "win_rate": 68.7,
+   "turns_won": 5921,
+   "turns_lost": 2696,
+   "first": 250,
+   "first_wins": 162,
+   "second": 546,
+   "second_wins": 389,
+   "mulligans": 132,
+   "win_rate": 69.2,
    "interval": [
-    65.4,
-    71.9
+    65.9,
+    72.3
    ],
    "avg_rounds_won": 10.7,
    "avg_rounds_lost": 11.0
@@ -243,24 +243,24 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 800,
-   "wins": 272,
-   "losses": 528,
+   "games": 825,
+   "wins": 276,
+   "losses": 549,
    "draws": 0,
-   "turns_won": 3230,
-   "turns_lost": 6106,
-   "first": 525,
-   "first_wins": 171,
-   "second": 275,
-   "second_wins": 101,
-   "mulligans": 233,
-   "win_rate": 34.0,
+   "turns_won": 3281,
+   "turns_lost": 6340,
+   "first": 546,
+   "first_wins": 174,
+   "second": 279,
+   "second_wins": 102,
+   "mulligans": 238,
+   "win_rate": 33.5,
    "interval": [
-    30.8,
-    37.4
+    30.3,
+    36.7
    ],
    "avg_rounds_won": 11.9,
-   "avg_rounds_lost": 11.6
+   "avg_rounds_lost": 11.5
   }
  ],
  "pairings": [
@@ -1380,23 +1380,23 @@
   {
    "a": "ELR Precon - Omen King's Vigil",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 50,
-   "wins_a": 39,
-   "wins_b": 11,
+   "games": 75,
+   "wins_a": 60,
+   "wins_b": 15,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1195,
-   "a_first": 13,
-   "a_first_wins": 13,
-   "b_first": 37,
-   "b_first_wins": 11,
+   "turns": 1759,
+   "a_first": 17,
+   "a_first_wins": 16,
+   "b_first": 58,
+   "b_first_wins": 14,
    "problems": 0,
-   "win_rate_a": 78.0,
+   "win_rate_a": 80.0,
    "interval_a": [
-    64.8,
-    87.2
+    69.6,
+    87.5
    ],
-   "avg_rounds": 11.9
+   "avg_rounds": 11.7
   },
   {
    "a": "ELR Precon - Omen King's Vigil",
