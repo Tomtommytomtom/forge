@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:09:23+01:00",
+ "updated": "2026-12-16T10:09:46+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 825,
+ "games_done": 850,
  "games_planned": 6600,
- "runs_done": 33,
+ "runs_done": 34,
  "runs_planned": 264,
  "decks": [
   {
@@ -137,6 +137,27 @@
    "avg_rounds_lost": 9.6
   },
   {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 175,
+   "wins": 82,
+   "losses": 93,
+   "draws": 0,
+   "turns_won": 950,
+   "turns_lost": 966,
+   "first": 92,
+   "first_wins": 36,
+   "second": 83,
+   "second_wins": 46,
+   "mulligans": 36,
+   "win_rate": 46.9,
+   "interval": [
+    39.6,
+    54.2
+   ],
+   "avg_rounds_won": 11.6,
+   "avg_rounds_lost": 10.4
+  },
+  {
    "deck": "ELR Precon - Glintstone Academy",
    "games": 200,
    "wins": 90,
@@ -155,27 +176,6 @@
     51.9
    ],
    "avg_rounds_won": 9.5,
-   "avg_rounds_lost": 10.2
-  },
-  {
-   "deck": "ELR Precon - Prince of Death",
-   "games": 150,
-   "wins": 67,
-   "losses": 83,
-   "draws": 0,
-   "turns_won": 803,
-   "turns_lost": 850,
-   "first": 82,
-   "first_wins": 31,
-   "second": 68,
-   "second_wins": 36,
-   "mulligans": 28,
-   "win_rate": 44.7,
-   "interval": [
-    36.9,
-    52.7
-   ],
-   "avg_rounds_won": 12.0,
    "avg_rounds_lost": 10.2
   },
   {
@@ -243,23 +243,23 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 150,
-   "wins": 40,
-   "losses": 110,
+   "games": 175,
+   "wins": 50,
+   "losses": 125,
    "draws": 0,
-   "turns_won": 351,
-   "turns_lost": 1007,
-   "first": 111,
-   "first_wins": 32,
-   "second": 39,
-   "second_wins": 8,
-   "mulligans": 108,
-   "win_rate": 26.7,
+   "turns_won": 467,
+   "turns_lost": 1154,
+   "first": 126,
+   "first_wins": 37,
+   "second": 49,
+   "second_wins": 13,
+   "mulligans": 122,
+   "win_rate": 28.6,
    "interval": [
-    20.2,
-    34.3
+    22.4,
+    35.7
    ],
-   "avg_rounds_won": 8.8,
+   "avg_rounds_won": 9.3,
    "avg_rounds_lost": 9.2
   }
  ],
@@ -1443,23 +1443,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Raya Lucaria",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 15,
+   "wins_b": 10,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 516,
+   "a_first": 10,
+   "a_first_wins": 5,
+   "b_first": 15,
+   "b_first_wins": 5,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 60.0,
    "interval_a": [
-    0.0,
-    100.0
+    40.7,
+    76.6
    ],
-   "avg_rounds": null
+   "avg_rounds": 10.3
   },
   {
    "a": "ELR Precon - Prince of Death",
