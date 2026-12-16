@@ -1278,6 +1278,20 @@ public class ElrScenarios extends AITest {
         eq("my own rotten creature costs me nothing", my, p.getLife());
     }
 
+    void sc_rot_pot() {
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        check("Rot Pot cannot target a clean creature", !castNoResolve(p, "Rot Pot", cur(bear)) || count("Runeclaw Bear", ZoneType.Battlefield) == 1, "");
+        resolveAll();
+        eq("clean bear survives", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        untapLands(p);
+        cast(p, "Rot Pot", cur(giant));
+        eq("Rot Pot destroys the rotten giant", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+
     void sc_millicent() {
         Card m = bf("Millicent, Unalloyed", p);
         Card a = bf("Putrid Avatar", p);

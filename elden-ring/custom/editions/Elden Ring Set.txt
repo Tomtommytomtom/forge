@@ -147,6 +147,7 @@ Type=Custom
 1262 R Swamp of Aeonia
 1263 U Roots of the Haligtree
 1264 R Scarlet Rot
+1265 U Rot Pot
 
 [tokens]
 52 glintblade
