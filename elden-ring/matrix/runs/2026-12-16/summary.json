@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:47:06+01:00",
+ "updated": "2026-12-16T10:47:37+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 3750,
+ "games_done": 3775,
  "games_planned": 6600,
- "runs_done": 150,
+ "runs_done": 151,
  "runs_planned": 264,
  "decks": [
   {
@@ -75,24 +75,24 @@
   },
   {
    "deck": "ELR Precon - Astel Starfall",
-   "games": 650,
-   "wins": 375,
-   "losses": 275,
+   "games": 675,
+   "wins": 390,
+   "losses": 285,
    "draws": 0,
-   "turns_won": 3845,
-   "turns_lost": 2668,
-   "first": 276,
-   "first_wins": 159,
-   "second": 374,
-   "second_wins": 216,
-   "mulligans": 168,
-   "win_rate": 57.7,
+   "turns_won": 3990,
+   "turns_lost": 2750,
+   "first": 286,
+   "first_wins": 166,
+   "second": 389,
+   "second_wins": 224,
+   "mulligans": 171,
+   "win_rate": 57.8,
    "interval": [
-    53.9,
+    54.0,
     61.4
    ],
-   "avg_rounds_won": 10.3,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 10.2,
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 600,
-   "wins": 311,
-   "losses": 289,
+   "games": 625,
+   "wins": 321,
+   "losses": 304,
    "draws": 0,
-   "turns_won": 3139,
-   "turns_lost": 3182,
-   "first": 288,
-   "first_wins": 139,
-   "second": 312,
-   "second_wins": 172,
-   "mulligans": 127,
-   "win_rate": 51.8,
+   "turns_won": 3221,
+   "turns_lost": 3327,
+   "first": 303,
+   "first_wins": 146,
+   "second": 322,
+   "second_wins": 175,
+   "mulligans": 135,
+   "win_rate": 51.4,
    "interval": [
-    47.8,
-    55.8
+    47.4,
+    55.3
    ],
-   "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 11.0
+   "avg_rounds_won": 10.0,
+   "avg_rounds_lost": 10.9
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -351,23 +351,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 50,
-   "wins_a": 30,
-   "wins_b": 20,
+   "games": 75,
+   "wins_a": 45,
+   "wins_b": 30,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1001,
-   "a_first": 21,
-   "a_first_wins": 12,
-   "b_first": 29,
-   "b_first_wins": 11,
+   "turns": 1441,
+   "a_first": 31,
+   "a_first_wins": 19,
+   "b_first": 44,
+   "b_first_wins": 18,
    "problems": 0,
    "win_rate_a": 60.0,
    "interval_a": [
-    46.2,
-    72.4
+    48.7,
+    70.3
    ],
-   "avg_rounds": 10.0
+   "avg_rounds": 9.6
   },
   {
    "a": "ELR Precon - Astel Starfall",
