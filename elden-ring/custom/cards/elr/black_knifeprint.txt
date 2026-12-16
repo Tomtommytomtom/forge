@@ -1,0 +1,10 @@
+Name:Black Knifeprint
+ManaCost:1 U
+Types:Artifact
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigSurveil | TriggerDescription$ When this artifact enters, surveil 1.
+SVar:TrigSurveil:DB$ Surveil | Amount$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | CheckSVar$ BlackKnives | SVarCompare$ GE2 | Execute$ TrigDraw | TriggerDescription$ Black Knives — At the beginning of your end step, if two or more creatures you control dealt combat damage to a player this turn, draw a card.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
+SVar:BlackKnives:Count$Valid Creature.YouCtrl+dealtCombatDamageThisTurn Player
+DeckHas:Ability$Surveil|Graveyard
+Oracle:When this artifact enters, surveil 1.\nBlack Knives — At the beginning of your end step, if two or more creatures you control dealt combat damage to a player this turn, draw a card.

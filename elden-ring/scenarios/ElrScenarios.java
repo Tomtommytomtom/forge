@@ -1229,19 +1229,27 @@ public class ElrScenarios extends AITest {
         eq("Black Knives: wall dies", 0, count("Wall of Wood", ZoneType.Battlefield));
     }
     void sc_bk_rogier() {
-        bf("Sorcerer Rogier", p); bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
+        bf("Black Knifeprint", p); bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
         int hand0 = p.getCardsIn(ZoneType.Hand).size();
         combat();
         playUntilPhase(game, PhaseType.CLEANUP);
-        eq("Black Knives: Rogier draws at the end step", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("Black Knives: Black Knifeprint draws at the end step", hand0 + 1, p.getCardsIn(ZoneType.Hand).size());
     }
     void sc_bk_rogier_single_hit() {
-        bf("Sorcerer Rogier", p); bf("Sellian Sorcerer", p);
+        bf("Black Knifeprint", p); bf("Sellian Sorcerer", p);
         Card wall = bf("Wall of Stone", opp);
         int hand0 = p.getCardsIn(ZoneType.Hand).size();
         combat();
         playUntilPhase(game, PhaseType.CLEANUP);
         eq("one hit: no card", hand0, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_bk_rogier_death() {
+        bf("Sorcerer Rogier", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card r = bf("Ranni the Witch", p);
+        Card giant = bf("Hill Giant", opp);
+        kill(bear);
+        eq("a death makes Rogier surveil (Ranni shrinks the giant)", "2/2", pt(cur(giant)));
     }
     void sc_bk_black_knife() {
         Card s1 = bf("Sellian Sorcerer", p); bf("Sellian Sorcerer", p);
@@ -1301,8 +1309,8 @@ public class ElrScenarios extends AITest {
         Card s = bf("Sellian Sorcerer", p);
         check("activated", activate(p, cur(t), "Sacrifice", s), "");
         check("sorcerer indestructible", cur(s).hasKeyword("Indestructible"), "" + cur(s).getKeywords());
-        Card sp = find("Spirit Token", ZoneType.Battlefield);
-        check("Spirit token with flying and deathtouch", sp != null && sp.hasKeyword("Flying") && sp.hasKeyword("Deathtouch") && sp.getColor().hasBlack() && pt(sp).equals("1/1"), "" + sp);
+        Card sp = find("Spirit Assassin Token", ZoneType.Battlefield);
+        check("Spirit Assassin token with menace and deathtouch, no flying", sp != null && sp.hasKeyword("Menace") && sp.hasKeyword("Deathtouch") && !sp.hasKeyword("Flying") && sp.getColor().hasBlack() && pt(sp).equals("1/1"), "" + sp);
     }
     void sc_bk_seluvis() {
         bf("Preceptor Seluvis", p);
