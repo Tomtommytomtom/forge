@@ -1240,7 +1240,7 @@ public class ElrScenarios extends AITest {
         int life = p.getLife(), oppLife = opp.getLife();
         Card k = enter("Cleanrot Knight", p);
         eq("knight put the counter on itself (only target)", 1, n(cur(k), CounterEnumType.M1M1));
-        eq("Bloom drains", oppLife - 1, opp.getLife());
+        eq("Bloom no longer drains", oppLife, opp.getLife());
         eq("Bloom gains", life + 1, p.getLife());
     }
 

@@ -723,14 +723,14 @@
       "collector_number": "cleanrot-knight",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "69a652769d03b4fe",
+      "rev": 7,
+      "rules_hash": "fe0103eb0e43662e",
       "fields": [
         {
           "name": "Cleanrot Knight",
           "mana_cost": "{1}{B}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, each opponent loses 1 life and you gain 1 life.",
+          "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, you gain 1 life.",
           "power": "2",
           "toughness": "3",
           "loyalty": ""
@@ -739,7 +739,7 @@
       "needs_script": false,
       "forge_number": "1251",
       "images": {
-        "Cleanrot Knight": "6"
+        "Cleanrot Knight": "7"
       }
     },
     "collapsing-stars": {
