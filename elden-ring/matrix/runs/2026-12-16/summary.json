@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:31:28+01:00",
+ "updated": "2026-12-16T10:31:54+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2600,
+ "games_done": 2625,
  "games_planned": 6600,
- "runs_done": 104,
+ "runs_done": 105,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 425,
-   "wins": 261,
-   "losses": 164,
+   "games": 450,
+   "wins": 280,
+   "losses": 170,
    "draws": 0,
-   "turns_won": 2206,
-   "turns_lost": 1590,
-   "first": 169,
-   "first_wins": 114,
-   "second": 256,
-   "second_wins": 147,
-   "mulligans": 96,
-   "win_rate": 61.4,
+   "turns_won": 2355,
+   "turns_lost": 1638,
+   "first": 175,
+   "first_wins": 120,
+   "second": 275,
+   "second_wins": 160,
+   "mulligans": 102,
+   "win_rate": 62.2,
    "interval": [
-    56.7,
-    65.9
+    57.7,
+    66.6
    ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 8.4,
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Starscourge",
@@ -201,24 +201,24 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 400,
-   "wins": 160,
-   "losses": 240,
+   "games": 425,
+   "wins": 166,
+   "losses": 259,
    "draws": 0,
-   "turns_won": 1551,
-   "turns_lost": 2331,
-   "first": 234,
-   "first_wins": 84,
-   "second": 166,
+   "turns_won": 1599,
+   "turns_lost": 2480,
+   "first": 253,
+   "first_wins": 90,
+   "second": 172,
    "second_wins": 76,
-   "mulligans": 155,
-   "win_rate": 40.0,
+   "mulligans": 161,
+   "win_rate": 39.1,
    "interval": [
-    35.3,
-    44.9
+    34.5,
+    43.8
    ],
-   "avg_rounds_won": 9.7,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 9.6,
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
@@ -687,21 +687,21 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Volcano Manor",
-   "games": 25,
-   "wins_a": 20,
-   "wins_b": 5,
+   "games": 50,
+   "wins_a": 39,
+   "wins_b": 11,
    "draws": 0,
    "timeouts": 0,
-   "turns": 385,
-   "a_first": 5,
-   "a_first_wins": 4,
-   "b_first": 20,
-   "b_first_wins": 4,
+   "turns": 767,
+   "a_first": 11,
+   "a_first_wins": 10,
+   "b_first": 39,
+   "b_first_wins": 10,
    "problems": 0,
-   "win_rate_a": 80.0,
+   "win_rate_a": 78.0,
    "interval_a": [
-    60.9,
-    91.1
+    64.8,
+    87.2
    ],
    "avg_rounds": 7.7
   },
