@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:08:16+01:00",
+ "updated": "2026-12-16T11:08:42+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5425,
+ "games_done": 5450,
  "games_planned": 6600,
- "runs_done": 217,
+ "runs_done": 218,
  "runs_planned": 264,
  "decks": [
   {
@@ -116,46 +116,46 @@
    "avg_rounds_lost": 10.9
   },
   {
-   "deck": "ELR Precon - Haligtree Sanctuary",
+   "deck": "ELR Precon - Night of the Black Knives",
    "games": 875,
-   "wins": 441,
-   "losses": 425,
-   "draws": 9,
-   "turns_won": 6745,
-   "turns_lost": 5398,
-   "first": 429,
-   "first_wins": 190,
-   "second": 437,
-   "second_wins": 251,
-   "mulligans": 198,
-   "win_rate": 50.9,
+   "wins": 447,
+   "losses": 428,
+   "draws": 0,
+   "turns_won": 4555,
+   "turns_lost": 4871,
+   "first": 426,
+   "first_wins": 204,
+   "second": 449,
+   "second_wins": 243,
+   "mulligans": 187,
+   "win_rate": 51.1,
    "interval": [
-    47.6,
-    54.2
+    47.8,
+    54.4
    ],
-   "avg_rounds_won": 15.3,
-   "avg_rounds_lost": 12.7
+   "avg_rounds_won": 10.2,
+   "avg_rounds_lost": 11.4
   },
   {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 850,
-   "wins": 433,
-   "losses": 417,
-   "draws": 0,
-   "turns_won": 4388,
-   "turns_lost": 4673,
-   "first": 415,
-   "first_wins": 195,
-   "second": 435,
-   "second_wins": 238,
-   "mulligans": 183,
-   "win_rate": 50.9,
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 900,
+   "wins": 452,
+   "losses": 439,
+   "draws": 9,
+   "turns_won": 6943,
+   "turns_lost": 5565,
+   "first": 443,
+   "first_wins": 199,
+   "second": 448,
+   "second_wins": 253,
+   "mulligans": 203,
+   "win_rate": 50.7,
    "interval": [
-    47.6,
-    54.3
+    47.5,
+    54.0
    ],
-   "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 11.2
+   "avg_rounds_won": 15.4,
+   "avg_rounds_lost": 12.7
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -918,23 +918,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Night of the Black Knives",
-   "games": 75,
-   "wins_a": 38,
-   "wins_b": 37,
+   "games": 100,
+   "wins_a": 49,
+   "wins_b": 51,
    "draws": 0,
    "timeouts": 0,
-   "turns": 2275,
-   "a_first": 37,
-   "a_first_wins": 20,
-   "b_first": 38,
-   "b_first_wins": 20,
+   "turns": 2988,
+   "a_first": 51,
+   "a_first_wins": 29,
+   "b_first": 49,
+   "b_first_wins": 29,
    "problems": 0,
-   "win_rate_a": 50.7,
+   "win_rate_a": 49.0,
    "interval_a": [
-    39.6,
-    61.7
+    39.4,
+    58.7
    ],
-   "avg_rounds": 15.2
+   "avg_rounds": 14.9
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
