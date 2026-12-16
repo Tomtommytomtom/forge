@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**6075 of 6600 games (92%), 243 of 264 runs.** Updated 2026-12-16 11:16. Forge commit `cd39cd35d0`.
+**6100 of 6600 games (92%), 244 of 264 runs.** Updated 2026-12-16 11:17. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,9 +8,9 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **70.0%** | 67-72% | 695-298 | 66% | 72% | 10.8 | 11.1 |
+| 1 | Omen King's Vigil | OK | **69.6%** | 66-72% | 709-309 | 66% | 71% | 10.8 | 11.0 |
 | 2 | Dragon Cult | DC | **63.6%** | 60-66% | 636-364 | 67% | 62% | 8.2 | 9.3 |
-| 3 | Starscourge | ST | **60.7%** | 57-63% | 606-393 | 63% | 59% | 10.0 | 9.6 |
+| 3 | Starscourge | ST | **60.3%** | 57-63% | 617-407 | 63% | 58% | 10.0 | 9.7 |
 | 4 | Astel Starfall | AS | **57.3%** | 54-60% | 602-448 | 57% | 58% | 10.5 | 9.8 |
 | 5 | Glintstone Academy | GA | **53.2%** | 50-56% | 585-515 | 48% | 58% | 10.0 | 11.0 |
 | 6 | Night of the Black Knives | NB | **52.4%** | 49-55% | 511-464 | 49% | 55% | 10.2 | 11.3 |
@@ -27,9 +27,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 | | OK | DC | ST | AS | GA | NB | HS | PD | MD | VM | RL | SR |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 46 | 53 (75) | 49 | **72** | **85** (75) | **74** (75) | **72** | **77** | **87** | **78** | **80** (75) |
+| **OK** Omen King's Vigil | · | 46 | 54 | 49 | **72** | **85** (75) | **74** (75) | **72** | **77** | **87** | **78** | **80** (75) |
 | **DC** Dragon Cult | 54 | · | 50 | **64** (75) | 56 | **65** (75) | 45 (75) | **76** (75) | **69** | **70** | **74** | **75** |
-| **ST** Starscourge | 47 (75) | 50 | · | 58 | **61** | 41 | **73** | **76** (75) | **64** | 53 (75) | **72** (75) | **74** |
+| **ST** Starscourge | 46 | 50 | · | 58 | **61** | 41 | **73** | **76** (75) | **64** | 53 (75) | **72** (75) | **74** |
 | **AS** Astel Starfall | 51 | **36** (75) | 42 | · | 51 | 60 (75) | 59 | **70** | 45 | **73** | **65** | **74** |
 | **GA** Glintstone Academy | **28** | 44 | **39** | 49 | · | 48 | 56 | 45 | **69** | **66** | **70** | **71** |
 | **NB** Night of the Black Knives | **15** (75) | **35** (75) | 59 | 40 (75) | 52 | · | 51 | **61** | 53 (75) | **73** | **71** (75) | 55 |
