@@ -1,0 +1,10 @@
+Name:Starscourge Greatsword
+ManaCost:2
+Types:Legendary Artifact Equipment
+S:Mode$ Continuous | Affected$ Creature.EquippedBy | AddPower$ 2 | AddToughness$ 1 | AddTrigger$ ChallengeTrig | AddSVar$ TrigChallenge & DBChallengeUntap | Description$ Equipped creature gets +2/+1 and has challenge. (Whenever it attacks, you may have target creature defending player controls untap and block it this combat if able.)
+SVar:ChallengeTrig:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChallenge | TriggerDescription$ Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)
+SVar:TrigChallenge:DB$ MustBlock | Named$ Challenge | Duration$ UntilEndOfCombat | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature defending player controls | SubAbility$ DBChallengeUntap
+SVar:DBChallengeUntap:DB$ Untap | Defined$ Targeted
+K:Equip:1:Creature.YouCtrl+Legendary:legendary creature
+K:Equip:3
+Oracle:Equipped creature gets +2/+1 and has challenge. (Whenever it attacks, you may have target creature defending player controls untap and block it this combat if able.)\nEquip legendary creature {1}\nEquip {3}

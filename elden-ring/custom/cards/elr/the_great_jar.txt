@@ -1,0 +1,7 @@
+Name:The Great-Jar
+ManaCost:2 G
+Types:Legendary Artifact Creature Warrior
+PT:2/5
+T:Mode$ AttackerBlocked | ValidCard$ Creature.YouCtrl+powerGE4 | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever a creature you control with power 4 or greater becomes blocked, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Whenever a creature you control with power 4 or greater becomes blocked, draw a card. This ability triggers only once each turn.

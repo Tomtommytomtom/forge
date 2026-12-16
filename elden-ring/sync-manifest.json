@@ -117,14 +117,14 @@
       "collector_number": "29",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "c1dd38ed35de01a7",
+      "rev": 8,
+      "rules_hash": "e01e1b965f0610d5",
       "fields": [
         {
           "name": "Alexander, Warrior Jar",
           "mana_cost": "{1}{R}{G}",
           "type_line": "Legendary Artifact Creature — Warrior",
-          "oracle_text": "Whenever Alexander, Warrior Jar attacks, target creature defending player controls blocks it this combat if able.\nWhenever Alexander deals combat damage to a player, draw a card.\nWhenever a creature dealt damage by Alexander this turn dies, put a +1/+1 counter on Alexander.",
+          "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Alexander deals combat damage to a player, draw a card.\nWhenever a creature dealt damage by Alexander this turn dies, put a +1/+1 counter on Alexander.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -132,7 +132,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Alexander, Warrior Jar": "7-761e7c84"
+        "Alexander, Warrior Jar": "8"
       },
       "pool": false
     },
@@ -1090,6 +1090,33 @@
       },
       "pool": false
     },
+    "demi-human-pack": {
+      "script": "custom/cards/elr/demi_human_pack.txt",
+      "pool": true,
+      "id": "e7db9f03-94ef-5b48-8b96-15fe4cc70918",
+      "oracle_id": "dd987f39-2291-58e2-9c49-8d43fa74617d",
+      "collector_number": "demi-human-pack",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "b6354ee2f6ff76a6",
+      "fields": [
+        {
+          "name": "Demi-Human Pack",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Demi-Human",
+          "oracle_text": "Whenever this creature attacks, if you control a creature with power 4 or greater, this creature gets +1/+0 until end of turn.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1051",
+      "images": {
+        "Demi-Human Pack": "4"
+      }
+    },
     "dung-eater-scourge-upon-the-living": {
       "script": "custom/cards/elr/dung_eater_scourge_upon_the_living.txt",
       "id": "7f29c6ce-f2c5-5b13-86d8-7310068793d3",
@@ -1605,6 +1632,33 @@
       },
       "pool": false
     },
+    "hoarah-loux-chieftain-of-the-badlands": {
+      "script": "custom/cards/elr/hoarah_loux_chieftain_of_the_badlands.txt",
+      "pool": true,
+      "id": "ad78c1e8-c0a3-505f-bc91-0d84f30c906a",
+      "oracle_id": "28aa9936-adb8-5162-9098-4bc62d83362e",
+      "collector_number": "hoarah-loux-chieftain-of-the-badlands",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "ef5fbb6daa853692",
+      "fields": [
+        {
+          "name": "Hoarah Loux, Chieftain of the Badlands",
+          "mana_cost": "{3}{R}{G}",
+          "type_line": "Legendary Creature — Human Warrior",
+          "oracle_text": "Trample, Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals damage equal to his power to that creature. Excess damage he deals this way is dealt to that creature's controller instead.",
+          "power": "4",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1053",
+      "images": {
+        "Hoarah Loux, Chieftain of the Badlands": "5-6970771d"
+      }
+    },
     "honored-guest-of-volcano-manor": {
       "script": "custom/cards/elr/honored_guest_of_volcano_manor.txt",
       "pool": true,
@@ -1792,6 +1846,33 @@
         "Lazuli Sorcerer": "3-3b24f441"
       },
       "forge_number": "915"
+    },
+    "leonard-radahns-steed": {
+      "script": "custom/cards/elr/leonard_radahns_steed.txt",
+      "pool": true,
+      "id": "2940867e-9fe5-5278-954c-41366fe14b8b",
+      "oracle_id": "3ab0b436-92d6-542a-ab0a-57d80ccb8cc2",
+      "collector_number": "leonard-radahns-steed",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "24513fe19ef7b1fc",
+      "fields": [
+        {
+          "name": "Leonard, Radahn's Steed",
+          "mana_cost": "{1}{G}",
+          "type_line": "Legendary Creature — Horse Mount",
+          "oracle_text": "Prevent all damage that would be dealt to Leonard by sources you control.\nWhenever Leonard attacks while saddled, target creature that saddled it this turn fights up to one target creature defending player controls.\nSaddle 4 (Tap any number of other creatures you control with total power 4 or more: This Mount becomes saddled until end of turn. Saddle only as a sorcery.)",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1050",
+      "images": {
+        "Leonard, Radahn's Steed": "5"
+      }
     },
     "lesser-runebear": {
       "script": "custom/cards/elr/lesser_runebear.txt",
@@ -2327,6 +2408,33 @@
       },
       "pool": false
     },
+    "mistwood": {
+      "script": "custom/cards/elr/mistwood.txt",
+      "pool": true,
+      "id": "264c2455-902c-57a3-86c9-ff987be6e497",
+      "oracle_id": "9d0b8de4-571c-5a19-8746-91234c1e2ac3",
+      "collector_number": "mistwood",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "388c13b773fd6a70",
+      "fields": [
+        {
+          "name": "Mistwood",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, up to one target creature you control gets +2/+0 and gains trample until end of turn.\n{T}: Add {R} or {G}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1059",
+      "images": {
+        "Mistwood": "2"
+      }
+    },
     "mohg-lord-of-blood": {
       "script": "custom/cards/elr/mohg_lord_of_blood.txt",
       "id": "f31720c9-4a7f-5166-b8fc-099f4b3dab02",
@@ -2405,6 +2513,33 @@
         "Mohg's Great Rune": "3-dfd5ecf1"
       },
       "pool": false
+    },
+    "monstrous-dog": {
+      "script": "custom/cards/elr/monstrous_dog.txt",
+      "pool": true,
+      "id": "91302cc3-c8ba-5237-9e2a-8a20f1c0f2d5",
+      "oracle_id": "e9a907f7-67b6-5ba0-a991-7688ca48e419",
+      "collector_number": "monstrous-dog",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "69798863136fb040",
+      "fields": [
+        {
+          "name": "Monstrous Dog",
+          "mana_cost": "{2}{R}",
+          "type_line": "Creature — Dog",
+          "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)",
+          "power": "4",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1052",
+      "images": {
+        "Monstrous Dog": "3-c820356c"
+      }
     },
     "moongrum-carian-knight": {
       "script": "custom/cards/elr/moongrum_carian_knight.txt",
@@ -2493,14 +2628,14 @@
       "collector_number": "nepheli-loux-warrior",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "c5f2d1701a493671",
+      "rev": 4,
+      "rules_hash": "98182b7a78dff646",
       "fields": [
         {
           "name": "Nepheli Loux, Warrior",
           "mana_cost": "{1}{R}{G}",
           "type_line": "Legendary Creature — Human Warrior",
-          "oracle_text": "Whenever another creature you control with power less than Nepheli's power blocks or becomes blocked by a creature an opponent controls, you may have Nepheli fight that creature an opponent controls.",
+          "oracle_text": "Whenever another creature you control becomes blocked, Nepheli Loux deals 2 damage to target creature blocking it. This ability triggers only once each turn.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -2509,7 +2644,7 @@
       "needs_script": false,
       "forge_number": "936",
       "images": {
-        "Nepheli Loux, Warrior": "1-e13c2888"
+        "Nepheli Loux, Warrior": "4"
       }
     },
     "night-of-the-black-knives": {
@@ -2864,6 +2999,33 @@
         "Radahn's Great Rune": "3-60768dec"
       },
       "pool": false
+    },
+    "radahns-rain": {
+      "script": "custom/cards/elr/radahns_rain.txt",
+      "pool": true,
+      "id": "768fc3a3-706f-5a28-9c21-6ed15eab96fe",
+      "oracle_id": "4e7f1ca1-f85b-5eb9-a610-a851426db22f",
+      "collector_number": "radahns-rain",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5a1458f9217c795c",
+      "fields": [
+        {
+          "name": "Radahn's Rain",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "Radahn's Rain deals 2 damage to each of up to two target creatures.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1055",
+      "images": {
+        "Radahn's Rain": "2"
+      }
     },
     "ranni-the-witch": {
       "script": "custom/cards/elr/ranni_the_witch.txt",
@@ -3514,6 +3676,33 @@
         "Spiritcaller Snail": "2"
       }
     },
+    "starcaller-cry": {
+      "script": "custom/cards/elr/starcaller_cry.txt",
+      "pool": true,
+      "id": "39b25267-c0c6-5a2b-b6f0-787afe6dd113",
+      "oracle_id": "6c85cdef-19be-5ea8-b35f-0e553affd91f",
+      "collector_number": "starcaller-cry",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "0a8a46b9f4c9b53d",
+      "fields": [
+        {
+          "name": "Starcaller Cry",
+          "mana_cost": "{2}{G}",
+          "type_line": "Sorcery",
+          "oracle_text": "Target creature you control gets +1/+1 until end of turn. It fights up to one target creature you don't control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1056",
+      "images": {
+        "Starcaller Cry": "3"
+      }
+    },
     "starlight": {
       "script": "custom/cards/elr/starlight.txt",
       "pool": true,
@@ -3540,6 +3729,33 @@
         "Starlight": "5-e51c7b3a"
       },
       "forge_number": "921"
+    },
+    "starscourge-greatsword": {
+      "script": "custom/cards/elr/starscourge_greatsword.txt",
+      "pool": true,
+      "id": "023d660f-329f-578c-aa97-4e4e83f1c21e",
+      "oracle_id": "4b6db952-612e-553a-8c3b-b621c0eef62c",
+      "collector_number": "starscourge-greatsword",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "6260c390b70bf254",
+      "fields": [
+        {
+          "name": "Starscourge Greatsword",
+          "mana_cost": "{2}",
+          "type_line": "Legendary Artifact — Equipment",
+          "oracle_text": "Equipped creature gets +2/+1 and has challenge. (Whenever it attacks, you may have target creature defending player controls untap and block it this combat if able.)\nEquip legendary creature {1}\nEquip {3}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1057",
+      "images": {
+        "Starscourge Greatsword": "2"
+      }
     },
     "starscourge-radahn": {
       "script": "custom/cards/elr/starscourge_radahn.txt",
@@ -3671,6 +3887,33 @@
         "The Flame of Frenzy": "7-9a26c4ea"
       },
       "pool": false
+    },
+    "the-great-jar": {
+      "script": "custom/cards/elr/the_great_jar.txt",
+      "pool": true,
+      "id": "896cafce-20d8-5df7-a50c-85915f65354f",
+      "oracle_id": "aa9e146d-9532-5234-ad16-a8a2701562a2",
+      "collector_number": "the-great-jar",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "71513296e71fa90c",
+      "fields": [
+        {
+          "name": "The Great-Jar",
+          "mana_cost": "{2}{G}",
+          "type_line": "Legendary Artifact Creature — Warrior",
+          "oracle_text": "Whenever a creature you control with power 4 or greater becomes blocked, draw a card. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1054",
+      "images": {
+        "The Great-Jar": "2"
+      }
     },
     "the-shattering": {
       "script": "custom/cards/elr/the_shattering.txt",
@@ -3829,6 +4072,33 @@
         "Volcano Manor": "2-e6b78163"
       },
       "forge_number": "928"
+    },
+    "wailing-dunes": {
+      "script": "custom/cards/elr/wailing_dunes.txt",
+      "pool": true,
+      "id": "e36d8e4e-526c-58a7-bfde-73cb84916357",
+      "oracle_id": "21a32285-b685-5790-926f-e93c8c780faa",
+      "collector_number": "wailing-dunes",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "f3fd4c3ef9ef4d48",
+      "fields": [
+        {
+          "name": "Wailing Dunes",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As this land enters, you may reveal a creature card with power 4 or greater from your hand. If you don't, this land enters tapped unless you control a creature with power 4 or greater.\n{T}: Add {R} or {G}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1058",
+      "images": {
+        "Wailing Dunes": "2"
+      }
     },
     "war-counselor-iji": {
       "script": "custom/cards/elr/war_counselor_iji.txt",

@@ -1,0 +1,7 @@
+Name:Starcaller Cry
+ManaCost:2 G
+Types:Sorcery
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | AILogic$ Fight | NumAtt$ +1 | NumDef$ +1 | RememberTargets$ True | SubAbility$ DBFight1 | SpellDescription$ Target creature you control gets +1/+1 until end of turn. It fights up to one target creature you don't control.
+SVar:DBFight1:DB$ Fight | Defined$ Remembered | ValidTgts$ Creature.YouDontCtrl | TargetMin$ 0 | TargetMax$ 1 | AILogic$ Always | TgtPrompt$ Select up to one target creature you don't control | SubAbility$ DBCleanup | StackDescription$ None
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:Target creature you control gets +1/+1 until end of turn. It fights up to one target creature you don't control.
