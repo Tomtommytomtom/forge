@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:21:34+01:00",
+ "updated": "2026-12-16T10:21:54+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1800,
+ "games_done": 1825,
  "games_planned": 6600,
- "runs_done": 72,
+ "runs_done": 73,
  "runs_planned": 264,
  "decks": [
   {
@@ -180,24 +180,24 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 350,
-   "wins": 147,
-   "losses": 203,
+   "games": 375,
+   "wins": 163,
+   "losses": 212,
    "draws": 0,
-   "turns_won": 1633,
-   "turns_lost": 2050,
-   "first": 201,
-   "first_wins": 76,
-   "second": 149,
-   "second_wins": 71,
-   "mulligans": 80,
-   "win_rate": 42.0,
+   "turns_won": 1821,
+   "turns_lost": 2181,
+   "first": 210,
+   "first_wins": 82,
+   "second": 165,
+   "second_wins": 81,
+   "mulligans": 88,
+   "win_rate": 43.5,
    "interval": [
-    36.9,
-    47.2
+    38.5,
+    48.5
    ],
-   "avg_rounds_won": 11.1,
-   "avg_rounds_lost": 10.1
+   "avg_rounds_won": 11.2,
+   "avg_rounds_lost": 10.3
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -222,24 +222,24 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 300,
-   "wins": 95,
-   "losses": 205,
+   "games": 325,
+   "wins": 104,
+   "losses": 221,
    "draws": 0,
-   "turns_won": 1114,
-   "turns_lost": 2325,
-   "first": 200,
-   "first_wins": 57,
-   "second": 100,
-   "second_wins": 38,
-   "mulligans": 87,
-   "win_rate": 31.7,
+   "turns_won": 1245,
+   "turns_lost": 2513,
+   "first": 216,
+   "first_wins": 63,
+   "second": 109,
+   "second_wins": 41,
+   "mulligans": 95,
+   "win_rate": 32.0,
    "interval": [
-    26.7,
-    37.1
+    27.2,
+    37.3
    ],
-   "avg_rounds_won": 11.7,
-   "avg_rounds_lost": 11.3
+   "avg_rounds_won": 12.0,
+   "avg_rounds_lost": 11.4
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
@@ -1464,23 +1464,23 @@
   {
    "a": "ELR Precon - Prince of Death",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 25,
-   "wins_a": 13,
-   "wins_b": 12,
+   "games": 50,
+   "wins_a": 29,
+   "wins_b": 21,
    "draws": 0,
    "timeouts": 0,
-   "turns": 569,
-   "a_first": 11,
-   "a_first_wins": 4,
-   "b_first": 14,
-   "b_first_wins": 5,
+   "turns": 1195,
+   "a_first": 20,
+   "a_first_wins": 10,
+   "b_first": 30,
+   "b_first_wins": 11,
    "problems": 0,
-   "win_rate_a": 52.0,
+   "win_rate_a": 58.0,
    "interval_a": [
-    33.5,
-    70.0
+    44.2,
+    70.6
    ],
-   "avg_rounds": 11.4
+   "avg_rounds": 11.9
   },
   {
    "a": "ELR Precon - Prince of Death",
