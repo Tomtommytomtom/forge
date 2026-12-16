@@ -1,0 +1,11 @@
+Name:Man-Serpent Ritualist
+ManaCost:1 B
+Types:Creature Serpent Shaman
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Named$ Blasphemy | TriggerDescription$ Blasphemy — Whenever CARDNAME attacks, you may sacrifice another creature. If you do, draw a card.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | Defined$ You | NumCards$ 1 | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Sacrifice
+Oracle:Blasphemy — Whenever this creature attacks, you may sacrifice another creature. If you do, draw a card.

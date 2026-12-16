@@ -256,6 +256,7 @@ Type=Custom
 1402 R Recusant Bernahl
 1403 U Prison Town Jailer
 1404 U Gelmir Glutton
+1405 C Man-Serpent Ritualist
 
 [tokens]
 52 glintblade
