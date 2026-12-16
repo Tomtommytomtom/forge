@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:02:24+01:00",
+ "updated": "2026-12-16T11:02:52+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4950,
+ "games_done": 4975,
  "games_planned": 6600,
- "runs_done": 198,
+ "runs_done": 199,
  "runs_planned": 264,
  "decks": [
   {
@@ -54,24 +54,24 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 825,
-   "wins": 501,
-   "losses": 323,
+   "games": 850,
+   "wins": 519,
+   "losses": 330,
    "draws": 1,
-   "turns_won": 4953,
-   "turns_lost": 3102,
-   "first": 323,
-   "first_wins": 208,
-   "second": 501,
-   "second_wins": 293,
-   "mulligans": 177,
-   "win_rate": 60.8,
+   "turns_won": 5239,
+   "turns_lost": 3215,
+   "first": 329,
+   "first_wins": 212,
+   "second": 520,
+   "second_wins": 307,
+   "mulligans": 180,
+   "win_rate": 61.1,
    "interval": [
-    57.4,
-    64.1
+    57.8,
+    64.4
    ],
-   "avg_rounds_won": 9.9,
-   "avg_rounds_lost": 9.6
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 9.7
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 800,
-   "wins": 413,
-   "losses": 381,
+   "games": 825,
+   "wins": 420,
+   "losses": 399,
    "draws": 6,
-   "turns_won": 6220,
-   "turns_lost": 4679,
-   "first": 382,
-   "first_wins": 172,
-   "second": 412,
-   "second_wins": 241,
-   "mulligans": 186,
-   "win_rate": 52.0,
+   "turns_won": 6333,
+   "turns_lost": 4965,
+   "first": 401,
+   "first_wins": 177,
+   "second": 418,
+   "second_wins": 243,
+   "mulligans": 189,
+   "win_rate": 51.3,
    "interval": [
-    48.5,
-    55.5
+    47.9,
+    54.7
    ],
    "avg_rounds_won": 15.1,
-   "avg_rounds_lost": 12.3
+   "avg_rounds_lost": 12.4
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -1023,23 +1023,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Starscourge",
-   "games": 75,
-   "wins_a": 20,
-   "wins_b": 54,
+   "games": 100,
+   "wins_a": 27,
+   "wins_b": 72,
    "draws": 1,
    "timeouts": 1,
-   "turns": 2105,
-   "a_first": 53,
-   "a_first_wins": 16,
-   "b_first": 21,
-   "b_first_wins": 17,
+   "turns": 2894,
+   "a_first": 72,
+   "a_first_wins": 21,
+   "b_first": 27,
+   "b_first_wins": 21,
    "problems": 0,
-   "win_rate_a": 27.0,
+   "win_rate_a": 27.3,
    "interval_a": [
-    18.2,
-    38.1
+    19.5,
+    36.8
    ],
-   "avg_rounds": 14.0
+   "avg_rounds": 14.5
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
