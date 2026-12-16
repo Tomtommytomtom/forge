@@ -580,10 +580,29 @@ public class ElrScenarios extends AITest {
     }
     void sc_hoarah_slam() {
         Card h = bf("Hoarah Loux, Chieftain of the Badlands", p);
-        Card giant = bf("Hill Giant", opp);
-        blockReal(h, giant);
-        eq("blocker took 2 before combat damage", 2, cur(giant).getDamage());
+        Card bear = bf("Runeclaw Bear", opp);
+        int life = opp.getLife();
+        blockReal(h, bear);
+        check("slam kills the small blocker", !cur(bear).isInPlay(), "");
+        eq("excess 2 hits the blocker's controller", life - 2, opp.getLife());
         eq("Hoarah is 4/4", "4/4", pt(cur(h)));
+    }
+    void sc_hoarah_slam_big() {
+        Card h = bf("Hoarah Loux, Chieftain of the Badlands", p);
+        Card wall = bf("Wall of Stone", opp);
+        int life = opp.getLife();
+        blockReal(h, wall);
+        eq("a big blocker takes all 4, nothing spills over", 4, cur(wall).getDamage());
+        eq("no damage to the player", life, opp.getLife());
+    }
+    void sc_hoarah_slam_pumped() {
+        Card h = bf("Hoarah Loux, Chieftain of the Badlands", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Giant Growth", cur(h));
+        int life = opp.getLife();
+        blockReal(cur(h), bear);
+        check("slam kills the blocker", !cur(bear).isInPlay(), "");
+        eq("pumped Hoarah deals 7: 2 to the bear, 5 to the player", life - 5, opp.getLife());
     }
     void sc_great_jar() {
         bf("The Great-Jar", p);

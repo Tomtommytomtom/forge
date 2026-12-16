@@ -1424,14 +1424,14 @@
       "collector_number": "hoarah-loux-chieftain-of-the-badlands",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "55ea8b101a28374c",
+      "rev": 4,
+      "rules_hash": "767b0c0c627733de",
       "fields": [
         {
           "name": "Hoarah Loux, Chieftain of the Badlands",
           "mana_cost": "{3}{R}{G}",
           "type_line": "Legendary Creature — Human Warrior",
-          "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals 2 damage to that creature.",
+          "oracle_text": "Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals damage equal to his power to that creature. Excess damage he deals this way is dealt to that creature's controller instead.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -1440,7 +1440,7 @@
       "needs_script": false,
       "forge_number": "1053",
       "images": {
-        "Hoarah Loux, Chieftain of the Badlands": "3"
+        "Hoarah Loux, Chieftain of the Badlands": "4"
       }
     },
     "honored-guest-of-volcano-manor": {
