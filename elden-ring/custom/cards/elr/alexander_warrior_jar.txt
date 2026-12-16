@@ -2,12 +2,13 @@ Name:Alexander, Warrior Jar
 ManaCost:1 R G
 Types:Legendary Artifact Creature Warrior
 PT:3/3
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMustBlock | TriggerZones$ Battlefield | TriggerDescription$ Whenever CARDNAME attacks, target creature defending player controls blocks it this combat if able.
-SVar:TrigMustBlock:DB$ MustBlock | Duration$ UntilEndOfCombat | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls
+T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChallenge | TriggerDescription$ Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)
+SVar:TrigChallenge:DB$ MustBlock | Named$ Challenge | Duration$ UntilEndOfCombat | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature defending player controls | SubAbility$ DBChallengeUntap
+SVar:DBChallengeUntap:DB$ Untap | Defined$ Targeted
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | Execute$ TrigDraw | TriggerDescription$ Whenever NICKNAME deals combat damage to a player, draw a card.
 SVar:TrigDraw:DB$ Draw | NumCards$ 1
 T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.DamagedBy | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ Whenever a creature dealt damage by NICKNAME this turn dies, put a +1/+1 counter on NICKNAME.
 SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Counters
-Oracle:Whenever Alexander, Warrior Jar attacks, target creature defending player controls blocks it this combat if able.\nWhenever Alexander deals combat damage to a player, draw a card.\nWhenever a creature dealt damage by Alexander this turn dies, put a +1/+1 counter on Alexander.
+Oracle:Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Alexander deals combat damage to a player, draw a card.\nWhenever a creature dealt damage by Alexander this turn dies, put a +1/+1 counter on Alexander.

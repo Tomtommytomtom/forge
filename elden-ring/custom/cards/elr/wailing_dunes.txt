@@ -1,0 +1,7 @@
+Name:Wailing Dunes
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBTap | ReplacementResult$ Updated | Description$ As this land enters, you may reveal a creature card with power 4 or greater from your hand. If you don't, this land enters tapped unless you control a creature with power 4 or greater.
+SVar:DBTap:DB$ Tap | ETB$ True | Defined$ Self | ConditionPresent$ Creature.YouCtrl+powerGE4 | ConditionCompare$ EQ0 | UnlessCost$ Reveal<1/Creature.powerGE4/creature card with power 4 or greater> | UnlessPayer$ You | StackDescription$ enters tapped.
+A:AB$ Mana | Cost$ T | Produced$ Combo R G | SpellDescription$ Add {R} or {G}.
+Oracle:As this land enters, you may reveal a creature card with power 4 or greater from your hand. If you don't, this land enters tapped unless you control a creature with power 4 or greater.\n{T}: Add {R} or {G}.

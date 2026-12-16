@@ -7,7 +7,7 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty`, `ELR Precon - Astel Starfall` and `ELR Precon - Night of the Black Knives`;
+- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty`, `ELR Precon - Astel Starfall`, `ELR Precon - Night of the Black Knives` and `ELR Precon - Starscourge`;
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
@@ -72,3 +72,6 @@ None. Every card uses Forge's existing scripting, so the Java sources match upst
 the engine resolve them (Shabriri's return as a copy, Varré's second life loss, the Sagas, Class levels ...).
 Players are AI controlled, so "you may" choices are made by the AI. For whole games use the sim mode above
 with the `ELR Precon - ...` decks.
+
+Challenge (the Starscourge keyword, provoke under another name) is scripted as an attack trigger with
+`MustBlock` + `Untap` and the tag `Named$ Challenge` instead of `K:Provoke`, so the card shows "Challenge".

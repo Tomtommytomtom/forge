@@ -1,0 +1,7 @@
+Name:Leonard, Radahn's Steed
+ManaCost:G
+Types:Legendary Creature Horse
+PT:1/1
+A:AB$ Mana | Cost$ T | Produced$ Combo R G | SpellDescription$ Add {R} or {G}.
+R:Event$ DamageDone | Prevent$ True | ValidSource$ Card.YouCtrl,Emblem.YouCtrl | ValidTarget$ Card.Self | Description$ Prevent all damage that would be dealt to NICKNAME by sources you control.
+Oracle:{T}: Add {R} or {G}.\nPrevent all damage that would be dealt to Leonard by sources you control.

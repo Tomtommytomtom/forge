@@ -147,6 +147,16 @@ Type=Custom
 1012 C Unseen Form
 1013 R Ranni's Rise
 1014 U Black Knife Catacombs
+1050 U Leonard, Radahn's Steed
+1051 C Demi-Human Pack
+1052 C Monstrous Dog
+1053 R Hoarah Loux, Chieftain of the Badlands
+1054 U The Great-Jar
+1055 U Radahn's Rain
+1056 U Starcaller Cry
+1057 R Starscourge Greatsword
+1058 R Wailing Dunes
+1059 U Mistwood
 
 [tokens]
 52 glintblade
@@ -156,6 +166,7 @@ Type=Custom
 [CreatureTypes]
 Albinauric:Albinaurics
 Dancer:Dancers
+Demi-Human:Demi-Humans
 Fingercreeper:Fingercreepers
 Mimic:Mimics
 Numen:Numens
