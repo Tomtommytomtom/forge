@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:27:42+01:00",
+ "updated": "2026-12-16T10:27:46+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2200,
+ "games_done": 2225,
  "games_planned": 6600,
- "runs_done": 88,
+ "runs_done": 89,
  "runs_planned": 264,
  "decks": [
   {
@@ -32,27 +32,6 @@
    "avg_rounds_lost": 11.4
   },
   {
-   "deck": "ELR Precon - Dragon Cult",
-   "games": 350,
-   "wins": 220,
-   "losses": 130,
-   "draws": 0,
-   "turns_won": 1850,
-   "turns_lost": 1287,
-   "first": 135,
-   "first_wins": 96,
-   "second": 215,
-   "second_wins": 124,
-   "mulligans": 80,
-   "win_rate": 62.9,
-   "interval": [
-    57.7,
-    67.8
-   ],
-   "avg_rounds_won": 8.4,
-   "avg_rounds_lost": 9.9
-  },
-  {
    "deck": "ELR Precon - Starscourge",
    "games": 375,
    "wins": 235,
@@ -72,6 +51,27 @@
    ],
    "avg_rounds_won": 9.8,
    "avg_rounds_lost": 9.9
+  },
+  {
+   "deck": "ELR Precon - Dragon Cult",
+   "games": 375,
+   "wins": 229,
+   "losses": 146,
+   "draws": 0,
+   "turns_won": 1932,
+   "turns_lost": 1429,
+   "first": 151,
+   "first_wins": 101,
+   "second": 224,
+   "second_wins": 128,
+   "mulligans": 87,
+   "win_rate": 61.1,
+   "interval": [
+    56.0,
+    65.9
+   ],
+   "avg_rounds_won": 8.4,
+   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 400,
-   "wins": 214,
-   "losses": 186,
+   "games": 425,
+   "wins": 230,
+   "losses": 195,
    "draws": 0,
-   "turns_won": 2119,
-   "turns_lost": 2010,
-   "first": 186,
-   "first_wins": 84,
-   "second": 214,
-   "second_wins": 130,
-   "mulligans": 95,
-   "win_rate": 53.5,
+   "turns_won": 2261,
+   "turns_lost": 2092,
+   "first": 195,
+   "first_wins": 89,
+   "second": 230,
+   "second_wins": 141,
+   "mulligans": 100,
+   "win_rate": 54.1,
    "interval": [
-    48.6,
-    58.3
+    49.4,
+    58.8
    ],
-   "avg_rounds_won": 9.9,
-   "avg_rounds_lost": 10.8
+   "avg_rounds_won": 9.8,
+   "avg_rounds_lost": 10.7
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -498,23 +498,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Glintstone Academy",
-   "games": 25,
-   "wins_a": 17,
-   "wins_b": 8,
+   "games": 50,
+   "wins_a": 26,
+   "wins_b": 24,
    "draws": 0,
    "timeouts": 0,
-   "turns": 457,
-   "a_first": 9,
-   "a_first_wins": 6,
-   "b_first": 16,
-   "b_first_wins": 5,
+   "turns": 895,
+   "a_first": 25,
+   "a_first_wins": 11,
+   "b_first": 25,
+   "b_first_wins": 10,
    "problems": 0,
-   "win_rate_a": 68.0,
+   "win_rate_a": 52.0,
    "interval_a": [
-    48.4,
-    82.8
+    38.5,
+    65.2
    ],
-   "avg_rounds": 9.1
+   "avg_rounds": 8.9
   },
   {
    "a": "ELR Precon - Dragon Cult",
