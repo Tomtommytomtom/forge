@@ -1,0 +1,10 @@
+Name:Shunning-Grounds Omen
+ManaCost:2 B
+Types:Creature Omenborn
+PT:3/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Spirit.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigCounter | TriggerDescription$ Whenever a Spirit enters under your control, put a +1/+1 counter on this creature.
+SVar:TrigCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+SVar:BuffedBy:Spirit
+DeckHas:Ability$Counters
+DeckHints:Type$Spirit
+Oracle:Whenever a Spirit enters under your control, put a +1/+1 counter on this creature.

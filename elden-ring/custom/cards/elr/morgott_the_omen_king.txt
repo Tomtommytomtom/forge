@@ -1,0 +1,10 @@
+Name:Morgott, the Omen King
+ManaCost:2 W B
+Types:Legendary Creature Omenborn Demigod
+PT:4/4
+K:Vigilance
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Spirit.YouCtrl | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever a Spirit enters under your control, CARDNAME deals 1 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1
+SVar:BuffedBy:Spirit
+DeckHints:Type$Spirit
+Oracle:Vigilance\nWhenever a Spirit enters under your control, Morgott, the Omen King deals 1 damage to any target.

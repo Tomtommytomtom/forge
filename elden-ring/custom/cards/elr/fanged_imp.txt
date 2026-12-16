@@ -1,0 +1,12 @@
+Name:Fanged Imp
+ManaCost:B
+Types:Creature Imp
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDrain | TriggerDescription$ When this creature enters, each opponent loses 1 life and you gain 1 life.
+SVar:TrigDrain:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 1 | SubAbility$ DBGainLife
+SVar:DBGainLife:DB$ GainLife | Defined$ You | LifeAmount$ 1
+K:Spirit Ashes
+A:AB$ CopyPermanent | Cost$ 1 B ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | AddTypes$ Spirit | Defined$ Self | Named$ SpiritAshes | PrecostDesc$ Spirit Ashes | CostDesc$ {1}{B} | StackDescription$ Spirit Ashes - CARDNAME | SpellDescription$ ({1}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)
+DeckHas:Ability$Token|Graveyard
+SVar:SacMe:2
+Oracle:When this creature enters, each opponent loses 1 life and you gain 1 life.\nSpirit Ashes {1}{B} ({1}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)

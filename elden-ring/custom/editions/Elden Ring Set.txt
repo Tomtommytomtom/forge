@@ -132,6 +132,20 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+1150 C Fanged Imp
+1151 C Leyndell Greatshield Soldier
+1152 U Erdtree Burial Watchdog
+1153 C Shunning-Grounds Omen
+1154 U Grave Warden Duelist
+1155 M Morgott, the Omen King
+1156 R Margit, the Fell Omen
+1157 R Lhutel the Headless
+1158 R Fell Twins
+1159 U Cursed-Blood Slice
+1160 C Golden Spectral Daggers
+1161 R Regal Omen Bairn
+1162 R Leyndell, Royal Capital
+1163 U Subterranean Shunning-Grounds
 
 [tokens]
 52 glintblade
@@ -144,6 +158,7 @@ Dancer:Dancers
 Fingercreeper:Fingercreepers
 Mimic:Mimics
 Numen:Numens
+Omenborn:Omenborns
 
 [EnchantmentTypes]
 Glintblade:Glintblades

@@ -1,0 +1,7 @@
+Name:Lhutel the Headless
+ManaCost:1 W B
+Types:Legendary Creature Spirit Knight
+PT:3/3
+K:First Strike
+A:AB$ Phases | Cost$ 1 | Defined$ Self | ActivationLimit$ 1 | SpellDescription$ CARDNAME phases out. Activate only once each turn.
+Oracle:First strike\n{1}: Lhutel the Headless phases out. Activate only once each turn.
