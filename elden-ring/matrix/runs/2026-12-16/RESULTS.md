@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**3700 of 6600 games (56%), 148 of 264 runs.** Updated 2026-12-16 10:46. Forge commit `cd39cd35d0`.
+**3725 of 6600 games (56%), 149 of 264 runs.** Updated 2026-12-16 10:46. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,13 +8,13 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **69.2%** | 65-72% | 414-184 | 66% | 71% | 10.5 | 10.7 |
+| 1 | Omen King's Vigil | OK | **69.9%** | 66-73% | 434-187 | 66% | 71% | 10.7 | 11.1 |
 | 2 | Dragon Cult | DC | **63.1%** | 59-66% | 410-240 | 68% | 60% | 8.3 | 9.6 |
 | 3 | Starscourge | ST | **60.3%** | 56-64% | 376-248 | 64% | 58% | 10.0 | 9.8 |
 | 4 | Astel Starfall | AS | **57.7%** | 53-61% | 375-275 | 58% | 58% | 10.3 | 9.7 |
 | 5 | Glintstone Academy | GA | **55.0%** | 51-58% | 330-270 | 50% | 59% | 9.7 | 10.8 |
 | 6 | Night of the Black Knives | NB | **51.8%** | 47-55% | 311-289 | 48% | 55% | 10.1 | 11.0 |
-| 7 | Haligtree Sanctuary | HS | **51.4%** | 47-55% | 319-302 | 44% | 58% | 15.3 | 12.3 |
+| 7 | Haligtree Sanctuary | HS | **50.0%** | 46-53% | 322-322 | 42% | 58% | 15.5 | 12.4 |
 | 8 | Mohgwyn Dynasty | MD | **45.7%** | 41-49% | 274-326 | 45% | 47% | 8.6 | 9.8 |
 | 9 | Prince of Death | PD | **43.7%** | 39-47% | 262-338 | 40% | 48% | 11.1 | 10.2 |
 | 10 | Volcano Manor | VM | **36.2%** | 32-40% | 217-383 | 34% | 39% | 9.8 | 9.7 |
@@ -27,13 +27,13 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 | | OK | DC | ST | AS | GA | NB | HS | MD | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 45 (75) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | 70 (25) | **74** (50) | **66** (50) | **88** (75) | **78** (50) | **77** (75) |
+| **OK** Omen King's Vigil | · | 45 (75) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | **78** (50) | **74** (50) | **66** (50) | **88** (75) | **78** (50) | **77** (75) |
 | **DC** Dragon Cult | 55 (75) | · | 48 (50) | **64** (50) | 52 (50) | **65** (75) | 45 (75) | **64** (50) | **76** (50) | **78** (50) | **76** (75) | **76** (50) |
 | **ST** Starscourge | 42 (50) | 52 (50) | · | 59 (75) | 58 (50) | 40 (75) | **73** (75) | 58 (50) | **76** (50) | 60 (50) | **72** (50) | **78** (50) |
 | **AS** Astel Starfall | 56 (50) | **36** (50) | 41 (75) | · | 44 (50) | 60 (50) | **70** (50) | 47 (75) | **69** (75) | **68** (50) | **75** (75) | **68** (50) |
 | **GA** Glintstone Academy | **22** (50) | 48 (50) | 42 (50) | 56 (50) | · | 40 (50) | 60 (50) | **67** (75) | 54 (50) | **72** (50) | 62 (50) | **69** (75) |
 | **NB** Night of the Black Knives | **18** (50) | **35** (75) | 60 (75) | 40 (50) | 60 (50) | · | 54 (50) | 52 (50) | 56 (50) | **76** (50) | 50 (50) | **74** (50) |
-| **HS** Haligtree Sanctuary | 30 (25) | 55 (75) | **27** (75) | **30** (50) | 40 (50) | 46 (50) | · | **68** (50) | **32** (75) | **72** (50) | **88** (75) | **67** (50) |
+| **HS** Haligtree Sanctuary | **22** (50) | 55 (75) | **27** (75) | **30** (50) | 40 (50) | 46 (50) | · | **68** (50) | **32** (75) | **72** (50) | **88** (75) | **67** (50) |
 | **MD** Mohgwyn Dynasty | **26** (50) | **36** (50) | 42 (50) | 53 (75) | **33** (75) | 48 (50) | **32** (50) | · | **66** (50) | 48 (50) | 58 (50) | 62 (50) |
 | **PD** Prince of Death | **34** (50) | **24** (50) | **24** (50) | **31** (75) | 46 (50) | 44 (50) | **68** (75) | **34** (50) | · | 58 (50) | 58 (50) | 54 (50) |
 | **VM** Volcano Manor | **12** (75) | **22** (50) | 40 (50) | **32** (50) | **28** (50) | **24** (50) | **28** (50) | 52 (50) | 42 (50) | · | 53 (75) | **68** (50) |
@@ -45,6 +45,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Haligtree Sanctuary beats Scarlet Rot 66-9 (88%)
 - Omen King's Vigil beats Volcano Manor 66-9 (88%)
 - Omen King's Vigil beats Night of the Black Knives 41-9 (82%)
+- Omen King's Vigil beats Haligtree Sanctuary 36-10 (78%)
 - Dragon Cult beats Volcano Manor 39-11 (78%)
 - Omen King's Vigil beats Glintstone Academy 39-11 (78%)
 - Omen King's Vigil beats Scarlet Rot 39-11 (78%)
@@ -80,6 +81,6 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 ## Draws, timeouts, errors
 
-- Haligtree Sanctuary vs Omen King's Vigil: 2 draws, 2 timeouts, 2 games with error messages
+- Haligtree Sanctuary vs Omen King's Vigil: 4 draws, 4 timeouts, 4 games with error messages
 - Haligtree Sanctuary vs Raya Lucaria: 1 draws, 1 timeouts, 1 games with error messages
 - Haligtree Sanctuary vs Starscourge: 1 draws, 1 timeouts, 0 games with error messages
