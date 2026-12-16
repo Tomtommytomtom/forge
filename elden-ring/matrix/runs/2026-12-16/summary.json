@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:10:29+01:00",
+ "updated": "2026-12-16T10:10:55+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 900,
+ "games_done": 925,
  "games_planned": 6600,
- "runs_done": 36,
+ "runs_done": 37,
  "runs_planned": 264,
  "decks": [
   {
@@ -158,6 +158,27 @@
    "avg_rounds_lost": 10.4
   },
   {
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 125,
+   "wins": 57,
+   "losses": 67,
+   "draws": 1,
+   "turns_won": 949,
+   "turns_lost": 816,
+   "first": 66,
+   "first_wins": 24,
+   "second": 58,
+   "second_wins": 33,
+   "mulligans": 27,
+   "win_rate": 46.0,
+   "interval": [
+    37.4,
+    54.7
+   ],
+   "avg_rounds_won": 16.6,
+   "avg_rounds_lost": 12.2
+  },
+  {
    "deck": "ELR Precon - Glintstone Academy",
    "games": 200,
    "wins": 90,
@@ -179,48 +200,6 @@
    "avg_rounds_lost": 10.2
   },
   {
-   "deck": "ELR Precon - Scarlet Rot",
-   "games": 125,
-   "wins": 45,
-   "losses": 80,
-   "draws": 0,
-   "turns_won": 522,
-   "turns_lost": 890,
-   "first": 79,
-   "first_wins": 24,
-   "second": 46,
-   "second_wins": 21,
-   "mulligans": 37,
-   "win_rate": 36.0,
-   "interval": [
-    28.1,
-    44.7
-   ],
-   "avg_rounds_won": 11.6,
-   "avg_rounds_lost": 11.1
-  },
-  {
-   "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 100,
-   "wins": 35,
-   "losses": 64,
-   "draws": 1,
-   "turns_won": 582,
-   "turns_lost": 771,
-   "first": 62,
-   "first_wins": 21,
-   "second": 37,
-   "second_wins": 14,
-   "mulligans": 22,
-   "win_rate": 35.4,
-   "interval": [
-    26.6,
-    45.2
-   ],
-   "avg_rounds_won": 16.6,
-   "avg_rounds_lost": 12.0
-  },
-  {
    "deck": "ELR Precon - Volcano Manor",
    "games": 125,
    "wins": 44,
@@ -240,6 +219,27 @@
    ],
    "avg_rounds_won": 9.4,
    "avg_rounds_lost": 9.0
+  },
+  {
+   "deck": "ELR Precon - Scarlet Rot",
+   "games": 150,
+   "wins": 48,
+   "losses": 102,
+   "draws": 0,
+   "turns_won": 567,
+   "turns_lost": 1257,
+   "first": 100,
+   "first_wins": 26,
+   "second": 50,
+   "second_wins": 22,
+   "mulligans": 42,
+   "win_rate": 32.0,
+   "interval": [
+    25.1,
+    39.8
+   ],
+   "avg_rounds_won": 11.8,
+   "avg_rounds_lost": 12.3
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
@@ -1002,23 +1002,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 22,
+   "wins_b": 3,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 817,
+   "a_first": 4,
+   "a_first_wins": 3,
+   "b_first": 21,
+   "b_first_wins": 2,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 88.0,
    "interval_a": [
-    0.0,
-    100.0
+    70.0,
+    95.8
    ],
-   "avg_rounds": null
+   "avg_rounds": 16.3
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
