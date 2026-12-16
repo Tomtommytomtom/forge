@@ -1,0 +1,6 @@
+Name:Regal Omen Bairn
+ManaCost:2
+Types:Artifact
+A:AB$ Token | Cost$ 2 T | TokenAmount$ 1 | TokenScript$ b_1_1_spirit_flying_wraith | TokenOwner$ You | SpellDescription$ Create a 1/1 black Spirit creature token with flying named Wraith.
+DeckHas:Ability$Token & Type$Spirit
+Oracle:{2}, {T}: Create a 1/1 black Spirit creature token with flying named Wraith.

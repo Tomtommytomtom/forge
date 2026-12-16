@@ -1,0 +1,9 @@
+Name:Margit, the Fell Omen
+ManaCost:1 W B
+Types:Legendary Creature Omenborn Spirit
+PT:3/3
+K:Flash
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ When CARDNAME enters, it deals damage equal to its power to up to one target attacking creature.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.attacking | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target attacking creature | NumDmg$ X
+SVar:X:Count$CardPower
+Oracle:Flash\nWhen Margit, the Fell Omen enters, it deals damage equal to its power to up to one target attacking creature.
