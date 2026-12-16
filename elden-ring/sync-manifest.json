@@ -144,12 +144,12 @@
       "collector_number": "ancient-dragon-fortissax",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "b35ae576c166fb05",
+      "rev": 4,
+      "rules_hash": "df5a9290e01a1e7f",
       "fields": [
         {
           "name": "Ancient Dragon Fortissax",
-          "mana_cost": "{3}{R}{R}",
+          "mana_cost": "{4}{R}{R}",
           "type_line": "Legendary Creature — Dragon",
           "oracle_text": "Flying\nWhen Ancient Dragon Fortissax enters, it deals 3 damage divided as you choose among one or two target creatures.\nOther legendary creatures you control have indestructible.",
           "power": "5",
@@ -160,7 +160,7 @@
       "needs_script": false,
       "forge_number": "1308",
       "images": {
-        "Ancient Dragon Fortissax": "3"
+        "Ancient Dragon Fortissax": "4"
       }
     },
     "ancient-dragons-lightning-strike": {
@@ -830,14 +830,14 @@
       "collector_number": "crumbling-farum-azula",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "3adc42ca9c5def7a",
+      "rev": 4,
+      "rules_hash": "5a4bb4be6dc51518",
       "fields": [
         {
           "name": "Crumbling Farum Azula",
           "mana_cost": "",
           "type_line": "Land",
-          "oracle_text": "This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, this land deals 1 damage to target creature.\n{T}: Add {R} or {W}.",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you may reveal a Dragon card from your hand. If you do, scry 1.\n{T}: Add {R} or {W}.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -846,7 +846,7 @@
       "needs_script": false,
       "forge_number": "1315",
       "images": {
-        "Crumbling Farum Azula": "3"
+        "Crumbling Farum Azula": "4"
       }
     },
     "crystal-miranda-blossom": {
@@ -1231,23 +1231,23 @@
       "collector_number": "farum-azula-dragon",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "f74e2b88810d1c6e",
+      "rev": 4,
+      "rules_hash": "6f5afb9f69a2baba",
       "fields": [
         {
           "name": "Farum Azula Dragon",
-          "mana_cost": "{3}{R}",
+          "mana_cost": "{4}{R}",
           "type_line": "Creature — Dragon",
           "oracle_text": "Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.",
           "power": "3",
-          "toughness": "2",
+          "toughness": "3",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1307",
       "images": {
-        "Farum Azula Dragon": "3"
+        "Farum Azula Dragon": "4"
       }
     },
     "flame-chariot": {

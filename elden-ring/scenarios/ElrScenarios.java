@@ -1236,7 +1236,7 @@ public class ElrScenarios extends AITest {
         check("Dragon Temple with a Dragon in hand: untapped", !cur(t2).isTapped(), "");
         Card target = bf("Memnite", opp);
         enter("Crumbling Farum Azula", p);
-        check("Crumbling Farum Azula: 1 damage to a creature with a revealed Dragon", !cur(target).isInPlay() && opp.getLife() == life, "life " + opp.getLife());
+        check("Crumbling Farum Azula: scry, no damage", cur(target).isInPlay() && opp.getLife() == life, "life " + opp.getLife());
     }
 
     // ---------------------------------------------------------------- Starfall (Astel precon)
