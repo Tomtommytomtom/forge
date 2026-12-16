@@ -7,7 +7,7 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty`, `ELR Precon - Astel Starfall`, `ELR Precon - Night of the Black Knives`, `ELR Precon - Starscourge` and `ELR Precon - Haligtree Sanctuary`;
+- `decks/constructed/` the 60-card precons (`ELR Precon - <name>.dck`): Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult and Prince of Death;
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
@@ -20,6 +20,10 @@ Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
 Headless check that a deck loads and plays (AI vs AI):
 
     ./run-forge.sh sim -d "elden-ring/ELR Precon - Volcano Manor.dck" "elden-ring/ELR Precon - Raya Lucaria.dck" -n 1
+
+For a whole playtest of one precon against the others (win rates, card usage, one log per game), use
+`.claude/skills/elr-precon-deck/scripts/playtest.py "<deck>"`. The skill next to it describes how a precon is made.
+For all precons against each other (matchup matrix, live results page, per-card checks) see `matrix/README.md`.
 
 ## Syncing with the design tool
 

@@ -992,6 +992,98 @@ public class ElrScenarios extends AITest {
         Card t = find("Human Serpent", ZoneType.Battlefield);
         check("Daedicar: black 1/1 Human Serpent", t != null && pt(t).equals("1/1") && t.getColor().hasBlack(), "" + t);
     }
+    void sc_feast_recusant() {
+        Card r = bf("Manor Recusant", p);
+        bf("Prison Town Captive", p);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        attackReal(cur(r));
+        resolveAll();
+        check("AI sacrifices the Captive", find("Prison Town Captive", ZoneType.Battlefield) == null, "still there");
+        eq("Feast draws one, the Captive one more", handBefore + 2, p.getCardsIn(ZoneType.Hand).size());
+        Card r2 = cur(r);
+        int hand2 = p.getCardsIn(ZoneType.Hand).size();
+        attackReal(r2);
+        resolveAll();
+        eq("alone: nothing to sacrifice, no card", hand2, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_feast_sorcerer() {
+        Card s = bf("Man-Serpent Sorcerer", p);
+        bf("Prison Town Captive", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        attackReal(cur(s));
+        resolveAll();
+        check("AI sacrifices the Captive", find("Prison Town Captive", ZoneType.Battlefield) == null, "still there");
+        check("2 damage went to the Bear or the opponent", find("Runeclaw Bear", ZoneType.Battlefield) == null || opp.getLife() == 18, "bear " + find("Runeclaw Bear", ZoneType.Battlefield) + " life " + opp.getLife());
+        System.out.println("    Sorcerer: bear " + find("Runeclaw Bear", ZoneType.Battlefield) + ", opponent life " + opp.getLife());
+    }
+    void sc_feast_bernahl() {
+        Card b = bf("Recusant Bernahl", p);
+        check("first strike", b.hasKeyword("First Strike"), "" + b.getKeywords());
+        bf("Magma Blade Man-Serpent", p);
+        bf("Runeclaw Bear", opp);
+        attackReal(cur(b));
+        resolveAll();
+        check("AI sacrifices the Man-Serpent", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
+        check("2 damage (the Man-Serpent's power) kills the Bear", find("Runeclaw Bear", ZoneType.Battlefield) == null, "bear alive");
+    }
+    void sc_feast_bernahl_no_enemy_creature() {
+        Card b = bf("Recusant Bernahl", p);
+        bf("Magma Blade Man-Serpent", p);
+        attackReal(cur(b));
+        resolveAll();
+        check("no opposing creature: Bernahl survives", find("Recusant Bernahl", ZoneType.Battlefield) != null, "Bernahl is gone");
+        check("no opposing creature: nothing is sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) != null, "Man-Serpent was sacrificed");
+    }
+    void sc_prison_town_jailer() {
+        Card j = enter("Prison Town Jailer", p);
+        long tokens = p.getCreaturesInPlay().stream().filter(c -> c.getName().equals("Human Serpent")).count();
+        eq("enters with one Human Serpent", 1L, tokens);
+        untapLands(p);
+        phase(PhaseType.MAIN2, p);
+        boolean ok = activate(p, cur(j), "Create a 1/1 black Human Serpent");
+        resolveAll();
+        tokens = p.getCreaturesInPlay().stream().filter(c -> c.getName().equals("Human Serpent")).count();
+        check("{2}{B} makes a second one", ok && tokens == 2L, ok + " " + tokens);
+    }
+    void sc_blade_after_rykard() {
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        Card blade = bf("Blasphemous Blade", p);
+        bf("Magma Blade Man-Serpent", p);
+        activate(p, cur(blade), "Equip", r);
+        untapLands(p);
+        attackReal(cur(r));
+        System.out.println("    blade+rykard: opponent life " + opp.getLife() + ", own life " + p.getLife() + ", pool B " + p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK));
+        check("Man-Serpent was sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
+        check("Blade is paid with the lands and Rykard's two mana (7 or more damage)", opp.getLife() <= 20 - 1 - 7, "opponent life " + opp.getLife());
+    }
+    void sc_rykard_any_number() {
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        Card g = bf("Gelmir Glutton", p);
+        bf("Prison Town Captive", p); bf("Prison Town Captive", p); bf("Magma Blade Man-Serpent", p);
+        attackReal(cur(r));
+        int black = p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK);
+        System.out.println("    any number: left " + p.getCreaturesInPlay() + ", black " + black + ", Rykard " + pt(cur(r)) + ", Glutton " + pt(cur(g)));
+        check("AI sacrifices the three fodder creatures", find("Prison Town Captive", ZoneType.Battlefield) == null && find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "" + p.getCreaturesInPlay());
+        if (find("Gelmir Glutton", ZoneType.Battlefield) != null) {
+            eq("mana = total power 1+1+2", 4, black);
+            eq("Rykard grows by the mana", "8/8", pt(cur(r)));
+            eq("Glutton: one counter per sacrificed creature", "4/5", pt(cur(g)));
+        }
+    }
+    void sc_glutton_other_permanents() {
+        Card g = bf("Gelmir Glutton", p);
+        Card clue = bf("Thraben Inspector", p);
+        resolveAll();
+        Card treasure = bf("Lotus Petal", p);
+        sac(treasure);
+        eq("sacrificed artifact counts", "2/3", pt(cur(g)));
+        Card bear = bf("Runeclaw Bear", p);
+        kill(bear);
+        eq("a creature that is destroyed does not count", "2/3", pt(cur(g)));
+        Card obear = bf("Runeclaw Bear", opp);
+        sac(obear);
+        eq("an opponent's sacrifice does not count", "2/3", pt(cur(g)));
+    }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);
         kill(g);
@@ -1484,6 +1576,131 @@ public class ElrScenarios extends AITest {
         eq("Seppuku", "3/1", pt(cur(bear)));
     }
 
+    // ---------------------------------------------------------------- Reverence (Dragon Cult precon)
+    /** Casts with every optional additional cost paid (the reveal of Reverence); divided damage goes to the first target. */
+    void castRevering(Player pl, String name, int divided, GameObject... targets) {
+        Card c = hand(name, pl);
+        SpellAbility sa = c.getFirstSpellAbility();
+        sa.setActivatingPlayer(pl);
+        sa = forge.game.GameActionUtil.addOptionalCosts(sa, forge.game.GameActionUtil.getOptionalCostValues(sa));
+        sa.setActivatingPlayer(pl);
+        target(sa, targets);
+        if (divided > 0) sa.addDividedAllocation(targets[0], divided);
+        untapLands(pl);
+        if (!ComputerUtil.handlePlayingSpellAbility(pl, sa, null)) check("cast " + name, false, "could not be cast");
+        resolveAll();
+    }
+    void sc_reverence_controlled_dragon() {
+        bf("Farum Azula Dragon", p);
+        cast(p, "Opt");
+        cast(p, "Knight of the Dragon Cult");
+        eq("Knight counter with a Dragon in play", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        cast(p, "Lightning Spear", opp);
+        eq("Lightning Spear deals 3", life - 3, opp.getLife());
+        cast(p, "Dragonbolt Squire");
+        Card sq = find("Dragonbolt Squire", ZoneType.Battlefield);
+        eq("Squire +2/+0 until end of turn", 3, sq.getNetPower());
+        check("Squire has haste", sq.hasKeyword("Haste"), "");
+        Card bear = bf("Runeclaw Bear", opp);
+        cast(p, "Gravel Stone Priest");
+        check("Priest: 2 damage to the opponent", cur(bear).isInPlay() && opp.getLife() == life - 5, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+    }
+
+    void sc_reverence_without_dragon() {
+        cast(p, "Opt");
+        cast(p, "Knight of the Dragon Cult");
+        eq("Knight without a Dragon: no counter", 0, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        cast(p, "Lightning Spear", opp);
+        eq("Lightning Spear deals 2", life - 2, opp.getLife());
+        Card ogre = bf("Hill Giant", opp);
+        cast(p, "Lightning Spear", ogre);
+        check("Lightning Spear without a Dragon: 2 to a creature", cur(ogre).isInPlay() && cur(ogre).getDamage() == 2, "damage " + cur(ogre).getDamage());
+        cast(p, "Dragonbolt Squire");
+        check("Squire without a Dragon: 1/1, no haste", find("Dragonbolt Squire", ZoneType.Battlefield).getNetPower() == 1 && !find("Dragonbolt Squire", ZoneType.Battlefield).hasKeyword("Haste"), "");
+        cast(p, "Gravel Stone Priest");
+        eq("Priest without a Dragon: no damage", life - 2, opp.getLife());
+        Card bear = bf("Runeclaw Bear", p);
+        cast(p, "Electrify Armament", bear);
+        check("Electrify Armament: +2/+0 and first strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("First Strike") && !cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
+        Card giant = bf("Hill Giant", opp);
+        castRevering(p, "Ancient Dragons' Lightning Strike", 3, giant);
+        check("Lightning Strike: 3 damage kills a 3/3", !cur(giant).isInPlay(), "");
+    }
+
+    void sc_reverence_revealed_dragon() {
+        cast(p, "Opt");
+        hand("Farum Azula Dragon", p);
+        castRevering(p, "Knight of the Dragon Cult", 0);
+        eq("Knight counter with a revealed Dragon", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
+        int life = opp.getLife();
+        castRevering(p, "Lightning Spear", 0, opp);
+        eq("Lightning Spear deals 3 with a revealed Dragon", life - 3, opp.getLife());
+        Card bear = bf("Runeclaw Bear", p);
+        castRevering(p, "Electrify Armament", 0, bear);
+        check("Electrify Armament: double strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
+        Card big = bf("Craw Wurm", opp);
+        castRevering(p, "Ancient Dragons' Lightning Strike", 5, big);
+        check("Lightning Strike: 5 damage kills a 6/4", !cur(big).isInPlay(), "damage " + cur(big).getDamage());
+    }
+
+    void sc_dragon_cult_legends() {
+        Card lan = bf("Lansseax, Dragon Priestess", p);
+        Card knight = bf("Knight of the Dragon Cult", p);
+        Card sentinel = bf("Draconic Tree Sentinel", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
+        check("Lansseax gives Knights first strike", cur(knight).hasKeyword("First Strike"), "");
+        check("Lansseax is a Dragon: Sentinel has trample", cur(sentinel).hasKeyword("Trample"), "");
+        eq("Vyke +1/+0 with a Dragon", 4, cur(vyke).getNetPower());
+        activate(p, lan, "Transform");
+        eq("Lansseax transformed", "Ancient Dragon Lansseax", cur(lan).getName());
+        check("back face flies", cur(lan).hasKeyword("Flying"), "");
+        Card godwyn = bf("Godwyn the Golden", p);
+        enter("Ancient Dragon Fortissax", p);
+        check("Fortissax: other legendary creatures indestructible", cur(godwyn).hasKeyword("Indestructible") && cur(vyke).hasKeyword("Indestructible") && !cur(knight).hasKeyword("Indestructible"), "");
+    }
+
+    void sc_dragon_cult_no_dragon() {
+        Card sentinel = bf("Draconic Tree Sentinel", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
+        check("Sentinel without a Dragon: no trample", !cur(sentinel).hasKeyword("Trample"), "");
+        eq("Vyke without a Dragon", 3, cur(vyke).getNetPower());
+        p.getZone(ZoneType.Library).add(hand("Farum Azula Dragon", p), 0);
+        enter("Vyke, Dragon Cult Knight", p);
+        check("Vyke finds the Dragon in the top five", find("Farum Azula Dragon", ZoneType.Hand) != null, "");
+    }
+
+    void sc_placidusax() {
+        Card bear = bf("Runeclaw Bear", opp);
+        Card plac = bf("Dragonlord Placidusax", p);
+        Card haste = bf("Farum Azula Dragon", p);
+        check("Farum Azula Dragon: flying, haste", cur(haste).hasKeyword("Flying") && cur(haste).hasKeyword("Haste"), "");
+        phase(PhaseType.END_OF_TURN, p);
+        resolveAll();
+        check("Placidusax phases out at the end step", cur(plac).isPhasedOut(), "");
+        int life = opp.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.UNTAP, p);
+        cur(plac).phase(true);
+        resolveAll();
+        check("Placidusax phased back in", !cur(plac).isPhasedOut(), "");
+        check("phase-in lightning hit something for 3", !cur(bear).isInPlay() || opp.getLife() == life - 3, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+    }
+
+    void sc_dragon_cult_lands() {
+        Card t1 = enter("Dragon Temple", p);
+        check("Dragon Temple without a reveal: tapped", cur(t1).isTapped(), "");
+        Card f1 = enter("Crumbling Farum Azula", p);
+        check("Crumbling Farum Azula enters tapped", cur(f1).isTapped(), "");
+        int life = opp.getLife();
+        hand("Farum Azula Dragon", p);
+        Card t2 = enter("Dragon Temple", p);
+        check("Dragon Temple with a Dragon in hand: untapped", !cur(t2).isTapped(), "");
+        Card target = bf("Memnite", opp);
+        enter("Crumbling Farum Azula", p);
+        check("Crumbling Farum Azula: scry, no damage", cur(target).isInPlay() && opp.getLife() == life, "life " + opp.getLife());
+    }
+
     // ---------------------------------------------------------------- Starfall (Astel precon)
     void sc_starfall_from_library() {
         for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
@@ -1714,347 +1931,6 @@ public class ElrScenarios extends AITest {
         resolveAll();
         check("enters tapped", cur(land).isTapped(), "");
         eq("surveil on enter (Ranni trigger)", "1/1", pt(cur(bear)));
-    }
-
-    // ---------------------------------------------------------------- Bloom (Scarlet Rot precon)
-    void attackTrigger(Card attacker) {
-        Map<AbilityKey, Object> rp = AbilityKey.newMap();
-        rp.put(AbilityKey.Attacker, game.getCardState(attacker));
-        rp.put(AbilityKey.Attacked, opp);
-        rp.put(AbilityKey.AttackingPlayer, attacker.getController());
-        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Attacks, rp, false);
-        resolveAll();
-    }
-    CounterType m1() { return CounterType.getType("M1M1"); }
-
-    void sc_bloom_basics() {
-        Card lesser = bf("Lesser Kindred of Rot", p);
-        Card kindred = bf("Kindred of Rot", p);
-        Card avatar = bf("Putrid Avatar", p);
-        Card bear = bf("Runeclaw Bear", opp);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        int hand = p.getCardsIn(ZoneType.Hand).size();
-        Card threads = hand("Pest Threads", p);
-        SpellAbility tsa = spellOf(threads, p, kindred);
-        tsa.addDividedAllocation(kindred, 2);
-        ComputerUtil.handlePlayingSpellAbility(p, tsa, null);
-        resolveAll();
-        eq("Pest Threads: two counters on the Kindred", 2, n(cur(kindred), CounterEnumType.M1M1));
-        counters(cur(lesser), m1(), 1);
-        eq("Lesser Kindred has a counter", 1, n(cur(lesser), CounterEnumType.M1M1));
-        eq("Lesser Kindred bloomed: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
-        eq("Kindred of Rot bloomed: counter on the bear", 1, n(cur(bear), CounterEnumType.M1M1));
-        counters(cur(avatar), m1(), 2);
-        eq("Putrid Avatar draws once for two counters", hand + 1, p.getCardsIn(ZoneType.Hand).size());
-    }
-
-    void sc_cleanrot_knight() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        int life = p.getLife(), oppLife = opp.getLife();
-        Card k = enter("Cleanrot Knight", p);
-        eq("knight put the counter on itself (only target)", 1, n(cur(k), CounterEnumType.M1M1));
-        eq("Bloom no longer drains", oppLife, opp.getLife());
-        eq("Bloom gains", life + 1, p.getLife());
-    }
-
-    void sc_gowry() {
-        Card g = bf("Gowry, Sage of Rot", p);
-        Card ward = bf("Elvish Mystic", p);
-        Card bear = bf("Runeclaw Bear", opp);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        int hand = p.getCardsIn(ZoneType.Hand).size();
-        phase(PhaseType.COMBAT_BEGIN, p);
-        eq("Gowry leaves the opposing bear alone", 0, n(cur(bear), CounterEnumType.M1M1));
-        eq("Gowry not on himself", 0, n(cur(g), CounterEnumType.M1M1));
-        eq("his ward withered and died", 0, count("Elvish Mystic", ZoneType.Battlefield));
-        eq("Gowry drew for the rotten ward", hand + 1, p.getCardsIn(ZoneType.Hand).size());
-    }
-
-    void sc_scarlet_rot_enchantment() {
-        Card giant = bf("Hill Giant", opp);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        enter("Scarlet Rot", p);
-        eq("Scarlet Rot enters: counter on the only creature", 1, n(cur(giant), CounterEnumType.M1M1));
-        Card bear = bf("Runeclaw Bear", opp);
-        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
-        cur(bear).tap(false, null, null);
-        Card clean = bf("Grizzly Bears", opp);
-        Card mine = bf("Putrid Avatar", p);
-        cur(mine).addCounterInternal(m1(), 1, p, false, null, null);
-        int life = opp.getLife(), my = p.getLife();
-        phase(PhaseType.END_OF_TURN, p);
-        eq("nothing on my own end step", life, opp.getLife());
-        phase(PhaseType.END_OF_TURN, opp);
-        eq("opponent loses 1: only the untapped rotten giant counts", life - 1, opp.getLife());
-        eq("my own rotten creature costs me nothing", my, p.getLife());
-    }
-
-    void sc_rot_pot() {
-        Card giant = bf("Hill Giant", opp);
-        Card bear = bf("Runeclaw Bear", opp);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        check("Rot Pot cannot target a clean creature", !castNoResolve(p, "Rot Pot", cur(bear)) || count("Runeclaw Bear", ZoneType.Battlefield) == 1, "");
-        resolveAll();
-        eq("clean bear survives", 1, count("Runeclaw Bear", ZoneType.Battlefield));
-        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
-        untapLands(p);
-        cast(p, "Rot Pot", cur(giant));
-        eq("Rot Pot destroys the rotten giant", 0, count("Hill Giant", ZoneType.Battlefield));
-    }
-
-    void sc_millicent() {
-        Card m = bf("Millicent, Unalloyed", p);
-        Card a = bf("Putrid Avatar", p);
-        Card b = bf("Kindred of Rot", p);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        cur(a).addCounterInternal(m1(), 2, p, false, null, null);
-        cur(b).addCounterInternal(m1(), 1, p, false, null, null);
-        attackTrigger(m);
-        eq("one counter removed from the Avatar", 1, n(cur(a), CounterEnumType.M1M1));
-        eq("counter removed from the Kindred", 0, n(cur(b), CounterEnumType.M1M1));
-        eq("Millicent +2/+2", 4, cur(m).getNetPower());
-    }
-
-    void sc_romina() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        Card bear = bf("Runeclaw Bear", opp);
-        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
-        Card r = enter("Romina, Saint of the Bud", p);
-        check("ETB proliferate: bear has 2 counters or died", find("Runeclaw Bear", ZoneType.Graveyard) != null, "");
-        eq("rotten bear died: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
-        Card clean = bf("Runeclaw Bear", opp);
-        kill(clean);
-        eq("bear without counter: no token", 1, count("Insect Token", ZoneType.Battlefield));
-    }
-
-    void sc_ekzykes_aeonia() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        Card bear = bf("Runeclaw Bear", opp);
-        Card giant = bf("Hill Giant", opp);
-        Card avatar = bf("Putrid Avatar", p);
-        Card e = enter("Decaying Ekzykes", p);
-        eq("breath on the giant", 1, n(cur(giant), CounterEnumType.M1M1));
-        eq("not on Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
-        attackTrigger(e);
-        eq("no breath on attack", 1, n(cur(giant), CounterEnumType.M1M1));
-        check("bear survived as a 1/1", find("Runeclaw Bear", ZoneType.Battlefield) != null, "");
-        cast(p, "Scarlet Aeonia");
-        check("giant died to Scarlet Aeonia", find("Hill Giant", ZoneType.Graveyard) != null, "");
-        check("avatar has at least 2 counters", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
-    }
-
-    void sc_rot_lands_and_spells() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        Card s2 = enter("Swamp of Aeonia", p);
-        check("with a Forest: untapped", !cur(s2).isTapped(), "");
-        Card avatar = bf("Putrid Avatar", p);
-        cur(avatar).addCounterInternal(m1(), 2, p, false, null, null);
-        Card roots = enter("Roots of the Haligtree", p);
-        check("Roots tapped", cur(roots).isTapped(), "");
-        eq("Roots removed a counter", 1, n(cur(avatar), CounterEnumType.M1M1));
-        int hand = p.getCardsIn(ZoneType.Hand).size();
-        cast(p, "Aeonian Butterflies", cur(avatar));
-        check("Butterflies: counter + proliferate", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
-        check("Butterflies drew (plus Avatar blooms)", p.getCardsIn(ZoneType.Hand).size() >= hand + 2, "" + (p.getCardsIn(ZoneType.Hand).size() - hand));
-        Card servant = bf("Servant of Rot", p);
-        bf("Sol Ring", p); bf("Sol Ring", p);
-        Card giant = bf("Hill Giant", opp);
-        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
-        activate(p, cur(servant), "Proliferate");
-        eq("Servant proliferates (AI choice: the opposing creature)", 2, n(cur(giant), CounterEnumType.M1M1));
-        hand = p.getCardsIn(ZoneType.Hand).size();
-        untapLands(p);
-        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Sol Ring")) l.untap();
-        Card k = bf("Kindred of Rot", p);
-        cur(k).addCounterInternal(m1(), 1, p, false, null, null);
-        activate(p, cur(s2), "Draw a card", cur(k));
-        check("Swamp of Aeonia sacrificed a rotten creature and drew", p.getCardsIn(ZoneType.Hand).size() >= hand + 1, "");
-    }
-
-    // ---------------------------------------------------------------- Glintstone Academy (U/R precon)
-    int glint() { int k = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getType().hasSubtype("Glintstone")) k++; return k; }
-    void sc_glintstone_pebble() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Glintstone Pebble", opp);
-        eq("first spell: 2 damage", 18, opp.getLife());
-        cast(p, "Glintstone Pebble", opp);
-        eq("second spell at a player: still 2 damage", 16, opp.getLife());
-        Card giant = bf("Hill Giant", opp);
-        cast(p, "Glintstone Pebble", giant);
-        eq("later spell at a creature: 3 damage", 0, count("Hill Giant", ZoneType.Battlefield));
-    }
-    void sc_glintstone_pebble_first_spell_creature() {
-        phase(PhaseType.MAIN1, p);
-        Card giant = bf("Hill Giant", opp);
-        cast(p, "Glintstone Pebble", giant);
-        eq("first spell at a creature: 2 damage", 2, cur(giant).getDamage());
-    }
-    void sc_academy_scroll_juvenile_scholar() {
-        phase(PhaseType.MAIN1, p);
-        bf("Juvenile Scholar", p);
-        int handBefore = p.getCardsIn(ZoneType.Hand).size();
-        cast(p, "Academy Scroll");
-        eq("first spell: no Glintstone", 0, glint());
-        eq("scroll draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
-        cast(p, "Academy Scroll");
-        eq("second spell: one from the scroll, one from the scholar", 2, glint());
-        cast(p, "Academy Scroll");
-        eq("third spell: scroll only", 3, glint());
-    }
-    void sc_glintstone_token_mana() {
-        phase(PhaseType.MAIN1, p);
-        enter("Glintstone Miner", p);
-        eq("miner makes a Glintstone", 1, glint());
-        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.setTapped(true);
-        Card bear = hand("Runeclaw Bear", p);
-        SpellAbility cr = bear.getFirstSpellAbility(); cr.setActivatingPlayer(p);
-        check("Glintstone mana cannot pay for a creature", !forge.ai.ComputerUtilMana.canPayManaCost(cr, p, 0, false), "");
-        Card peb = hand("Glintstone Pebble", p);
-        SpellAbility sa = peb.getFirstSpellAbility(); sa.setActivatingPlayer(p); sa.resetTargets(); sa.getTargets().add(opp);
-        check("Glintstone alone pays for a sorcery", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
-        resolveAll();
-        eq("pebble resolved", 18, opp.getLife());
-        eq("Glintstone was sacrificed", 0, glint());
-    }
-    void sc_knight_of_the_cuckoo() {
-        phase(PhaseType.MAIN1, p);
-        Card k = bf("Knight of the Cuckoo", p);
-        cast(p, "Glintstone Pebble", opp);
-        check("first strike after a sorcery", cur(k).hasKeyword("First Strike"), "");
-        eq("no counter after the first spell", 0, n(cur(k), CounterEnumType.P1P1));
-        cast(p, "Glintstone Pebble", opp);
-        eq("counter on the second spell", 1, n(cur(k), CounterEnumType.P1P1));
-        cast(p, "Glintstone Pebble", opp);
-        eq("no counter on the third spell", 1, n(cur(k), CounterEnumType.P1P1));
-    }
-    void sc_thops() {
-        bf("Thops", p);
-        Card s = bf("Glintstone Sorcerer", p);
-        check("other Wizard has ward", cur(s).hasKeyword("Ward:1"), "" + cur(s).getKeywords());
-        Card topBear = addCardToZone("Runeclaw Bear", p, ZoneType.Library);
-        game.getAction().moveToLibrary(topBear, 0, null);
-        int handBefore = p.getCardsIn(ZoneType.Hand).size();
-        phase(PhaseType.UPKEEP, p);
-        eq("creature on top stays", handBefore, p.getCardsIn(ZoneType.Hand).size());
-        Card peb = addCardToZone("Glintstone Pebble", p, ZoneType.Library);
-        game.getAction().moveToLibrary(peb, 0, null);
-        eq("pebble is on top", "Glintstone Pebble", p.getCardsIn(ZoneType.Library).get(0).getName());
-        phase(PhaseType.UPKEEP, p);
-        eq("sorcery on top goes to hand", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
-    }
-    void sc_twinsage_sorcerer() {
-        phase(PhaseType.MAIN1, p);
-        bf("Twinsage Sorcerer", p);
-        cast(p, "Glintstone Pebble", opp);
-        eq("pebble in graveyard", 1, count("Glintstone Pebble", ZoneType.Graveyard));
-        int handBefore = p.getCardsIn(ZoneType.Hand).size();
-        cast(p, "Academy Scroll");
-        check("second spell returns an instant or sorcery", p.getCardsIn(ZoneType.Hand).size() == handBefore + 2, "hand " + (p.getCardsIn(ZoneType.Hand).size() - handBefore) + ", gy " + p.getCardsIn(ZoneType.Graveyard));
-    }
-    void sc_twinsage_sorcerer_mana_value_limit() {
-        phase(PhaseType.MAIN1, p);
-        bf("Twinsage Sorcerer", p);
-        Card giant = bf("Hill Giant", opp);
-        cast(p, "Cannon of Haima", giant);
-        int handBefore = p.getCardsIn(ZoneType.Hand).size();
-        cast(p, "Academy Scroll");
-        eq("a mana value 3 sorcery is not returned", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
-        eq("cannon stays in the graveyard", 1, count("Cannon of Haima", ZoneType.Graveyard));
-    }
-    void sc_crystalian() {
-        phase(PhaseType.MAIN1, p);
-        Card c = enter("Crystalian", p);
-        eq("shield counter", 1, n(cur(c), CounterEnumType.SHIELD));
-        cast(p, "Great Glintstone Shard", cur(c));
-        eq("shield removed", 0, n(cur(c), CounterEnumType.SHIELD));
-        eq("still alive", 1, count("Crystalian", ZoneType.Battlefield));
-        cast(p, "Great Glintstone Shard", cur(c));
-        eq("dies to the second shard", 0, count("Crystalian", ZoneType.Battlefield));
-        eq("Glintstone from Crystalian and from both shards (both delayed triggers see it die)", 3, glint());
-    }
-    void sc_rennala() {
-        phase(PhaseType.MAIN1, p);
-        bf("Rennala, Queen of the Full Moon", p);
-        int before = p.getCreaturesInPlay().size();
-        cast(p, "Glintstone Pebble", opp);
-        eq("one illusion for one spell", before + 1, p.getCreaturesInPlay().size());
-        cast(p, "Runeclaw Bear");
-        eq("no illusion for a creature spell", before + 2, p.getCreaturesInPlay().size());
-        cast(p, "Glintstone Pebble", opp);
-        eq("only once each turn", before + 2, p.getCreaturesInPlay().size());
-        log();
-    }
-    void sc_cannon_of_haima() {
-        phase(PhaseType.MAIN1, p);
-        Card giant = bf("Hill Giant", opp);
-        Card bear = bf("Runeclaw Bear", opp);
-        bf("Memnite", opp);
-        Card mine = bf("Memnite", p);
-        cast(p, "Cannon of Haima", giant);
-        eq("target dies", 0, count("Hill Giant", ZoneType.Battlefield));
-        eq("bear takes 1", 1, cur(bear).getDamage());
-        eq("only the opponent's Memnite dies", 1, count("Memnite", ZoneType.Battlefield));
-    }
-    void sc_stars_of_ruin() {
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Glintstone Pebble", opp);
-        Card c = hand("Stars of Ruin", p);
-        SpellAbility sa = spellOf(c, p, opp);
-        sa.addDividedAllocation(opp, 4);
-        check("cast", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
-        resolveAll();
-        eq("3 plus 1 for one other spell", 14, opp.getLife());
-    }
-    void sc_comet_azur() {
-        phase(PhaseType.MAIN1, p);
-        Card bear = bf("Runeclaw Bear", opp);
-        Card c = hand("Comet Azur", p);
-        SpellAbility sa = spellOf(c, p, bear);
-        sa.setXManaCostPaid(5);
-        check("cast with X=5", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
-        resolveAll();
-        eq("bear dies", 0, count("Runeclaw Bear", ZoneType.Battlefield));
-        eq("3 excess damage to its controller", 17, opp.getLife());
-        Card c2 = hand("Comet Azur", p);
-        SpellAbility sa2 = spellOf(c2, p, opp);
-        sa2.setXManaCostPaid(4);
-        check("cast at the player", ComputerUtil.handlePlayingSpellAbility(p, sa2, null), "");
-        resolveAll();
-        eq("4 to the player", 13, opp.getLife());
-    }
-    void sc_twinsage_glintstone_crown() {
-        phase(PhaseType.MAIN1, p);
-        Card crown = bf("Twinsage Glintstone Crown", p);
-        Card s = bf("Glintstone Sorcerer", p);
-        activate(p, cur(crown), "Equip", s);
-        eq("power", 2, cur(s).getNetPower());
-        eq("toughness", 2, cur(s).getNetToughness());
-        untapLands(p); int lands = untappedLands(p);
-        cast(p, "Great Glintstone Shard", bf("Runeclaw Bear", opp));
-        eq("shard costs one less", 1, lands - untappedLands(p));
-        Card crown2 = bf("Twinsage Glintstone Crown", p);
-        Card sch = bf("Juvenile Scholar", p);
-        activate(p, cur(crown2), "Equip", sch);
-        eq("a 1/1 dies under the crown", 0, count("Juvenile Scholar", ZoneType.Battlefield));
-    }
-    void sc_ur_lands() {
-        Card lib = enter("Raya Lucaria Grand Library", p);
-        check("no instant or sorcery in hand: tapped", cur(lib).isTapped(), "");
-        hand("Glintstone Pebble", p);
-        Card lib2 = enter("Raya Lucaria Grand Library", p);
-        check("sorcery revealed: untapped", !cur(lib2).isTapped(), "");
-        Card parlor = enter("Debate Parlor", p);
-        check("Debate Parlor enters tapped", cur(parlor).isTapped(), "");
-        log();
     }
 
     // ---------------------------------------------------------------- Grace (Haligtree Sanctuary precon)
@@ -2432,5 +2308,346 @@ public class ElrScenarios extends AITest {
         game.getCombat().addAttacker(bear, p);
         cast(p, "Golden Spectral Daggers", bear);
         eq("attacking bear dies", 1, count("Runeclaw Bear", ZoneType.Graveyard));
+    }
+
+    // ---------------------------------------------------------------- Glintstone Academy (U/R precon)
+    int glint() { int k = 0; for (Card c : p.getCardsIn(ZoneType.Battlefield)) if (c.getType().hasSubtype("Glintstone")) k++; return k; }
+    void sc_glintstone_pebble() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Glintstone Pebble", opp);
+        eq("first spell: 2 damage", 18, opp.getLife());
+        cast(p, "Glintstone Pebble", opp);
+        eq("second spell at a player: still 2 damage", 16, opp.getLife());
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Glintstone Pebble", giant);
+        eq("later spell at a creature: 3 damage", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+    void sc_glintstone_pebble_first_spell_creature() {
+        phase(PhaseType.MAIN1, p);
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Glintstone Pebble", giant);
+        eq("first spell at a creature: 2 damage", 2, cur(giant).getDamage());
+    }
+    void sc_academy_scroll_juvenile_scholar() {
+        phase(PhaseType.MAIN1, p);
+        bf("Juvenile Scholar", p);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        eq("first spell: no Glintstone", 0, glint());
+        eq("scroll draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+        cast(p, "Academy Scroll");
+        eq("second spell: one from the scroll, one from the scholar", 2, glint());
+        cast(p, "Academy Scroll");
+        eq("third spell: scroll only", 3, glint());
+    }
+    void sc_glintstone_token_mana() {
+        phase(PhaseType.MAIN1, p);
+        enter("Glintstone Miner", p);
+        eq("miner makes a Glintstone", 1, glint());
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.setTapped(true);
+        Card bear = hand("Runeclaw Bear", p);
+        SpellAbility cr = bear.getFirstSpellAbility(); cr.setActivatingPlayer(p);
+        check("Glintstone mana cannot pay for a creature", !forge.ai.ComputerUtilMana.canPayManaCost(cr, p, 0, false), "");
+        Card peb = hand("Glintstone Pebble", p);
+        SpellAbility sa = peb.getFirstSpellAbility(); sa.setActivatingPlayer(p); sa.resetTargets(); sa.getTargets().add(opp);
+        check("Glintstone alone pays for a sorcery", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("pebble resolved", 18, opp.getLife());
+        eq("Glintstone was sacrificed", 0, glint());
+    }
+    void sc_knight_of_the_cuckoo() {
+        phase(PhaseType.MAIN1, p);
+        Card k = bf("Knight of the Cuckoo", p);
+        cast(p, "Glintstone Pebble", opp);
+        check("first strike after a sorcery", cur(k).hasKeyword("First Strike"), "");
+        eq("no counter after the first spell", 0, n(cur(k), CounterEnumType.P1P1));
+        cast(p, "Glintstone Pebble", opp);
+        eq("counter on the second spell", 1, n(cur(k), CounterEnumType.P1P1));
+        cast(p, "Glintstone Pebble", opp);
+        eq("no counter on the third spell", 1, n(cur(k), CounterEnumType.P1P1));
+    }
+    void sc_thops() {
+        bf("Thops", p);
+        Card s = bf("Glintstone Sorcerer", p);
+        check("other Wizard has ward", cur(s).hasKeyword("Ward:1"), "" + cur(s).getKeywords());
+        Card topBear = addCardToZone("Runeclaw Bear", p, ZoneType.Library);
+        game.getAction().moveToLibrary(topBear, 0, null);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        phase(PhaseType.UPKEEP, p);
+        eq("creature on top stays", handBefore, p.getCardsIn(ZoneType.Hand).size());
+        Card peb = addCardToZone("Glintstone Pebble", p, ZoneType.Library);
+        game.getAction().moveToLibrary(peb, 0, null);
+        eq("pebble is on top", "Glintstone Pebble", p.getCardsIn(ZoneType.Library).get(0).getName());
+        phase(PhaseType.UPKEEP, p);
+        eq("sorcery on top goes to hand", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+    void sc_twinsage_sorcerer() {
+        phase(PhaseType.MAIN1, p);
+        bf("Twinsage Sorcerer", p);
+        cast(p, "Glintstone Pebble", opp);
+        eq("pebble in graveyard", 1, count("Glintstone Pebble", ZoneType.Graveyard));
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        check("second spell returns an instant or sorcery", p.getCardsIn(ZoneType.Hand).size() == handBefore + 2, "hand " + (p.getCardsIn(ZoneType.Hand).size() - handBefore) + ", gy " + p.getCardsIn(ZoneType.Graveyard));
+    }
+    void sc_twinsage_sorcerer_mana_value_limit() {
+        phase(PhaseType.MAIN1, p);
+        bf("Twinsage Sorcerer", p);
+        Card giant = bf("Hill Giant", opp);
+        cast(p, "Cannon of Haima", giant);
+        int handBefore = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Academy Scroll");
+        eq("a mana value 3 sorcery is not returned", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("cannon stays in the graveyard", 1, count("Cannon of Haima", ZoneType.Graveyard));
+    }
+    void sc_crystalian() {
+        phase(PhaseType.MAIN1, p);
+        Card c = enter("Crystalian", p);
+        eq("shield counter", 1, n(cur(c), CounterEnumType.SHIELD));
+        cast(p, "Great Glintstone Shard", cur(c));
+        eq("shield removed", 0, n(cur(c), CounterEnumType.SHIELD));
+        eq("still alive", 1, count("Crystalian", ZoneType.Battlefield));
+        cast(p, "Great Glintstone Shard", cur(c));
+        eq("dies to the second shard", 0, count("Crystalian", ZoneType.Battlefield));
+        eq("Glintstone from Crystalian and from both shards (both delayed triggers see it die)", 3, glint());
+    }
+    void sc_rennala() {
+        phase(PhaseType.MAIN1, p);
+        bf("Rennala, Queen of the Full Moon", p);
+        int before = p.getCreaturesInPlay().size();
+        cast(p, "Glintstone Pebble", opp);
+        eq("one illusion for one spell", before + 1, p.getCreaturesInPlay().size());
+        cast(p, "Runeclaw Bear");
+        eq("no illusion for a creature spell", before + 2, p.getCreaturesInPlay().size());
+        cast(p, "Glintstone Pebble", opp);
+        eq("only once each turn", before + 2, p.getCreaturesInPlay().size());
+        log();
+    }
+    void sc_cannon_of_haima() {
+        phase(PhaseType.MAIN1, p);
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        bf("Memnite", opp);
+        Card mine = bf("Memnite", p);
+        cast(p, "Cannon of Haima", giant);
+        eq("target dies", 0, count("Hill Giant", ZoneType.Battlefield));
+        eq("bear takes 1", 1, cur(bear).getDamage());
+        eq("only the opponent's Memnite dies", 1, count("Memnite", ZoneType.Battlefield));
+    }
+    void sc_stars_of_ruin() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Glintstone Pebble", opp);
+        Card c = hand("Stars of Ruin", p);
+        SpellAbility sa = spellOf(c, p, opp);
+        sa.addDividedAllocation(opp, 4);
+        check("cast", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("3 plus 1 for one other spell", 14, opp.getLife());
+    }
+    void sc_comet_azur() {
+        phase(PhaseType.MAIN1, p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card c = hand("Comet Azur", p);
+        SpellAbility sa = spellOf(c, p, bear);
+        sa.setXManaCostPaid(5);
+        check("cast with X=5", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        resolveAll();
+        eq("bear dies", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("3 excess damage to its controller", 17, opp.getLife());
+        Card c2 = hand("Comet Azur", p);
+        SpellAbility sa2 = spellOf(c2, p, opp);
+        sa2.setXManaCostPaid(4);
+        check("cast at the player", ComputerUtil.handlePlayingSpellAbility(p, sa2, null), "");
+        resolveAll();
+        eq("4 to the player", 13, opp.getLife());
+    }
+    void sc_twinsage_glintstone_crown() {
+        phase(PhaseType.MAIN1, p);
+        Card crown = bf("Twinsage Glintstone Crown", p);
+        Card s = bf("Glintstone Sorcerer", p);
+        activate(p, cur(crown), "Equip", s);
+        eq("power", 2, cur(s).getNetPower());
+        eq("toughness", 2, cur(s).getNetToughness());
+        untapLands(p); int lands = untappedLands(p);
+        cast(p, "Great Glintstone Shard", bf("Runeclaw Bear", opp));
+        eq("shard costs one less", 1, lands - untappedLands(p));
+        Card crown2 = bf("Twinsage Glintstone Crown", p);
+        Card sch = bf("Juvenile Scholar", p);
+        activate(p, cur(crown2), "Equip", sch);
+        eq("a 1/1 dies under the crown", 0, count("Juvenile Scholar", ZoneType.Battlefield));
+    }
+    void sc_ur_lands() {
+        Card lib = enter("Raya Lucaria Grand Library", p);
+        check("no instant or sorcery in hand: tapped", cur(lib).isTapped(), "");
+        hand("Glintstone Pebble", p);
+        Card lib2 = enter("Raya Lucaria Grand Library", p);
+        check("sorcery revealed: untapped", !cur(lib2).isTapped(), "");
+        Card parlor = enter("Debate Parlor", p);
+        check("Debate Parlor enters tapped", cur(parlor).isTapped(), "");
+        log();
+    }
+
+    // ---------------------------------------------------------------- Bloom (Scarlet Rot precon)
+    void attackTrigger(Card attacker) {
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attacker, game.getCardState(attacker));
+        rp.put(AbilityKey.Attacked, opp);
+        rp.put(AbilityKey.AttackingPlayer, attacker.getController());
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Attacks, rp, false);
+        resolveAll();
+    }
+    CounterType m1() { return CounterType.getType("M1M1"); }
+
+    void sc_bloom_basics() {
+        Card lesser = bf("Lesser Kindred of Rot", p);
+        Card kindred = bf("Kindred of Rot", p);
+        Card avatar = bf("Putrid Avatar", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        Card threads = hand("Pest Threads", p);
+        SpellAbility tsa = spellOf(threads, p, kindred);
+        tsa.addDividedAllocation(kindred, 2);
+        ComputerUtil.handlePlayingSpellAbility(p, tsa, null);
+        resolveAll();
+        eq("Pest Threads: two counters on the Kindred", 2, n(cur(kindred), CounterEnumType.M1M1));
+        counters(cur(lesser), m1(), 1);
+        eq("Lesser Kindred has a counter", 1, n(cur(lesser), CounterEnumType.M1M1));
+        eq("Lesser Kindred bloomed: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
+        eq("Kindred of Rot bloomed: counter on the bear", 1, n(cur(bear), CounterEnumType.M1M1));
+        counters(cur(avatar), m1(), 2);
+        eq("Putrid Avatar draws once for two counters", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_cleanrot_knight() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int life = p.getLife(), oppLife = opp.getLife();
+        Card k = enter("Cleanrot Knight", p);
+        eq("knight put the counter on itself (only target)", 1, n(cur(k), CounterEnumType.M1M1));
+        eq("Bloom no longer drains", oppLife, opp.getLife());
+        eq("Bloom gains", life + 1, p.getLife());
+    }
+
+    void sc_gowry() {
+        Card g = bf("Gowry, Sage of Rot", p);
+        Card ward = bf("Elvish Mystic", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("Gowry leaves the opposing bear alone", 0, n(cur(bear), CounterEnumType.M1M1));
+        eq("Gowry not on himself", 0, n(cur(g), CounterEnumType.M1M1));
+        eq("his ward withered and died", 0, count("Elvish Mystic", ZoneType.Battlefield));
+        eq("Gowry drew for the rotten ward", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_scarlet_rot_enchantment() {
+        Card giant = bf("Hill Giant", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        enter("Scarlet Rot", p);
+        eq("Scarlet Rot enters: counter on the only creature", 1, n(cur(giant), CounterEnumType.M1M1));
+        Card bear = bf("Runeclaw Bear", opp);
+        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
+        cur(bear).tap(false, null, null);
+        Card clean = bf("Grizzly Bears", opp);
+        Card mine = bf("Putrid Avatar", p);
+        cur(mine).addCounterInternal(m1(), 1, p, false, null, null);
+        int life = opp.getLife(), my = p.getLife();
+        phase(PhaseType.END_OF_TURN, p);
+        eq("nothing on my own end step", life, opp.getLife());
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("opponent loses 1: only the untapped rotten giant counts", life - 1, opp.getLife());
+        eq("my own rotten creature costs me nothing", my, p.getLife());
+    }
+
+    void sc_rot_pot() {
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        check("Rot Pot cannot target a clean creature", !castNoResolve(p, "Rot Pot", cur(bear)) || count("Runeclaw Bear", ZoneType.Battlefield) == 1, "");
+        resolveAll();
+        eq("clean bear survives", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        untapLands(p);
+        cast(p, "Rot Pot", cur(giant));
+        eq("Rot Pot destroys the rotten giant", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+
+    void sc_millicent() {
+        Card m = bf("Millicent, Unalloyed", p);
+        Card a = bf("Putrid Avatar", p);
+        Card b = bf("Kindred of Rot", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        cur(a).addCounterInternal(m1(), 2, p, false, null, null);
+        cur(b).addCounterInternal(m1(), 1, p, false, null, null);
+        attackTrigger(m);
+        eq("one counter removed from the Avatar", 1, n(cur(a), CounterEnumType.M1M1));
+        eq("counter removed from the Kindred", 0, n(cur(b), CounterEnumType.M1M1));
+        eq("Millicent +2/+2", 4, cur(m).getNetPower());
+    }
+
+    void sc_romina() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card bear = bf("Runeclaw Bear", opp);
+        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
+        Card r = enter("Romina, Saint of the Bud", p);
+        check("ETB proliferate: bear has 2 counters or died", find("Runeclaw Bear", ZoneType.Graveyard) != null, "");
+        eq("rotten bear died: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
+        Card clean = bf("Runeclaw Bear", opp);
+        kill(clean);
+        eq("bear without counter: no token", 1, count("Insect Token", ZoneType.Battlefield));
+    }
+
+    void sc_ekzykes_aeonia() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card bear = bf("Runeclaw Bear", opp);
+        Card giant = bf("Hill Giant", opp);
+        Card avatar = bf("Putrid Avatar", p);
+        Card e = enter("Decaying Ekzykes", p);
+        eq("breath on the giant", 1, n(cur(giant), CounterEnumType.M1M1));
+        eq("not on Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
+        attackTrigger(e);
+        eq("no breath on attack", 1, n(cur(giant), CounterEnumType.M1M1));
+        check("bear survived as a 1/1", find("Runeclaw Bear", ZoneType.Battlefield) != null, "");
+        cast(p, "Scarlet Aeonia");
+        check("giant died to Scarlet Aeonia", find("Hill Giant", ZoneType.Graveyard) != null, "");
+        check("avatar has at least 2 counters", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
+    }
+
+    void sc_rot_lands_and_spells() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card s2 = enter("Swamp of Aeonia", p);
+        check("with a Forest: untapped", !cur(s2).isTapped(), "");
+        Card avatar = bf("Putrid Avatar", p);
+        cur(avatar).addCounterInternal(m1(), 2, p, false, null, null);
+        Card roots = enter("Roots of the Haligtree", p);
+        check("Roots tapped", cur(roots).isTapped(), "");
+        eq("Roots removed a counter", 1, n(cur(avatar), CounterEnumType.M1M1));
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Aeonian Butterflies", cur(avatar));
+        check("Butterflies: counter + proliferate", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
+        check("Butterflies drew (plus Avatar blooms)", p.getCardsIn(ZoneType.Hand).size() >= hand + 2, "" + (p.getCardsIn(ZoneType.Hand).size() - hand));
+        Card servant = bf("Servant of Rot", p);
+        bf("Sol Ring", p); bf("Sol Ring", p);
+        Card giant = bf("Hill Giant", opp);
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        activate(p, cur(servant), "Proliferate");
+        eq("Servant proliferates (AI choice: the opposing creature)", 2, n(cur(giant), CounterEnumType.M1M1));
+        hand = p.getCardsIn(ZoneType.Hand).size();
+        untapLands(p);
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Sol Ring")) l.untap();
+        Card k = bf("Kindred of Rot", p);
+        cur(k).addCounterInternal(m1(), 1, p, false, null, null);
+        activate(p, cur(s2), "Draw a card", cur(k));
+        check("Swamp of Aeonia sacrificed a rotten creature and drew", p.getCardsIn(ZoneType.Hand).size() >= hand + 1, "");
     }
 }

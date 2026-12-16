@@ -1,0 +1,11 @@
+Name:Man-Serpent Sorcerer
+ManaCost:2 R
+Types:Creature Serpent Shaman
+PT:2/3
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Named$ Feast | TriggerDescription$ Feast — Whenever CARDNAME attacks, you may sacrifice another creature. If you do, CARDNAME deals 2 damage to any target.
+SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2 | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Sacrifice
+Oracle:Feast — Whenever this creature attacks, you may sacrifice another creature. If you do, this creature deals 2 damage to any target.

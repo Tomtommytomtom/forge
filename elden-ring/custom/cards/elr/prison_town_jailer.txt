@@ -1,0 +1,9 @@
+Name:Prison Town Jailer
+ManaCost:2 B
+Types:Creature Serpent Warrior
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, create a 1/1 black Human Serpent creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ human_serpent_token | TokenOwner$ You
+A:AB$ Token | Cost$ 2 B | TokenAmount$ 1 | TokenScript$ human_serpent_token | TokenOwner$ You | SorcerySpeed$ True | SpellDescription$ Create a 1/1 black Human Serpent creature token. Activate only as a sorcery.
+DeckHas:Ability$Token
+Oracle:When this creature enters, create a 1/1 black Human Serpent creature token.\n{2}{B}: Create a 1/1 black Human Serpent creature token. Activate only as a sorcery.

@@ -1,0 +1,22 @@
+Name:Lansseax, Dragon Priestess
+ManaCost:1 R W
+Types:Legendary Creature Dragon Cleric
+PT:2/2
+AlternateMode:DoubleFaced
+S:Mode$ Continuous | Affected$ Knight.YouCtrl | AddKeyword$ First Strike | Description$ Knights you control have first strike.
+A:AB$ SetState | Cost$ 5 R | Defined$ Self | Mode$ Transform | SorcerySpeed$ True | SpellDescription$ Transform CARDNAME. Activate only as a sorcery.
+DeckHints:Type$Knight
+Oracle:Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.
+
+ALTERNATE
+
+Name:Ancient Dragon Lansseax
+ManaCost:no cost
+Colors:white,red
+Types:Legendary Creature Dragon
+PT:5/5
+K:Flying
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever CARDNAME attacks, it deals 2 damage to any target.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2
+SVar:HasAttackEffect:TRUE
+Oracle:Flying\nWhenever Ancient Dragon Lansseax attacks, it deals 2 damage to any target.

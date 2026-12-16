@@ -277,6 +277,19 @@ public class SimulateMatch {
             System.out.println(l);
         }
 
+        for (forge.game.player.Player pl : g1.getRegisteredPlayers()) {
+            StringBuilder zs = new StringBuilder("SEEN|" + pl.getName() + "|life=" + pl.getLife() + "|turn=" + g1.getPhaseHandler().getTurn());
+            for (forge.game.zone.ZoneType zt : new forge.game.zone.ZoneType[] {forge.game.zone.ZoneType.Hand, forge.game.zone.ZoneType.Battlefield, forge.game.zone.ZoneType.Graveyard, forge.game.zone.ZoneType.Exile, forge.game.zone.ZoneType.Stack}) {
+                for (forge.game.player.Player opp : g1.getRegisteredPlayers()) {
+                    for (forge.game.card.Card c : opp.getCardsIn(zt)) {
+                        if (c.isToken() || c.getOwner() != pl) continue;
+                        zs.append("|").append(c.getName()).append("@").append(zt);
+                    }
+                }
+            }
+            zs.append("|library=").append(pl.getCardsIn(forge.game.zone.ZoneType.Library).size());
+            System.out.println(zs);
+        }
         // If both players life totals to 0 in a single turn, the game should end in a draw
         if (g1.getOutcome().isDraw()) {
             System.out.printf("\nGame Result: Game %d ended in a Draw! Took %d ms.%n", 1 + iGame, sw.getTime());

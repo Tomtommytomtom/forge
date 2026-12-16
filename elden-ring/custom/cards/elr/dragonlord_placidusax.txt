@@ -1,0 +1,10 @@
+Name:Dragonlord Placidusax
+ManaCost:4 R W
+Types:Legendary Creature Dragon
+PT:6/6
+K:Flying
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPhase | TriggerDescription$ At the beginning of your end step, CARDNAME phases out.
+SVar:TrigPhase:DB$ Phases | Defined$ Self
+T:Mode$ PhaseIn | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever CARDNAME phases in, it deals 3 damage to each of up to two targets.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | TgtPrompt$ Select up to two targets | TargetMin$ 0 | TargetMax$ 2 | NumDmg$ 3
+Oracle:Flying\nAt the beginning of your end step, Dragonlord Placidusax phases out.\nWhenever Dragonlord Placidusax phases in, it deals 3 damage to each of up to two targets.

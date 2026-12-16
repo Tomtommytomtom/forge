@@ -1,23 +1,24 @@
 [metadata]
 Name=ELR Precon - Volcano Manor
-Description=Black-red sacrifice precon: Rykard devours your creatures for mana, the manor's magma spells spend it. Face card: Rykard, Lord of Blasphemy.
+Description=Black-red sacrifice precon: the guests of the manor bring victims and Feast on them when they attack (mana, counters, cards, damage). Face card: Rykard, Lord of Blasphemy.
 Deck Type=constructed
 
 [Main]
 4 Prison Town Captive|ELR
-4 Magma Shot|ELR
-2 Taker's Cameo|ELR
 3 Magma Blade Man-Serpent|ELR
-3 Altar of Eiglay|ELR
-3 Daedicar's Pleasure|ELR
-2 Abductor Virgin|ELR
+3 Gelmir Glutton|ELR
 4 Honored Guest of Volcano Manor|ELR
-2 Black Flame|ELR
-2 Blasphemous Blade|ELR
+2 Prison Town Jailer|ELR
+2 Recusant Bernahl|ELR
+2 Man-Serpent Sorcerer|ELR
+1 Abductor Virgin|ELR
 3 Rykard, Lord of Blasphemy|ELR
 2 Lady Tanith|ELR
 1 God-Devouring Serpent|ELR
+4 Magma Shot|ELR
 2 Gelmir's Fury|ELR
+2 Blasphemous Blade|ELR
+2 Taker's Cameo|ELR
 4 Volcano Manor|ELR
 4 Prison Town|ELR
 8 Swamp

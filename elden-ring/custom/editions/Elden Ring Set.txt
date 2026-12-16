@@ -221,6 +221,22 @@ Type=Custom
 1263 U Roots of the Haligtree
 1264 R Scarlet Rot
 1265 U Rot Pot
+1300 C Dragonbolt Squire
+1301 C Knight of the Dragon Cult
+1302 C Gravel Stone Priest
+1303 U Draconic Tree Sentinel
+1304 R Vyke, Dragon Cult Knight
+1305 M Godwyn the Golden
+1306 R Lansseax, Dragon Priestess
+1307 U Farum Azula Dragon
+1308 M Ancient Dragon Fortissax
+1309 M Dragonlord Placidusax
+1310 C Lightning Spear
+1311 C Electrify Armament
+1312 U Ancient Dragons' Lightning Strike
+1313 R Bolt of Gransax
+1314 R Dragon Temple
+1315 U Crumbling Farum Azula
 1350 C Deeproot Basilisk
 1351 U Death Knight
 1352 U Wormface
@@ -235,6 +251,11 @@ Type=Custom
 1361 R Deeproot Depths
 1362 U Prince of Death's Throne
 1363 C Lesser Wormface
+1400 C Manor Recusant
+1401 U Man-Serpent Sorcerer
+1402 R Recusant Bernahl
+1403 U Prison Town Jailer
+1404 U Gelmir Glutton
 
 [tokens]
 52 glintblade
