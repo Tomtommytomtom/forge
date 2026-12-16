@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:32:58+01:00",
+ "updated": "2026-12-16T10:33:04+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2675,
+ "games_done": 2700,
  "games_planned": 6600,
- "runs_done": 107,
+ "runs_done": 108,
  "runs_planned": 264,
  "decks": [
   {
@@ -138,24 +138,24 @@
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 425,
-   "wins": 210,
-   "losses": 212,
+   "games": 450,
+   "wins": 227,
+   "losses": 220,
    "draws": 3,
-   "turns_won": 3315,
-   "turns_lost": 2564,
-   "first": 215,
-   "first_wins": 91,
-   "second": 207,
-   "second_wins": 119,
-   "mulligans": 106,
-   "win_rate": 49.8,
+   "turns_won": 3523,
+   "turns_lost": 2681,
+   "first": 222,
+   "first_wins": 97,
+   "second": 225,
+   "second_wins": 130,
+   "mulligans": 108,
+   "win_rate": 50.8,
    "interval": [
-    45.0,
-    54.5
+    46.2,
+    55.4
    ],
-   "avg_rounds_won": 15.8,
-   "avg_rounds_lost": 12.1
+   "avg_rounds_won": 15.5,
+   "avg_rounds_lost": 12.2
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -201,24 +201,24 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 425,
-   "wins": 166,
-   "losses": 259,
+   "games": 450,
+   "wins": 174,
+   "losses": 276,
    "draws": 0,
-   "turns_won": 1599,
-   "turns_lost": 2480,
-   "first": 253,
-   "first_wins": 90,
-   "second": 172,
-   "second_wins": 76,
-   "mulligans": 161,
-   "win_rate": 39.1,
+   "turns_won": 1716,
+   "turns_lost": 2688,
+   "first": 271,
+   "first_wins": 97,
+   "second": 179,
+   "second_wins": 77,
+   "mulligans": 170,
+   "win_rate": 38.7,
    "interval": [
-    34.5,
-    43.8
+    34.3,
+    43.2
    ],
-   "avg_rounds_won": 9.6,
-   "avg_rounds_lost": 9.6
+   "avg_rounds_won": 9.9,
+   "avg_rounds_lost": 9.7
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
@@ -1044,23 +1044,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Volcano Manor",
-   "games": 25,
-   "wins_a": 19,
-   "wins_b": 6,
+   "games": 50,
+   "wins_a": 36,
+   "wins_b": 14,
    "draws": 0,
    "timeouts": 0,
-   "turns": 666,
-   "a_first": 7,
-   "a_first_wins": 7,
-   "b_first": 18,
-   "b_first_wins": 6,
+   "turns": 1303,
+   "a_first": 14,
+   "a_first_wins": 13,
+   "b_first": 36,
+   "b_first_wins": 13,
    "problems": 0,
-   "win_rate_a": 76.0,
+   "win_rate_a": 72.0,
    "interval_a": [
-    56.6,
-    88.5
+    58.3,
+    82.5
    ],
-   "avg_rounds": 13.3
+   "avg_rounds": 13.0
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
