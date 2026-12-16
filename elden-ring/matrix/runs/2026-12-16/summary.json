@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:06:42+01:00",
+ "updated": "2026-12-16T11:07:10+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5325,
+ "games_done": 5350,
  "games_planned": 6600,
- "runs_done": 213,
+ "runs_done": 214,
  "runs_planned": 264,
  "decks": [
   {
@@ -75,21 +75,21 @@
   },
   {
    "deck": "ELR Precon - Astel Starfall",
-   "games": 900,
-   "wins": 518,
-   "losses": 382,
+   "games": 925,
+   "wins": 528,
+   "losses": 397,
    "draws": 0,
-   "turns_won": 5325,
-   "turns_lost": 3721,
-   "first": 382,
-   "first_wins": 219,
-   "second": 518,
-   "second_wins": 299,
-   "mulligans": 239,
-   "win_rate": 57.6,
+   "turns_won": 5427,
+   "turns_lost": 3836,
+   "first": 397,
+   "first_wins": 225,
+   "second": 528,
+   "second_wins": 303,
+   "mulligans": 249,
+   "win_rate": 57.1,
    "interval": [
-    54.3,
-    60.7
+    53.9,
+    60.2
    ],
    "avg_rounds_won": 10.3,
    "avg_rounds_lost": 9.7
@@ -158,6 +158,27 @@
    "avg_rounds_lost": 11.2
   },
   {
+   "deck": "ELR Precon - Mohgwyn Dynasty",
+   "games": 925,
+   "wins": 402,
+   "losses": 523,
+   "draws": 0,
+   "turns_won": 3390,
+   "turns_lost": 5101,
+   "first": 525,
+   "first_wins": 233,
+   "second": 400,
+   "second_wins": 169,
+   "mulligans": 205,
+   "win_rate": 43.5,
+   "interval": [
+    40.3,
+    46.7
+   ],
+   "avg_rounds_won": 8.4,
+   "avg_rounds_lost": 9.8
+  },
+  {
    "deck": "ELR Precon - Prince of Death",
    "games": 900,
    "wins": 390,
@@ -177,27 +198,6 @@
    ],
    "avg_rounds_won": 10.9,
    "avg_rounds_lost": 10.1
-  },
-  {
-   "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 900,
-   "wins": 387,
-   "losses": 513,
-   "draws": 0,
-   "turns_won": 3275,
-   "turns_lost": 4999,
-   "first": 515,
-   "first_wins": 227,
-   "second": 385,
-   "second_wins": 160,
-   "mulligans": 197,
-   "win_rate": 43.0,
-   "interval": [
-    39.8,
-    46.3
-   ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.7
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -330,23 +330,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Mohgwyn Dynasty",
-   "games": 75,
-   "wins_a": 35,
-   "wins_b": 40,
+   "games": 100,
+   "wins_a": 45,
+   "wins_b": 55,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1317,
-   "a_first": 39,
-   "a_first_wins": 20,
-   "b_first": 36,
-   "b_first_wins": 21,
+   "turns": 1738,
+   "a_first": 54,
+   "a_first_wins": 26,
+   "b_first": 46,
+   "b_first_wins": 27,
    "problems": 0,
-   "win_rate_a": 46.7,
+   "win_rate_a": 45.0,
    "interval_a": [
-    35.8,
-    57.8
+    35.6,
+    54.8
    ],
-   "avg_rounds": 8.8
+   "avg_rounds": 8.7
   },
   {
    "a": "ELR Precon - Astel Starfall",
