@@ -1248,13 +1248,55 @@ public class ElrScenarios extends AITest {
 
     void sc_morgott() {
         Card morgott = bf("Morgott, the Omen King", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card elf = bf("Llanowar Elves", opp);
+        check("vigilance", cur(morgott).hasKeyword(Keyword.VIGILANCE), "");
         phase(PhaseType.MAIN1, p);
         cast(p, "Opt");
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(bear, p);
+        game.getCombat().addAttacker(elf, p);
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attackers, game.getCombat().getAttackers());
+        rp.put(AbilityKey.AttackingPlayer, opp);
+        rp.put(AbilityKey.AttackedTarget, java.util.Collections.singletonList(p));
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackersDeclared, rp, false);
+        resolveAll();
+        eq("one dagger only: one of two attackers was hit", 1, count("Llanowar Elves", ZoneType.Graveyard) + cur(bear).getDamage());
+    }
+
+    void sc_morgott_second_phase() {
+        Card morgott = bf("Morgott, the Omen King", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        kill(cur(morgott));
+        Card back = find("Morgott, Curse Unbound", ZoneType.Battlefield);
+        check("returns transformed", back != null, "no back face on the battlefield");
+        if (back == null) return;
+        eq("back is 5/3", "5/3", pt(back));
+        check("back is black only with menace", back.getColor().hasBlack() && !back.getColor().hasWhite() && back.hasKeyword(Keyword.MENACE), back.getColor().toString());
         int oppLife = opp.getLife();
-        cast(p, "Lone Wolf Ashes");
-        eq("three wolves", 3, count("Wolf Spirit Token", ZoneType.Battlefield));
-        eq("three daggers at the opponent (no other target)", oppLife - 3, opp.getLife());
-        check("vigilance", cur(morgott).hasKeyword(Keyword.VIGILANCE), "");
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, p);
+        game.getPhaseHandler().setCombat(new Combat(p));
+        game.getCombat().addAttacker(back, opp);
+        forge.game.combat.CombatUtil.checkDeclaredAttacker(game, back, game.getCombat(), true);
+        resolveAll();
+        eq("attack: opponent loses 2", oppLife - 2, opp.getLife());
+        kill(cur(back));
+        eq("second death: exiled", 1, count("Morgott, the Omen King", ZoneType.Exile) + count("Morgott, Curse Unbound", ZoneType.Exile));
+        eq("not in the graveyard", 0, count("Morgott, the Omen King", ZoneType.Graveyard) + count("Morgott, Curse Unbound", ZoneType.Graveyard));
+        eq("not back on the battlefield", 0, count("Morgott, Curse Unbound", ZoneType.Battlefield) + count("Morgott, the Omen King", ZoneType.Battlefield));
+    }
+
+    void sc_lhutel_spirit_ashes() {
+        Card lhutel = addCardToZone("Lhutel the Headless", p, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        activate(p, lhutel, "Exile this card");
+        Card tok = find("Lhutel the Headless", ZoneType.Battlefield);
+        check("Lhutel token", tok != null && tok.isToken() && tok.getType().hasCreatureType("Spirit") && tok.getType().hasCreatureType("Knight"), "");
+        eq("five lands paid ({3}{W}{B})", 5, tappedLands(p));
     }
 
     void sc_margit() {
