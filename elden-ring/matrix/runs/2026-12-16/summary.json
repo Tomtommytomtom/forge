@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:03:39+01:00",
+ "updated": "2026-12-16T11:04:06+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5050,
+ "games_done": 5075,
  "games_planned": 6600,
- "runs_done": 202,
+ "runs_done": 203,
  "runs_planned": 264,
  "decks": [
   {
@@ -54,24 +54,24 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 875,
-   "wins": 536,
-   "losses": 338,
+   "games": 900,
+   "wins": 552,
+   "losses": 347,
    "draws": 1,
-   "turns_won": 5398,
-   "turns_lost": 3274,
-   "first": 336,
-   "first_wins": 218,
-   "second": 538,
-   "second_wins": 318,
-   "mulligans": 186,
-   "win_rate": 61.3,
+   "turns_won": 5551,
+   "turns_lost": 3344,
+   "first": 346,
+   "first_wins": 224,
+   "second": 553,
+   "second_wins": 328,
+   "mulligans": 188,
+   "win_rate": 61.4,
    "interval": [
-    58.1,
+    58.2,
     64.5
    ],
    "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Astel Starfall",
@@ -96,24 +96,24 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 850,
-   "wins": 465,
-   "losses": 385,
+   "games": 875,
+   "wins": 474,
+   "losses": 401,
    "draws": 0,
-   "turns_won": 4633,
-   "turns_lost": 4151,
-   "first": 388,
-   "first_wins": 191,
-   "second": 462,
-   "second_wins": 274,
-   "mulligans": 208,
-   "win_rate": 54.7,
+   "turns_won": 4703,
+   "turns_lost": 4304,
+   "first": 403,
+   "first_wins": 196,
+   "second": 472,
+   "second_wins": 278,
+   "mulligans": 215,
+   "win_rate": 54.2,
    "interval": [
-    51.3,
-    58.0
+    50.9,
+    57.4
    ],
-   "avg_rounds_won": 10.0,
-   "avg_rounds_lost": 10.8
+   "avg_rounds_won": 9.9,
+   "avg_rounds_lost": 10.7
   },
   {
    "deck": "ELR Precon - Haligtree Sanctuary",
@@ -855,23 +855,23 @@
   {
    "a": "ELR Precon - Glintstone Academy",
    "b": "ELR Precon - Starscourge",
-   "games": 75,
-   "wins_a": 30,
-   "wins_b": 45,
+   "games": 100,
+   "wins_a": 39,
+   "wins_b": 61,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1333,
-   "a_first": 46,
-   "a_first_wins": 18,
-   "b_first": 29,
-   "b_first_wins": 17,
+   "turns": 1768,
+   "a_first": 61,
+   "a_first_wins": 23,
+   "b_first": 39,
+   "b_first_wins": 23,
    "problems": 0,
-   "win_rate_a": 40.0,
+   "win_rate_a": 39.0,
    "interval_a": [
-    29.7,
-    51.3
+    30.0,
+    48.8
    ],
-   "avg_rounds": 8.9
+   "avg_rounds": 8.8
   },
   {
    "a": "ELR Precon - Glintstone Academy",
