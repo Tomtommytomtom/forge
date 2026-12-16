@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**6200 of 6600 games (93%), 248 of 264 runs.** Updated 2026-12-16 11:20. Forge commit `cd39cd35d0`.
+**6225 of 6600 games (94%), 249 of 264 runs.** Updated 2026-12-16 11:20. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -17,9 +17,9 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 7 | Night of the Black Knives | NB | **51.2%** | 48-54% | 525-500 | 48% | 54% | 10.2 | 11.2 |
 | 8 | Prince of Death | PD | **44.1%** | 41-47% | 452-573 | 41% | 48% | 11.1 | 10.2 |
 | 9 | Mohgwyn Dynasty | MD | **43.6%** | 40-46% | 447-578 | 44% | 44% | 8.5 | 9.8 |
-| 10 | Volcano Manor | VM | **37.7%** | 34-40% | 386-639 | 35% | 41% | 9.7 | 9.5 |
+| 10 | Volcano Manor | VM | **37.7%** | 34-40% | 396-654 | 36% | 41% | 9.7 | 9.5 |
 | 11 | Raya Lucaria | RL | **33.7%** | 30-36% | 345-679 | 32% | 36% | 9.5 | 9.4 |
-| 12 | Scarlet Rot | SR | **33.0%** | 30-36% | 330-670 | 32% | 35% | 11.8 | 11.4 |
+| 12 | Scarlet Rot | SR | **33.7%** | 30-36% | 345-680 | 32% | 36% | 11.7 | 11.4 |
 
 ## Matrix
 
@@ -36,9 +36,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **NB** Night of the Black Knives | **16** | **35** | 59 | 40 (75) | 52 | 51 | · | **61** | 53 (75) | **73** | **71** (75) | 55 |
 | **PD** Prince of Death | **28** | **24** (75) | **24** (75) | **30** | 55 | **66** | **39** | · | **37** (75) | 54 | 57 | 59 |
 | **MD** Mohgwyn Dynasty | **23** | **31** | **36** | 55 | **31** | **35** (75) | 47 (75) | **63** (75) | · | 50 | 57 | 56 |
-| **VM** Volcano Manor | **13** | **30** | 47 (75) | **27** | **34** | **27** (75) | **27** | 46 | 50 | · | **64** | 53 (75) |
+| **VM** Volcano Manor | **13** | **30** | 47 (75) | **27** | **34** | **27** (75) | **27** | 46 | 50 | · | **64** | 50 |
 | **RL** Raya Lucaria | **22** | **26** | **28** (75) | **35** | **30** | **27** | **29** (75) | 43 | 43 | **36** | · | 53 (75) |
-| **SR** Scarlet Rot | **20** (75) | **25** | **26** | **26** | **29** | **12** (75) | 45 | 41 | 44 | 47 (75) | 47 (75) | · |
+| **SR** Scarlet Rot | **20** (75) | **25** | **26** | **26** | **29** | **12** (75) | 45 | 41 | 44 | 50 | 47 (75) | · |
 
 ## Lopsided pairings so far
 
