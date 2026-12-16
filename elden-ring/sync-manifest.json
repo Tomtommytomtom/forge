@@ -1799,14 +1799,14 @@
       "collector_number": "leyndell-greatshield-soldier",
       "rarity": "common",
       "status": "draft",
-      "rev": 6,
-      "rules_hash": "bfe5ad944e9afa3d",
+      "rev": 7,
+      "rules_hash": "8641cf685c5a477d",
       "fields": [
         {
           "name": "Leyndell Greatshield Soldier",
           "mana_cost": "{1}{W}",
           "type_line": "Creature — Human Soldier",
-          "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "oracle_text": "When this creature enters, tap target creature an opponent controls.\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
           "power": "1",
           "toughness": "3",
           "loyalty": ""
@@ -1815,7 +1815,7 @@
       "needs_script": false,
       "forge_number": "1151",
       "images": {
-        "Leyndell Greatshield Soldier": "6-b9089bc5"
+        "Leyndell Greatshield Soldier": "7"
       }
     },
     "leyndell-knight": {
