@@ -936,23 +936,23 @@
       "collector_number": "decaying-ekzykes",
       "rarity": "rare",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "7bd0ce04b9484609",
+      "rev": 5,
+      "rules_hash": "acee09f794343ead",
       "fields": [
         {
           "name": "Decaying Ekzykes",
           "mana_cost": "{4}{B}{G}",
           "type_line": "Legendary Creature — Dragon",
           "oracle_text": "Flying\nWhen Decaying Ekzykes enters, put a -1/-1 counter on each other creature.",
-          "power": "5",
-          "toughness": "5",
+          "power": "4",
+          "toughness": "4",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1257",
       "images": {
-        "Decaying Ekzykes": "4"
+        "Decaying Ekzykes": "5"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1398,8 +1398,8 @@
       "collector_number": "gowry-sage-of-rot",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "104f11725daafe46",
+      "rev": 4,
+      "rules_hash": "4e248978bc0fdb1d",
       "fields": [
         {
           "name": "Gowry, Sage of Rot",
@@ -1407,14 +1407,14 @@
           "type_line": "Legendary Creature — Insect Wizard",
           "oracle_text": "At the beginning of combat on your turn, put a -1/-1 counter on another target creature with no -1/-1 counters on it.",
           "power": "1",
-          "toughness": "3",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1253",
       "images": {
-        "Gowry, Sage of Rot": "1"
+        "Gowry, Sage of Rot": "4"
       }
     },
     "grand-cloister": {
