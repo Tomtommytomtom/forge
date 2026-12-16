@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**525 of 6600 games (7%), 21 of 264 runs.** Updated 2026-12-16 10:06. Forge commit `cd39cd35d0`.
+**550 of 6600 games (8%), 22 of 264 runs.** Updated 2026-12-16 10:06. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -13,9 +13,9 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 3 | Night of the Black Knives | NB | **68.0%** | 54-79% | 34-16 | 72% | 66% | 12.9 | 12.1 |
 | 4 | Mohgwyn Dynasty | MD | **66.7%** | 55-76% | 50-25 | 63% | 69% | 8.5 | 10.0 |
 | 5 | Dragon Cult | DC | **58.7%** | 47-69% | 44-31 | 62% | 56% | 8.6 | 11.6 |
-| 6 | Astel Starfall | AS | **55.0%** | 45-64% | 55-45 | 62% | 50% | 9.5 | 8.2 |
+| 6 | Astel Starfall | AS | **53.6%** | 44-62% | 67-58 | 58% | 50% | 9.7 | 8.6 |
 | 7 | Prince of Death | PD | **44.0%** | 34-53% | 44-56 | 31% | 60% | 12.5 | 10.8 |
-| 8 | Glintstone Academy | GA | **39.3%** | 31-47% | 59-91 | 34% | 47% | 9.2 | 10.0 |
+| 8 | Glintstone Academy | GA | **41.1%** | 34-48% | 72-103 | 36% | 49% | 9.3 | 10.0 |
 | 9 | Haligtree Sanctuary | HS | **39.2%** | 28-50% | 29-45 | 39% | 40% | 15.9 | 12.3 |
 | 10 | Scarlet Rot | SR | **38.0%** | 29-47% | 38-62 | 34% | 44% | 11.5 | 11.3 |
 | 11 | Raya Lucaria | RL | **29.0%** | 21-38% | 29-71 | 33% | 18% | 9.1 | 9.4 |
@@ -32,9 +32,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **NB** Night of the Black Knives |  |  | · |  |  |  |  | **80** (25) |  | 56 (25) |  |  |
 | **MD** Mohgwyn Dynasty |  |  |  | · |  | 60 (25) |  |  |  | 68 (25) | **72** (25) |  |
 | **DC** Dragon Cult |  |  |  |  | · | 64 (25) |  | 68 (25) | 44 (25) |  |  |  |
-| **AS** Astel Starfall |  |  |  | 40 (25) | 36 (25) | · |  |  |  |  | 68 (25) | **76** (25) |
+| **AS** Astel Starfall |  |  |  | 40 (25) | 36 (25) | · |  | 48 (25) |  |  | 68 (25) | **76** (25) |
 | **PD** Prince of Death | **28** (25) | **24** (25) |  |  |  |  | · |  | **72** (25) | 52 (25) |  |  |
-| **GA** Glintstone Academy | **20** (25) | **28** (25) | **20** (25) |  | 32 (25) |  |  | · |  |  | 64 (25) | **72** (25) |
+| **GA** Glintstone Academy | **20** (25) | **28** (25) | **20** (25) |  | 32 (25) | 52 (25) |  | · |  |  | 64 (25) | **72** (25) |
 | **HS** Haligtree Sanctuary |  | 33 (25) |  |  | 56 (25) |  | **28** (25) |  | · |  |  |  |
 | **SR** Scarlet Rot |  | **28** (25) | 44 (25) | 32 (25) |  |  | 48 (25) |  |  | · |  |  |
 | **RL** Raya Lucaria | **20** (25) |  |  | **28** (25) |  | 32 (25) |  | 36 (25) |  |  | · |  |

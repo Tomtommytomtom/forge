@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:06:07+01:00",
+ "updated": "2026-12-16T10:06:34+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 525,
+ "games_done": 550,
  "games_planned": 6600,
- "runs_done": 21,
+ "runs_done": 22,
  "runs_planned": 264,
  "decks": [
   {
@@ -117,24 +117,24 @@
   },
   {
    "deck": "ELR Precon - Astel Starfall",
-   "games": 100,
-   "wins": 55,
-   "losses": 45,
+   "games": 125,
+   "wins": 67,
+   "losses": 58,
    "draws": 0,
-   "turns_won": 522,
-   "turns_lost": 368,
-   "first": 42,
-   "first_wins": 26,
-   "second": 58,
-   "second_wins": 29,
-   "mulligans": 30,
-   "win_rate": 55.0,
+   "turns_won": 651,
+   "turns_lost": 496,
+   "first": 55,
+   "first_wins": 32,
+   "second": 70,
+   "second_wins": 35,
+   "mulligans": 36,
+   "win_rate": 53.6,
    "interval": [
-    45.2,
-    64.4
+    44.9,
+    62.1
    ],
-   "avg_rounds_won": 9.5,
-   "avg_rounds_lost": 8.2
+   "avg_rounds_won": 9.7,
+   "avg_rounds_lost": 8.6
   },
   {
    "deck": "ELR Precon - Prince of Death",
@@ -159,23 +159,23 @@
   },
   {
    "deck": "ELR Precon - Glintstone Academy",
-   "games": 150,
-   "wins": 59,
-   "losses": 91,
+   "games": 175,
+   "wins": 72,
+   "losses": 103,
    "draws": 0,
-   "turns_won": 541,
-   "turns_lost": 906,
-   "first": 91,
-   "first_wins": 31,
-   "second": 59,
-   "second_wins": 28,
-   "mulligans": 45,
-   "win_rate": 39.3,
+   "turns_won": 669,
+   "turns_lost": 1035,
+   "first": 103,
+   "first_wins": 37,
+   "second": 72,
+   "second_wins": 35,
+   "mulligans": 49,
+   "win_rate": 41.1,
    "interval": [
-    31.9,
-    47.3
+    34.1,
+    48.5
    ],
-   "avg_rounds_won": 9.2,
+   "avg_rounds_won": 9.3,
    "avg_rounds_lost": 10.0
   },
   {
@@ -288,23 +288,23 @@
   {
    "a": "ELR Precon - Astel Starfall",
    "b": "ELR Precon - Glintstone Academy",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 12,
+   "wins_b": 13,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 502,
+   "a_first": 13,
+   "a_first_wins": 6,
+   "b_first": 12,
+   "b_first_wins": 6,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 48.0,
    "interval_a": [
-    0.0,
-    100.0
+    30.0,
+    66.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 10.0
   },
   {
    "a": "ELR Precon - Astel Starfall",
