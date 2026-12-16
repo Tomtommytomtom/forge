@@ -206,6 +206,22 @@ Type=Custom
 1216 U Twinsage Glintstone Crown
 1217 R Raya Lucaria Grand Library
 1218 U Debate Parlor
+1250 C Lesser Kindred of Rot
+1251 C Cleanrot Knight
+1252 U Servant of Rot
+1253 R Gowry, Sage of Rot
+1254 R Millicent, Unalloyed
+1255 U Kindred of Rot
+1256 M Romina, Saint of the Bud
+1257 R Decaying Ekzykes
+1258 U Putrid Avatar
+1259 C Pest Threads
+1260 C Aeonian Butterflies
+1261 R Scarlet Aeonia
+1262 R Swamp of Aeonia
+1263 U Roots of the Haligtree
+1264 R Scarlet Rot
+1265 U Rot Pot
 
 [tokens]
 52 glintblade

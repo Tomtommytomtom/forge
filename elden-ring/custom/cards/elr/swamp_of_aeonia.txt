@@ -1,0 +1,8 @@
+Name:Swamp of Aeonia
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ LandTapped | ReplacementResult$ Updated | Description$ CARDNAME enters tapped unless you control a Swamp or a Forest.
+SVar:LandTapped:DB$ Tap | Defined$ Self | ETB$ True | ConditionPresent$ Swamp.YouCtrl,Forest.YouCtrl | ConditionCompare$ EQ0
+A:AB$ Mana | Cost$ T | Produced$ Combo B G | SpellDescription$ Add {B} or {G}.
+A:AB$ Draw | Cost$ 2 T Sac<1/Creature.counters_GE1_M1M1/creature with a -1/-1 counter on it> | Defined$ You | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:This land enters tapped unless you control a Swamp or a Forest.\n{T}: Add {B} or {G}.\n{2}, {T}, Sacrifice a creature with a -1/-1 counter on it: Draw a card.

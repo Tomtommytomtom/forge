@@ -1,0 +1,8 @@
+Name:Servant of Rot
+ManaCost:1 G
+Types:Creature Fungus Shaman
+PT:0/3
+A:AB$ Mana | Cost$ T | Produced$ Any | SpellDescription$ Add one mana of any color.
+A:AB$ Proliferate | Cost$ 3 T | SpellDescription$ Proliferate.
+DeckHas:Ability$Proliferate
+Oracle:{T}: Add one mana of any color.\n{3}, {T}: Proliferate.

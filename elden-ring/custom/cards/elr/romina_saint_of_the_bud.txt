@@ -1,0 +1,12 @@
+Name:Romina, Saint of the Bud
+ManaCost:3 B G
+Types:Legendary Creature Insect Cleric
+PT:4/5
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigProliferate | TriggerDescription$ When NICKNAME enters and whenever it attacks, proliferate.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigProliferate | Secondary$ True | TriggerDescription$ When NICKNAME enters and whenever it attacks, proliferate.
+SVar:TrigProliferate:DB$ Proliferate
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Creature.counters_GE1_M1M1 | TriggerZones$ Battlefield | Execute$ TrigToken | TriggerDescription$ Whenever a creature with a -1/-1 counter on it dies, create a 1/1 black and green Insect creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_insect | TokenOwner$ You
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Proliferate|Token
+Oracle:When Romina enters and whenever it attacks, proliferate.\nWhenever a creature with a -1/-1 counter on it dies, create a 1/1 black and green Insect creature token.

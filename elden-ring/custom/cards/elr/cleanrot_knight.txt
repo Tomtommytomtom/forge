@@ -1,0 +1,10 @@
+Name:Cleanrot Knight
+ManaCost:1 B
+Types:Creature Human Knight
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRot | TriggerDescription$ When CARDNAME enters, put a -1/-1 counter on target creature you control.
+SVar:TrigRot:DB$ PutCounter | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | CounterType$ M1M1 | CounterNum$ 1
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ M1M1 | TriggerZones$ Battlefield | Named$ Bloom | Execute$ TrigGain | TriggerDescription$ Bloom — Whenever one or more -1/-1 counters are put on CARDNAME, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+DeckHas:Ability$Counters|LifeGain
+Oracle:When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, you gain 1 life.

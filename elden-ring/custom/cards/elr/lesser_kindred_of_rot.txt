@@ -1,0 +1,8 @@
+Name:Lesser Kindred of Rot
+ManaCost:BG
+Types:Creature Insect
+PT:1/2
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | CounterType$ M1M1 | TriggerZones$ Battlefield | Named$ Bloom | Execute$ TrigToken | TriggerDescription$ Bloom — Whenever one or more -1/-1 counters are put on CARDNAME, create a 1/1 black and green Insect creature token.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ bg_1_1_insect | TokenOwner$ You
+DeckHas:Ability$Token
+Oracle:Bloom — Whenever one or more -1/-1 counters are put on this creature, create a 1/1 black and green Insect creature token.

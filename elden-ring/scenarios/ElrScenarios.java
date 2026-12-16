@@ -2110,5 +2110,167 @@ public class ElrScenarios extends AITest {
         Card parlor = enter("Debate Parlor", p);
         check("Debate Parlor enters tapped", cur(parlor).isTapped(), "");
         log();
+    // ---------------------------------------------------------------- Bloom (Scarlet Rot precon)
+    void attackTrigger(Card attacker) {
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attacker, game.getCardState(attacker));
+        rp.put(AbilityKey.Attacked, opp);
+        rp.put(AbilityKey.AttackingPlayer, attacker.getController());
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.Attacks, rp, false);
+        resolveAll();
+    }
+    CounterType m1() { return CounterType.getType("M1M1"); }
+
+    void sc_bloom_basics() {
+        Card lesser = bf("Lesser Kindred of Rot", p);
+        Card kindred = bf("Kindred of Rot", p);
+        Card avatar = bf("Putrid Avatar", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        Card threads = hand("Pest Threads", p);
+        SpellAbility tsa = spellOf(threads, p, kindred);
+        tsa.addDividedAllocation(kindred, 2);
+        ComputerUtil.handlePlayingSpellAbility(p, tsa, null);
+        resolveAll();
+        eq("Pest Threads: two counters on the Kindred", 2, n(cur(kindred), CounterEnumType.M1M1));
+        counters(cur(lesser), m1(), 1);
+        eq("Lesser Kindred has a counter", 1, n(cur(lesser), CounterEnumType.M1M1));
+        eq("Lesser Kindred bloomed: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
+        eq("Kindred of Rot bloomed: counter on the bear", 1, n(cur(bear), CounterEnumType.M1M1));
+        counters(cur(avatar), m1(), 2);
+        eq("Putrid Avatar draws once for two counters", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_cleanrot_knight() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int life = p.getLife(), oppLife = opp.getLife();
+        Card k = enter("Cleanrot Knight", p);
+        eq("knight put the counter on itself (only target)", 1, n(cur(k), CounterEnumType.M1M1));
+        eq("Bloom no longer drains", oppLife, opp.getLife());
+        eq("Bloom gains", life + 1, p.getLife());
+    }
+
+    void sc_gowry() {
+        Card g = bf("Gowry, Sage of Rot", p);
+        Card ward = bf("Elvish Mystic", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        phase(PhaseType.COMBAT_BEGIN, p);
+        eq("Gowry leaves the opposing bear alone", 0, n(cur(bear), CounterEnumType.M1M1));
+        eq("Gowry not on himself", 0, n(cur(g), CounterEnumType.M1M1));
+        eq("his ward withered and died", 0, count("Elvish Mystic", ZoneType.Battlefield));
+        eq("Gowry drew for the rotten ward", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_scarlet_rot_enchantment() {
+        Card giant = bf("Hill Giant", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        enter("Scarlet Rot", p);
+        eq("Scarlet Rot enters: counter on the only creature", 1, n(cur(giant), CounterEnumType.M1M1));
+        Card bear = bf("Runeclaw Bear", opp);
+        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
+        cur(bear).tap(false, null, null);
+        Card clean = bf("Grizzly Bears", opp);
+        Card mine = bf("Putrid Avatar", p);
+        cur(mine).addCounterInternal(m1(), 1, p, false, null, null);
+        int life = opp.getLife(), my = p.getLife();
+        phase(PhaseType.END_OF_TURN, p);
+        eq("nothing on my own end step", life, opp.getLife());
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("opponent loses 1: only the untapped rotten giant counts", life - 1, opp.getLife());
+        eq("my own rotten creature costs me nothing", my, p.getLife());
+    }
+
+    void sc_rot_pot() {
+        Card giant = bf("Hill Giant", opp);
+        Card bear = bf("Runeclaw Bear", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        check("Rot Pot cannot target a clean creature", !castNoResolve(p, "Rot Pot", cur(bear)) || count("Runeclaw Bear", ZoneType.Battlefield) == 1, "");
+        resolveAll();
+        eq("clean bear survives", 1, count("Runeclaw Bear", ZoneType.Battlefield));
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        untapLands(p);
+        cast(p, "Rot Pot", cur(giant));
+        eq("Rot Pot destroys the rotten giant", 0, count("Hill Giant", ZoneType.Battlefield));
+    }
+
+    void sc_millicent() {
+        Card m = bf("Millicent, Unalloyed", p);
+        Card a = bf("Putrid Avatar", p);
+        Card b = bf("Kindred of Rot", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        cur(a).addCounterInternal(m1(), 2, p, false, null, null);
+        cur(b).addCounterInternal(m1(), 1, p, false, null, null);
+        attackTrigger(m);
+        eq("one counter removed from the Avatar", 1, n(cur(a), CounterEnumType.M1M1));
+        eq("counter removed from the Kindred", 0, n(cur(b), CounterEnumType.M1M1));
+        eq("Millicent +2/+2", 4, cur(m).getNetPower());
+    }
+
+    void sc_romina() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card bear = bf("Runeclaw Bear", opp);
+        cur(bear).addCounterInternal(m1(), 1, p, false, null, null);
+        Card r = enter("Romina, Saint of the Bud", p);
+        check("ETB proliferate: bear has 2 counters or died", find("Runeclaw Bear", ZoneType.Graveyard) != null, "");
+        eq("rotten bear died: Insect token", 1, count("Insect Token", ZoneType.Battlefield));
+        Card clean = bf("Runeclaw Bear", opp);
+        kill(clean);
+        eq("bear without counter: no token", 1, count("Insect Token", ZoneType.Battlefield));
+    }
+
+    void sc_ekzykes_aeonia() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card bear = bf("Runeclaw Bear", opp);
+        Card giant = bf("Hill Giant", opp);
+        Card avatar = bf("Putrid Avatar", p);
+        Card e = enter("Decaying Ekzykes", p);
+        eq("breath on the giant", 1, n(cur(giant), CounterEnumType.M1M1));
+        eq("not on Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
+        attackTrigger(e);
+        eq("no breath on attack", 1, n(cur(giant), CounterEnumType.M1M1));
+        check("bear survived as a 1/1", find("Runeclaw Bear", ZoneType.Battlefield) != null, "");
+        cast(p, "Scarlet Aeonia");
+        check("giant died to Scarlet Aeonia", find("Hill Giant", ZoneType.Graveyard) != null, "");
+        check("avatar has at least 2 counters", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
+    }
+
+    void sc_rot_lands_and_spells() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card s2 = enter("Swamp of Aeonia", p);
+        check("with a Forest: untapped", !cur(s2).isTapped(), "");
+        Card avatar = bf("Putrid Avatar", p);
+        cur(avatar).addCounterInternal(m1(), 2, p, false, null, null);
+        Card roots = enter("Roots of the Haligtree", p);
+        check("Roots tapped", cur(roots).isTapped(), "");
+        eq("Roots removed a counter", 1, n(cur(avatar), CounterEnumType.M1M1));
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Aeonian Butterflies", cur(avatar));
+        check("Butterflies: counter + proliferate", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
+        check("Butterflies drew (plus Avatar blooms)", p.getCardsIn(ZoneType.Hand).size() >= hand + 2, "" + (p.getCardsIn(ZoneType.Hand).size() - hand));
+        Card servant = bf("Servant of Rot", p);
+        bf("Sol Ring", p); bf("Sol Ring", p);
+        Card giant = bf("Hill Giant", opp);
+        cur(giant).addCounterInternal(m1(), 1, p, false, null, null);
+        activate(p, cur(servant), "Proliferate");
+        eq("Servant proliferates (AI choice: the opposing creature)", 2, n(cur(giant), CounterEnumType.M1M1));
+        hand = p.getCardsIn(ZoneType.Hand).size();
+        untapLands(p);
+        for (Card l : p.getCardsIn(ZoneType.Battlefield)) if (l.getName().equals("Sol Ring")) l.untap();
+        Card k = bf("Kindred of Rot", p);
+        cur(k).addCounterInternal(m1(), 1, p, false, null, null);
+        activate(p, cur(s2), "Draw a card", cur(k));
+        check("Swamp of Aeonia sacrificed a rotten creature and drew", p.getCardsIn(ZoneType.Hand).size() >= hand + 1, "");
     }
 }
