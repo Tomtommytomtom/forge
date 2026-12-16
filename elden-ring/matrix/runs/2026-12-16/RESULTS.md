@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1275 of 6600 games (19%), 51 of 264 runs.** Updated 2026-12-16 10:14. Forge commit `cd39cd35d0`.
+**1300 of 6600 games (19%), 52 of 264 runs.** Updated 2026-12-16 10:14. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -9,10 +9,10 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **70.0%** | 63-75% | 140-60 | 65% | 72% | 10.5 | 9.4 |
-| 2 | Dragon Cult | DC | **67.0%** | 60-73% | 134-66 | 72% | 64% | 8.7 | 10.3 |
+| 2 | Dragon Cult | DC | **66.7%** | 60-72% | 150-75 | 72% | 63% | 8.7 | 9.9 |
 | 3 | Starscourge | ST | **62.3%** | 55-68% | 124-75 | 65% | 61% | 10.2 | 10.8 |
 | 4 | Astel Starfall | AS | **57.2%** | 51-63% | 143-107 | 57% | 57% | 10.5 | 9.8 |
-| 5 | Mohgwyn Dynasty | MD | **55.5%** | 48-62% | 111-89 | 54% | 57% | 8.7 | 9.8 |
+| 5 | Mohgwyn Dynasty | MD | **53.3%** | 46-59% | 120-105 | 53% | 54% | 8.5 | 9.6 |
 | 6 | Night of the Black Knives | NB | **52.0%** | 45-58% | 104-96 | 51% | 53% | 10.5 | 11.0 |
 | 7 | Haligtree Sanctuary | HS | **50.0%** | 42-57% | 87-87 | 41% | 59% | 15.3 | 12.2 |
 | 8 | Glintstone Academy | GA | **45.8%** | 39-52% | 103-122 | 37% | 56% | 9.8 | 10.6 |
@@ -28,10 +28,10 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | | OK | DC | ST | AS | MD | NB | HS | GA | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  | 64 (25) | **84** (25) |  | **80** (25) | **72** (25) | **92** (25) |  | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | · |  | 64 (25) |  | 60 (25) | 44 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
+| **DC** Dragon Cult | 64 (25) | · |  | 64 (25) | 64 (25) | 60 (25) | 44 (25) | 68 (25) |  | **80** (25) | **80** (25) | **76** (25) |
 | **ST** Starscourge | 48 (25) |  | · | 64 (25) | 48 (25) |  | 67 (25) | **72** (25) | **76** (25) | 52 (25) | **72** (25) |  |
 | **AS** Astel Starfall |  | 36 (25) | 36 (25) | · | 40 (25) | 48 (25) | **76** (25) | 48 (25) | **72** (25) | **76** (25) | **72** (25) | 68 (25) |
-| **MD** Mohgwyn Dynasty | 36 (25) |  | 52 (25) | 60 (25) | · | 52 (25) |  |  | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
+| **MD** Mohgwyn Dynasty | 36 (25) | 36 (25) | 52 (25) | 60 (25) | · | 52 (25) |  |  | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) |  | 52 (25) | 48 (25) | · |  | **80** (25) | 44 (25) |  | 56 (25) | **80** (25) |
 | **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) |  |  | · | 48 (25) | **28** (25) |  | **88** (25) | **72** (25) |
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) | 52 (25) |  | **20** (25) | 52 (25) | · |  | **72** (25) | **72** (25) | 64 (25) |
