@@ -302,14 +302,14 @@
       "collector_number": "black-knife",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "479bbc976965d28e",
+      "rev": 3,
+      "rules_hash": "1459db94f6d3f0d1",
       "fields": [
         {
           "name": "Black Knife",
           "mana_cost": "{1}",
           "type_line": "Artifact — Equipment",
-          "oracle_text": "Equipped creature gets +1/+0.\nBlack Knives — Whenever equipped creature deals combat damage to a player, that player loses 1 life. If two or more creatures you control dealt combat damage to a player this turn, that player loses 3 life instead.\nEquip {1}",
+          "oracle_text": "Equipped creature gets +1/+0.\nBlack Knives — Whenever equipped creature deals combat damage to a player, that player loses 1 life. If two or more creatures you control dealt combat damage to a player this turn, that player loses 2 life instead.\nEquip {1}",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -318,7 +318,7 @@
       "needs_script": false,
       "forge_number": "1011",
       "images": {
-        "Black Knife": "2-e4c2c210"
+        "Black Knife": "3"
       }
     },
     "black-knife-assassin": {
@@ -463,14 +463,14 @@
       "collector_number": "blaidd-the-half-wolf",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "8fb0ef478804be90",
+      "rev": 4,
+      "rules_hash": "b5b4d5dde612f9d1",
       "fields": [
         {
           "name": "Blaidd the Half-Wolf",
           "mana_cost": "{2}{U}{B}",
           "type_line": "Legendary Creature — Wolf Knight",
-          "oracle_text": "Flash\nWhen Blaidd the Half-Wolf enters, tap target creature an opponent controls and put a stun counter on it.\nAs long as you control another legendary creature, Blaidd the Half-Wolf gets +1/+1 and has menace.",
+          "oracle_text": "Flash\nWhen Blaidd the Half-Wolf enters, tap target creature an opponent controls and put a stun counter on it.\nAs long as you control another legendary creature, Blaidd the Half-Wolf has menace.",
           "power": "4",
           "toughness": "3",
           "loyalty": ""
@@ -479,7 +479,7 @@
       "needs_script": false,
       "forge_number": "1005",
       "images": {
-        "Blaidd the Half-Wolf": "3"
+        "Blaidd the Half-Wolf": "4"
       }
     },
     "blasphemous-blade": {

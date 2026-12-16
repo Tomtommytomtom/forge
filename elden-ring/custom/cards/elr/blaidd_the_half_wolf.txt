@@ -6,6 +6,6 @@ K:Flash
 T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTap | TriggerDescription$ When CARDNAME enters, tap target creature an opponent controls and put a stun counter on it.
 SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | SubAbility$ DBStun
 SVar:DBStun:DB$ PutCounter | Defined$ Targeted | CounterType$ Stun | CounterNum$ 1
-S:Mode$ Continuous | Affected$ Card.Self | AddPower$ 1 | AddToughness$ 1 | AddKeyword$ Menace | IsPresent$ Creature.Legendary+YouCtrl+Other | Description$ As long as you control another legendary creature, CARDNAME gets +1/+1 and has menace.
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Menace | IsPresent$ Creature.Legendary+YouCtrl+Other | Description$ As long as you control another legendary creature, CARDNAME has menace.
 SVar:BuffedBy:Creature.Legendary
-Oracle:Flash\nWhen Blaidd the Half-Wolf enters, tap target creature an opponent controls and put a stun counter on it.\nAs long as you control another legendary creature, Blaidd the Half-Wolf gets +1/+1 and has menace.
+Oracle:Flash\nWhen Blaidd the Half-Wolf enters, tap target creature an opponent controls and put a stun counter on it.\nAs long as you control another legendary creature, Blaidd the Half-Wolf has menace.

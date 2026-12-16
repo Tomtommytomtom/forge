@@ -1249,7 +1249,7 @@ public class ElrScenarios extends AITest {
         activate(p, cur(k), "Equip", s1);
         eq("equipped creature gets +1/+0", "3/2", pt(cur(s1)));
         combat();
-        eq("3 + 2 combat damage and 3 life from the knife", 12, opp.getLife());
+        eq("3 + 2 combat damage and 2 life from the knife", 13, opp.getLife());
     }
     void sc_bk_black_knife_alone() {
         Card s1 = bf("Sellian Sorcerer", p);
@@ -1284,7 +1284,7 @@ public class ElrScenarios extends AITest {
         eq("stun counter", 1, n(cur(giant), CounterEnumType.STUN));
         eq("alone 4/3", "4/3", pt(cur(b)));
         bf("Ranni the Witch", p);
-        eq("with another legend 5/4", "5/4", pt(cur(b)));
+        eq("with another legend still 4/3", "4/3", pt(cur(b)));
         check("and menace", cur(b).hasKeyword("Menace"), "" + cur(b).getKeywords());
     }
     void sc_bk_alecto() {
