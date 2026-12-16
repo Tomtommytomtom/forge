@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:54:03+01:00",
+ "updated": "2026-12-16T10:54:32+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4400,
+ "games_done": 4425,
  "games_planned": 6600,
- "runs_done": 176,
+ "runs_done": 177,
  "runs_planned": 264,
  "decks": [
   {
@@ -158,46 +158,46 @@
    "avg_rounds_lost": 11.3
   },
   {
-   "deck": "ELR Precon - Prince of Death",
-   "games": 750,
-   "wins": 335,
-   "losses": 415,
+   "deck": "ELR Precon - Mohgwyn Dynasty",
+   "games": 725,
+   "wins": 324,
+   "losses": 401,
    "draws": 0,
-   "turns_won": 3695,
-   "turns_lost": 4235,
-   "first": 414,
-   "first_wins": 171,
-   "second": 336,
-   "second_wins": 164,
-   "mulligans": 184,
+   "turns_won": 2757,
+   "turns_lost": 3944,
+   "first": 401,
+   "first_wins": 176,
+   "second": 324,
+   "second_wins": 148,
+   "mulligans": 168,
    "win_rate": 44.7,
    "interval": [
     41.1,
+    48.3
+   ],
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.8
+  },
+  {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 775,
+   "wins": 346,
+   "losses": 429,
+   "draws": 0,
+   "turns_won": 3813,
+   "turns_lost": 4359,
+   "first": 428,
+   "first_wins": 178,
+   "second": 347,
+   "second_wins": 168,
+   "mulligans": 189,
+   "win_rate": 44.6,
+   "interval": [
+    41.2,
     48.2
    ],
    "avg_rounds_won": 11.0,
    "avg_rounds_lost": 10.2
-  },
-  {
-   "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 700,
-   "wins": 310,
-   "losses": 390,
-   "draws": 0,
-   "turns_won": 2633,
-   "turns_lost": 3826,
-   "first": 390,
-   "first_wins": 169,
-   "second": 310,
-   "second_wins": 141,
-   "mulligans": 160,
-   "win_rate": 44.3,
-   "interval": [
-    40.6,
-    48.0
-   ],
-   "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 9.8
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -1107,23 +1107,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Prince of Death",
-   "games": 50,
-   "wins_a": 33,
-   "wins_b": 17,
+   "games": 75,
+   "wins_a": 47,
+   "wins_b": 28,
    "draws": 0,
    "timeouts": 0,
-   "turns": 883,
-   "a_first": 17,
-   "a_first_wins": 12,
-   "b_first": 33,
-   "b_first_wins": 12,
+   "turns": 1352,
+   "a_first": 28,
+   "a_first_wins": 19,
+   "b_first": 47,
+   "b_first_wins": 19,
    "problems": 0,
-   "win_rate_a": 66.0,
+   "win_rate_a": 62.7,
    "interval_a": [
-    52.2,
-    77.6
+    51.4,
+    72.7
    ],
-   "avg_rounds": 8.8
+   "avg_rounds": 9.0
   },
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
