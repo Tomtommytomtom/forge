@@ -2,5 +2,5 @@ Name:Raya Lucaria
 ManaCost:no cost
 Types:Legendary Land
 S:Mode$ Continuous | Affected$ Land.Other+YouCtrl | AddAbility$ ScryAbility | Description$ Other lands you control have "{T}: Scry 1."
-SVar:ScryAbility:AB$ Scry | Cost$ T | ScryNum$ 1 | SpellDescription$ Scry 1.
+SVar:ScryAbility:AB$ Scry | Cost$ T | ScryNum$ 1 | AILogic$ Never | SpellDescription$ Scry 1.
 Oracle:Other lands you control have “{T}: Scry 1.”

@@ -516,7 +516,7 @@ def run(args):
             if count != 60:
                 print("WARNING: %s has %d cards in the main deck" % (deck, count))
         meta = {"id": args.id, "decks": decks, "games": args.games, "run_size": args.run_size,
-                "runs": args.games // args.run_size, "clock": args.clock,
+                "runs": args.games // args.run_size, "clock": args.clock, "versus": args.versus,
                 "commit": git("rev-parse", "HEAD").stdout.strip(),
                 "dirty": bool(git("status", "--porcelain", "--", "forge-gui/res", "elden-ring/custom", "elden-ring/decks").stdout.strip()),
                 "started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "problems": []}
@@ -526,6 +526,8 @@ def run(args):
         handle.write("work/\n*.tmp\n")
 
     pairs = list(itertools.combinations(meta["decks"], 2))
+    if meta.get("versus"):  # one deck against all the others instead of the full round robin
+        pairs = [pair for pair in pairs if any(meta["versus"].lower() in d.lower() for d in pair)]
     jobs = []
     for number in range(meta["runs"]):  # round by round: a rough matrix of everything exists after the first quarter
         order = list(enumerate(pairs))
@@ -745,6 +747,7 @@ def main():
     p.add_argument("--run-size", type=int, default=25, help="games per sim process (default 25)")
     p.add_argument("--jobs", type=int, default=0, help="sims at the same time (default: half the cores)")
     p.add_argument("--decks", nargs="*", help="only decks whose name contains one of these")
+    p.add_argument("--versus", help="only the pairings of the deck whose name contains this (one deck against the rest)")
     p.add_argument("--clock", type=int, default=120, help="seconds before a game is stopped as a draw")
     p.add_argument("--heap", type=int, default=1536, help="MB of memory per sim process")
     p.add_argument("--nice", type=int, default=10, help="lower priority of the sims (0-19)")
