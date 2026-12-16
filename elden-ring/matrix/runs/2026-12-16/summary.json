@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:19:12+01:00",
+ "updated": "2026-12-16T10:19:24+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1600,
+ "games_done": 1625,
  "games_planned": 6600,
- "runs_done": 64,
+ "runs_done": 65,
  "runs_planned": 264,
  "decks": [
   {
@@ -54,23 +54,23 @@
   },
   {
    "deck": "ELR Precon - Starscourge",
-   "games": 250,
-   "wins": 156,
-   "losses": 93,
+   "games": 275,
+   "wins": 169,
+   "losses": 105,
    "draws": 1,
-   "turns_won": 1533,
-   "turns_lost": 957,
-   "first": 91,
-   "first_wins": 59,
-   "second": 158,
-   "second_wins": 97,
-   "mulligans": 47,
-   "win_rate": 62.7,
+   "turns_won": 1667,
+   "turns_lost": 1078,
+   "first": 102,
+   "first_wins": 65,
+   "second": 172,
+   "second_wins": 104,
+   "mulligans": 50,
+   "win_rate": 61.7,
    "interval": [
-    56.5,
-    68.4
+    55.8,
+    67.2
    ],
-   "avg_rounds_won": 9.8,
+   "avg_rounds_won": 9.9,
    "avg_rounds_lost": 10.3
   },
   {
@@ -95,27 +95,6 @@
    "avg_rounds_lost": 10.0
   },
   {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 250,
-   "wins": 136,
-   "losses": 114,
-   "draws": 0,
-   "turns_won": 1444,
-   "turns_lost": 1328,
-   "first": 113,
-   "first_wins": 62,
-   "second": 137,
-   "second_wins": 74,
-   "mulligans": 55,
-   "win_rate": 54.4,
-   "interval": [
-    48.2,
-    60.5
-   ],
-   "avg_rounds_won": 10.6,
-   "avg_rounds_lost": 11.6
-  },
-  {
    "deck": "ELR Precon - Haligtree Sanctuary",
    "games": 250,
    "wins": 135,
@@ -135,6 +114,27 @@
    ],
    "avg_rounds_won": 15.0,
    "avg_rounds_lost": 12.4
+  },
+  {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 275,
+   "wins": 148,
+   "losses": 127,
+   "draws": 0,
+   "turns_won": 1565,
+   "turns_lost": 1462,
+   "first": 127,
+   "first_wins": 69,
+   "second": 148,
+   "second_wins": 79,
+   "mulligans": 58,
+   "win_rate": 53.8,
+   "interval": [
+    47.9,
+    59.6
+   ],
+   "avg_rounds_won": 10.6,
+   "avg_rounds_lost": 11.5
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -1296,23 +1296,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Starscourge",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 12,
+   "wins_b": 13,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 497,
+   "a_first": 14,
+   "a_first_wins": 7,
+   "b_first": 11,
+   "b_first_wins": 6,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 48.0,
    "interval_a": [
-    0.0,
-    100.0
+    30.0,
+    66.5
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.9
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
