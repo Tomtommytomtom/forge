@@ -2,34 +2,34 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:24:53+01:00",
+ "updated": "2026-12-16T10:25:31+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2025,
+ "games_done": 2050,
  "games_planned": 6600,
- "runs_done": 81,
+ "runs_done": 82,
  "runs_planned": 264,
  "decks": [
   {
    "deck": "ELR Precon - Omen King's Vigil",
-   "games": 300,
-   "wins": 202,
-   "losses": 98,
-   "draws": 0,
-   "turns_won": 2150,
-   "turns_lost": 998,
-   "first": 97,
-   "first_wins": 61,
-   "second": 203,
-   "second_wins": 141,
-   "mulligans": 42,
-   "win_rate": 67.3,
+   "games": 325,
+   "wins": 218,
+   "losses": 105,
+   "draws": 2,
+   "turns_won": 2376,
+   "turns_lost": 1197,
+   "first": 102,
+   "first_wins": 64,
+   "second": 221,
+   "second_wins": 154,
+   "mulligans": 47,
+   "win_rate": 67.5,
    "interval": [
-    61.8,
+    62.2,
     72.4
    ],
-   "avg_rounds_won": 10.6,
-   "avg_rounds_lost": 10.2
+   "avg_rounds_won": 10.9,
+   "avg_rounds_lost": 11.4
   },
   {
    "deck": "ELR Precon - Dragon Cult",
@@ -95,27 +95,6 @@
    "avg_rounds_lost": 10.0
   },
   {
-   "deck": "ELR Precon - Haligtree Sanctuary",
-   "games": 300,
-   "wins": 159,
-   "losses": 140,
-   "draws": 1,
-   "turns_won": 2354,
-   "turns_lost": 1663,
-   "first": 141,
-   "first_wins": 69,
-   "second": 158,
-   "second_wins": 90,
-   "mulligans": 62,
-   "win_rate": 53.2,
-   "interval": [
-    47.5,
-    58.8
-   ],
-   "avg_rounds_won": 14.8,
-   "avg_rounds_lost": 11.9
-  },
-  {
    "deck": "ELR Precon - Glintstone Academy",
    "games": 350,
    "wins": 181,
@@ -135,6 +114,27 @@
    ],
    "avg_rounds_won": 9.8,
    "avg_rounds_lost": 10.6
+  },
+  {
+   "deck": "ELR Precon - Haligtree Sanctuary",
+   "games": 325,
+   "wins": 166,
+   "losses": 156,
+   "draws": 3,
+   "turns_won": 2553,
+   "turns_lost": 1889,
+   "first": 159,
+   "first_wins": 74,
+   "second": 163,
+   "second_wins": 92,
+   "mulligans": 73,
+   "win_rate": 51.6,
+   "interval": [
+    46.1,
+    57.0
+   ],
+   "avg_rounds_won": 15.4,
+   "avg_rounds_lost": 12.1
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
@@ -939,23 +939,23 @@
   {
    "a": "ELR Precon - Haligtree Sanctuary",
    "b": "ELR Precon - Omen King's Vigil",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
-   "draws": 0,
-   "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
-   "problems": 0,
-   "win_rate_a": null,
+   "games": 25,
+   "wins_a": 7,
+   "wins_b": 16,
+   "draws": 2,
+   "timeouts": 2,
+   "turns": 987,
+   "a_first": 18,
+   "a_first_wins": 5,
+   "b_first": 5,
+   "b_first_wins": 3,
+   "problems": 2,
+   "win_rate_a": 30.4,
    "interval_a": [
-    0.0,
-    100.0
+    15.6,
+    50.9
    ],
-   "avg_rounds": null
+   "avg_rounds": 19.7
   },
   {
    "a": "ELR Precon - Haligtree Sanctuary",
