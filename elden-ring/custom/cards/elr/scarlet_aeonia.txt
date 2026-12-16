@@ -1,7 +1,7 @@
 Name:Scarlet Aeonia
 ManaCost:2 B G
 Types:Sorcery
-A:SP$ PutCounterAll | ValidCards$ Creature | CounterType$ M1M1 | CounterNum$ 1 | SubAbility$ DBProliferate | SpellDescription$ Put a -1/-1 counter on each creature, then proliferate.
+A:SP$ PutCounterAll | ValidCards$ Creature | CounterType$ M1M1 | CounterNum$ 1 | IsCurse$ True | AILogic$ PlayForSub | SubAbility$ DBProliferate | SpellDescription$ Put a -1/-1 counter on each creature, then proliferate.
 SVar:DBProliferate:DB$ Proliferate
 DeckHas:Ability$Counters|Proliferate
 Oracle:Put a -1/-1 counter on each creature, then proliferate.

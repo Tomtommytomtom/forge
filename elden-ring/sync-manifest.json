@@ -723,15 +723,15 @@
       "collector_number": "cleanrot-knight",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "5b208b31c24475be",
+      "rev": 4,
+      "rules_hash": "69a652769d03b4fe",
       "fields": [
         {
           "name": "Cleanrot Knight",
           "mana_cost": "{1}{B}",
           "type_line": "Creature — Human Knight",
           "oracle_text": "When this creature enters, put a -1/-1 counter on target creature you control.\nBloom — Whenever one or more -1/-1 counters are put on this creature, each opponent loses 1 life and you gain 1 life.",
-          "power": "3",
+          "power": "2",
           "toughness": "3",
           "loyalty": ""
         }
@@ -739,7 +739,7 @@
       "needs_script": false,
       "forge_number": "1251",
       "images": {
-        "Cleanrot Knight": "1"
+        "Cleanrot Knight": "4"
       }
     },
     "collapsing-stars": {
@@ -936,14 +936,14 @@
       "collector_number": "decaying-ekzykes",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "0f5739b3bedf0ad7",
+      "rev": 4,
+      "rules_hash": "7bd0ce04b9484609",
       "fields": [
         {
           "name": "Decaying Ekzykes",
           "mana_cost": "{4}{B}{G}",
           "type_line": "Legendary Creature — Dragon",
-          "oracle_text": "Flying\nWhen Decaying Ekzykes enters and whenever it attacks, put a -1/-1 counter on each other creature.",
+          "oracle_text": "Flying\nWhen Decaying Ekzykes enters, put a -1/-1 counter on each other creature.",
           "power": "5",
           "toughness": "5",
           "loyalty": ""
@@ -952,7 +952,7 @@
       "needs_script": false,
       "forge_number": "1257",
       "images": {
-        "Decaying Ekzykes": "1"
+        "Decaying Ekzykes": "4"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1639,23 +1639,23 @@
       "collector_number": "kindred-of-rot",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
-      "rules_hash": "2c5544027908a672",
+      "rev": 3,
+      "rules_hash": "4eb93ab92d097169",
       "fields": [
         {
           "name": "Kindred of Rot",
           "mana_cost": "{2}{G}",
           "type_line": "Creature — Insect",
           "oracle_text": "Reach\nBloom — Whenever one or more -1/-1 counters are put on this creature, put a -1/-1 counter on target creature an opponent controls.",
-          "power": "3",
-          "toughness": "3",
+          "power": "2",
+          "toughness": "4",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1255",
       "images": {
-        "Kindred of Rot": "1"
+        "Kindred of Rot": "3"
       }
     },
     "lady-tanith": {

@@ -1292,11 +1292,11 @@ public class ElrScenarios extends AITest {
         eq("breath on the giant", 1, n(cur(giant), CounterEnumType.M1M1));
         eq("not on Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
         attackTrigger(e);
-        eq("attack breath", 2, n(cur(giant), CounterEnumType.M1M1));
-        check("bear died", find("Runeclaw Bear", ZoneType.Graveyard) != null, "");
+        eq("no breath on attack", 1, n(cur(giant), CounterEnumType.M1M1));
+        check("bear survived as a 1/1", find("Runeclaw Bear", ZoneType.Battlefield) != null, "");
         cast(p, "Scarlet Aeonia");
         check("giant died to Scarlet Aeonia", find("Hill Giant", ZoneType.Graveyard) != null, "");
-        check("avatar has at least 3 counters", n(cur(avatar), CounterEnumType.M1M1) >= 3, "" + n(cur(avatar), CounterEnumType.M1M1));
+        check("avatar has at least 2 counters", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
     }
 
     void sc_rot_lands_and_spells() {
