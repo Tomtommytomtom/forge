@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:28:46+01:00",
+ "updated": "2026-12-16T10:29:04+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 2350,
+ "games_done": 2375,
  "games_planned": 6600,
- "runs_done": 94,
+ "runs_done": 95,
  "runs_planned": 264,
  "decks": [
   {
@@ -201,23 +201,23 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 350,
-   "wins": 136,
-   "losses": 214,
+   "games": 375,
+   "wins": 154,
+   "losses": 221,
    "draws": 0,
-   "turns_won": 1329,
-   "turns_lost": 2096,
-   "first": 209,
-   "first_wins": 76,
-   "second": 141,
-   "second_wins": 60,
-   "mulligans": 133,
-   "win_rate": 38.9,
+   "turns_won": 1486,
+   "turns_lost": 2159,
+   "first": 216,
+   "first_wins": 81,
+   "second": 159,
+   "second_wins": 73,
+   "mulligans": 142,
+   "win_rate": 41.1,
    "interval": [
-    33.9,
-    44.1
+    36.2,
+    46.1
    ],
-   "avg_rounds_won": 9.8,
+   "avg_rounds_won": 9.6,
    "avg_rounds_lost": 9.8
   },
   {
@@ -243,24 +243,24 @@
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
-   "games": 325,
-   "wins": 92,
-   "losses": 233,
+   "games": 350,
+   "wins": 99,
+   "losses": 251,
    "draws": 0,
-   "turns_won": 909,
-   "turns_lost": 2204,
-   "first": 233,
-   "first_wins": 61,
-   "second": 92,
-   "second_wins": 31,
-   "mulligans": 259,
+   "turns_won": 972,
+   "turns_lost": 2361,
+   "first": 251,
+   "first_wins": 66,
+   "second": 99,
+   "second_wins": 33,
+   "mulligans": 282,
    "win_rate": 28.3,
    "interval": [
-    23.7,
-    33.4
+    23.8,
+    33.2
    ],
-   "avg_rounds_won": 9.9,
-   "avg_rounds_lost": 9.5
+   "avg_rounds_won": 9.8,
+   "avg_rounds_lost": 9.4
   }
  ],
  "pairings": [
@@ -1569,23 +1569,23 @@
   {
    "a": "ELR Precon - Raya Lucaria",
    "b": "ELR Precon - Volcano Manor",
-   "games": 25,
-   "wins_a": 9,
-   "wins_b": 16,
+   "games": 50,
+   "wins_a": 16,
+   "wins_b": 34,
    "draws": 0,
    "timeouts": 0,
-   "turns": 415,
-   "a_first": 16,
-   "a_first_wins": 5,
-   "b_first": 9,
-   "b_first_wins": 5,
+   "turns": 846,
+   "a_first": 34,
+   "a_first_wins": 10,
+   "b_first": 16,
+   "b_first_wins": 10,
    "problems": 0,
-   "win_rate_a": 36.0,
+   "win_rate_a": 32.0,
    "interval_a": [
-    20.2,
-    55.5
+    20.8,
+    45.8
    ],
-   "avg_rounds": 8.3
+   "avg_rounds": 8.5
   },
   {
    "a": "ELR Precon - Scarlet Rot",

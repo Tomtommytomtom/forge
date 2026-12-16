@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**2350 of 6600 games (35%), 94 of 264 runs.** Updated 2026-12-16 10:28. Forge commit `cd39cd35d0`.
+**2375 of 6600 games (35%), 95 of 264 runs.** Updated 2026-12-16 10:29. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -17,9 +17,9 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 7 | Night of the Black Knives | NB | **49.9%** | 44-54% | 187-188 | 48% | 52% | 10.4 | 11.3 |
 | 8 | Mohgwyn Dynasty | MD | **47.7%** | 42-52% | 179-196 | 44% | 52% | 8.6 | 9.8 |
 | 9 | Prince of Death | PD | **43.5%** | 38-48% | 185-240 | 40% | 48% | 11.2 | 10.4 |
-| 10 | Volcano Manor | VM | **38.9%** | 33-44% | 136-214 | 36% | 43% | 9.8 | 9.8 |
+| 10 | Volcano Manor | VM | **41.1%** | 36-46% | 154-221 | 38% | 46% | 9.6 | 9.8 |
 | 11 | Scarlet Rot | SR | **31.2%** | 26-36% | 125-275 | 29% | 36% | 11.8 | 11.9 |
-| 12 | Raya Lucaria | RL | **28.3%** | 23-33% | 92-233 | 26% | 34% | 9.9 | 9.5 |
+| 12 | Raya Lucaria | RL | **28.3%** | 23-33% | 99-251 | 26% | 33% | 9.8 | 9.4 |
 
 ## Matrix
 
@@ -36,9 +36,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **NB** Night of the Black Knives | **18** (50) | 48 (25) | 40 (25) | 40 (50) | 60 (50) | 60 (25) | · | 48 (25) | 56 (50) | 68 (25) | 56 (25) | **80** (25) |
 | **MD** Mohgwyn Dynasty | 36 (25) | 42 (50) | 36 (25) | 52 (50) | **34** (50) | **24** (25) | 52 (25) | · | **66** (50) | 40 (25) | 68 (25) | **72** (25) |
 | **PD** Prince of Death | **28** (25) | **24** (50) | **28** (25) | **28** (25) | 46 (50) | **64** (50) | 44 (50) | **34** (50) | · | 56 (25) | 58 (50) | 60 (25) |
-| **VM** Volcano Manor | **8** (25) | 48 (25) | **20** (25) | **32** (50) | **28** (50) | **24** (25) | 32 (25) | 60 (25) | 44 (25) | · | 62 (50) | 64 (25) |
+| **VM** Volcano Manor | **8** (25) | 48 (25) | **20** (25) | **32** (50) | **28** (50) | **24** (25) | 32 (25) | 60 (25) | 44 (25) | · | 62 (50) | **68** (50) |
 | **SR** Scarlet Rot | **28** (25) | **28** (50) | **24** (50) | **28** (25) | **28** (25) | **12** (50) | 44 (25) | 32 (25) | 42 (50) | 38 (50) | · | 52 (25) |
-| **RL** Raya Lucaria | **16** (50) | **20** (25) | **24** (25) | 32 (25) | **30** (50) | **28** (25) | **20** (25) | **28** (25) | 40 (25) | 36 (25) | 48 (25) | · |
+| **RL** Raya Lucaria | **16** (50) | **20** (25) | **24** (25) | 32 (25) | **30** (50) | **28** (25) | **20** (25) | **28** (25) | 40 (25) | **32** (50) | 48 (25) | · |
 
 ## Lopsided pairings so far
 
@@ -69,6 +69,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Astel Starfall beats Haligtree Sanctuary 35-15 (70%)
 - Glintstone Academy beats Raya Lucaria 35-15 (70%)
 - Astel Starfall beats Volcano Manor 34-16 (68%)
+- Volcano Manor beats Raya Lucaria 34-16 (68%)
 - Glintstone Academy beats Mohgwyn Dynasty 33-17 (66%)
 - Mohgwyn Dynasty beats Prince of Death 33-17 (66%)
 - Prince of Death beats Haligtree Sanctuary 32-18 (64%)
