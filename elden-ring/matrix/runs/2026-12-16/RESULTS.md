@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1675 of 6600 games (25%), 67 of 264 runs.** Updated 2026-12-16 10:20. Forge commit `cd39cd35d0`.
+**1700 of 6600 games (25%), 68 of 264 runs.** Updated 2026-12-16 10:20. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -15,8 +15,8 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 5 | Haligtree Sanctuary | HS | **54.2%** | 48-60% | 135-114 | 48% | 60% | 15.0 | 12.4 |
 | 6 | Night of the Black Knives | NB | **53.8%** | 47-59% | 148-127 | 54% | 53% | 10.6 | 11.5 |
 | 7 | Glintstone Academy | GA | **51.1%** | 45-56% | 166-159 | 43% | 59% | 9.7 | 10.6 |
-| 8 | Mohgwyn Dynasty | MD | **48.7%** | 42-54% | 134-141 | 46% | 52% | 8.7 | 10.0 |
-| 9 | Prince of Death | PD | **44.3%** | 38-50% | 133-167 | 39% | 51% | 11.2 | 10.2 |
+| 8 | Mohgwyn Dynasty | MD | **50.3%** | 44-56% | 151-149 | 48% | 53% | 8.6 | 10.0 |
+| 9 | Prince of Death | PD | **43.4%** | 38-48% | 141-184 | 38% | 50% | 11.2 | 10.1 |
 | 10 | Volcano Manor | VM | **38.2%** | 32-44% | 105-170 | 35% | 44% | 9.8 | 9.8 |
 | 11 | Scarlet Rot | SR | **32.0%** | 26-37% | 88-187 | 28% | 40% | 11.9 | 11.6 |
 | 12 | Raya Lucaria | RL | **29.7%** | 24-35% | 89-211 | 28% | 34% | 9.8 | 9.5 |
@@ -34,8 +34,8 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) | · | 40 (25) | 48 (25) | **76** (25) | **28** (25) | **76** (25) | **88** (25) | **72** (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) | 48 (25) | 52 (25) | 60 (25) | · | **80** (25) | 48 (25) | 44 (25) | 68 (25) | 56 (25) | **80** (25) |
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) | 52 (25) | 52 (25) | **20** (25) | · | 68 (25) | 54 (50) | **72** (25) | **72** (25) | **70** (50) |
-| **MD** Mohgwyn Dynasty | 36 (25) | 36 (25) | 52 (25) | 60 (25) | **24** (25) | 52 (25) | 32 (25) | · | 64 (25) | 40 (25) | 68 (25) | **72** (25) |
-| **PD** Prince of Death | **28** (25) | **28** (25) | **24** (25) | **28** (25) | **72** (25) | 56 (25) | 46 (50) | 36 (25) | · | 56 (25) | 52 (25) | 60 (25) |
+| **MD** Mohgwyn Dynasty | 36 (25) | 36 (25) | 52 (25) | 60 (25) | **24** (25) | 52 (25) | 32 (25) | · | **66** (50) | 40 (25) | 68 (25) | **72** (25) |
+| **PD** Prince of Death | **28** (25) | **28** (25) | **24** (25) | **28** (25) | **72** (25) | 56 (25) | 46 (50) | **34** (50) | · | 56 (25) | 52 (25) | 60 (25) |
 | **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) | **24** (25) | 32 (25) | **28** (25) | 60 (25) | 44 (25) | · | 68 (25) | 64 (25) |
 | **SR** Scarlet Rot | **28** (25) | **20** (25) | **28** (25) | **28** (25) | **12** (25) | 44 (25) | **28** (25) | 32 (25) | 48 (25) | 32 (25) | · | 52 (25) |
 | **RL** Raya Lucaria | **20** (25) | **24** (25) | **20** (25) | 32 (25) | **28** (25) | **20** (25) | **30** (50) | **28** (25) | 40 (25) | 36 (25) | 48 (25) | · |
@@ -71,6 +71,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Starscourge beats Glintstone Academy 18-7 (72%)
 - Starscourge beats Scarlet Rot 18-7 (72%)
 - Glintstone Academy beats Raya Lucaria 35-15 (70%)
+- Mohgwyn Dynasty beats Prince of Death 33-17 (66%)
 
 ## Draws, timeouts, errors
 
