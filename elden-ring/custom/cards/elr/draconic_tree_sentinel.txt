@@ -2,8 +2,8 @@ Name:Draconic Tree Sentinel
 ManaCost:1 R W
 Types:Creature Human Knight
 PT:3/3
-S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Trample | AddTrigger$ AttackTrig | IsPresent$ Dragon.YouCtrl | Description$ As long as you control a Dragon, CARDNAME has trample and "Whenever this creature attacks, it deals 1 damage to any target."
-SVar:AttackTrig:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever this creature attacks, it deals 1 damage to any target.
-SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Trample | AddTrigger$ AttackTrig | IsPresent$ Dragon.YouCtrl | Description$ As long as you control a Dragon, CARDNAME has trample and "Whenever this creature attacks, it deals 1 damage to defending player."
+SVar:AttackTrig:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever this creature attacks, it deals 1 damage to defending player.
+SVar:TrigDamage:DB$ DealDamage | Defined$ TriggeredDefendingPlayer | NumDmg$ 1
 DeckHints:Type$Dragon
-Oracle:As long as you control a Dragon, this creature has trample and "Whenever this creature attacks, it deals 1 damage to any target."
+Oracle:As long as you control a Dragon, this creature has trample and "Whenever this creature attacks, it deals 1 damage to defending player."

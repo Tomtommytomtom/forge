@@ -990,14 +990,14 @@
       "collector_number": "draconic-tree-sentinel",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "9c6ffc3808f8209f",
+      "rev": 3,
+      "rules_hash": "9213f97e95469c07",
       "fields": [
         {
           "name": "Draconic Tree Sentinel",
           "mana_cost": "{1}{R}{W}",
           "type_line": "Creature — Human Knight",
-          "oracle_text": "As long as you control a Dragon, this creature has trample and \"Whenever this creature attacks, it deals 1 damage to any target.\"",
+          "oracle_text": "As long as you control a Dragon, this creature has trample and \"Whenever this creature attacks, it deals 1 damage to defending player.\"",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -1006,7 +1006,7 @@
       "needs_script": false,
       "forge_number": "1303",
       "images": {
-        "Draconic Tree Sentinel": "2"
+        "Draconic Tree Sentinel": "3"
       }
     },
     "dragon-temple": {
@@ -1071,14 +1071,14 @@
       "collector_number": "dragonlord-placidusax",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "75e70f5f59f9e68e",
+      "rev": 3,
+      "rules_hash": "681550b9a92414b9",
       "fields": [
         {
           "name": "Dragonlord Placidusax",
-          "mana_cost": "{4}{R}{R}",
+          "mana_cost": "{4}{R}{W}",
           "type_line": "Legendary Creature — Dragon",
-          "oracle_text": "Flying\nWhen Dragonlord Placidusax enters, it deals 2 damage to each creature your opponents control. Those creatures don't untap during their controllers' next untap steps.",
+          "oracle_text": "Flying\nAt the beginning of your end step, Dragonlord Placidusax phases out.\nWhenever Dragonlord Placidusax phases in, it deals 3 damage to each of up to two targets.",
           "power": "6",
           "toughness": "6",
           "loyalty": ""
@@ -1087,7 +1087,7 @@
       "needs_script": false,
       "forge_number": "1309",
       "images": {
-        "Dragonlord Placidusax": "2"
+        "Dragonlord Placidusax": "3"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1231,23 +1231,23 @@
       "collector_number": "farum-azula-dragon",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "6f5afb9f69a2baba",
+      "rev": 5,
+      "rules_hash": "17852392c3fae71f",
       "fields": [
         {
           "name": "Farum Azula Dragon",
-          "mana_cost": "{4}{R}",
+          "mana_cost": "{3}{R}",
           "type_line": "Creature — Dragon",
-          "oracle_text": "Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.",
+          "oracle_text": "Flying, haste",
           "power": "3",
-          "toughness": "3",
+          "toughness": "2",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1307",
       "images": {
-        "Farum Azula Dragon": "4"
+        "Farum Azula Dragon": "5"
       }
     },
     "flame-chariot": {
@@ -1561,8 +1561,8 @@
       "collector_number": "godwyn-the-golden",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "ead5346e72e4b485",
+      "rev": 5,
+      "rules_hash": "f172072f7c8476ce",
       "fields": [
         {
           "name": "Godwyn the Golden",
@@ -1570,14 +1570,14 @@
           "type_line": "Legendary Creature — Demigod Knight",
           "oracle_text": "First strike\nWhenever Godwyn the Golden deals combat damage to a player, you may put a Dragon card from your hand onto the battlefield tapped.",
           "power": "3",
-          "toughness": "4",
+          "toughness": "3",
           "loyalty": ""
         }
       ],
       "needs_script": false,
       "forge_number": "1305",
       "images": {
-        "Godwyn the Golden": "4"
+        "Godwyn the Golden": "5"
       }
     },
     "golden-hippopotamus": {
@@ -1641,14 +1641,14 @@
       "collector_number": "gravel-stone-priest",
       "rarity": "common",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "b24246e5f5d12f59",
+      "rev": 5,
+      "rules_hash": "5a36cd420924f9f2",
       "fields": [
         {
           "name": "Gravel Stone Priest",
           "mana_cost": "{1}{R}",
           "type_line": "Creature — Human Cleric",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 1 damage to any target.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nWhen this creature enters, if you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 2 damage to target opponent.",
           "power": "2",
           "toughness": "1",
           "loyalty": ""
@@ -1657,7 +1657,7 @@
       "needs_script": false,
       "forge_number": "1302",
       "images": {
-        "Gravel Stone Priest": "4"
+        "Gravel Stone Priest": "5"
       }
     },
     "gravity-well": {
@@ -2077,14 +2077,14 @@
       "collector_number": "lightning-spear",
       "rarity": "common",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "6627183ca89d055f",
+      "rev": 4,
+      "rules_hash": "694da3b8d66671f0",
       "fields": [
         {
           "name": "Lightning Spear",
           "mana_cost": "{R}",
           "type_line": "Instant",
-          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead if that target is a creature.",
+          "oracle_text": "Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -2093,7 +2093,7 @@
       "needs_script": false,
       "forge_number": "1310",
       "images": {
-        "Lightning Spear": "3"
+        "Lightning Spear": "4"
       }
     },
     "living-jar-warrior": {
@@ -3152,14 +3152,14 @@
       "collector_number": "roundtable-knight-vyke",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "c20fc535fab98912",
+      "rev": 4,
+      "rules_hash": "63e20e94128707cf",
       "fields": [
         {
-          "name": "Roundtable Knight Vyke",
+          "name": "Vyke, Dragon Cult Knight",
           "mana_cost": "{1}{R}{W}",
           "type_line": "Legendary Creature — Human Knight",
-          "oracle_text": "First strike\nWhen Roundtable Knight Vyke enters, look at the top five cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nRoundtable Knight Vyke gets +1/+0 as long as you control a Dragon.",
+          "oracle_text": "First strike\nWhen Vyke, Dragon Cult Knight enters, look at the top five cards of your library. You may reveal a Dragon card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.\nVyke, Dragon Cult Knight gets +1/+0 as long as you control a Dragon.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -3168,7 +3168,8 @@
       "needs_script": false,
       "forge_number": "1304",
       "images": {
-        "Roundtable Knight Vyke": "3"
+        "Roundtable Knight Vyke": "3",
+        "Vyke, Dragon Cult Knight": "4"
       }
     },
     "royal-knight-loretta": {

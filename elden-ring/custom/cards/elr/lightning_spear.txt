@@ -2,8 +2,7 @@ Name:Lightning Spear
 ManaCost:R
 Types:Instant
 S:Mode$ OptionalCost | EffectZone$ All | ValidCard$ Card.Self | ValidSA$ Spell | Cost$ Reveal<1/Dragon> | Description$ Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.
-A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | SpellDescription$ CARDNAME deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead if that target is a creature.
-SVar:X:Count$Presence_Dragon.Z.2
-SVar:Z:Targeted$Valid Creature/Plus.2
+A:SP$ DealDamage | ValidTgts$ Any | NumDmg$ X | SpellDescription$ CARDNAME deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead.
+SVar:X:Count$Presence_Dragon.3.2
 DeckHints:Type$Dragon
-Oracle:Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead if that target is a creature.
+Oracle:Reverence — As an additional cost to cast this spell, you may reveal a Dragon card from your hand.\nLightning Spear deals 2 damage to any target. If you revealed a Dragon card or controlled a Dragon as you cast this spell, it deals 3 damage instead.

@@ -1139,17 +1139,14 @@ public class ElrScenarios extends AITest {
         eq("Knight counter with a Dragon in play", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
         int life = opp.getLife();
         cast(p, "Lightning Spear", opp);
-        eq("Lightning Spear with Reverence still deals 2 to a player", life - 2, opp.getLife());
-        Card giant = bf("Hill Giant", opp);
-        cast(p, "Lightning Spear", giant);
-        check("Lightning Spear with Reverence deals 3 to a creature", !cur(giant).isInPlay(), "damage " + cur(giant).getDamage());
+        eq("Lightning Spear deals 3", life - 3, opp.getLife());
         cast(p, "Dragonbolt Squire");
         Card sq = find("Dragonbolt Squire", ZoneType.Battlefield);
         eq("Squire +2/+0 until end of turn", 3, sq.getNetPower());
         check("Squire has haste", sq.hasKeyword("Haste"), "");
         Card bear = bf("Runeclaw Bear", opp);
         cast(p, "Gravel Stone Priest");
-        check("Priest's lightning hit something", !cur(bear).isInPlay() || opp.getLife() == life - 3, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
+        check("Priest: 2 damage to the opponent", cur(bear).isInPlay() && opp.getLife() == life - 5, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
     }
 
     void sc_reverence_without_dragon() {
@@ -1181,7 +1178,7 @@ public class ElrScenarios extends AITest {
         eq("Knight counter with a revealed Dragon", 1, n(find("Knight of the Dragon Cult", ZoneType.Battlefield), CounterEnumType.P1P1));
         int life = opp.getLife();
         castRevering(p, "Lightning Spear", 0, opp);
-        eq("Lightning Spear with a revealed Dragon: 2 to a player", life - 2, opp.getLife());
+        eq("Lightning Spear deals 3 with a revealed Dragon", life - 3, opp.getLife());
         Card bear = bf("Runeclaw Bear", p);
         castRevering(p, "Electrify Armament", 0, bear);
         check("Electrify Armament: double strike", cur(bear).getNetPower() == 4 && cur(bear).hasKeyword("Double Strike"), "power " + cur(bear).getNetPower());
@@ -1194,7 +1191,7 @@ public class ElrScenarios extends AITest {
         Card lan = bf("Lansseax, Dragon Priestess", p);
         Card knight = bf("Knight of the Dragon Cult", p);
         Card sentinel = bf("Draconic Tree Sentinel", p);
-        Card vyke = bf("Roundtable Knight Vyke", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
         check("Lansseax gives Knights first strike", cur(knight).hasKeyword("First Strike"), "");
         check("Lansseax is a Dragon: Sentinel has trample", cur(sentinel).hasKeyword("Trample"), "");
         eq("Vyke +1/+0 with a Dragon", 4, cur(vyke).getNetPower());
@@ -1208,21 +1205,28 @@ public class ElrScenarios extends AITest {
 
     void sc_dragon_cult_no_dragon() {
         Card sentinel = bf("Draconic Tree Sentinel", p);
-        Card vyke = bf("Roundtable Knight Vyke", p);
+        Card vyke = bf("Vyke, Dragon Cult Knight", p);
         check("Sentinel without a Dragon: no trample", !cur(sentinel).hasKeyword("Trample"), "");
         eq("Vyke without a Dragon", 3, cur(vyke).getNetPower());
         p.getZone(ZoneType.Library).add(hand("Farum Azula Dragon", p), 0);
-        enter("Roundtable Knight Vyke", p);
+        enter("Vyke, Dragon Cult Knight", p);
         check("Vyke finds the Dragon in the top five", find("Farum Azula Dragon", ZoneType.Hand) != null, "");
     }
 
     void sc_placidusax() {
         Card bear = bf("Runeclaw Bear", opp);
-        Card wurm = bf("Craw Wurm", opp);
-        Card mine = bf("Runeclaw Bear", p);
-        enter("Dragonlord Placidusax", p);
-        check("2 damage to each opposing creature only", !cur(bear).isInPlay() && cur(wurm).getDamage() == 2 && cur(mine).isInPlay() && cur(mine).getDamage() == 0, "wurm damage " + cur(wurm).getDamage());
-        check("survivor does not untap next untap step", cur(wurm).hasKeyword("This card doesn't untap during your next untap step."), "");
+        Card plac = bf("Dragonlord Placidusax", p);
+        Card haste = bf("Farum Azula Dragon", p);
+        check("Farum Azula Dragon: flying, haste", cur(haste).hasKeyword("Flying") && cur(haste).hasKeyword("Haste"), "");
+        phase(PhaseType.END_OF_TURN, p);
+        resolveAll();
+        check("Placidusax phases out at the end step", cur(plac).isPhasedOut(), "");
+        int life = opp.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.UNTAP, p);
+        cur(plac).phase(true);
+        resolveAll();
+        check("Placidusax phased back in", !cur(plac).isPhasedOut(), "");
+        check("phase-in lightning hit something for 3", !cur(bear).isInPlay() || opp.getLife() == life - 3, "bear " + cur(bear).isInPlay() + " life " + opp.getLife());
     }
 
     void sc_dragon_cult_lands() {

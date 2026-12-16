@@ -136,7 +136,7 @@ Type=Custom
 1301 C Knight of the Dragon Cult
 1302 C Gravel Stone Priest
 1303 U Draconic Tree Sentinel
-1304 R Roundtable Knight Vyke
+1304 R Vyke, Dragon Cult Knight
 1305 M Godwyn the Golden
 1306 R Lansseax, Dragon Priestess
 1307 U Farum Azula Dragon

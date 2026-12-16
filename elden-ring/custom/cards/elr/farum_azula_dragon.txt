@@ -1,9 +1,7 @@
 Name:Farum Azula Dragon
-ManaCost:4 R
+ManaCost:3 R
 Types:Creature Dragon
-PT:3/3
+PT:3/2
 K:Flying
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDamage | TriggerDescription$ Whenever CARDNAME attacks, it deals 1 damage to target creature defending player controls.
-SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.DefenderCtrl | TgtPrompt$ Select target creature defending player controls | NumDmg$ 1
-SVar:HasAttackEffect:TRUE
-Oracle:Flying\nWhenever this creature attacks, it deals 1 damage to target creature defending player controls.
+K:Haste
+Oracle:Flying, haste

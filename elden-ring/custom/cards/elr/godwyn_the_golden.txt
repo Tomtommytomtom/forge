@@ -1,7 +1,7 @@
 Name:Godwyn the Golden
 ManaCost:2 R W
 Types:Legendary Creature Demigod Knight
-PT:3/4
+PT:3/3
 K:First Strike
 T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | TriggerZones$ Battlefield | OptionalDecider$ You | Execute$ TrigChange | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, you may put a Dragon card from your hand onto the battlefield tapped.
 SVar:TrigChange:DB$ ChangeZone | Origin$ Hand | Destination$ Battlefield | ChangeType$ Dragon.YouCtrl | Tapped$ True
