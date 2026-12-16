@@ -5,7 +5,8 @@ PT:4/4
 T:Mode$ Attacks | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigChallenge | TriggerDescription$ Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)
 SVar:TrigChallenge:DB$ MustBlock | Named$ Challenge | Duration$ UntilEndOfCombat | ValidTgts$ Creature.ControlledBy TriggeredDefendingPlayer | TgtPrompt$ Select target creature defending player controls | SubAbility$ DBChallengeUntap
 SVar:DBChallengeUntap:DB$ Untap | Defined$ Targeted
-T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | Execute$ TrigSlam | TriggerDescription$ Whenever NICKNAME becomes blocked by a creature, he deals 2 damage to that creature.
-SVar:TrigSlam:DB$ DealDamage | Defined$ TriggeredBlockerLKICopy | NumDmg$ 2
+T:Mode$ AttackerBlockedByCreature | ValidCard$ Card.Self | ValidBlocker$ Creature | Execute$ TrigSlam | TriggerDescription$ Whenever NICKNAME becomes blocked by a creature, he deals damage equal to his power to that creature. Excess damage he deals this way is dealt to that creature's controller instead.
+SVar:TrigSlam:DB$ DealDamage | Defined$ TriggeredBlockerLKICopy | NumDmg$ X | ExcessDamage$ TriggeredBlockerController
+SVar:X:Count$CardPower
 SVar:HasAttackEffect:TRUE
-Oracle:Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals 2 damage to that creature.
+Oracle:Challenge (Whenever this creature attacks, you may have target creature defending player controls untap and block it this combat if able.)\nWhenever Hoarah Loux becomes blocked by a creature, he deals damage equal to his power to that creature. Excess damage he deals this way is dealt to that creature's controller instead.
