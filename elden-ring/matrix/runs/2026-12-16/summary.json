@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:51:52+01:00",
+ "updated": "2026-12-16T10:52:11+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 4200,
+ "games_done": 4225,
  "games_planned": 6600,
- "runs_done": 168,
+ "runs_done": 169,
  "runs_planned": 264,
  "decks": [
   {
@@ -116,6 +116,27 @@
    "avg_rounds_lost": 10.9
   },
   {
+   "deck": "ELR Precon - Night of the Black Knives",
+   "games": 725,
+   "wins": 367,
+   "losses": 358,
+   "draws": 0,
+   "turns_won": 3705,
+   "turns_lost": 4017,
+   "first": 358,
+   "first_wins": 166,
+   "second": 367,
+   "second_wins": 201,
+   "mulligans": 155,
+   "win_rate": 50.6,
+   "interval": [
+    47.0,
+    54.2
+   ],
+   "avg_rounds_won": 10.1,
+   "avg_rounds_lost": 11.2
+  },
+  {
    "deck": "ELR Precon - Haligtree Sanctuary",
    "games": 725,
    "wins": 363,
@@ -135,27 +156,6 @@
    ],
    "avg_rounds_won": 15.3,
    "avg_rounds_lost": 12.3
-  },
-  {
-   "deck": "ELR Precon - Night of the Black Knives",
-   "games": 700,
-   "wins": 349,
-   "losses": 351,
-   "draws": 0,
-   "turns_won": 3538,
-   "turns_lost": 3941,
-   "first": 352,
-   "first_wins": 161,
-   "second": 348,
-   "second_wins": 188,
-   "mulligans": 151,
-   "win_rate": 49.9,
-   "interval": [
-    46.2,
-    53.6
-   ],
-   "avg_rounds_won": 10.1,
-   "avg_rounds_lost": 11.2
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -201,21 +201,21 @@
   },
   {
    "deck": "ELR Precon - Volcano Manor",
-   "games": 725,
-   "wins": 280,
-   "losses": 445,
+   "games": 750,
+   "wins": 287,
+   "losses": 463,
    "draws": 0,
-   "turns_won": 2689,
-   "turns_lost": 4202,
-   "first": 440,
-   "first_wins": 162,
-   "second": 285,
-   "second_wins": 118,
-   "mulligans": 240,
-   "win_rate": 38.6,
+   "turns_won": 2765,
+   "turns_lost": 4369,
+   "first": 459,
+   "first_wins": 168,
+   "second": 291,
+   "second_wins": 119,
+   "mulligans": 249,
+   "win_rate": 38.3,
    "interval": [
-    35.1,
-    42.2
+    34.9,
+    41.8
    ],
    "avg_rounds_won": 9.6,
    "avg_rounds_lost": 9.4
@@ -1317,23 +1317,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Volcano Manor",
-   "games": 50,
-   "wins_a": 38,
-   "wins_b": 12,
+   "games": 75,
+   "wins_a": 56,
+   "wins_b": 19,
    "draws": 0,
    "timeouts": 0,
-   "turns": 912,
-   "a_first": 13,
-   "a_first_wins": 10,
-   "b_first": 37,
-   "b_first_wins": 9,
+   "turns": 1384,
+   "a_first": 19,
+   "a_first_wins": 15,
+   "b_first": 56,
+   "b_first_wins": 15,
    "problems": 0,
-   "win_rate_a": 76.0,
+   "win_rate_a": 74.7,
    "interval_a": [
-    62.6,
-    85.7
+    63.8,
+    83.1
    ],
-   "avg_rounds": 9.1
+   "avg_rounds": 9.2
   },
   {
    "a": "ELR Precon - Omen King's Vigil",
