@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1250 of 6600 games (18%), 50 of 264 runs.** Updated 2026-12-16 10:14. Forge commit `cd39cd35d0`.
+**1275 of 6600 games (19%), 51 of 264 runs.** Updated 2026-12-16 10:14. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -18,8 +18,8 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 8 | Glintstone Academy | GA | **45.8%** | 39-52% | 103-122 | 37% | 56% | 9.8 | 10.6 |
 | 9 | Prince of Death | PD | **45.8%** | 39-52% | 103-122 | 37% | 56% | 11.5 | 10.5 |
 | 10 | Volcano Manor | VM | **37.0%** | 30-43% | 74-126 | 34% | 42% | 9.4 | 9.2 |
-| 11 | Scarlet Rot | SR | **30.0%** | 24-36% | 60-140 | 26% | 38% | 11.7 | 11.8 |
-| 12 | Raya Lucaria | RL | **29.3%** | 23-35% | 66-159 | 30% | 28% | 9.7 | 9.4 |
+| 11 | Scarlet Rot | SR | **32.4%** | 26-38% | 73-152 | 27% | 43% | 11.9 | 11.6 |
+| 12 | Raya Lucaria | RL | **31.2%** | 25-37% | 78-172 | 30% | 34% | 9.6 | 9.7 |
 
 ## Matrix
 
@@ -37,8 +37,8 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) | 52 (25) |  | **20** (25) | 52 (25) | · |  | **72** (25) | **72** (25) | 64 (25) |
 | **PD** Prince of Death | **28** (25) |  | **24** (25) | **28** (25) | 36 (25) | 56 (25) | **72** (25) |  | · | 56 (25) | 52 (25) | 60 (25) |
 | **VM** Volcano Manor | **8** (25) | **20** (25) | 48 (25) | **24** (25) | 60 (25) |  |  | **28** (25) | 44 (25) | · |  | 64 (25) |
-| **SR** Scarlet Rot |  | **20** (25) | **28** (25) | **28** (25) | 32 (25) | 44 (25) | **12** (25) | **28** (25) | 48 (25) |  | · |  |
-| **RL** Raya Lucaria | **20** (25) | **24** (25) |  | 32 (25) | **28** (25) | **20** (25) | **28** (25) | 36 (25) | 40 (25) | 36 (25) |  | · |
+| **SR** Scarlet Rot |  | **20** (25) | **28** (25) | **28** (25) | 32 (25) | 44 (25) | **12** (25) | **28** (25) | 48 (25) |  | · | 52 (25) |
+| **RL** Raya Lucaria | **20** (25) | **24** (25) |  | 32 (25) | **28** (25) | **20** (25) | **28** (25) | 36 (25) | 40 (25) | 36 (25) | 48 (25) | · |
 
 ## Lopsided pairings so far
 
