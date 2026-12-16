@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**2275 of 6600 games (34%), 91 of 264 runs.** Updated 2026-12-16 10:28. Forge commit `cd39cd35d0`.
+**2300 of 6600 games (34%), 92 of 264 runs.** Updated 2026-12-16 10:28. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,9 +8,9 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **68.4%** | 63-73% | 238-110 | 64% | 71% | 11.0 | 11.4 |
+| 1 | Omen King's Vigil | OK | **67.3%** | 62-71% | 251-122 | 64% | 69% | 10.9 | 11.1 |
 | 2 | Starscourge | ST | **62.8%** | 57-67% | 235-139 | 70% | 58% | 9.8 | 9.9 |
-| 3 | Dragon Cult | DC | **61.1%** | 56-65% | 229-146 | 67% | 57% | 8.4 | 9.8 |
+| 3 | Dragon Cult | DC | **60.2%** | 55-64% | 241-159 | 66% | 56% | 8.4 | 9.7 |
 | 4 | Astel Starfall | AS | **57.4%** | 52-62% | 244-181 | 57% | 58% | 10.4 | 9.9 |
 | 5 | Glintstone Academy | GA | **55.1%** | 50-59% | 248-202 | 47% | 62% | 9.8 | 10.6 |
 | 6 | Haligtree Sanctuary | HS | **52.1%** | 47-57% | 207-190 | 46% | 58% | 15.8 | 12.1 |
@@ -27,9 +27,9 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 
 | | OK | ST | DC | AS | GA | HS | MD | NB | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 52 (25) | 36 (25) | 44 (50) | **80** (25) | 70 (25) | 64 (25) | **82** (50) | **72** (25) | **92** (25) | **72** (25) | **84** (50) |
+| **OK** Omen King's Vigil | · | 52 (25) | 44 (50) | 44 (50) | **80** (25) | 70 (25) | 64 (25) | **82** (50) | **72** (25) | **92** (25) | **72** (25) | **84** (50) |
 | **ST** Starscourge | 48 (25) | · | 52 (50) | 62 (50) | **72** (25) | 67 (25) | 48 (25) | 52 (25) | **76** (50) | 52 (25) | **72** (50) | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | 48 (50) | · | 64 (25) | 52 (50) | 42 (50) | 64 (25) | 60 (25) | **72** (25) | **80** (25) | **76** (50) | **76** (25) |
+| **DC** Dragon Cult | 56 (50) | 48 (50) | · | 64 (25) | 52 (50) | 42 (50) | 64 (25) | 60 (25) | **72** (25) | **80** (25) | **76** (50) | **76** (25) |
 | **AS** Astel Starfall | 56 (50) | 38 (50) | 36 (25) | · | 48 (25) | **70** (50) | 48 (50) | 60 (50) | **72** (25) | **68** (50) | **72** (25) | 68 (25) |
 | **GA** Glintstone Academy | **20** (25) | **28** (25) | 48 (50) | 52 (25) | · | 60 (50) | **66** (50) | 40 (50) | 54 (50) | **72** (50) | **72** (25) | **70** (50) |
 | **HS** Haligtree Sanctuary | 30 (25) | 33 (25) | 58 (50) | **30** (50) | 40 (50) | · | **76** (25) | 40 (25) | **36** (50) | **76** (25) | **88** (50) | **72** (25) |
