@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1700 of 6600 games (25%), 68 of 264 runs.** Updated 2026-12-16 10:20. Forge commit `cd39cd35d0`.
+**1725 of 6600 games (26%), 69 of 264 runs.** Updated 2026-12-16 10:20. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -9,8 +9,8 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Omen King's Vigil | OK | **67.2%** | 61-72% | 168-82 | 64% | 69% | 10.8 | 9.9 |
-| 2 | Dragon Cult | DC | **65.8%** | 60-71% | 181-94 | 73% | 62% | 8.5 | 9.6 |
-| 3 | Starscourge | ST | **61.7%** | 55-67% | 169-105 | 64% | 60% | 9.9 | 10.3 |
+| 2 | Dragon Cult | DC | **64.0%** | 58-69% | 192-108 | 73% | 59% | 8.4 | 9.5 |
+| 3 | Starscourge | ST | **61.2%** | 55-66% | 183-116 | 66% | 58% | 9.8 | 9.9 |
 | 4 | Astel Starfall | AS | **57.5%** | 51-63% | 158-117 | 57% | 58% | 10.4 | 10.0 |
 | 5 | Haligtree Sanctuary | HS | **54.2%** | 48-60% | 135-114 | 48% | 60% | 15.0 | 12.4 |
 | 6 | Night of the Black Knives | NB | **53.8%** | 47-59% | 148-127 | 54% | 53% | 10.6 | 11.5 |
@@ -28,8 +28,8 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | | OK | DC | ST | AS | HS | NB | GA | MD | PD | VM | SR | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | **OK** Omen King's Vigil | · | 36 (25) | 52 (25) | 40 (25) |  | **84** (25) | **80** (25) | 64 (25) | **72** (25) | **92** (25) | **72** (25) | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | · | 52 (25) | 64 (25) | 44 (25) | 60 (25) | 68 (25) | 64 (25) | **72** (25) | **80** (25) | **80** (25) | **76** (25) |
-| **ST** Starscourge | 48 (25) | 48 (25) | · | 64 (25) | 67 (25) | 52 (25) | **72** (25) | 48 (25) | **76** (25) | 52 (25) | **72** (25) | **80** (25) |
+| **DC** Dragon Cult | 64 (25) | · | 48 (50) | 64 (25) | 44 (25) | 60 (25) | 68 (25) | 64 (25) | **72** (25) | **80** (25) | **80** (25) | **76** (25) |
+| **ST** Starscourge | 48 (25) | 52 (50) | · | 64 (25) | 67 (25) | 52 (25) | **72** (25) | 48 (25) | **76** (25) | 52 (25) | **72** (25) | **80** (25) |
 | **AS** Astel Starfall | 60 (25) | 36 (25) | 36 (25) | · | **76** (25) | 48 (25) | 48 (25) | 40 (25) | **72** (25) | **76** (25) | **72** (25) | 68 (25) |
 | **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) | **24** (25) | · | 40 (25) | 48 (25) | **76** (25) | **28** (25) | **76** (25) | **88** (25) | **72** (25) |
 | **NB** Night of the Black Knives | **16** (25) | 40 (25) | 48 (25) | 52 (25) | 60 (25) | · | **80** (25) | 48 (25) | 44 (25) | 68 (25) | 56 (25) | **80** (25) |
