@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T11:05:39+01:00",
+ "updated": "2026-12-16T11:05:55+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 5200,
+ "games_done": 5225,
  "games_planned": 6600,
- "runs_done": 208,
+ "runs_done": 209,
  "runs_planned": 264,
  "decks": [
   {
@@ -138,45 +138,24 @@
   },
   {
    "deck": "ELR Precon - Night of the Black Knives",
-   "games": 825,
-   "wins": 416,
-   "losses": 409,
+   "games": 850,
+   "wins": 433,
+   "losses": 417,
    "draws": 0,
-   "turns_won": 4208,
-   "turns_lost": 4586,
-   "first": 407,
-   "first_wins": 190,
-   "second": 418,
-   "second_wins": 226,
-   "mulligans": 177,
-   "win_rate": 50.4,
+   "turns_won": 4388,
+   "turns_lost": 4673,
+   "first": 415,
+   "first_wins": 195,
+   "second": 435,
+   "second_wins": 238,
+   "mulligans": 183,
+   "win_rate": 50.9,
    "interval": [
-    47.0,
-    53.8
+    47.6,
+    54.3
    ],
    "avg_rounds_won": 10.1,
    "avg_rounds_lost": 11.2
-  },
-  {
-   "deck": "ELR Precon - Prince of Death",
-   "games": 850,
-   "wins": 367,
-   "losses": 483,
-   "draws": 0,
-   "turns_won": 4015,
-   "turns_lost": 4892,
-   "first": 481,
-   "first_wins": 196,
-   "second": 369,
-   "second_wins": 171,
-   "mulligans": 213,
-   "win_rate": 43.2,
-   "interval": [
-    39.9,
-    46.5
-   ],
-   "avg_rounds_won": 10.9,
-   "avg_rounds_lost": 10.1
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
@@ -198,6 +177,27 @@
    ],
    "avg_rounds_won": 8.5,
    "avg_rounds_lost": 9.7
+  },
+  {
+   "deck": "ELR Precon - Prince of Death",
+   "games": 875,
+   "wins": 375,
+   "losses": 500,
+   "draws": 0,
+   "turns_won": 4102,
+   "turns_lost": 5072,
+   "first": 498,
+   "first_wins": 201,
+   "second": 377,
+   "second_wins": 174,
+   "mulligans": 221,
+   "win_rate": 42.9,
+   "interval": [
+    39.6,
+    46.2
+   ],
+   "avg_rounds_won": 10.9,
+   "avg_rounds_lost": 10.1
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -1233,23 +1233,23 @@
   {
    "a": "ELR Precon - Night of the Black Knives",
    "b": "ELR Precon - Prince of Death",
-   "games": 75,
-   "wins_a": 44,
-   "wins_b": 31,
+   "games": 100,
+   "wins_a": 61,
+   "wins_b": 39,
    "draws": 0,
    "timeouts": 0,
-   "turns": 1529,
-   "a_first": 30,
-   "a_first_wins": 18,
-   "b_first": 45,
-   "b_first_wins": 19,
+   "turns": 2053,
+   "a_first": 38,
+   "a_first_wins": 23,
+   "b_first": 62,
+   "b_first_wins": 24,
    "problems": 0,
-   "win_rate_a": 58.7,
+   "win_rate_a": 61.0,
    "interval_a": [
-    47.4,
-    69.1
+    51.2,
+    70.0
    ],
-   "avg_rounds": 10.2
+   "avg_rounds": 10.3
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
