@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**1000 of 6600 games (15%), 40 of 264 runs.** Updated 2026-12-16 10:11. Forge commit `cd39cd35d0`.
+**1025 of 6600 games (15%), 41 of 264 runs.** Updated 2026-12-16 10:11. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -8,7 +8,7 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 
 | # | Deck | Code | Win rate | Likely range | W-L | On the play | On the draw | Rounds when winning | when losing |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Omen King's Vigil | OK | **67.3%** | 59-74% | 101-49 | 65% | 68% | 10.6 | 9.4 |
+| 1 | Omen King's Vigil | OK | **70.9%** | 63-77% | 124-51 | 65% | 73% | 10.6 | 9.4 |
 | 2 | Dragon Cult | DC | **65.1%** | 57-71% | 114-61 | 69% | 63% | 8.5 | 10.2 |
 | 3 | Starscourge | ST | **63.8%** | 55-71% | 95-54 | 62% | 65% | 10.3 | 11.3 |
 | 4 | Mohgwyn Dynasty | MD | **59.3%** | 51-66% | 89-61 | 57% | 61% | 8.4 | 9.9 |
@@ -17,31 +17,32 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 7 | Prince of Death | PD | **48.0%** | 41-54% | 96-104 | 40% | 56% | 11.6 | 10.3 |
 | 8 | Haligtree Sanctuary | HS | **46.3%** | 38-54% | 69-80 | 38% | 57% | 16.3 | 12.0 |
 | 9 | Glintstone Academy | GA | **45.8%** | 39-52% | 103-122 | 37% | 56% | 9.8 | 10.6 |
-| 10 | Volcano Manor | VM | **35.2%** | 27-43% | 44-81 | 34% | 37% | 9.4 | 9.0 |
-| 11 | Scarlet Rot | SR | **32.0%** | 25-39% | 48-102 | 26% | 44% | 11.8 | 12.3 |
+| 10 | Scarlet Rot | SR | **32.0%** | 25-39% | 48-102 | 26% | 44% | 11.8 | 12.3 |
+| 11 | Volcano Manor | VM | **30.7%** | 23-38% | 46-104 | 28% | 37% | 9.4 | 9.3 |
 | 12 | Raya Lucaria | RL | **28.6%** | 22-35% | 50-125 | 29% | 27% | 9.3 | 9.2 |
 
 ## Matrix
 
 Win rate in percent of the deck in the row against the deck in the column. **Bold** = the 95 % range does not include 50, so the matchup is lopsided beyond chance. A number in brackets is the count of games so far when the pairing is not finished.
 
-| | OK | DC | ST | MD | AS | NB | PD | HS | GA | VM | SR | RL |
+| | OK | DC | ST | MD | AS | NB | PD | HS | GA | SR | VM | RL |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  |  | **84** (25) | **72** (25) |  | **80** (25) |  |  | **80** (25) |
-| **DC** Dragon Cult | 64 (25) | · |  |  | 64 (25) | 60 (25) |  | 44 (25) | 68 (25) | **80** (25) |  | **76** (25) |
-| **ST** Starscourge | 48 (25) |  | · | 48 (25) |  |  | **76** (25) | 67 (25) | **72** (25) |  | **72** (25) |  |
-| **MD** Mohgwyn Dynasty |  |  | 52 (25) | · | 60 (25) |  | 64 (25) |  |  | 40 (25) | 68 (25) | **72** (25) |
-| **AS** Astel Starfall |  | 36 (25) |  | 40 (25) | · | 48 (25) |  | **76** (25) | 48 (25) | **76** (25) |  | 68 (25) |
-| **NB** Night of the Black Knives | **16** (25) | 40 (25) |  |  | 52 (25) | · | 44 (25) |  | **80** (25) |  | 56 (25) | **80** (25) |
-| **PD** Prince of Death | **28** (25) |  | **24** (25) | 36 (25) |  | 56 (25) | · | **72** (25) |  | 56 (25) | 52 (25) | 60 (25) |
-| **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) |  | **24** (25) |  | **28** (25) | · | 48 (25) |  | **88** (25) |  |
+| **OK** Omen King's Vigil | · | 36 (25) | 52 (25) |  |  | **84** (25) | **72** (25) |  | **80** (25) |  | **92** (25) | **80** (25) |
+| **DC** Dragon Cult | 64 (25) | · |  |  | 64 (25) | 60 (25) |  | 44 (25) | 68 (25) |  | **80** (25) | **76** (25) |
+| **ST** Starscourge | 48 (25) |  | · | 48 (25) |  |  | **76** (25) | 67 (25) | **72** (25) | **72** (25) |  |  |
+| **MD** Mohgwyn Dynasty |  |  | 52 (25) | · | 60 (25) |  | 64 (25) |  |  | 68 (25) | 40 (25) | **72** (25) |
+| **AS** Astel Starfall |  | 36 (25) |  | 40 (25) | · | 48 (25) |  | **76** (25) | 48 (25) |  | **76** (25) | 68 (25) |
+| **NB** Night of the Black Knives | **16** (25) | 40 (25) |  |  | 52 (25) | · | 44 (25) |  | **80** (25) | 56 (25) |  | **80** (25) |
+| **PD** Prince of Death | **28** (25) |  | **24** (25) | 36 (25) |  | 56 (25) | · | **72** (25) |  | 52 (25) | 56 (25) | 60 (25) |
+| **HS** Haligtree Sanctuary |  | 56 (25) | 33 (25) |  | **24** (25) |  | **28** (25) | · | 48 (25) | **88** (25) |  |  |
 | **GA** Glintstone Academy | **20** (25) | 32 (25) | **28** (25) |  | 52 (25) | **20** (25) |  | 52 (25) | · | **72** (25) | **72** (25) | 64 (25) |
-| **VM** Volcano Manor |  | **20** (25) |  | 60 (25) | **24** (25) |  | 44 (25) |  | **28** (25) | · |  |  |
-| **SR** Scarlet Rot |  |  | **28** (25) | 32 (25) |  | 44 (25) | 48 (25) | **12** (25) | **28** (25) |  | · |  |
+| **SR** Scarlet Rot |  |  | **28** (25) | 32 (25) |  | 44 (25) | 48 (25) | **12** (25) | **28** (25) | · |  |  |
+| **VM** Volcano Manor | **8** (25) | **20** (25) |  | 60 (25) | **24** (25) |  | 44 (25) |  | **28** (25) |  | · |  |
 | **RL** Raya Lucaria | **20** (25) | **24** (25) |  | **28** (25) | 32 (25) | **20** (25) | 40 (25) |  | 36 (25) |  |  | · |
 
 ## Lopsided pairings so far
 
+- Omen King's Vigil beats Volcano Manor 23-2 (92%)
 - Haligtree Sanctuary beats Scarlet Rot 22-3 (88%)
 - Omen King's Vigil beats Night of the Black Knives 21-4 (84%)
 - Dragon Cult beats Volcano Manor 20-5 (80%)
