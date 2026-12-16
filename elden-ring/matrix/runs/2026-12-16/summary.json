@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:17:23+01:00",
+ "updated": "2026-12-16T10:17:49+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1500,
+ "games_done": 1525,
  "games_planned": 6600,
- "runs_done": 60,
+ "runs_done": 61,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 250,
-   "wins": 163,
-   "losses": 87,
+   "games": 275,
+   "wins": 181,
+   "losses": 94,
    "draws": 0,
-   "turns_won": 1400,
-   "turns_lost": 845,
-   "first": 92,
-   "first_wins": 66,
-   "second": 158,
-   "second_wins": 97,
-   "mulligans": 57,
-   "win_rate": 65.2,
+   "turns_won": 1545,
+   "turns_lost": 903,
+   "first": 99,
+   "first_wins": 72,
+   "second": 176,
+   "second_wins": 109,
+   "mulligans": 63,
+   "win_rate": 65.8,
    "interval": [
-    59.1,
-    70.8
+    60.0,
+    71.2
    ],
-   "avg_rounds_won": 8.6,
-   "avg_rounds_lost": 9.7
+   "avg_rounds_won": 8.5,
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Starscourge",
@@ -180,24 +180,24 @@
   },
   {
    "deck": "ELR Precon - Prince of Death",
-   "games": 250,
-   "wins": 116,
-   "losses": 134,
+   "games": 275,
+   "wins": 123,
+   "losses": 152,
    "draws": 0,
-   "turns_won": 1336,
-   "turns_lost": 1417,
-   "first": 133,
-   "first_wins": 52,
-   "second": 117,
-   "second_wins": 64,
-   "mulligans": 55,
-   "win_rate": 46.4,
+   "turns_won": 1394,
+   "turns_lost": 1562,
+   "first": 151,
+   "first_wins": 58,
+   "second": 124,
+   "second_wins": 65,
+   "mulligans": 61,
+   "win_rate": 44.7,
    "interval": [
-    40.3,
-    52.6
+    39.0,
+    50.6
    ],
-   "avg_rounds_won": 11.5,
-   "avg_rounds_lost": 10.6
+   "avg_rounds_won": 11.3,
+   "avg_rounds_lost": 10.3
   },
   {
    "deck": "ELR Precon - Volcano Manor",
@@ -603,23 +603,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Prince of Death",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 18,
+   "wins_b": 7,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 394,
+   "a_first": 7,
+   "a_first_wins": 6,
+   "b_first": 18,
+   "b_first_wins": 6,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 72.0,
    "interval_a": [
-    0.0,
-    100.0
+    52.4,
+    85.7
    ],
-   "avg_rounds": null
+   "avg_rounds": 7.9
   },
   {
    "a": "ELR Precon - Dragon Cult",
