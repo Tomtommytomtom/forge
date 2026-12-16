@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:20:50+01:00",
+ "updated": "2026-12-16T10:21:10+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 1750,
+ "games_done": 1775,
  "games_planned": 6600,
- "runs_done": 70,
+ "runs_done": 71,
  "runs_planned": 264,
  "decks": [
   {
@@ -33,24 +33,24 @@
   },
   {
    "deck": "ELR Precon - Dragon Cult",
-   "games": 300,
-   "wins": 192,
-   "losses": 108,
+   "games": 325,
+   "wins": 210,
+   "losses": 115,
    "draws": 0,
-   "turns_won": 1621,
-   "turns_lost": 1030,
-   "first": 113,
-   "first_wins": 82,
-   "second": 187,
-   "second_wins": 110,
-   "mulligans": 69,
-   "win_rate": 64.0,
+   "turns_won": 1772,
+   "turns_lost": 1100,
+   "first": 121,
+   "first_wins": 89,
+   "second": 204,
+   "second_wins": 121,
+   "mulligans": 75,
+   "win_rate": 64.6,
    "interval": [
-    58.4,
-    69.2
+    59.3,
+    69.6
    ],
    "avg_rounds_won": 8.4,
-   "avg_rounds_lost": 9.5
+   "avg_rounds_lost": 9.6
   },
   {
    "deck": "ELR Precon - Starscourge",
@@ -222,24 +222,24 @@
   },
   {
    "deck": "ELR Precon - Scarlet Rot",
-   "games": 275,
-   "wins": 88,
-   "losses": 187,
+   "games": 300,
+   "wins": 95,
+   "losses": 205,
    "draws": 0,
-   "turns_won": 1044,
-   "turns_lost": 2174,
-   "first": 183,
-   "first_wins": 51,
-   "second": 92,
-   "second_wins": 37,
-   "mulligans": 76,
-   "win_rate": 32.0,
+   "turns_won": 1114,
+   "turns_lost": 2325,
+   "first": 200,
+   "first_wins": 57,
+   "second": 100,
+   "second_wins": 38,
+   "mulligans": 87,
+   "win_rate": 31.7,
    "interval": [
-    26.8,
-    37.7
+    26.7,
+    37.1
    ],
-   "avg_rounds_won": 11.9,
-   "avg_rounds_lost": 11.6
+   "avg_rounds_won": 11.7,
+   "avg_rounds_lost": 11.3
   },
   {
    "deck": "ELR Precon - Raya Lucaria",
@@ -645,23 +645,23 @@
   {
    "a": "ELR Precon - Dragon Cult",
    "b": "ELR Precon - Scarlet Rot",
-   "games": 25,
-   "wins_a": 20,
-   "wins_b": 5,
+   "games": 50,
+   "wins_a": 38,
+   "wins_b": 12,
    "draws": 0,
    "timeouts": 0,
-   "turns": 483,
-   "a_first": 6,
-   "a_first_wins": 6,
-   "b_first": 19,
-   "b_first_wins": 5,
+   "turns": 912,
+   "a_first": 14,
+   "a_first_wins": 13,
+   "b_first": 36,
+   "b_first_wins": 11,
    "problems": 0,
-   "win_rate_a": 80.0,
+   "win_rate_a": 76.0,
    "interval_a": [
-    60.9,
-    91.1
+    62.6,
+    85.7
    ],
-   "avg_rounds": 9.7
+   "avg_rounds": 9.1
   },
   {
    "a": "ELR Precon - Dragon Cult",
