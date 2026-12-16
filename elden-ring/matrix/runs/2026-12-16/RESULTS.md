@@ -1,6 +1,6 @@
 # ELR precon matchup matrix: 2026-12-16
 
-**3200 of 6600 games (48%), 128 of 264 runs.** Updated 2026-12-16 10:37. Forge commit `cd39cd35d0`.
+**3225 of 6600 games (48%), 129 of 264 runs.** Updated 2026-12-16 10:38. Forge commit `cd39cd35d0`.
 
 Forge AI against itself, 100 games per pairing in runs of 25, seats swapped every run. Draws and timeouts do not count in win rates.
 
@@ -11,14 +11,14 @@ Forge AI against itself, 100 games per pairing in runs of 25, seats swapped ever
 | 1 | Omen King's Vigil | OK | **69.2%** | 65-73% | 362-161 | 67% | 70% | 10.7 | 11.1 |
 | 2 | Dragon Cult | DC | **62.5%** | 58-66% | 328-197 | 69% | 58% | 8.3 | 9.5 |
 | 3 | Starscourge | ST | **61.4%** | 57-65% | 337-212 | 64% | 60% | 9.9 | 9.5 |
-| 4 | Astel Starfall | AS | **57.3%** | 53-61% | 301-224 | 57% | 58% | 10.3 | 9.7 |
+| 4 | Astel Starfall | AS | **58.0%** | 53-62% | 319-231 | 58% | 58% | 10.3 | 9.8 |
 | 5 | Glintstone Academy | GA | **53.8%** | 49-57% | 296-254 | 48% | 58% | 9.7 | 10.9 |
 | 6 | Night of the Black Knives | NB | **52.8%** | 48-57% | 277-248 | 49% | 56% | 10.0 | 10.9 |
 | 7 | Haligtree Sanctuary | HS | **51.8%** | 47-56% | 257-239 | 45% | 58% | 15.1 | 12.0 |
 | 8 | Mohgwyn Dynasty | MD | **45.8%** | 41-50% | 252-298 | 44% | 48% | 8.5 | 9.8 |
 | 9 | Prince of Death | PD | **42.0%** | 37-46% | 231-319 | 39% | 46% | 10.9 | 10.1 |
 | 10 | Volcano Manor | VM | **37.6%** | 33-41% | 207-343 | 36% | 40% | 9.7 | 9.6 |
-| 11 | Scarlet Rot | SR | **34.7%** | 30-38% | 182-343 | 33% | 39% | 12.0 | 11.7 |
+| 11 | Scarlet Rot | SR | **34.4%** | 30-38% | 189-361 | 32% | 38% | 12.1 | 11.6 |
 | 12 | Raya Lucaria | RL | **31.7%** | 27-35% | 166-358 | 30% | 35% | 9.6 | 9.4 |
 
 ## Matrix
@@ -30,14 +30,14 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 | **OK** Omen King's Vigil | · | 44 (50) | 58 (50) | 44 (50) | **78** (50) | **82** (50) | 70 (25) | **74** (50) | **66** (50) | **84** (50) | **78** (50) | **84** (50) |
 | **DC** Dragon Cult | 56 (50) | · | 48 (50) | **64** (50) | 52 (50) | 62 (50) | 42 (50) | **64** (50) | **76** (50) | **78** (50) | **76** (50) | **76** (25) |
 | **ST** Starscourge | 42 (50) | 52 (50) | · | 62 (50) | 58 (50) | 40 (50) | **78** (50) | 58 (50) | **76** (50) | 60 (50) | **72** (50) | **78** (50) |
-| **AS** Astel Starfall | 56 (50) | **36** (50) | 38 (50) | · | 44 (50) | 60 (50) | **70** (50) | 48 (50) | **78** (50) | **68** (50) | **72** (25) | **68** (50) |
+| **AS** Astel Starfall | 56 (50) | **36** (50) | 38 (50) | · | 44 (50) | 60 (50) | **70** (50) | 48 (50) | **78** (50) | **68** (50) | **72** (50) | **68** (50) |
 | **GA** Glintstone Academy | **22** (50) | 48 (50) | 42 (50) | 56 (50) | · | 40 (50) | 60 (50) | **66** (50) | 54 (50) | **72** (50) | 62 (50) | **70** (50) |
 | **NB** Night of the Black Knives | **18** (50) | 38 (50) | 60 (50) | 40 (50) | 60 (50) | · | 60 (25) | 52 (50) | 56 (50) | **76** (50) | 50 (50) | **74** (50) |
 | **HS** Haligtree Sanctuary | 30 (25) | 58 (50) | **22** (50) | **30** (50) | 40 (50) | 40 (25) | · | **68** (50) | **36** (50) | **72** (50) | **88** (50) | **67** (50) |
 | **MD** Mohgwyn Dynasty | **26** (50) | **36** (50) | 42 (50) | 52 (50) | **34** (50) | 48 (50) | **32** (50) | · | **66** (50) | 48 (50) | 58 (50) | 62 (50) |
 | **PD** Prince of Death | **34** (50) | **24** (50) | **24** (50) | **22** (50) | 46 (50) | 44 (50) | **64** (50) | **34** (50) | · | 58 (50) | 58 (50) | 54 (50) |
 | **VM** Volcano Manor | **16** (50) | **22** (50) | 40 (50) | **32** (50) | **28** (50) | **24** (50) | **28** (50) | 52 (50) | 42 (50) | · | 62 (50) | **68** (50) |
-| **SR** Scarlet Rot | **22** (50) | **24** (50) | **28** (50) | **28** (25) | 38 (50) | 50 (50) | **12** (50) | 42 (50) | 42 (50) | 38 (50) | · | 54 (50) |
+| **SR** Scarlet Rot | **22** (50) | **24** (50) | **28** (50) | **28** (50) | 38 (50) | 50 (50) | **12** (50) | 42 (50) | 42 (50) | 38 (50) | · | 54 (50) |
 | **RL** Raya Lucaria | **16** (50) | **24** (25) | **22** (50) | **32** (50) | **30** (50) | **26** (50) | **33** (50) | 38 (50) | 46 (50) | **32** (50) | 46 (50) | · |
 
 ## Lopsided pairings so far
@@ -59,7 +59,7 @@ Win rate in percent of the deck in the row against the deck in the column. **Bol
 - Starscourge beats Prince of Death 38-12 (76%)
 - Night of the Black Knives beats Raya Lucaria 37-13 (74%)
 - Omen King's Vigil beats Mohgwyn Dynasty 37-13 (74%)
-- Astel Starfall beats Scarlet Rot 18-7 (72%)
+- Astel Starfall beats Scarlet Rot 36-14 (72%)
 - Glintstone Academy beats Volcano Manor 36-14 (72%)
 - Haligtree Sanctuary beats Volcano Manor 36-14 (72%)
 - Starscourge beats Scarlet Rot 36-14 (72%)
