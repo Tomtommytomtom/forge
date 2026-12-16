@@ -2,12 +2,12 @@
  "id": "2026-12-16",
  "commit": "cd39cd35d08c3b1f15382364438ce1c22a9a0f47",
  "started": "2026-12-16T09:58:09+01:00",
- "updated": "2026-12-16T10:06:49+01:00",
+ "updated": "2026-12-16T10:07:07+01:00",
  "games_per_pairing": 100,
  "run_size": 25,
- "games_done": 575,
+ "games_done": 600,
  "games_planned": 6600,
- "runs_done": 23,
+ "runs_done": 24,
  "runs_planned": 264,
  "decks": [
   {
@@ -75,24 +75,24 @@
   },
   {
    "deck": "ELR Precon - Mohgwyn Dynasty",
-   "games": 75,
-   "wins": 50,
-   "losses": 25,
+   "games": 100,
+   "wins": 60,
+   "losses": 40,
    "draws": 0,
-   "turns_won": 425,
-   "turns_lost": 250,
-   "first": 27,
-   "first_wins": 17,
-   "second": 48,
-   "second_wins": 33,
-   "mulligans": 16,
-   "win_rate": 66.7,
+   "turns_won": 512,
+   "turns_lost": 396,
+   "first": 43,
+   "first_wins": 25,
+   "second": 57,
+   "second_wins": 35,
+   "mulligans": 24,
+   "win_rate": 60.0,
    "interval": [
-    55.4,
-    76.3
+    50.2,
+    69.1
    ],
    "avg_rounds_won": 8.5,
-   "avg_rounds_lost": 10.0
+   "avg_rounds_lost": 9.9
   },
   {
    "deck": "ELR Precon - Dragon Cult",
@@ -221,6 +221,27 @@
    "avg_rounds_lost": 11.3
   },
   {
+   "deck": "ELR Precon - Volcano Manor",
+   "games": 75,
+   "wins": 28,
+   "losses": 47,
+   "draws": 0,
+   "turns_won": 258,
+   "turns_lost": 411,
+   "first": 45,
+   "first_wins": 15,
+   "second": 30,
+   "second_wins": 13,
+   "mulligans": 29,
+   "win_rate": 37.3,
+   "interval": [
+    27.3,
+    48.6
+   ],
+   "avg_rounds_won": 9.2,
+   "avg_rounds_lost": 8.7
+  },
+  {
    "deck": "ELR Precon - Raya Lucaria",
    "games": 125,
    "wins": 34,
@@ -240,27 +261,6 @@
    ],
    "avg_rounds_won": 8.9,
    "avg_rounds_lost": 9.3
-  },
-  {
-   "deck": "ELR Precon - Volcano Manor",
-   "games": 50,
-   "wins": 13,
-   "losses": 37,
-   "draws": 0,
-   "turns_won": 112,
-   "turns_lost": 324,
-   "first": 36,
-   "first_wins": 8,
-   "second": 14,
-   "second_wins": 5,
-   "mulligans": 20,
-   "win_rate": 26.0,
-   "interval": [
-    15.9,
-    39.6
-   ],
-   "avg_rounds_won": 8.6,
-   "avg_rounds_lost": 8.8
   }
  ],
  "pairings": [
@@ -1191,23 +1191,23 @@
   {
    "a": "ELR Precon - Mohgwyn Dynasty",
    "b": "ELR Precon - Volcano Manor",
-   "games": 0,
-   "wins_a": 0,
-   "wins_b": 0,
+   "games": 25,
+   "wins_a": 10,
+   "wins_b": 15,
    "draws": 0,
    "timeouts": 0,
-   "turns": 0,
-   "a_first": 0,
-   "a_first_wins": 0,
-   "b_first": 0,
-   "b_first_wins": 0,
+   "turns": 451,
+   "a_first": 16,
+   "a_first_wins": 8,
+   "b_first": 9,
+   "b_first_wins": 7,
    "problems": 0,
-   "win_rate_a": null,
+   "win_rate_a": 40.0,
    "interval_a": [
-    0.0,
-    100.0
+    23.4,
+    59.3
    ],
-   "avg_rounds": null
+   "avg_rounds": 9.0
   },
   {
    "a": "ELR Precon - Night of the Black Knives",
