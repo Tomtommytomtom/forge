@@ -1,0 +1,26 @@
+Name:Morgott, the Omen King
+ManaCost:2 W B
+Types:Legendary Creature Omenborn Demigod
+PT:3/4
+K:Vigilance
+T:Mode$ AttackersDeclared | AttackedTarget$ You | TriggerZones$ Battlefield | Execute$ TrigDamage | TriggerDescription$ Whenever one or more creatures attack you, CARDNAME deals 1 damage to target creature attacking you.
+SVar:TrigDamage:DB$ DealDamage | ValidTgts$ Creature.attackingYou | TgtPrompt$ Select target creature attacking you | NumDmg$ 1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When NICKNAME dies, return it to the battlefield transformed under its owner's control.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Defined$ TriggeredNewCardLKICopy | Destination$ Battlefield | Transformed$ True
+AlternateMode:DoubleFaced
+Oracle:Vigilance\nWhenever one or more creatures attack you, Morgott, the Omen King deals 1 damage to target creature attacking you.\nWhen Morgott dies, return it to the battlefield transformed under its owner's control.
+
+ALTERNATE
+
+Name:Morgott, Curse Unbound
+ManaCost:no cost
+Colors:black
+Types:Legendary Creature Omenborn Demigod
+PT:5/3
+K:Menace
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigLoseLife | TriggerDescription$ Whenever NICKNAME attacks, each opponent loses 2 life.
+SVar:TrigLoseLife:DB$ LoseLife | Defined$ Player.Opponent | LifeAmount$ 2
+R:Event$ Moved | ActiveZones$ Battlefield | Origin$ Battlefield | ExcludeDestination$ Exile | ValidCard$ Card.Self | ReplaceWith$ Exile | Description$ If NICKNAME would leave the battlefield, exile it instead of putting it anywhere else.
+SVar:Exile:DB$ ChangeZone | Hidden$ True | Origin$ All | Destination$ Exile | Defined$ ReplacedCard
+SVar:HasAttackEffect:TRUE
+Oracle:Menace\nWhenever Morgott attacks, each opponent loses 2 life.\nIf Morgott would leave the battlefield, exile it instead of putting it anywhere else.

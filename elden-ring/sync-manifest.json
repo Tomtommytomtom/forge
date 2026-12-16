@@ -1093,6 +1093,33 @@
         "Crystal Snail": "2"
       }
     },
+    "cursed-blood-slice": {
+      "script": "custom/cards/elr/cursed_blood_slice.txt",
+      "pool": true,
+      "id": "a745ca58-be82-576c-85cf-c9ca23db738a",
+      "oracle_id": "e28cc17b-a26b-54cd-8dcf-29bb9dabcd81",
+      "collector_number": "cursed-blood-slice",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "6f664479543bb8ad",
+      "fields": [
+        {
+          "name": "Cursed-Blood Slice",
+          "mana_cost": "{1}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets -3/-3 until end of turn. If you control an Omenborn, that creature gets -5/-5 until end of turn instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1159",
+      "images": {
+        "Cursed-Blood Slice": "2"
+      }
+    },
     "d-hunter-of-the-dead": {
       "script": "custom/cards/elr/d_hunter_of_the_dead.txt",
       "id": "fbe4f5e4-456f-550d-8ec9-6ebd8a5872bf",
@@ -1305,6 +1332,33 @@
       },
       "pool": false
     },
+    "erdtree-burial-watchdog-construct": {
+      "script": "custom/cards/elr/erdtree_burial_watchdog_construct.txt",
+      "pool": true,
+      "id": "e439d3ee-bc46-5739-9f04-0b7821c56750",
+      "oracle_id": "d51ee236-c0ae-5248-b827-73490ae134d0",
+      "collector_number": "erdtree-burial-watchdog-construct",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "0beb2cda33f4f353",
+      "fields": [
+        {
+          "name": "Erdtree Burial Watchdog",
+          "mana_cost": "{2}",
+          "type_line": "Artifact Creature — Construct",
+          "oracle_text": "When this creature enters, mill three cards.\nActivated abilities of creature cards in your graveyard cost {1} less to activate.",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1152",
+      "images": {
+        "Erdtree Burial Watchdog": "5"
+      }
+    },
     "fallingstar-beast": {
       "script": "custom/cards/elr/fallingstar_beast.txt",
       "pool": true,
@@ -1357,6 +1411,60 @@
       "forge_number": "950",
       "images": {
         "Fallingstar Crater": "2"
+      }
+    },
+    "fanged-imp": {
+      "script": "custom/cards/elr/fanged_imp.txt",
+      "pool": true,
+      "id": "b8deb112-62e9-54c2-8687-2d3d911aa48a",
+      "oracle_id": "3063883d-d468-5e9e-afba-881338b038dd",
+      "collector_number": "fanged-imp",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "541991d0b53409b4",
+      "fields": [
+        {
+          "name": "Fanged Imp",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Imp",
+          "oracle_text": "When this creature enters, each opponent loses 1 life and you gain 1 life.\nSpirit Ashes {3}{B} ({3}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1150",
+      "images": {
+        "Fanged Imp": "3-024e3fbd"
+      }
+    },
+    "fell-twins": {
+      "script": "custom/cards/elr/fell_twins.txt",
+      "pool": true,
+      "id": "d92b0ba6-05ea-5b56-ab2d-f7f264046a92",
+      "oracle_id": "13b843be-a181-5026-8c3a-2d04ff8965c8",
+      "collector_number": "fell-twins",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "242553776343b844",
+      "fields": [
+        {
+          "name": "Fell Twins",
+          "mana_cost": "{3}{B}{B}",
+          "type_line": "Creature — Omenborn",
+          "oracle_text": "Menace\nSpirit Ashes {4}{B}{B} ({4}{B}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "power": "5",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1158",
+      "images": {
+        "Fell Twins": "4-0e2b607b"
       }
     },
     "finlay-cleanrot-knight": {
@@ -1715,6 +1823,33 @@
       },
       "pool": false
     },
+    "golden-spectral-daggers": {
+      "script": "custom/cards/elr/golden_spectral_daggers.txt",
+      "pool": true,
+      "id": "c8f9e983-1a3b-54e2-8605-1d88e82eeae9",
+      "oracle_id": "aa0ef83b-13ec-58ef-a255-ed5ad4ab296b",
+      "collector_number": "golden-spectral-daggers",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "8207ea4e3d2f6d7a",
+      "fields": [
+        {
+          "name": "Golden Spectral Daggers",
+          "mana_cost": "{1}{W}",
+          "type_line": "Instant",
+          "oracle_text": "Golden Spectral Daggers deals 4 damage to target attacking or blocking creature.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1160",
+      "images": {
+        "Golden Spectral Daggers": "1"
+      }
+    },
     "grand-cloister": {
       "script": "custom/cards/elr/grand_cloister.txt",
       "pool": true,
@@ -1740,6 +1875,33 @@
       "forge_number": "949",
       "images": {
         "Grand Cloister": "2"
+      }
+    },
+    "grave-warden-duelist": {
+      "script": "custom/cards/elr/grave_warden_duelist.txt",
+      "pool": true,
+      "id": "449a482f-7ee3-5695-9417-14b3013f5bb6",
+      "oracle_id": "0b29b494-b743-5af1-b4e3-c694e5ab7bc4",
+      "collector_number": "grave-warden-duelist",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "7a656fe6aca655d3",
+      "fields": [
+        {
+          "name": "Grave Warden Duelist",
+          "mana_cost": "{1}{B}",
+          "type_line": "Creature — Human Warrior",
+          "oracle_text": "Whenever one or more creature cards leave your graveyard, put a +1/+1 counter on this creature.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1154",
+      "images": {
+        "Grave Warden Duelist": "1"
       }
     },
     "gravity-well": {
@@ -2197,6 +2359,33 @@
       },
       "pool": false
     },
+    "leyndell-greatshield-soldier": {
+      "script": "custom/cards/elr/leyndell_greatshield_soldier.txt",
+      "pool": true,
+      "id": "17c7563d-3a48-5e21-afe5-0442bba0de87",
+      "oracle_id": "20cf3005-6dbc-5023-95ac-64e7191ddae6",
+      "collector_number": "leyndell-greatshield-soldier",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "bfe5ad944e9afa3d",
+      "fields": [
+        {
+          "name": "Leyndell Greatshield Soldier",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Soldier",
+          "oracle_text": "When this creature enters, tap target creature an opponent controls and put a stun counter on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nSpirit Ashes {4}{W} ({4}{W}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1151",
+      "images": {
+        "Leyndell Greatshield Soldier": "8"
+      }
+    },
     "leyndell-knight": {
       "script": "custom/cards/elr/leyndell_knight.txt",
       "id": "b1d4054b-270d-5784-99c0-15773dd9b0d8",
@@ -2223,6 +2412,33 @@
       },
       "pool": false
     },
+    "leyndell-royal-capital": {
+      "script": "custom/cards/elr/leyndell_royal_capital.txt",
+      "pool": true,
+      "id": "9f77f467-7862-5300-a5f4-3f98889e43ed",
+      "oracle_id": "d6aedb84-5613-50e1-b955-e3c4e56ae404",
+      "collector_number": "leyndell-royal-capital",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "de9bd9fc964af636",
+      "fields": [
+        {
+          "name": "Leyndell, Royal Capital",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As Leyndell, Royal Capital enters, you may reveal an Omenborn card or a creature card with Spirit Ashes from your hand. If you don't, it enters tapped.\n{T}: Add {W} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1162",
+      "images": {
+        "Leyndell, Royal Capital": "2"
+      }
+    },
     "leyndell-soldier": {
       "script": "custom/cards/elr/leyndell_soldier.txt",
       "id": "7b1c4190-eec3-5356-893a-cf1bd4218ae5",
@@ -2248,6 +2464,33 @@
         "Leyndell Soldier": "7-f7a7b155"
       },
       "pool": false
+    },
+    "lhutel-the-headless": {
+      "script": "custom/cards/elr/lhutel_the_headless.txt",
+      "pool": true,
+      "id": "bb622145-6331-5315-8cb8-7b5a5cfc7b2b",
+      "oracle_id": "e003700a-c773-5d4d-90f3-8ca5954a38f2",
+      "collector_number": "lhutel-the-headless",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "bc840ec0cb556556",
+      "fields": [
+        {
+          "name": "Lhutel the Headless",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Legendary Creature — Spirit Knight",
+          "oracle_text": "First strike\n{1}: Lhutel the Headless phases out. Activate only once each turn.\nSpirit Ashes {3}{W}{B} ({3}{W}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1157",
+      "images": {
+        "Lhutel the Headless": "3"
+      }
     },
     "living-jar-warrior": {
       "script": "custom/cards/elr/living_jar_warrior.txt",
@@ -2522,6 +2765,33 @@
       "forge_number": "944",
       "images": {
         "Malformed Star": "3"
+      }
+    },
+    "margit-the-fell-omen": {
+      "script": "custom/cards/elr/margit_the_fell_omen.txt",
+      "pool": true,
+      "id": "a659c58b-cc83-5411-92a7-6aae7de8f239",
+      "oracle_id": "3d1a921b-1535-5f31-ae13-31400b6a91a6",
+      "collector_number": "margit-the-fell-omen",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "df453792f27c975c",
+      "fields": [
+        {
+          "name": "Margit, the Fell Omen",
+          "mana_cost": "{1}{W}{B}",
+          "type_line": "Legendary Creature — Omenborn Spirit",
+          "oracle_text": "Flash\nWhen Margit, the Fell Omen enters, it deals damage equal to its power to up to one target attacking creature.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1156",
+      "images": {
+        "Margit, the Fell Omen": "4"
       }
     },
     "mausoleum-knight": {
@@ -2918,6 +3188,43 @@
         "Moonrithyll, Carian Knight": "16-92cb64f5"
       },
       "pool": false
+    },
+    "morgott-the-omen-king": {
+      "script": "custom/cards/elr/morgott_the_omen_king.txt",
+      "pool": true,
+      "id": "507ea22f-1b79-52df-a118-b0d43a4a7425",
+      "oracle_id": "45741b27-22f2-5b03-b9eb-f3673c370448",
+      "collector_number": "morgott-the-omen-king",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 8,
+      "rules_hash": "1d19932a4c25387f",
+      "fields": [
+        {
+          "name": "Morgott, the Omen King",
+          "mana_cost": "{2}{W}{B}",
+          "type_line": "Legendary Creature — Omenborn Demigod",
+          "oracle_text": "Vigilance\nWhenever one or more creatures attack you, Morgott, the Omen King deals 1 damage to target creature attacking you.\nWhen Morgott dies, return it to the battlefield transformed under its owner's control.",
+          "power": "3",
+          "toughness": "4",
+          "loyalty": ""
+        },
+        {
+          "name": "Morgott, Curse Unbound",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Omenborn Demigod",
+          "oracle_text": "Menace\nWhenever Morgott attacks, each opponent loses 2 life.\nIf Morgott would leave the battlefield, exile it instead of putting it anywhere else.",
+          "power": "5",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1155",
+      "images": {
+        "Morgott, the Omen King": "8",
+        "Morgott, Curse Unbound": "8"
+      }
     },
     "morgotts-great-rune": {
       "script": "custom/cards/elr/morgotts_great_rune.txt",
@@ -3568,6 +3875,33 @@
       },
       "forge_number": "916"
     },
+    "regal-omen-bairn": {
+      "script": "custom/cards/elr/regal_omen_bairn.txt",
+      "pool": true,
+      "id": "d217a1b1-d51a-54d9-8842-f2840f888e84",
+      "oracle_id": "9303c0ac-903c-5130-994b-8a2534aecfef",
+      "collector_number": "regal-omen-bairn",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "b953a3fe2b07d866",
+      "fields": [
+        {
+          "name": "Regal Omen Bairn",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "{2}, {T}: Create a 1/1 black Spirit creature token with flying named Wraith.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1161",
+      "images": {
+        "Regal Omen Bairn": "1"
+      }
+    },
     "rellana-twin-moon-knight": {
       "script": "custom/cards/elr/rellana_twin_moon_knight.txt",
       "pool": false,
@@ -3859,6 +4193,33 @@
       "forge_number": "1103",
       "images": {
         "Sheltered Misbegotten": "2-7a2fcbb2"
+      }
+    },
+    "shunning-grounds-omen": {
+      "script": "custom/cards/elr/shunning_grounds_omen.txt",
+      "pool": true,
+      "id": "74228429-a5d3-5f26-ad96-4506f8814f7d",
+      "oracle_id": "0172f4e8-027f-5433-9cc9-f8e6c171301b",
+      "collector_number": "shunning-grounds-omen",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "1837c929dd45d7d4",
+      "fields": [
+        {
+          "name": "Shunning-Grounds Omen",
+          "mana_cost": "{2}{B}",
+          "type_line": "Creature — Omenborn",
+          "oracle_text": "Whenever a Spirit enters under your control, put a +1/+1 counter on this creature.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1153",
+      "images": {
+        "Shunning-Grounds Omen": "4-9ce0cf8f"
       }
     },
     "silver-tear": {
@@ -4241,6 +4602,33 @@
         "Govern Grace": "7-e69a1cd6"
       },
       "pool": false
+    },
+    "subterranean-shunning-grounds": {
+      "script": "custom/cards/elr/subterranean_shunning_grounds.txt",
+      "pool": true,
+      "id": "65cad9b8-ba31-5d3e-ba84-5c7d35782796",
+      "oracle_id": "7001d6a7-2634-52c3-a980-da2325fc9f13",
+      "collector_number": "subterranean-shunning-grounds",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 1,
+      "rules_hash": "946ab0cd052d5401",
+      "fields": [
+        {
+          "name": "Subterranean Shunning-Grounds",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, mill two cards.\n{T}: Add {W} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1163",
+      "images": {
+        "Subterranean Shunning-Grounds": "1"
+      }
     },
     "takers-cameo": {
       "script": "custom/cards/elr/takers_cameo.txt",

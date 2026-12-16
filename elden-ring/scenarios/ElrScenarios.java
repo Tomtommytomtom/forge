@@ -15,6 +15,8 @@ import forge.game.GameLogEntry;
 import forge.item.PaperCard;
 import forge.model.FModel;
 import forge.card.CardStateName;
+import forge.game.combat.Combat;
+import forge.game.keyword.Keyword;
 
 /**
  * Scripted scenario checks for the Elden Ring custom cards: every card is loaded, then small board states are set up
@@ -201,6 +203,7 @@ public class ElrScenarios extends AITest {
         }
         check("ELR cards in database", cards >= 100, "only " + cards);
         for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "crimson_tear"}) {
+        for (String tok : new String[] {"glintblade", "w_1_1_wolf_spirit", "c_1_1_fingercreeper_cantblock", "serosh", "human_serpent_token", "serpent_token_variable", "b_1_1_spirit_flying_wraith"}) {
             check("token " + tok, createToken(tok, p) != null, "missing");
         }
     }
@@ -1767,5 +1770,170 @@ public class ElrScenarios extends AITest {
         hand("Runeclaw Bear", p);
         Card e2 = enter("Elphael, Brace of the Haligtree", p);
         System.out.println("    Elphael with a creature card in hand (AI may reveal): tapped=" + cur(e2).isTapped());
+    // ---------------------------------------------------------------- Spirit Ashes (Omen King's Vigil precon)
+    int tappedLands(Player pl) { int k = 0; for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand() && l.isTapped()) k++; return k; }
+    void sc_spirit_ashes_imp() {
+        Card omen = bf("Shunning-Grounds Omen", p);
+        Card duelist = bf("Grave Warden Duelist", p);
+        Card imp = addCardToZone("Fanged Imp", p, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        int oppLife = opp.getLife();
+        activate(p, imp, "Exile this card");
+        eq("imp card exiled", 1, count("Fanged Imp", ZoneType.Exile));
+        Card tok = find("Fanged Imp", ZoneType.Battlefield);
+        check("token copy on the battlefield", tok != null && tok.isToken(), "");
+        if (tok != null) {
+            check("token is a Spirit Imp", tok.getType().hasCreatureType("Spirit") && tok.getType().hasCreatureType("Imp"), tok.getType().toString());
+            check("token stays black", tok.getColor().hasBlack(), tok.getColor().toString());
+        }
+        eq("copy's enter trigger drains", oppLife - 1, opp.getLife());
+        eq("four lands paid ({3}{B})", 4, tappedLands(p));
+        eq("Omen grows from the Spirit", 1, n(cur(omen), CounterEnumType.P1P1));
+        eq("Duelist grows from the exile", 1, n(cur(duelist), CounterEnumType.P1P1));
+    }
+
+    void sc_watchdog_discount() {
+        int gy = p.getCardsIn(ZoneType.Graveyard).size();
+        enter("Erdtree Burial Watchdog", p);
+        eq("mills three", gy + 3, p.getCardsIn(ZoneType.Graveyard).size());
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        Card twins = addCardToZone("Fell Twins", p, ZoneType.Graveyard);
+        activate(p, twins, "Exile this card");
+        Card tok = find("Fell Twins", ZoneType.Battlefield);
+        check("Fell Twins token", tok != null && tok.isToken() && tok.getType().hasCreatureType("Spirit"), "");
+        eq("five lands paid ({4}{B}{B} minus {1})", 5, tappedLands(p));
+    }
+
+    void sc_spirit_ashes_sorcery_speed() {
+        Card imp = addCardToZone("Fanged Imp", p, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, opp);
+        SpellAbility sa = ability(imp, "Exile this card");
+        sa.setActivatingPlayer(p);
+        check("not on the opponent's turn", !sa.canPlay(), "");
+    }
+
+    void sc_morgott() {
+        Card morgott = bf("Morgott, the Omen King", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card elf = bf("Llanowar Elves", opp);
+        check("vigilance", cur(morgott).hasKeyword(Keyword.VIGILANCE), "");
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(bear, p);
+        game.getCombat().addAttacker(elf, p);
+        Map<AbilityKey, Object> rp = AbilityKey.newMap();
+        rp.put(AbilityKey.Attackers, game.getCombat().getAttackers());
+        rp.put(AbilityKey.AttackingPlayer, opp);
+        rp.put(AbilityKey.AttackedTarget, java.util.Collections.singletonList(p));
+        game.getTriggerHandler().runTrigger(forge.game.trigger.TriggerType.AttackersDeclared, rp, false);
+        resolveAll();
+        eq("one dagger only: one of two attackers was hit", 1, count("Llanowar Elves", ZoneType.Graveyard) + cur(bear).getDamage());
+    }
+
+    void sc_morgott_second_phase() {
+        Card morgott = bf("Morgott, the Omen King", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        kill(cur(morgott));
+        Card back = find("Morgott, Curse Unbound", ZoneType.Battlefield);
+        check("returns transformed", back != null, "no back face on the battlefield");
+        if (back == null) return;
+        eq("back is 5/3", "5/3", pt(back));
+        check("back is black only with menace", back.getColor().hasBlack() && !back.getColor().hasWhite() && back.hasKeyword(Keyword.MENACE), back.getColor().toString());
+        int oppLife = opp.getLife();
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, p);
+        game.getPhaseHandler().setCombat(new Combat(p));
+        game.getCombat().addAttacker(back, opp);
+        forge.game.combat.CombatUtil.checkDeclaredAttacker(game, back, game.getCombat(), true);
+        resolveAll();
+        eq("attack: opponent loses 2", oppLife - 2, opp.getLife());
+        kill(cur(back));
+        eq("second death: exiled", 1, count("Morgott, the Omen King", ZoneType.Exile) + count("Morgott, Curse Unbound", ZoneType.Exile));
+        eq("not in the graveyard", 0, count("Morgott, the Omen King", ZoneType.Graveyard) + count("Morgott, Curse Unbound", ZoneType.Graveyard));
+        eq("not back on the battlefield", 0, count("Morgott, Curse Unbound", ZoneType.Battlefield) + count("Morgott, the Omen King", ZoneType.Battlefield));
+    }
+
+    void sc_lhutel_spirit_ashes() {
+        Card lhutel = addCardToZone("Lhutel the Headless", p, ZoneType.Graveyard);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        activate(p, lhutel, "Exile this card");
+        Card tok = find("Lhutel the Headless", ZoneType.Battlefield);
+        check("Lhutel token", tok != null && tok.isToken() && tok.getType().hasCreatureType("Spirit") && tok.getType().hasCreatureType("Knight"), "");
+        eq("five lands paid ({3}{W}{B})", 5, tappedLands(p));
+    }
+
+    void sc_margit() {
+        Card omen = bf("Shunning-Grounds Omen", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(bear, p);
+        enter("Margit, the Fell Omen", p);
+        eq("attacking bear dies to 3 damage", 1, count("Runeclaw Bear", ZoneType.Graveyard));
+        eq("Margit is a Spirit: Omen grows", 1, n(cur(omen), CounterEnumType.P1P1));
+    }
+
+    void sc_lhutel() {
+        Card lhutel = bf("Lhutel the Headless", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        activate(p, cur(lhutel), "phases out");
+        check("phased out", cur(lhutel).isPhasedOut(), "");
+    }
+
+    void sc_greatshield() {
+        Card bear = bf("Runeclaw Bear", opp);
+        enter("Leyndell Greatshield Soldier", p);
+        check("bear tapped", cur(bear).isTapped(), "");
+        eq("stun counter", 1, cur(bear).getCounters(CounterEnumType.STUN));
+    }
+
+    void sc_cursed_blood_slice() {
+        Card big = bf("Colossal Dreadmaw", opp);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        cast(p, "Cursed-Blood Slice", big);
+        eq("without an Omen -3/-3", "3/3", pt(cur(big)));
+        bf("Shunning-Grounds Omen", p);
+        Card big2 = bf("Craw Wurm", opp);
+        cast(p, "Cursed-Blood Slice", big2);
+        eq("with an Omen -5/-5", 1, count("Craw Wurm", ZoneType.Graveyard));
+    }
+
+    void sc_regal_omen_bairn() {
+        Card bairn = bf("Regal Omen Bairn", p);
+        Card omen = bf("Shunning-Grounds Omen", p);
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt");
+        activate(p, cur(bairn), "Wraith");
+        Card w = find("Wraith Token", ZoneType.Battlefield);
+        check("Wraith token flies", w != null && w.hasKeyword(Keyword.FLYING) && w.getColor().hasBlack(), "");
+        eq("Omen grows", 1, n(cur(omen), CounterEnumType.P1P1));
+    }
+
+    void sc_leyndell_lands() {
+        Card tapped = enter("Leyndell, Royal Capital", p);
+        check("nothing to reveal: tapped", cur(tapped).isTapped(), "");
+        hand("Fanged Imp", p);
+        Card open = enter("Leyndell, Royal Capital", p);
+        System.out.println("    with a Spirit Ashes creature in hand (AI decides to reveal): tapped=" + cur(open).isTapped());
+        int gy = p.getCardsIn(ZoneType.Graveyard).size();
+        Card sg = enter("Subterranean Shunning-Grounds", p);
+        check("Shunning-Grounds tapped", cur(sg).isTapped(), "");
+        eq("mills two", gy + 2, p.getCardsIn(ZoneType.Graveyard).size());
+    }
+
+    void sc_golden_spectral_daggers() {
+        Card bear = bf("Runeclaw Bear", opp);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(bear, p);
+        cast(p, "Golden Spectral Daggers", bear);
+        eq("attacking bear dies", 1, count("Runeclaw Bear", ZoneType.Graveyard));
     }
 }

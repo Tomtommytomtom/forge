@@ -1,0 +1,9 @@
+Name:Fell Twins
+ManaCost:3 B B
+Types:Creature Omenborn
+PT:5/4
+K:Menace
+K:Spirit Ashes
+A:AB$ CopyPermanent | Cost$ 4 B B ExileFromGrave<1/CARDNAME> | ActivationZone$ Graveyard | SorcerySpeed$ True | AddTypes$ Spirit | Defined$ Self | Named$ SpiritAshes | PrecostDesc$ Spirit Ashes | CostDesc$ {4}{B}{B} | StackDescription$ Spirit Ashes - CARDNAME | SpellDescription$ ({4}{B}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)
+DeckHas:Ability$Token|Graveyard
+Oracle:Menace\nSpirit Ashes {4}{B}{B} ({4}{B}{B}, Exile this card from your graveyard: Create a token that's a copy of it, except it's a Spirit in addition to its other types. Activate only as a sorcery.)

@@ -1,0 +1,7 @@
+Name:Cursed-Blood Slice
+ManaCost:1 B
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature | NumAtt$ -Y | NumDef$ -Y | IsCurse$ True | SpellDescription$ Target creature gets -3/-3 until end of turn. If you control an Omenborn, that creature gets -5/-5 until end of turn instead.
+SVar:Y:Count$Compare X GE1.5.3
+SVar:X:Count$Valid Omenborn.YouCtrl
+Oracle:Target creature gets -3/-3 until end of turn. If you control an Omenborn, that creature gets -5/-5 until end of turn instead.
