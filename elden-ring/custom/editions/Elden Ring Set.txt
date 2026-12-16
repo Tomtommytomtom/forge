@@ -132,18 +132,41 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+1101 C Oracle Envoy
+1102 C Haligtree Soldier
+1103 C Sheltered Misbegotten
+1104 U Latenna the Albinauric
+1105 U Haligtree Knight
+1106 M Miquella the Unalloyed
+1107 R Perfumer Tricia
+1108 R Finlay, Cleanrot Knight
+1109 R Loretta, Knight of the Haligtree
+1110 R Tree Sentinel
+1111 R Erdtree Avatar
+1112 U Bewitching Branch
+1113 U Kindness of Gold
+1114 U Blessed Dew Talisman
+1115 R Elphael, Brace of the Haligtree
+1116 U Ordina, Liturgical Town
 
 [tokens]
 52 glintblade
 933 human_serpent_token
 934 serpent_token_variable
+1100 crimson_tear
+
+[ArtifactTypes]
+Tear:Tears
 
 [CreatureTypes]
 Albinauric:Albinaurics
 Dancer:Dancers
+Envoy:Envoys
 Fingercreeper:Fingercreepers
 Mimic:Mimics
+Misbegotten:Misbegottens
 Numen:Numens
+Perfumer:Perfumers
 
 [EnchantmentTypes]
 Glintblade:Glintblades

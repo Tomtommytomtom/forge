@@ -1,0 +1,9 @@
+Name:Blessed Dew Talisman
+ManaCost:2
+Types:Artifact
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ At the beginning of your upkeep, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ PutCounter | Cost$ 1 T | ValidTgts$ Creature.powerLE2 | TgtPrompt$ Select target creature with power 2 or less | CounterType$ P1P1 | CounterNum$ 1 | CheckSVar$ GraceX | SVarCompare$ GE1 | PrecostDesc$ Grace — | SpellDescription$ Put a +1/+1 counter on target creature with power 2 or less. Activate only if you gained life this turn.
+SVar:GraceX:Count$LifeYouGainedThisTurn
+DeckHas:Ability$Counters|LifeGain
+Oracle:At the beginning of your upkeep, you gain 1 life.\nGrace — {1}, {T}: Put a +1/+1 counter on target creature with power 2 or less. Activate only if you gained life this turn.

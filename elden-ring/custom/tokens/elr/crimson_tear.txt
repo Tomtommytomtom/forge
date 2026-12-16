@@ -1,0 +1,6 @@
+Name:Crimson Tear
+ManaCost:no cost
+Types:Artifact Tear
+A:AB$ GainLife | Cost$ T Sac<1/CARDNAME/this artifact> | LifeAmount$ 1 | SpellDescription$ You gain 1 life.
+SVar:AITapDown:True
+Oracle:{T}, Sacrifice this artifact: You gain 1 life.

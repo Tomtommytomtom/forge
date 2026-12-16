@@ -1,0 +1,10 @@
+Name:Oracle Envoy
+ManaCost:W
+Types:Creature Envoy
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTear | TriggerDescription$ When this creature enters, create a Crimson Tear token. (It's an artifact with "{T}, Sacrifice this artifact: You gain 1 life.")
+SVar:TrigTear:DB$ Token | TokenAmount$ 1 | TokenScript$ crimson_tear | TokenOwner$ You
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Creature.Legendary+YouCtrl | TriggerZones$ Battlefield | Execute$ TrigGain | TriggerDescription$ Whenever a legendary creature enters under your control, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+DeckHas:Ability$Token|LifeGain & Type$Tear
+Oracle:When this creature enters, create a Crimson Tear token. (It's an artifact with "{T}, Sacrifice this artifact: You gain 1 life.")\nWhenever a legendary creature enters under your control, you gain 2 life.

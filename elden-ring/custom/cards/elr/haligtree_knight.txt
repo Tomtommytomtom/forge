@@ -1,0 +1,10 @@
+Name:Haligtree Knight
+ManaCost:2 W
+Types:Creature Human Knight
+PT:2/3
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | CheckSVar$ GraceX | SVarCompare$ GE1 | Named$ Grace | Execute$ TrigShield | TriggerDescription$ Grace — When this creature enters, if you gained life this turn, put a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)
+SVar:TrigShield:DB$ PutCounter | Defined$ Self | CounterType$ SHIELD | CounterNum$ 1
+SVar:GraceX:Count$LifeYouGainedThisTurn
+DeckHas:Ability$Counters|LifeGain
+Oracle:Lifelink\nGrace — When this creature enters, if you gained life this turn, put a shield counter on it. (If it would be dealt damage or destroyed, remove a shield counter from it instead.)

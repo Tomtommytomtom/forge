@@ -7,7 +7,7 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty` and `ELR Precon - Astel Starfall`;
+- `decks/constructed/` the 60-card precons `ELR Precon - Volcano Manor`, `ELR Precon - Raya Lucaria`, `ELR Precon - Mohgwyn Dynasty`, `ELR Precon - Astel Starfall` and `ELR Precon - Haligtree Sanctuary`;
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
@@ -58,6 +58,7 @@ Custom mechanics are scripted as ordinary triggers/abilities with a `Named$` tag
 Cards with Lives in Death also carry the marker line `K:Lives in Death`, so other cards can find them
 (`Creature.withLives in Death`, used by Tibia Mariner).
 Frenzy is an ability word and is scripted per card (`Count$LifeYouLostThisTurn` GE2).
+Grace is an ability word too (`Count$LifeYouGainedThisTurn` GE1, triggers tagged `Named$ Grace`); its Crimson Tear token carries `SVar:AITapDown` so the AI sips it at once.
 
 ## Engine changes
 
