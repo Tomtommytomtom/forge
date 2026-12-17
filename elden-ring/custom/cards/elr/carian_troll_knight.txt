@@ -3,6 +3,10 @@ ManaCost:3 W
 Types:Creature Troll Knight
 PT:4/4
 K:Vigilance
-T:Mode$ Scry | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPump | TriggerDescription$ Whenever you scry, CARDNAME gets +1/+1 until end of turn.
-SVar:TrigPump:DB$ Pump | Defined$ Self | NumAtt$ +1 | NumDef$ +1
-Oracle:Vigilance\nWhenever you scry, this creature gets +1/+1 until end of turn.
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters, it summons 1 Glintblade.
+SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
+S:Mode$ Continuous | AffectedDefined$ Self | AddPower$ X | Description$ CARDNAME gets +1/+0 for each Aura attached to it.
+SVar:X:Count$Valid Aura.Attached
+SVar:EnchantMe:Multiple
+DeckHas:Ability$Token
+Oracle:Vigilance\nWhen this creature enters, it summons 1 Glintblade.\nThis creature gets +1/+0 for each Aura attached to it.

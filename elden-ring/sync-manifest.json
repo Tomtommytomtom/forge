@@ -1101,14 +1101,14 @@
       "collector_number": "carian-troll-knight",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "e2c564078b036c8f",
+      "rev": 4,
+      "rules_hash": "e0ec9c891510a851",
       "fields": [
         {
           "name": "Carian Troll Knight",
           "mana_cost": "{3}{W}",
           "type_line": "Creature — Troll Knight",
-          "oracle_text": "Vigilance\nWhenever you scry, this creature gets +1/+1 until end of turn.",
+          "oracle_text": "Vigilance\nWhen this creature enters, it summons 1 Glintblade.\nThis creature gets +1/+0 for each Aura attached to it.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -1116,7 +1116,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Troll Knight": "3-4b109d61"
+        "Carian Troll Knight": "4"
       },
       "forge_number": "924"
     },

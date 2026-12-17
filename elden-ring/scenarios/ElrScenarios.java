@@ -1105,6 +1105,15 @@ public class ElrScenarios extends AITest {
         eq("Bandit level 3 drain", ol - 2, opp.getLife());
     }
 
+    void sc_carian_troll_knight() {
+        Card t = enter("Carian Troll Knight", p);
+        eq("Troll Knight enters with one Glintblade", 1, cur(t).getEnchantedBy().size());
+        eq("blade counts double on the troll", "6/4", pt(cur(t)));
+        Card blade = cur(t).getEnchantedBy().getFirst();
+        sac(blade);
+        game.getAction().checkStaticAbilities();
+        eq("back to 4/4 without an Aura", "4/4", pt(cur(t)));
+    }
     void sc_small_cards() {
         Card al = enter("Slumbering Albinauric", p);
         check("Albinauric enters tapped", cur(al).isTapped(), "");
