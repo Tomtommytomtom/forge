@@ -1197,6 +1197,19 @@ public class ElrScenarios extends AITest {
         eq("Bandit level 3 drain", ol - 2, opp.getLife());
     }
 
+    void sc_carian_troll_knight() {
+        Card t = enter("Carian Troll Knight", p);
+        eq("Troll Knight enters with one Glintblade", 1, cur(t).getEnchantedBy().size());
+        eq("blade counts double on the troll", "6/4", pt(cur(t)));
+        Card blade = cur(t).getEnchantedBy().getFirst();
+        cast(p, "Pacifism", cur(t));
+        eq("a second Aura need not be a Glintblade", "7/4", pt(cur(t)));
+        sac(blade);
+        game.getAction().checkStaticAbilities();
+        eq("only the second Aura remains", "5/4", pt(cur(t)));
+        kill(find("Pacifism", ZoneType.Battlefield));
+        eq("back to 4/4 without an Aura", "4/4", pt(cur(t)));
+    }
     void sc_small_cards() {
         Card al = enter("Slumbering Albinauric", p);
         check("Albinauric enters tapped", cur(al).isTapped(), "");
@@ -1650,7 +1663,7 @@ public class ElrScenarios extends AITest {
         Card knight = bf("Knight of the Dragon Cult", p);
         Card sentinel = bf("Draconic Tree Sentinel", p);
         Card vyke = bf("Vyke, Dragon Cult Knight", p);
-        check("Lansseax gives Knights first strike", cur(knight).hasKeyword("First Strike"), "");
+        check("Lansseax no longer grants first strike", !cur(knight).hasKeyword("First Strike"), "");
         check("Lansseax is a Dragon: Sentinel has trample", cur(sentinel).hasKeyword("Trample"), "");
         eq("Vyke +1/+0 with a Dragon", 4, cur(vyke).getNetPower());
         activate(p, lan, "Transform");
@@ -1659,6 +1672,27 @@ public class ElrScenarios extends AITest {
         Card godwyn = bf("Godwyn the Golden", p);
         enter("Ancient Dragon Fortissax", p);
         check("Fortissax: other legendary creatures indestructible", cur(godwyn).hasKeyword("Indestructible") && cur(vyke).hasKeyword("Indestructible") && !cur(knight).hasKeyword("Indestructible"), "");
+    }
+
+    void sc_lansseax_knights_attack() {
+        bf("Lansseax, Dragon Priestess", p).tap(null, null);
+        bf("Knight of the Dragon Cult", p);
+        bf("Knight of the Dragon Cult", p);
+        tapLands(p);
+        phase(PhaseType.MAIN1, p);
+        int life = opp.getLife();
+        combat();
+        eq("two Knights attack for 4 plus one lightning", 5, life - opp.getLife());
+    }
+
+    void sc_lansseax_no_knight_attack() {
+        bf("Lansseax, Dragon Priestess", p).tap(null, null);
+        bf("Runeclaw Bear", p);
+        tapLands(p);
+        phase(PhaseType.MAIN1, p);
+        int life = opp.getLife();
+        combat();
+        eq("no Knight attacks: no lightning", 2, life - opp.getLife());
     }
 
     void sc_dragon_cult_no_dragon() {

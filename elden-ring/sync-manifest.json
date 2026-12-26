@@ -268,7 +268,7 @@
       "needs_script": false,
       "forge_number": "1308",
       "images": {
-        "Ancient Dragon Fortissax": "4"
+        "Ancient Dragon Fortissax": "4-d8aba7fc"
       }
     },
     "ancient-dragons-lightning-strike": {
@@ -295,7 +295,7 @@
       "needs_script": false,
       "forge_number": "1312",
       "images": {
-        "Ancient Dragons' Lightning Strike": "2"
+        "Ancient Dragons' Lightning Strike": "2-ff1d8632"
       }
     },
     "astel-naturalborn-of-the-void": {
@@ -837,7 +837,7 @@
       "collector_number": "bolt-of-gransax",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
+      "rev": 6,
       "rules_hash": "c45ea750aa3acdc4",
       "fields": [
         {
@@ -853,7 +853,7 @@
       "needs_script": false,
       "forge_number": "1313",
       "images": {
-        "Bolt of Gransax": "3"
+        "Bolt of Gransax": "6-416e65b1"
       }
     },
     "cannon-of-haima": {
@@ -1101,14 +1101,14 @@
       "collector_number": "carian-troll-knight",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "e2c564078b036c8f",
+      "rev": 4,
+      "rules_hash": "e0ec9c891510a851",
       "fields": [
         {
           "name": "Carian Troll Knight",
           "mana_cost": "{3}{W}",
           "type_line": "Creature — Troll Knight",
-          "oracle_text": "Vigilance\nWhenever you scry, this creature gets +1/+1 until end of turn.",
+          "oracle_text": "Vigilance\nWhen this creature enters, it summons 1 Glintblade.\nThis creature gets +1/+0 for each Aura attached to it.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -1116,7 +1116,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Carian Troll Knight": "3-4b109d61"
+        "Carian Troll Knight": "4-b4338436"
       },
       "forge_number": "924"
     },
@@ -1306,7 +1306,7 @@
       "needs_script": false,
       "forge_number": "1315",
       "images": {
-        "Crumbling Farum Azula": "4"
+        "Crumbling Farum Azula": "4-8fc56044"
       }
     },
     "crystal-miranda-blossom": {
@@ -1398,7 +1398,7 @@
       "collector_number": "cursed-blood-slice",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "6f664479543bb8ad",
       "fields": [
         {
@@ -1414,7 +1414,7 @@
       "needs_script": false,
       "forge_number": "1159",
       "images": {
-        "Cursed-Blood Slice": "2"
+        "Cursed-Blood Slice": "3-aac29f7b"
       }
     },
     "d-hunter-of-the-dead": {
@@ -1709,7 +1709,7 @@
       "needs_script": false,
       "forge_number": "1303",
       "images": {
-        "Draconic Tree Sentinel": "3"
+        "Draconic Tree Sentinel": "3-e6f731ba"
       }
     },
     "dragon-illusion-token": {
@@ -1764,7 +1764,7 @@
       "needs_script": false,
       "forge_number": "1314",
       "images": {
-        "Dragon Temple": "2"
+        "Dragon Temple": "2-40e197db"
       }
     },
     "dragonbolt-squire": {
@@ -1791,7 +1791,7 @@
       "needs_script": false,
       "forge_number": "1300",
       "images": {
-        "Dragonbolt Squire": "4"
+        "Dragonbolt Squire": "4-ccd6369d"
       }
     },
     "dragonlord-placidusax": {
@@ -1818,7 +1818,7 @@
       "needs_script": false,
       "forge_number": "1309",
       "images": {
-        "Dragonlord Placidusax": "3"
+        "Dragonlord Placidusax": "3-81a174f4"
       }
     },
     "dung-eater-scourge-upon-the-living": {
@@ -1898,7 +1898,7 @@
       "needs_script": false,
       "forge_number": "1311",
       "images": {
-        "Electrify Armament": "2"
+        "Electrify Armament": "2-9117cffa"
       }
     },
     "elphael-brace-of-the-haligtree": {
@@ -1949,22 +1949,11 @@
           "loyalty": ""
         }
       ],
-      "needs_script": true,
+      "needs_script": false,
       "forge_number": "1111",
       "images": {
-        "Erdtree Avatar": "3"
-      },
-      "reviewed_fields": [
-        {
-          "name": "Erdtree Avatar",
-          "mana_cost": "{4}{G}{W}",
-          "type_line": "Creature — Avatar",
-          "oracle_text": "Trample\nWhen this creature enters or dies, create two Crimson Tear tokens. (They're artifacts with \"{T}, Sacrifice this artifact: You gain 1 life.\")\nGrace — As long as you gained life this turn, other creatures you control get +1/+1.",
-          "power": "6",
-          "toughness": "6",
-          "loyalty": ""
-        }
-      ]
+        "Erdtree Avatar": "3-2ecdcd5b"
+      }
     },
     "erdtree-burial-watchdog": {
       "script": "custom/cards/elr/erdtree_burial_watchdog.txt",
@@ -2124,7 +2113,7 @@
       "needs_script": false,
       "forge_number": "1307",
       "images": {
-        "Farum Azula Dragon": "5"
+        "Farum Azula Dragon": "5-018e9c52"
       }
     },
     "fell-twins": {
@@ -2698,7 +2687,7 @@
       "needs_script": false,
       "forge_number": "1305",
       "images": {
-        "Godwyn the Golden": "5"
+        "Godwyn the Golden": "5-22beec7d"
       }
     },
     "golden-hippopotamus": {
@@ -2735,7 +2724,7 @@
       "collector_number": "golden-spectral-daggers",
       "rarity": "common",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "8207ea4e3d2f6d7a",
       "fields": [
         {
@@ -2751,7 +2740,7 @@
       "needs_script": false,
       "forge_number": "1160",
       "images": {
-        "Golden Spectral Daggers": "1"
+        "Golden Spectral Daggers": "2-25ae9995"
       }
     },
     "gowry-sage-of-rot": {
@@ -2816,7 +2805,7 @@
       "collector_number": "grave-warden-duelist",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 3,
       "rules_hash": "7a656fe6aca655d3",
       "fields": [
         {
@@ -2832,7 +2821,7 @@
       "needs_script": false,
       "forge_number": "1154",
       "images": {
-        "Grave Warden Duelist": "1"
+        "Grave Warden Duelist": "3-368f5f0e"
       }
     },
     "gravel-stone-priest": {
@@ -2859,7 +2848,7 @@
       "needs_script": false,
       "forge_number": "1302",
       "images": {
-        "Gravel Stone Priest": "5"
+        "Gravel Stone Priest": "5-ae87111b"
       }
     },
     "gravity-well": {
@@ -3289,7 +3278,7 @@
       "needs_script": false,
       "forge_number": "1301",
       "images": {
-        "Knight of the Dragon Cult": "3"
+        "Knight of the Dragon Cult": "3-c43abc2c"
       }
     },
     "lady-tanith": {
@@ -3327,14 +3316,14 @@
       "collector_number": "lansseax-dragon-priestess",
       "rarity": "rare",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "11abaa92b8bccf11",
+      "rev": 6,
+      "rules_hash": "ee4500df0cb35d50",
       "fields": [
         {
           "name": "Lansseax, Dragon Priestess",
           "mana_cost": "{1}{R}{W}",
           "type_line": "Legendary Creature — Dragon Cleric",
-          "oracle_text": "Knights you control have first strike.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
+          "oracle_text": "Whenever one or more Knights you control attack, Lansseax, Dragon Priestess deals 1 damage to defending player.\n{5}{R}: Transform Lansseax, Dragon Priestess. Activate only as a sorcery.",
           "power": "2",
           "toughness": "2",
           "loyalty": ""
@@ -3352,8 +3341,8 @@
       "needs_script": false,
       "forge_number": "1306",
       "images": {
-        "Lansseax, Dragon Priestess": "5",
-        "Ancient Dragon Lansseax": "5"
+        "Lansseax, Dragon Priestess": "6-6fcf3eef",
+        "Ancient Dragon Lansseax": "6-68dfe81c"
       }
     },
     "latenna-the-albinauric": {
@@ -3604,7 +3593,7 @@
       "collector_number": "leyndell-royal-capital",
       "rarity": "rare",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "de9bd9fc964af636",
       "fields": [
         {
@@ -3620,7 +3609,7 @@
       "needs_script": false,
       "forge_number": "1162",
       "images": {
-        "Leyndell, Royal Capital": "2"
+        "Leyndell, Royal Capital": "3-fdc91d4f"
       }
     },
     "leyndell-soldier": {
@@ -3727,7 +3716,7 @@
       "needs_script": false,
       "forge_number": "1310",
       "images": {
-        "Lightning Spear": "4"
+        "Lightning Spear": "4-50d901fb"
       }
     },
     "lionel-the-lionhearted": {
@@ -5391,7 +5380,7 @@
       "collector_number": "regal-omen-bairn",
       "rarity": "rare",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "b953a3fe2b07d866",
       "fields": [
         {
@@ -5407,7 +5396,7 @@
       "needs_script": false,
       "forge_number": "1161",
       "images": {
-        "Regal Omen Bairn": "1"
+        "Regal Omen Bairn": "2-c93f4334"
       }
     },
     "rellana-twin-moon-knight": {
@@ -5596,7 +5585,7 @@
       "forge_number": "1304",
       "images": {
         "Roundtable Knight Vyke": "3",
-        "Vyke, Dragon Cult Knight": "4"
+        "Vyke, Dragon Cult Knight": "4-3ae64ce9"
       }
     },
     "royal-knight-loretta": {
@@ -6363,7 +6352,7 @@
       "collector_number": "subterranean-shunning-grounds",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 1,
+      "rev": 2,
       "rules_hash": "946ab0cd052d5401",
       "fields": [
         {
@@ -6379,7 +6368,7 @@
       "needs_script": false,
       "forge_number": "1163",
       "images": {
-        "Subterranean Shunning-Grounds": "1"
+        "Subterranean Shunning-Grounds": "2-b6200d38"
       }
     },
     "swamp-of-aeonia": {
