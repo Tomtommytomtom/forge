@@ -22,7 +22,7 @@ ALTERNATE
 Name:Malenia, Goddess of Rot
 ManaCost:no cost
 Colors:black,green
-Types:Legendary Creature Demigod God
+Types:Legendary Creature God
 PT:5/5
 K:Flying
 K:Lifelink

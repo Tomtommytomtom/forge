@@ -241,7 +241,7 @@
       "needs_script": false,
       "forge_number": "1359",
       "images": {
-        "Ancient Death Rancor": "2"
+        "Ancient Death Rancor": "2-8725bda0"
       }
     },
     "ancient-dragon-fortissax": {
@@ -306,14 +306,14 @@
       "collector_number": "astel-naturalborn-of-the-void",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "0e123b946ee9d756",
+      "rev": 5,
+      "rules_hash": "89f8fce57cbcab77",
       "fields": [
         {
           "name": "Astel, Naturalborn of the Void",
           "mana_cost": "{3}{G}{G}{U}{U}",
           "type_line": "Legendary Creature — Horror",
-          "oracle_text": "Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield tapped under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand. This ability triggers only once each turn.",
+          "oracle_text": "Flying\nWhen Astel, Naturalborn of the Void enters, exile up to one target land you control, then return it to the battlefield under your control.\nStarfall — Whenever a land you control enters from anywhere other than your hand, return up to one target nonland permanent an opponent controls to its owner's hand.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -322,7 +322,7 @@
       "needs_script": false,
       "forge_number": "937",
       "images": {
-        "Astel, Naturalborn of the Void": "3-726aaef8"
+        "Astel, Naturalborn of the Void": "5-fa8d4d7e"
       }
     },
     "astrologer-class": {
@@ -1171,7 +1171,7 @@
       "needs_script": false,
       "forge_number": "1251",
       "images": {
-        "Cleanrot Knight": "7"
+        "Cleanrot Knight": "7-f9e44437"
       }
     },
     "collapsing-stars": {
@@ -1494,7 +1494,7 @@
       "needs_script": false,
       "forge_number": "1351",
       "images": {
-        "Death Knight": "2"
+        "Death Knight": "2-240acc2a"
       }
     },
     "death-lightning": {
@@ -1521,7 +1521,7 @@
       "needs_script": false,
       "forge_number": "1358",
       "images": {
-        "Death Lightning": "2"
+        "Death Lightning": "2-b95724ee"
       }
     },
     "deathbird": {
@@ -1585,14 +1585,14 @@
       "collector_number": "decaying-ekzykes",
       "rarity": "rare",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "acee09f794343ead",
+      "rev": 6,
+      "rules_hash": "cb6bbaa05075e073",
       "fields": [
         {
           "name": "Decaying Ekzykes",
           "mana_cost": "{4}{B}{G}",
           "type_line": "Legendary Creature — Dragon",
-          "oracle_text": "Flying\nWhen Decaying Ekzykes enters, put a -1/-1 counter on each other creature.",
+          "oracle_text": "Flying\nWhen Decaying Ekzykes enters or attacks, put a -1/-1 counter on each other creature.",
           "power": "4",
           "toughness": "4",
           "loyalty": ""
@@ -1601,7 +1601,7 @@
       "needs_script": false,
       "forge_number": "1257",
       "images": {
-        "Decaying Ekzykes": "5-fc9bc52e"
+        "Decaying Ekzykes": "6-b68d82c3"
       }
     },
     "deeproot-basilisk": {
@@ -1628,7 +1628,7 @@
       "needs_script": false,
       "forge_number": "1350",
       "images": {
-        "Deeproot Basilisk": "3"
+        "Deeproot Basilisk": "3-06a90cdc"
       }
     },
     "deeproot-depths": {
@@ -1655,7 +1655,7 @@
       "needs_script": false,
       "forge_number": "1361",
       "images": {
-        "Deeproot Depths": "2"
+        "Deeproot Depths": "2-7782e952"
       }
     },
     "demi-human-pack": {
@@ -1871,7 +1871,7 @@
       "needs_script": false,
       "forge_number": "1360",
       "images": {
-        "Eclipse Shotel": "2"
+        "Eclipse Shotel": "2-beb13add"
       }
     },
     "electrify-armament": {
@@ -2005,7 +2005,7 @@
       "needs_script": false,
       "forge_number": "1152",
       "images": {
-        "Erdtree Burial Watchdog": "5"
+        "Erdtree Burial Watchdog": "5-0a36e2f3"
       }
     },
     "fallingstar-beast": {
@@ -2167,7 +2167,7 @@
       "needs_script": false,
       "forge_number": "1353",
       "images": {
-        "Fia, Consort of the Dead": "5"
+        "Fia, Consort of the Dead": "5-cde83aeb"
       }
     },
     "fias-mist": {
@@ -2194,7 +2194,7 @@
       "needs_script": false,
       "forge_number": "1357",
       "images": {
-        "Fia's Mist": "3"
+        "Fia's Mist": "3-6d07a6f8"
       }
     },
     "finlay-cleanrot-knight": {
@@ -2644,14 +2644,14 @@
       "collector_number": "godwyn-prince-of-death",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "a5995ae4128f8970",
+      "rev": 3,
+      "rules_hash": "a4324cedc6bd1956",
       "fields": [
         {
           "name": "Godwyn, Prince of Death",
           "mana_cost": "{2}{W}{B}",
           "type_line": "Legendary Enchantment",
-          "oracle_text": "Players can't remove deathblight counters.\nEach creature card in your graveyard without Lives in Death has Lives in Death {3}{B}. (At the beginning of your upkeep, if that card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)",
+          "oracle_text": "Players can't remove deathblight counters.\nEach creature card in your graveyard has Lives in Death {3}{B}. (At the beginning of your upkeep, if that card is in your graveyard, you may pay {3}{B}. If you do, return it to the battlefield tapped.)",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -2660,7 +2660,7 @@
       "needs_script": false,
       "forge_number": "1356",
       "images": {
-        "Godwyn, Prince of Death": "2"
+        "Godwyn, Prince of Death": "3-357e526d"
       }
     },
     "godwyn-the-golden": {
@@ -3503,7 +3503,7 @@
       "needs_script": false,
       "forge_number": "1363",
       "images": {
-        "Lesser Wormface": "2"
+        "Lesser Wormface": "2-8a61359c"
       }
     },
     "leyndell-foot-soldier": {
@@ -3556,7 +3556,7 @@
       "needs_script": false,
       "forge_number": "1151",
       "images": {
-        "Leyndell Greatshield Soldier": "8"
+        "Leyndell Greatshield Soldier": "8-b9089bc5"
       }
     },
     "leyndell-knight": {
@@ -3689,7 +3689,7 @@
       "needs_script": false,
       "forge_number": "1355",
       "images": {
-        "Lichdragon Fortissax": "2"
+        "Lichdragon Fortissax": "2-3d0cba77"
       }
     },
     "lightning-spear": {
@@ -3743,7 +3743,7 @@
       "needs_script": false,
       "forge_number": "1354",
       "images": {
-        "Lionel the Lionhearted": "3"
+        "Lionel the Lionhearted": "3-f16662f0"
       }
     },
     "living-jar-warrior": {
@@ -3939,8 +3939,8 @@
       "collector_number": "45",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 14,
-      "rules_hash": "ddadc219561c50c3",
+      "rev": 16,
+      "rules_hash": "45bdba32df2a1eb4",
       "fields": [
         {
           "name": "Malenia, Blade of Miquella",
@@ -3954,7 +3954,7 @@
         {
           "name": "Malenia, Goddess of Rot",
           "mana_cost": "",
-          "type_line": "Legendary Creature — Demigod God",
+          "type_line": "Legendary Creature — God",
           "oracle_text": "Flying, lifelink\nWhen Malenia, Goddess of Rot enters, put a -1/-1 counter on each other creature.\nWhenever Malenia, Goddess of Rot attacks, proliferate twice.",
           "power": "5",
           "toughness": "5",
@@ -3963,8 +3963,8 @@
       ],
       "needs_script": false,
       "images": {
-        "Malenia, Blade of Miquella": "14-34d39f6f",
-        "Malenia, Goddess of Rot": "14-78768ee9"
+        "Malenia, Blade of Miquella": "16-23480fbb",
+        "Malenia, Goddess of Rot": "16-046d002f"
       },
       "pool": false
     },
@@ -4099,7 +4099,7 @@
       "needs_script": false,
       "forge_number": "1156",
       "images": {
-        "Margit, the Fell Omen": "4"
+        "Margit, the Fell Omen": "4-e2d1c848"
       }
     },
     "mausoleum-knight": {
@@ -4557,8 +4557,8 @@
       "needs_script": false,
       "forge_number": "1155",
       "images": {
-        "Morgott, the Omen King": "8",
-        "Morgott, Curse Unbound": "8"
+        "Morgott, the Omen King": "8-8ab8ebd7",
+        "Morgott, Curse Unbound": "8-228e1765"
       }
     },
     "morgotts-great-rune": {
@@ -4915,7 +4915,7 @@
       "needs_script": false,
       "forge_number": "1362",
       "images": {
-        "Prince of Death's Throne": "2"
+        "Prince of Death's Throne": "2-c1b72a42"
       }
     },
     "prison-town": {
@@ -5433,14 +5433,14 @@
       "collector_number": "rennala-queen-of-the-full-moon",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "d8bf631e2a813b01",
+      "rev": 6,
+      "rules_hash": "32e2bfe23f09aef9",
       "fields": [
         {
           "name": "Rennala, Queen of the Full Moon",
-          "mana_cost": "{2}{U}{U}",
+          "mana_cost": "{2}{U}{R}",
           "type_line": "Legendary Creature — Human Noble Wizard",
-          "oracle_text": "Whenever you cast a noncreature spell, you may pay {U} or {R}. If you paid {U}, create a 3/3 blue Troll Illusion creature token. If you paid {R}, create a 2/2 red Dragon Illusion creature token with flying and haste. This ability triggers only once each turn.",
+          "oracle_text": "Whenever you cast a blue noncreature spell, create a 3/3 blue Troll Illusion creature token.\nWhenever you cast a red noncreature spell, create a 2/2 red Dragon Illusion creature token with flying and haste.",
           "power": "2",
           "toughness": "5",
           "loyalty": ""
@@ -5449,7 +5449,7 @@
       "needs_script": false,
       "forge_number": "1209",
       "images": {
-        "Rennala, Queen of the Full Moon": "4-73010b7b"
+        "Rennala, Queen of the Full Moon": "6-ac4182eb"
       }
     },
     "rock-sling": {
@@ -5557,7 +5557,7 @@
       "needs_script": false,
       "forge_number": "1265",
       "images": {
-        "Rot Pot": "2"
+        "Rot Pot": "2-c3e5882e"
       }
     },
     "roundtable-knight-vyke": {
@@ -6955,7 +6955,7 @@
       "needs_script": false,
       "forge_number": "1352",
       "images": {
-        "Wormface": "3"
+        "Wormface": "3-3b426ecc"
       }
     }
   },

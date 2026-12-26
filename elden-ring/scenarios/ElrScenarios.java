@@ -449,6 +449,7 @@ public class ElrScenarios extends AITest {
     void tapLands(Player pl) { for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand()) l.tap(false, null, null); }
     void sc_malenia() {
         Card m = bf("Malenia, Blade of Miquella", p);
+        check("front is a Demigod", m.getType().hasCreatureType("Demigod"), m.getType().toString());
         Card bear = bf("Hill Giant", opp);
         tapLands(p);
         phase(PhaseType.END_OF_TURN, p);
@@ -461,6 +462,7 @@ public class ElrScenarios extends AITest {
         check("died with power 0 or less: returned transformed", g != null, "bf " + nonland(c -> !c.isLand()) + " gy " + game.getCardsIn(ZoneType.Graveyard));
         if (g == null) return;
         eq("Goddess is 5/5", "5/5", pt(g));
+        check("Goddess is a God and has shed the Demigod type", g.getType().hasCreatureType("God") && !g.getType().hasCreatureType("Demigod"), g.getType().toString());
         eq("other creature got a -1/-1 counter", 1, n(cur(bear), CounterEnumType.M1M1));
         eq("Goddess has no counter", 0, n(g, CounterEnumType.M1M1));
     }
@@ -1500,15 +1502,19 @@ public class ElrScenarios extends AITest {
     void sc_godwyn_grants() {
         addCardToZone("Runeclaw Bear", p, ZoneType.Graveyard);
         addCardToZone("Runeclaw Bear", opp, ZoneType.Graveyard);
-        addCardToZone("Skeletal Militiaman", p, ZoneType.Graveyard);
+        Card militia = addCardToZone("Skeletal Militiaman", p, ZoneType.Graveyard);
         bf("Godwyn, Prince of Death", p);
+        eq("native and granted Lives in Death both trigger", 2L,
+                cur(militia).getTriggers().stream().filter(t -> t.getMode() == TriggerType.Phase).count());
         untapLands(p);
         int before = untappedLands(p);
         phase(PhaseType.UPKEEP, p);
         Card bear = find("Runeclaw Bear", ZoneType.Battlefield);
         check("bear back and tapped", bear != null && bear.isTapped(), "");
-        check("militiaman back at its own price", find("Skeletal Militiaman", ZoneType.Battlefield) != null, "");
-        eq("paid 4 + 3", 7, before - untappedLands(p));
+        Card returned = find("Skeletal Militiaman", ZoneType.Battlefield);
+        check("militiaman returns tapped", returned != null && returned.isTapped(), "" + returned);
+        int cost = before - untappedLands(p);
+        check("paid 4 for the bear and only one of 3 or 4 for the militiaman", cost == 7 || cost == 8, "paid " + cost);
         phase(PhaseType.UPKEEP, opp);
         eq("opponent's bear stays", 1, count("Runeclaw Bear", ZoneType.Graveyard));
     }
@@ -1769,14 +1775,21 @@ public class ElrScenarios extends AITest {
     }
 
     void sc_astel() {
-        for (int i = 0; i < 3; i++) addCardToZone("Forest", p, ZoneType.Library);
-        bf("Runeclaw Bear", opp);
+        for (int i = 0; i < 3; i++) bf("Runeclaw Bear", opp);
+        // The AI chooses to blink a land with an enter trigger over declining the optional target.
+        bf("Radiant Fountain", p);
+        tapLands(p);
         enter("Astel, Naturalborn of the Void", p);
-        System.out.println("    Astel entered: bears on opp battlefield " + count("Runeclaw Bear", ZoneType.Battlefield) + ", in hand " + count("Runeclaw Bear", ZoneType.Hand));
-        cast(p, "Rock Sling");
-        cast(p, "Rock Sling");
-        check("bounce happened at most once this turn (one bear)", count("Runeclaw Bear", ZoneType.Hand) <= 1, "");
-        log();
+        eq("the blinked land returns untapped", 1, untappedLands(p));
+        eq("Fountain triggered when it returned", 22, p.getLife());
+        eq("the blink triggers Starfall", 1, count("Runeclaw Bear", ZoneType.Hand));
+        enter("Forest", p);
+        eq("a land from hand does not trigger Starfall", 1, count("Runeclaw Bear", ZoneType.Hand));
+        for (int i = 2; i <= 3; i++) {
+            addCardToZone("Forest", p, ZoneType.Library);
+            cast(p, "Rock Sling");
+            eq("another bounce in the same turn", i, count("Runeclaw Bear", ZoneType.Hand));
+        }
     }
 
     void sc_ruin_fragments() {
@@ -2448,14 +2461,23 @@ public class ElrScenarios extends AITest {
     void sc_rennala() {
         phase(PhaseType.MAIN1, p);
         bf("Rennala, Queen of the Full Moon", p);
-        int before = p.getCreaturesInPlay().size();
         cast(p, "Glintstone Pebble", opp);
-        eq("one illusion for one spell", before + 1, p.getCreaturesInPlay().size());
-        cast(p, "Runeclaw Bear");
-        eq("no illusion for a creature spell", before + 2, p.getCreaturesInPlay().size());
+        Card dragon = find("Dragon Illusion", ZoneType.Battlefield);
+        check("red creates a flying hasty 2/2", dragon != null && pt(dragon).equals("2/2") && dragon.hasKeyword("Flying") && dragon.hasKeyword("Haste"), "" + dragon);
+        eq("red creates no Troll", 0, count("Troll Illusion", ZoneType.Battlefield));
+        cast(p, "Opt");
+        Card troll = find("Troll Illusion", ZoneType.Battlefield);
+        check("blue creates a 3/3 Troll", troll != null && pt(troll).equals("3/3"), "" + troll);
         cast(p, "Glintstone Pebble", opp);
-        eq("only once each turn", before + 2, p.getCreaturesInPlay().size());
-        log();
+        eq("red triggers again in the same turn", 2, count("Dragon Illusion", ZoneType.Battlefield));
+        cast(p, "Expressive Iteration");
+        eq("blue-red makes a Troll", 2, count("Troll Illusion", ZoneType.Battlefield));
+        eq("blue-red makes a Dragon too", 3, count("Dragon Illusion", ZoneType.Battlefield));
+        cast(p, "Merfolk of the Pearl Trident");
+        cast(p, "Lotus Petal");
+        cast(opp, "Shock", p);
+        eq("no Troll from a blue creature or colorless spell", 2, count("Troll Illusion", ZoneType.Battlefield));
+        eq("no Dragon from the opponent's spell", 3, count("Dragon Illusion", ZoneType.Battlefield));
     }
     void sc_cannon_of_haima() {
         phase(PhaseType.MAIN1, p);
@@ -2649,8 +2671,9 @@ public class ElrScenarios extends AITest {
         eq("breath on the giant", 1, n(cur(giant), CounterEnumType.M1M1));
         eq("not on Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
         attackTrigger(e);
-        eq("no breath on attack", 1, n(cur(giant), CounterEnumType.M1M1));
-        check("bear survived as a 1/1", find("Runeclaw Bear", ZoneType.Battlefield) != null, "");
+        eq("breath again on attack", 2, n(cur(giant), CounterEnumType.M1M1));
+        eq("attacking does not shrink Ekzykes", 0, n(cur(e), CounterEnumType.M1M1));
+        check("bear dies to the second counter", find("Runeclaw Bear", ZoneType.Graveyard) != null, "");
         cast(p, "Scarlet Aeonia");
         check("giant died to Scarlet Aeonia", find("Hill Giant", ZoneType.Graveyard) != null, "");
         check("avatar has at least 2 counters", n(cur(avatar), CounterEnumType.M1M1) >= 2, "" + n(cur(avatar), CounterEnumType.M1M1));
