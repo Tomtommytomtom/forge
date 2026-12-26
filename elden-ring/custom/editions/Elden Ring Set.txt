@@ -132,6 +132,7 @@ Type=Custom
 949 R Grand Cloister
 950 U Fallingstar Crater
 951 U Ainsel River
+952 C Man-Serpent Ritualist
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier

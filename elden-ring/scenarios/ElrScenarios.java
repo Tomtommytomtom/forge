@@ -994,21 +994,21 @@ public class ElrScenarios extends AITest {
         Card t = find("Human Serpent", ZoneType.Battlefield);
         check("Daedicar: black 1/1 Human Serpent", t != null && pt(t).equals("1/1") && t.getColor().hasBlack(), "" + t);
     }
-    void sc_feast_recusant() {
-        Card r = bf("Manor Recusant", p);
+    void sc_blasphemy_ritualist() {
+        Card r = bf("Man-Serpent Ritualist", p);
         bf("Prison Town Captive", p);
         int handBefore = p.getCardsIn(ZoneType.Hand).size();
         attackReal(cur(r));
         resolveAll();
         check("AI sacrifices the Captive", find("Prison Town Captive", ZoneType.Battlefield) == null, "still there");
-        eq("Feast draws one, the Captive one more", handBefore + 2, p.getCardsIn(ZoneType.Hand).size());
+        eq("Blasphemy draws one, the Captive one more", handBefore + 2, p.getCardsIn(ZoneType.Hand).size());
         Card r2 = cur(r);
         int hand2 = p.getCardsIn(ZoneType.Hand).size();
         attackReal(r2);
         resolveAll();
         eq("alone: nothing to sacrifice, no card", hand2, p.getCardsIn(ZoneType.Hand).size());
     }
-    void sc_feast_sorcerer() {
+    void sc_blasphemy_sorcerer() {
         Card s = bf("Man-Serpent Sorcerer", p);
         bf("Prison Town Captive", p);
         Card bear = bf("Runeclaw Bear", opp);
@@ -1018,7 +1018,7 @@ public class ElrScenarios extends AITest {
         check("2 damage went to the Bear or the opponent", find("Runeclaw Bear", ZoneType.Battlefield) == null || opp.getLife() == 18, "bear " + find("Runeclaw Bear", ZoneType.Battlefield) + " life " + opp.getLife());
         System.out.println("    Sorcerer: bear " + find("Runeclaw Bear", ZoneType.Battlefield) + ", opponent life " + opp.getLife());
     }
-    void sc_feast_bernahl() {
+    void sc_blasphemy_bernahl() {
         Card b = bf("Recusant Bernahl", p);
         check("first strike", b.hasKeyword("First Strike"), "" + b.getKeywords());
         bf("Magma Blade Man-Serpent", p);
@@ -1028,7 +1028,7 @@ public class ElrScenarios extends AITest {
         check("AI sacrifices the Man-Serpent", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
         check("2 damage (the Man-Serpent's power) kills the Bear", find("Runeclaw Bear", ZoneType.Battlefield) == null, "bear alive");
     }
-    void sc_feast_bernahl_no_enemy_creature() {
+    void sc_blasphemy_bernahl_no_enemy_creature() {
         Card b = bf("Recusant Bernahl", p);
         bf("Magma Blade Man-Serpent", p);
         attackReal(cur(b));
@@ -1058,19 +1058,33 @@ public class ElrScenarios extends AITest {
         check("Man-Serpent was sacrificed", find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "still there");
         check("Blade is paid with the lands and Rykard's two mana (7 or more damage)", opp.getLife() <= 20 - 1 - 7, "opponent life " + opp.getLife());
     }
-    void sc_rykard_any_number() {
+    void sc_rykard_one_sacrifice() {
         Card r = bf("Rykard, Lord of Blasphemy", p);
         Card g = bf("Gelmir Glutton", p);
-        bf("Prison Town Captive", p); bf("Prison Town Captive", p); bf("Magma Blade Man-Serpent", p);
+        bf("Prison Town Captive", p);
+        bf("Prison Town Captive", p);
         attackReal(cur(r));
-        int black = p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK);
-        System.out.println("    any number: left " + p.getCreaturesInPlay() + ", black " + black + ", Rykard " + pt(cur(r)) + ", Glutton " + pt(cur(g)));
-        check("AI sacrifices the three fodder creatures", find("Prison Town Captive", ZoneType.Battlefield) == null && find("Magma Blade Man-Serpent", ZoneType.Battlefield) == null, "" + p.getCreaturesInPlay());
-        if (find("Gelmir Glutton", ZoneType.Battlefield) != null) {
-            eq("mana = total power 1+1+2", 4, black);
-            eq("Rykard grows by the mana", "8/8", pt(cur(r)));
-            eq("Glutton: one counter per sacrificed creature", "4/5", pt(cur(g)));
-        }
+        eq("only one Captive sacrificed", 1, count("Prison Town Captive", ZoneType.Battlefield));
+        eq("Glutton grows once", "2/3", pt(cur(g)));
+        p.getManaPool().clearPool(true);
+        eq("one black mana remains", 1, p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK));
+        eq("Rykard grows by the unspent black mana", "5/5", pt(cur(r)));
+    }
+    void sc_rykard_mana_retention() {
+        Card r = bf("Rykard, Lord of Blasphemy", p);
+        bf("Runeclaw Bear", opp);
+        attackReal(cur(r));
+        eq("no sacrifice without another creature you control", 0, p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK));
+        cast(p, "Desperate Ritual");
+        cast(opp, "Desperate Ritual");
+        p.getManaPool().clearPool(true);
+        opp.getManaPool().clearPool(true);
+        eq("the attack preserves mana from other sources", 3, p.getManaPool().getAmountOfColor(forge.card.MagicColor.RED));
+        eq("the opponent still loses mana", 0, opp.getManaPool().getAmountOfColor(forge.card.MagicColor.RED));
+        eq("red mana does not grow Rykard", "4/4", pt(cur(r)));
+        phase(PhaseType.CLEANUP, p);
+        p.getManaPool().clearPool(true);
+        eq("the effect expires at end of turn", 0, p.getManaPool().getAmountOfColor(forge.card.MagicColor.RED));
     }
     void sc_glutton_other_permanents() {
         Card g = bf("Gelmir Glutton", p);
@@ -1085,6 +1099,33 @@ public class ElrScenarios extends AITest {
         Card obear = bf("Runeclaw Bear", opp);
         sac(obear);
         eq("an opponent's sacrifice does not count", "2/3", pt(cur(g)));
+    }
+    void sc_manor_recusant_payoff() {
+        Card m = bf("Manor Recusant", p);
+        eq("base", "2/1", pt(cur(m)));
+        Card fodder = bf("Prison Town Captive", p);
+        game.getTriggerHandler().resetActiveTriggers();
+        resolveAll();
+        sac(fodder);
+        eq("one sacrifice: 3/2", "3/2", pt(cur(m)));
+        check("menace", cur(m).hasKeyword("Menace"), "" + cur(m).getKeywords());
+        Card petal = bf("Lotus Petal", p);
+        sac(petal);
+        eq("second sacrifice, any permanent: 4/3", "4/3", pt(cur(m)));
+        sac(bf("Runeclaw Bear", opp));
+        eq("opposing sacrifice does not count", "4/3", pt(cur(m)));
+        phase(PhaseType.CLEANUP, p);
+        eq("back to 2/1 at end of turn", "2/1", pt(cur(m)));
+        check("menace gone", !cur(m).hasKeyword("Menace"), "" + cur(m).getKeywords());
+    }
+    void sc_blasphemy_honored_guest() {
+        Card guest = bf("Honored Guest of Volcano Manor", p);
+        bf("Magma Blade Man-Serpent", p);
+        attackReal(cur(guest));
+        eq("the two-power Serpent was sacrificed", 1, count("Magma Blade Man-Serpent", ZoneType.Graveyard));
+        eq("the Guest gains two counters", 2, n(cur(guest), CounterEnumType.P1P1));
+        attackReal(cur(guest));
+        eq("no counters without a sacrifice", "5/4", pt(cur(guest)));
     }
     void sc_honored_guest_dies() {
         Card g = bf("Honored Guest of Volcano Manor", p);

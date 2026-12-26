@@ -3,11 +3,11 @@ ManaCost:1 B R
 Types:Legendary Creature Human Knight
 PT:3/2
 K:First Strike
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Named$ Feast | TriggerDescription$ Feast — Whenever CARDNAME attacks, you may sacrifice another creature. If you do, CARDNAME deals damage equal to the sacrificed creature's power to target creature an opponent controls.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigSac | Named$ Blasphemy | TriggerDescription$ Blasphemy — Whenever CARDNAME attacks, you may sacrifice another creature. If you do, CARDNAME deals damage equal to the sacrificed creature's power to target creature an opponent controls.
 SVar:TrigSac:DB$ Sacrifice | Defined$ You | SacValid$ Creature.Other | SacMessage$ another creature | Optional$ True | RememberSacrificed$ True | SubAbility$ DBDamage
 SVar:DBDamage:DB$ DealDamage | ValidTgts$ Creature.OppCtrl | TgtPrompt$ Select target creature an opponent controls | NumDmg$ X | ConditionDefined$ RememberedLKI | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
 SVar:X:RememberedLKI$CardPower
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Sacrifice
-Oracle:First strike\nFeast — Whenever Recusant Bernahl attacks, you may sacrifice another creature. If you do, Recusant Bernahl deals damage equal to the sacrificed creature's power to target creature an opponent controls.
+Oracle:First strike\nBlasphemy — Whenever Recusant Bernahl attacks, you may sacrifice another creature. If you do, Recusant Bernahl deals damage equal to the sacrificed creature's power to target creature an opponent controls.
