@@ -235,10 +235,18 @@ def write_script(slug, card, create):
     return complete
 
 
-def sync_images(slug, card, entry):
+def matches_render(data, version):
+    # While a render is pending the PNG URL can serve an SVG placeholder.
+    if not data.startswith(b"\x89PNG\r\n\x1a\n") or not data.endswith(b"IEND\xae\x42\x60\x82"):
+        return False
+    # The catalog appends the first eight SHA-256 digits of the stored PNG to its revision.
+    fingerprint = re.fullmatch(r"\d+-([0-9a-f]{8})", version)
+    return not fingerprint or hashlib.sha256(data).hexdigest().startswith(fingerprint.group(1))
+
+
+def pending_images(slug, card, entry):
     token = is_token(card)
-    os.makedirs(TOKEN_PICS_DIR if token else PICS_DIR, exist_ok=True)
-    versions = entry.setdefault("images", {})
+    versions = entry.get("images", {})
     for face in faces_of(card):
         if not face["image"]:
             continue
@@ -249,12 +257,25 @@ def sync_images(slug, card, entry):
         else:
             target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
         version = image_version(face["image"])
-        if os.path.exists(target) and versions.get(face["name"]) == version:
-            continue
+        if versions.get(face["name"]) == version and os.path.isfile(target):
+            with open(target, "rb") as handle:
+                if matches_render(handle.read(), version):
+                    continue
+        yield face, target, version
+
+
+def sync_images(slug, card, entry):
+    for face, target, version in pending_images(slug, card, entry):
         req = urllib.request.Request(face["image"], headers={"User-Agent": "forge-elden-sync"})
-        with urllib.request.urlopen(req, timeout=120) as resp, open(target, "wb") as handle:
-            handle.write(resp.read())
-        versions[face["name"]] = version
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = resp.read()
+        if not matches_render(data, version):
+            print("  PNG pending for %s. Retry ./sync.py pull %s after rendering." % (face["name"], slug))
+            continue
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "wb") as handle:
+            handle.write(data)
+        entry.setdefault("images", {})[face["name"]] = version
         print("  image  " + face["name"])
 
 
@@ -423,10 +444,14 @@ def cmd_status(manifest, remote, _args):
             print("%-16s %-40s %s%s" % ("skipped", slug, note["reason"], change))
             continue
         state = "not in Forge" if entry is None else classify(entry, card)
+        if state == "in sync" and any(pending_images(slug, card, entry)):
+            state = "image pending"
         counts[state] = counts.get(state, 0) + 1
         if state in ("in sync", "not in Forge"):
             continue
         revs = "rev %s -> %s" % (entry["rev"], card["custom"]["rev"]) if card else ""
+        if state == "image pending":
+            revs = "run ./sync.py pull " + slug
         print("%-16s %-40s %s" % (state, slug, revs))
         if state == "rules changed":
             print("\n".join(field_diff(entry["fields"], rules_snapshot(card))))

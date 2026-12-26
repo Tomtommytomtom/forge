@@ -55,6 +55,12 @@ S:, R:, SVar:) and check affected decks and scenarios. Run `done` after verifica
 Cards whose text is only plain keywords are scripted completely by `add`. New subtypes are declared in the
 edition file automatically. Images are downloaded into `custom/pics/` and are not committed.
 
+The renderer can update a picture without changing the card revision. After a rerender,
+`./sync.py status` reports `image pending` for missing, stale or invalid pictures. Use
+`./sync.py pull <slug>` to refresh them. If a render is still pending and the tool returns
+an SVG placeholder, Forge keeps the previous PNG and retries on the next pull.
+Run `python3 -m unittest test_sync` here to check the image sync offline.
+
 Cards of the design pool that are in no set yet (the tool lists them under `set:elden`) are tracked as well.
 They go into the same Forge edition with numbers from 901 on, kept stable in the manifest (`forge_number`).
 
