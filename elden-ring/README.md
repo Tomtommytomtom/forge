@@ -1,6 +1,7 @@
 # Elden Ring custom set for Forge
 
-Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design tool) as Forge content.
+The Elden Ring MTG Set Design tool is the source of truth for card designs. MTG Cube Editor
+holds the approved precon lists. This fork's `master` branch holds the Forge implementations.
 
 - `custom/cards/elr/` card scripts, one file per card
 - `custom/editions/Elden Ring Set.txt` the edition (code `ELR`, type Custom)
@@ -13,8 +14,8 @@ Source of truth for the Elden Ring cards (designed in the Elden Ring MTG design 
 
 `./install.sh` symlinks all of this into the local Forge user and cache folders and turns on
 "allow custom cards in decks". `./run-forge.sh` builds if needed, installs, and starts the desktop client.
-`./run-web.sh` does the same for the browser UI
-(forge-gui-web, only on the play branch that merges MostCromulent's `forge-gui-web`) and prints the link to open.
+`./run-web.sh` does the same for [MostCromulent's browser UI](../forge-gui-web/README.md)
+and prints a link for that session. Guests need a network route to the host.
 Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
 
 Headless check that a deck loads and plays (AI vs AI):
@@ -30,8 +31,13 @@ For all precons against each other (matchup matrix, live results page, per-card 
 `sync.py` reads the tool's public API and keeps `sync-manifest.json`, which maps each tool card (slug, ids)
 to its Forge script and records the tool revision the script was written against.
 
+For one card, read its live design and history first. If the design already changed, sync that
+revision directly. For a new design change, save it in the tool with a reason before syncing.
+Run the following commands from `elden-ring/` as appropriate.
+
     ./sync.py status          # what changed in the tool since the last sync
     ./sync.py add <slug>      # start tracking a card: script skeleton, image, edition entry
+    ./sync.py pull <slug>     # refresh one tracked card
     ./sync.py pull            # update tracked cards to the tool's current revision
     ./sync.py show <slug>     # text changes a script still has to catch up with
     ./sync.py done <slug>     # abilities reviewed for the pulled revision
@@ -43,7 +49,9 @@ tool card has changed since it was skipped. `add` refuses a skipped card until `
 
 A revision that only touches art, notes or credits is a cosmetic change and is applied fully by `pull`.
 A revision that changes name, cost, types, text or P/T rewrites those lines of the script and flags the
-card as "needs script" until the ability lines (K:, T:, A:, S:, R:, SVar:) are checked and `done` is run.
+card as "needs script". Use `show` to see the pending changes, update the ability lines (K:, T:, A:,
+S:, R:, SVar:) and check affected decks and scenarios. Run `done` after verification and recheck
+`status` against the live tool. Commit the script, manifest, edition and any deck or test changes together.
 Cards whose text is only plain keywords are scripted completely by `add`. New subtypes are declared in the
 edition file automatically. Images are downloaded into `custom/pics/` and are not committed.
 
@@ -66,7 +74,8 @@ Grace is an ability word too (`Count$LifeYouGainedThisTurn` GE1, triggers tagged
 
 ## Engine changes
 
-None. Every card uses Forge's existing scripting, so the Java sources match upstream.
+The cards use Forge's existing scripting. The desktop simulator adds a `SEEN|` log line for
+[matchup analysis](matrix/README.md).
 
 ## Checking cards
 

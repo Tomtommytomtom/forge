@@ -1,6 +1,6 @@
 ---
 name: elr-precon-deck
-description: Design, build, playtest and refine a whole 60-card Elden Ring precon deck together with Tom, from the first theme idea to a balanced deck he can play in Forge. Use it whenever Tom wants a new Elden Ring deck or precon ("lass uns ein Deck zu Caelid machen", "neues Precon", "build a deck around Malenia"), and also when he wants to rework, rebalance, playtest or sim an existing ELR precon, read its game logs, or asks why a precon wins or loses too much. For a single card without a deck around it, use elr-new-card.
+description: Design, build, playtest and refine a whole 60-card Elden Ring precon deck together with Tom, from the first theme idea to a balanced deck he can play in Forge. Use it whenever Tom wants a new Elden Ring deck or precon ("lass uns ein Deck zu Caelid machen", "neues Precon", "build a deck around Malenia"), and also when he wants to rework, rebalance, playtest or sim an existing ELR precon, read its game logs, or asks why a precon wins or loses too much. For a single card sync, follow elden-ring/README.md.
 ---
 
 # Elden Ring precon deck
@@ -28,7 +28,7 @@ When places disagree, the design library wins for what a card says and the cube 
 3. **Ideas and cards.** `search_design_concepts` for everything that is not `handed_off`, including `rejected` ones for their reasons. `search_cards` for finished cards. Take cost, colours and text from the card, never from its concept, as they can differ. For a possible face card also read `card_history` and check that the planned colours can cast it.
 4. **Mechanics.** `search_mechanics`; `examples` and `openQuestions` often already hold half the deck. If two mechanics compete for the same job, that is a question for Tom.
 5. **Rules of the set.** `search_guidelines`, then `get_guideline` for those that touch the theme or colours (for example, only white makes Glintblades). Use the colour pie cheat sheet when you write the card table.
-6. **The other precons.** The `.dck` files in `elden-ring/decks/constructed/` on the newest Elden Ring branch (see step 5); their `Description` gives colours, plan and face card. The new deck should play differently from them.
+6. **The other precons.** Read the `.dck` files in `elden-ring/decks/constructed/` on this fork's `master` (see step 5). Their `Description` gives colours, plan and face card. The new deck should play differently from them.
 
 If a connector is missing, say so before starting. Do not rebuild its content from memory.
 
@@ -56,7 +56,7 @@ Go back and forth until he agrees. Ask about open decisions with options and a r
 2. `upsert_subject` for things that are missing, with sources. Add findings as research notes rather than overwriting descriptions.
 3. `upsert_custom_mechanic` for a new mechanic: rules concept, intent, examples, open questions.
 4. `upsert_design_concept` for each new card idea (what it represents, thesis, colours; no costs or rules text at this stage).
-5. The cards: follow the `elr-new-card` skill for each (card, art, Forge script). Pass `concepts` to `create_card`, so the concept becomes `handed_off`. In the `reason`, name the deck, the card's role and that Tom approved it, with the date.
+5. For each approved card, use `elr-new-card` if available. Otherwise follow the design tool's card and art guidance and the sync steps in `elden-ring/README.md`. Pass `concepts` to `create_card`, so the concept becomes `handed_off`. In the `reason`, name the deck, the card's role and that Tom approved it, with the date.
 6. Rejected ideas: `set_concept_status` `rejected` with the reason.
 
 Before changing an existing card, read `card_history` and check which other precons play it (`grep -l "<Card Name>" elden-ring/decks/constructed/*.dck`). An oddity is often deliberate, and a nerf for one deck hits all of them.
@@ -73,10 +73,10 @@ The list is a `constructed` list with 60 cards in the folder "ELden Ring Forge D
 
 ## 5. Build it in Forge
 
-1. Work on the session's own branch, started from the newest branch with Elden Ring work (`git fetch`, then compare the latest commits that touch `elden-ring/`). Older branches lack some precons, so a wrong start loses decks.
+1. Use the local checkout of `Tomtommytomtom/forge` on `master`. Follow the trunk workflow in `AGENTS.md`. Check the working tree and fast-forward from `origin/master` when possible.
 2. Write `elden-ring/decks/constructed/ELR Precon - <Name>.dck`. Copy the format of an existing one: `Name`, `Description` with plan and face card, and `|ELR` after every ELR card.
-3. `./sync.py status` should show every card of the deck as in sync. After a change in the design library: `./sync.py pull <slug>`, adapt the ability lines, `./sync.py done <slug>`.
-4. Add scenarios to `scenarios/ElrScenarios.java` for new mechanics and anything tricky, and run `./scenarios/run.sh`. An AI game does not tell you that a trigger silently did nothing.
+3. Follow the sync guide in `elden-ring/README.md`. From `elden-ring/`, run `./sync.py status`, then `./sync.py pull <slug>` for a changed card or `./sync.py add <slug>` for a new one. Adapt the ability lines.
+4. Add scenarios to `scenarios/ElrScenarios.java` for new mechanics and anything tricky, and run `./scenarios/run.sh`. Mark verified scripts with `./sync.py done <slug>` and check `./sync.py status` again. An AI game does not tell you that a trigger silently did nothing.
 5. If a card cannot be scripted exactly, tell Tom what differs and let him choose between an approximation, a new wording and an engine change.
 
 Compare the `.dck` with `export_list` before playtesting and again at the end. Two lists that drifted apart mean that you tested a deck Tom does not have.
@@ -120,7 +120,7 @@ After his decision, update every place in the same round:
 
 - design library: `update_card`, with the numbers and his decision in the `reason` ("won 80% against Volcano Manor, Tom: at most 4/4")
 - cube tool: `change_list`, and the result with date and number of games in the primer
-- Forge: `sync.py pull`, script, `done`, `.dck`, commit
+- Forge: sync the affected slugs, update the scripts and `.dck`, verify the changes and mark reviewed scripts as done
 
 Then playtest again, including the other precons if a shared card changed. Stop when the deck is in range and Tom is happy with how it plays. His own games count more than the AI's: ask how it felt, and take "macht keinen Spaß" as a finding even at 50%.
 
@@ -128,9 +128,8 @@ Then playtest again, including the other precons if a shared card changed. Stop 
 
 A deck is finished when Tom can play it on his Mac, and he wants that for every deck without asking.
 
-- Commit and push to the session branch. Say in the commit what changed and what the playtests showed.
-- **On his Mac** (local checkout): fast-forward the branch he plays from, then `./sync.py pull` (pictures are not in git) and `./install.sh`. If the checkout has changes of his or cannot be fast-forwarded, stop and tell him. Then check with one game that the deck loads.
-- **In a cloud session** you cannot reach his Mac. Ask the project's assistant or a session on the Mac to do this, and name the branch and commit.
+- On his Mac, check that the affected cards have their pictures, run `./install.sh` from `elden-ring/` and verify the deck loads in one game.
+- Commit each tested change and push to the fork's `master`. Verify the remote commit and report what changed and what the playtests showed.
 - Forge reads cards only at start, so tell him to restart it. Do not stop a running Forge yourself; he may be in a game.
 
 Finish with a short message: deck name, plan in one sentence, win rates, where it is installed, and what is still open (stand-in art, missing renders, approximated cards, untested changes).

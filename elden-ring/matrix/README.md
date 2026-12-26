@@ -7,26 +7,25 @@ library), Java 17+ and Maven are needed.
 
 ## How to run it
 
-Use a checkout of its own, so the Forge you play with is not touched (the sims use a private Forge
-profile in `runs/<id>/work/` and `build` installs nothing into `~/.m2`):
+Start from the tested commit on this fork's `master`. Keep the cards and decks unchanged during
+the run. The sims use a private Forge profile in `runs/<id>/work/` and `build` installs nothing
+into `~/.m2`. Choose a fresh run ID for each experiment.
 
     cd ~/Projects/Private/forge
-    git fetch origin <branch> && git worktree add ../forge-matrix <branch>
-    cd ../forge-matrix
     python3 elden-ring/matrix/matrix.py build                       # once, about 5-10 minutes
-    caffeinate -i python3 elden-ring/matrix/matrix.py run --id 2026-12-16 --jobs 4 --push
+    caffeinate -i python3 elden-ring/matrix/matrix.py run --id "$(date +%Y-%m-%d-%H%M%S)" --jobs 4
 
 - `--games 100 --run-size 25` (defaults): 100 games per pairing in sim processes ("runs") of 25 games.
   12 decks = 66 pairings = 264 runs = 6,600 games.
 - `--jobs N`: sims at the same time. One sim uses one core fully. The default is half the cores; the
   sims run at low priority (`--nice 10`) and take up to 1.5 GB each (`--heap`).
-- `--push`: after every run, commit the result files and push them to the current branch, so
-  `runs/<id>/RESULTS.md` on GitHub is the live view (also on a phone).
+- By default, review the results and commit and push them together when the experiment finishes.
+  The optional `--push` publishes a commit after each batch to the current branch for live viewing.
 - `--decks Raya Volcano Astel`: only these decks. `--limit 8`: stop after 8 runs (trial).
 - The order is round by round: every pairing gets its first 25 games before any gets its second 25,
   so a rough matrix of everything exists after a quarter of the time.
-- Stop it with Ctrl-C whenever you like. The same command continues: runs whose records exist are
-  skipped, the deck lists of the first start (`runs/<id>/decks/`) are used again.
+- Stop with Ctrl-C. To resume, pass the original ID to `--id` in place of the date expression.
+  Forge skips completed runs and reuses the saved deck lists in `runs/<id>/decks/`.
 
 Time: a run of 25 games takes between 1.5 and 8 minutes on one core, depending on the pairing (board
 stalls such as Haligtree vs Starscourge are slow; a game is stopped as a draw after `--clock 120`
@@ -82,9 +81,8 @@ Verdicts worth separating: *plays correctly*; *the AI plays it badly* (its numbe
 
 ## Before a new matrix
 
-1. Bring all deck branches onto one branch (conflicts are usual in `sync-manifest.json`, the edition
-   file and `scenarios/ElrScenarios.java`: keep both sides; token lists in the scenario file are single
-   lines that need both entries).
+1. Compare the decks on `master` with the approved Cube Editor lists and check the card revisions
+   with `elden-ring/sync.py status`. Resolve differences for the decks being tested before the run.
 2. `./scenarios/run.sh` must pass, then `matrix.py run --id trial --limit 4` as a smoke test (delete
    `runs/trial` afterwards).
 3. Start the real run under a new `--id` and note the commit that `RESULTS.md` shows.
