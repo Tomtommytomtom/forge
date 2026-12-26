@@ -280,6 +280,19 @@ public class ElrScenarios extends AITest {
         sac(find("Blood Token", ZoneType.Battlefield));
         eq("second sacrifice the same turn triggers again", 0, count("Memnite", ZoneType.Battlefield));
     }
+    void sc_accursed_blood_communion() {
+        enter("Accursed Blood Communion", p);
+        cast(opp, "Shock", p);
+        eq("two damage creates two Blood", 2, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Lightning Bolt", opp);
+        eq("damage to the opponent creates no Blood", 2, count("Blood Token", ZoneType.Battlefield));
+        p.loseLife(2, false, false, null);
+        resolveAll();
+        eq("non-damage life loss creates no Blood", 2, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Lightning Bolt", p);
+        eq("damage from your own spell creates three more", 5L, p.getCardsIn(ZoneType.Battlefield).stream()
+                .filter(c -> c.isToken() && c.getName().equals("Blood Token")).count());
+    }
     void sc_bloody_albinauric() {
         Card a = enter("Bloody Albinauric", p);
         eq("enters: Blood", 1, count("Blood Token", ZoneType.Battlefield));

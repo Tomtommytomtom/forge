@@ -133,6 +133,7 @@ Type=Custom
 950 U Fallingstar Crater
 951 U Ainsel River
 952 C Man-Serpent Ritualist
+953 C Accursed Blood Communion
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier

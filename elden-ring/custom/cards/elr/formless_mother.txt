@@ -1,0 +1,8 @@
+Name:Accursed Blood Communion
+ManaCost:3 R R
+Types:Legendary Enchantment
+T:Mode$ DamageDoneOnce | ValidTarget$ You | TriggerZones$ Battlefield | Execute$ TrigBlood | TriggerDescription$ Whenever you're dealt damage, create that many Blood tokens.
+SVar:TrigBlood:DB$ Token | TokenAmount$ X | TokenScript$ c_a_blood_draw | TokenOwner$ You
+SVar:X:TriggerCount$DamageAmount
+DeckHas:Ability$Token|Sacrifice & Type$Blood
+Oracle:Whenever you take damage, create that many blood tokens

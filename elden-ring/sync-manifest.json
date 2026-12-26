@@ -2251,6 +2251,33 @@
       },
       "forge_number": "904"
     },
+    "formless-mother": {
+      "script": "custom/cards/elr/formless_mother.txt",
+      "pool": true,
+      "id": "94765603-a1e6-5271-a992-7227afd31879",
+      "oracle_id": "e96b152a-e989-5f5c-9527-60ef54fffa75",
+      "collector_number": "formless-mother",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "b0f3eac6afadd60d",
+      "fields": [
+        {
+          "name": "Accursed Blood Communion",
+          "mana_cost": "{3}{R}{R}",
+          "type_line": "Legendary Enchantment",
+          "oracle_text": "Whenever you take damage, create that many blood tokens",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "953",
+      "images": {
+        "Accursed Blood Communion": "3-f6fbb03f"
+      }
+    },
     "full-grown-fallingstar-beast": {
       "script": "custom/cards/elr/full_grown_fallingstar_beast.txt",
       "pool": true,
@@ -3662,7 +3689,7 @@
       "needs_script": false,
       "forge_number": "1157",
       "images": {
-        "Lhutel the Headless": "3"
+        "Lhutel the Headless": "3-f598c269"
       }
     },
     "lichdragon-fortissax": {
@@ -6987,6 +7014,13 @@
     }
   },
   "skipped": {
+    "inquisitor-ghiza": {
+      "name": "Inquisitor Ghiza",
+      "reason": "Parked by Tom at revision 3. The current rules were rejected and the design is on hold for a rewrite.",
+      "date": "2026-12-26",
+      "rev": 3,
+      "rules_hash": "3ad31a41bbeb55e8"
+    },
     "miriel-all-things-conjoined": {
       "name": "Miriel, All Things Conjoined",
       "reason": "needs an engine extension (counter replaced by copy, 'isn't a copy'); Tom: skip for now",
