@@ -522,9 +522,6 @@ def run(args):
                 "started": datetime.datetime.now().astimezone().isoformat(timespec="seconds"), "problems": []}
         with open(meta_path, "w", encoding="utf-8") as handle:
             json.dump(meta, handle, indent=1)
-    with open(os.path.join(HERE, "runs", ".gitignore"), "w", encoding="utf-8") as handle:
-        handle.write("work/\n*.tmp\n")
-
     pairs = list(itertools.combinations(meta["decks"], 2))
     jobs = []
     for number in range(meta["runs"]):  # round by round: a rough matrix of everything exists after the first quarter
