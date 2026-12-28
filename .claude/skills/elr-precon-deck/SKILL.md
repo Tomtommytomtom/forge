@@ -60,7 +60,7 @@ For a delegated build, use this table as a working list. Count enablers, engines
 
 1. Keep the blueprint current: direction, cast, plan, Tom's decisions, and directions he turned down with his reason, as decision notes (`add_research_note`). If the deck has none, create it as a subject of type `deck_plan` once he has picked a direction.
 2. `upsert_subject` for things that are missing, with sources. Add findings as research notes rather than overwriting descriptions.
-3. `upsert_custom_mechanic` for a new mechanic: rules concept, intent, examples, open questions.
+3. Use `upsert_custom_mechanic` for the header, summary and reminder text. Store the rules, intent, examples and open questions with `add_research_note` on the `custom_mechanic` (`noteType: mechanics`). Read back the record and notes. The connector can accept older fields that the live library no longer saves. After a design change, check the blueprint summary, notes and primer for outdated rules.
 4. `upsert_design_concept` for each new card idea (what it represents, thesis, colours; no costs or rules text at this stage).
 5. Link `concepts` when calling `create_card`. Record the date, deck, role and rationale. Distinguish Tom's explicit choices from delegated drafts. Check exact names and slugs first. Preserve existing versions by using distinct names for alternate designs. Follow the established precon pool convention unless a set or slot is specified.
 6. Rejected ideas: `set_concept_status` `rejected` with the reason.
