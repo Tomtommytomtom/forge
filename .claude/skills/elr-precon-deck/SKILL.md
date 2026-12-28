@@ -1,11 +1,19 @@
 ---
 name: elr-precon-deck
-description: Design, build, playtest and refine a whole 60-card Elden Ring precon deck together with Tom, from the first theme idea to a balanced deck he can play in Forge. Use it whenever Tom wants a new Elden Ring deck or precon ("lass uns ein Deck zu Caelid machen", "neues Precon", "build a deck around Malenia"), and also when he wants to rework, rebalance, playtest or sim an existing ELR precon, read its game logs, or asks why a precon wins or loses too much. For a single card sync, follow elden-ring/README.md.
+description: Brainstorm an Elden Ring precon, build a delegated 60-card prototype in the design library, MTG Cube Editor and Forge, or playtest and refine an existing ELR deck. Use for a new deck, a rework, matchup analysis or balance testing. For a single card sync, follow elden-ring/README.md.
 ---
 
 # Elden Ring precon deck
 
-The goal is a deck that tells its Elden Ring story, plays well against the other precons, and that Tom likes. Tom decides, you prepare: research, propose, build, measure, and come back with something concrete to react to. Reply to Tom in German. Everything you write into the tools or the repo is English; leave existing German entries as they are.
+Reply to Tom in German. Write new material in the tools and repo in English. Preserve existing German entries.
+
+## Match the current request
+
+- **Brainstorm or review.** Work read-only through steps 1–2. Agreement on a theme alone does not authorize edits.
+- **Delegated prototype** (“den Rest kannst du selber machen”, “bau das Precon”, “ich will es selbst playtesten”). Use the agreed brief and make the remaining card, quantity and mana decisions within the scope Tom gave you. Go through steps 1–5 and 8. Skip settled questions. Write drafts to the design library first. Once their identities and text exist there, the Cube list and Forge work can proceed in parallel. Finish with a deck Tom can inspect and play. Test rules and loading without running balance games or rewriting the AI.
+- **Balance and simulation.** Use steps 6–7 when requested. A request to verify mechanics alone calls for scripted scenarios.
+
+Use the permissions in the current conversation. Preserve unrelated decks, card versions, running clients and test runs. Treat new feedback during a build as changes to the brief. If Tom delegates frame or tooling work, prefer supported frames and make only the changes the cards need. The design app has its own repo and deploying branch. Test and verify any deployment separately.
 
 ## Where things live
 
@@ -18,8 +26,6 @@ The goal is a deck that tells its Elden Ring story, plays well against the other
 Most ideas, characters and design work already exist in the design library, so read it before inventing anything. It is also where new thinking goes: if a decision stays only in the chat, the next session will propose the rejected version again.
 
 When places disagree, the design library wins for what a card says and the cube tool wins for the list. Tom edits both directly in their UIs, so re-read them at the start of each round instead of trusting what you remember.
-
-**New deck:** go through the steps in order. **Existing deck** ("wins too much", "look at the logs", "make it better"): start at step 6, then 7.
 
 ## 1. Read first
 
@@ -48,7 +54,7 @@ Once he picks one, propose the whole deck as a table (copies, card, cost, text, 
 
 Watch for effects that repeat for free every turn (bounce, fight, removal, card draw). "Triggers only once each turn" and a body that risks something in the fight were both needed in the Astel deck.
 
-Go back and forth until he agrees. Ask about open decisions with options and a recommendation, a few at a time. Create nothing before he has agreed to the cards; agreement to a direction is not agreement to card texts.
+For a delegated build, use this table as a working list. Count enablers, engines and payoffs by copies. Identify overlap, early targets, interaction, card flow and how the deck wins without drawing its face card. Check the printed curve and what the first few turns actually cost, including activation costs. Count sources for each colour by turn, double pips, tapped lands and conditional fixing. For a two-colour deck consider one tapped dual with a thematic benefit and one conditional untapped dual whose condition the deck reliably enables. Revisit these counts after cuts. Extra designs can stay in the pool when Tom asks for options.
 
 ## 3. Write it into the design library
 
@@ -56,18 +62,18 @@ Go back and forth until he agrees. Ask about open decisions with options and a r
 2. `upsert_subject` for things that are missing, with sources. Add findings as research notes rather than overwriting descriptions.
 3. `upsert_custom_mechanic` for a new mechanic: rules concept, intent, examples, open questions.
 4. `upsert_design_concept` for each new card idea (what it represents, thesis, colours; no costs or rules text at this stage).
-5. For each approved card, use `elr-new-card` if available. Otherwise follow the design tool's card and art guidance and the sync steps in `elden-ring/README.md`. Pass `concepts` to `create_card`, so the concept becomes `handed_off`. In the `reason`, name the deck, the card's role and that Tom approved it, with the date.
+5. Link `concepts` when calling `create_card`. Record the date, deck, role and rationale. Distinguish Tom's explicit choices from delegated drafts. Check exact names and slugs first. Preserve existing versions by using distinct names for alternate designs. Follow the established precon pool convention unless a set or slot is specified.
 6. Rejected ideas: `set_concept_status` `rejected` with the reason.
 
-Before changing an existing card, read `card_history` and check which other precons play it (`grep -l "<Card Name>" elden-ring/decks/constructed/*.dck`). An oddity is often deliberate, and a nerf for one deck hits all of them.
+Read `get_card` and `card_history` before editing a card, including its art. Check shared use in the live lists and Forge. Verify the resulting revision and reason. If a write times out, re-read before retrying to avoid duplicate records.
 
-Final card pictures are rendered in Tom's browser. `render_status` lists the stale ones; ask him to re-render them in the tool, then `sync.py pull` fetches them.
+For each new card search online for an in-game screenshot that shows the subject or moment. Avoid inventory icons, watermarks and HUD where possible. Use `set_art` with provenance and credit, adjust the crop and inspect the actual card. Skip ImageGen. Saving queues a server render. Check `render_status` and the final PNG for freshness, readable text and art. Refresh only affected slugs in Forge, including extra designs. Handle missing art or a stale render explicitly.
 
 ## 4. Save the list in the cube tool
 
 The list is a `constructed` list with 60 cards in the folder "ELden Ring Forge Decks" (spelled like that). Names can differ from Forge: Astel Starfall was first saved as "Simic Precon". `list_cubes` returns all of Tom's decks, so pick by kind and cards. Look in the connector's current tools for one that creates lists or precons, because Tom is extending the tool. If there is none, ask him to create an empty constructed list and continue with Forge meanwhile.
 
-- Once Tom has approved the list, enter it with `change_list`, with a short role note on every card. For ideas he has not decided on, use `propose_changes`.
+- When asked to populate the deck, use `change_list` with a role note and count per card. Check kind, target size, current entries and sources first. Try a read with explicit `source: elr` for custom cards and pin the source on add. Use `scryfall` for basics. Check every result, then re-read before retrying missing entries. For recommendations only, stay in chat or use proposals when requested.
 - Fill the primer with `update_primer`: plan, how it wins, key cards, agreements with Tom, playtest results. It replaces the whole document, so read it first. New lists only contain a template.
 - Check `get_list_stats` for size, curve and whether the mana sources match the costs.
 
@@ -128,8 +134,8 @@ Then playtest again, including the other precons if a shared card changed. Stop 
 
 A deck is finished when Tom can play it on his Mac, and he wants that for every deck without asking.
 
-- On his Mac, check that the affected cards have their pictures, run `./install.sh` from `elden-ring/` and verify the deck loads in one game.
+- On his Mac, check the affected pictures, run `./install.sh` from `elden-ring/` and verify Forge can load the exact 60 cards. For a human playtest build, use a headless deck load check plus the mechanics scenarios. Check the scenario summary for failures even if the script exits successfully.
 - Commit each tested change and push to the fork's `master`. Verify the remote commit and report what changed and what the playtests showed.
 - Forge reads cards only at start, so tell him to restart it. Do not stop a running Forge yourself; he may be in a game.
 
-Finish with a short message: deck name, plan in one sentence, win rates, where it is installed, and what is still open (stand-in art, missing renders, approximated cards, untested changes).
+Finish with links to the deck and designs, a one-sentence plan, curve and mana findings, checks run, pushed commit and any drift or remaining issues. Report win rates only for actual balance runs. A playable prototype can still be untested for balance.
