@@ -1,0 +1,9 @@
+Name:Alabaster Lord
+ManaCost:1 U
+Types:Creature Wizard
+PT:2/3
+A:AB$ ChangeZone | Cost$ 2 T | SorcerySpeed$ True | ValidTgts$ Land.YouCtrl | TgtPrompt$ Select target land you control | Origin$ Battlefield | Destination$ Exile | RememberChanged$ True | SubAbility$ DBDelay | SpellDescription$ Exile target land you control. Return it to the battlefield under its owner's control at the beginning of your next precombat main phase. Activate only as a sorcery.
+SVar:DBDelay:DB$ DelayedTrigger | Mode$ Phase | Phase$ Main1 | ValidPlayer$ You | RememberObjects$ RememberedLKI | Execute$ DBReturn | SubAbility$ DBCleanup | AILogic$ Always | TriggerDescription$ Return the exiled land to the battlefield under its owner's control at the beginning of your next precombat main phase.
+SVar:DBReturn:DB$ ChangeZone | Defined$ DelayTriggerRememberedLKI | Origin$ Exile | Destination$ Battlefield
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+Oracle:{2}, {T}: Exile target land you control. Return it to the battlefield under its owner's control at the beginning of your next precombat main phase. Activate only as a sorcery.

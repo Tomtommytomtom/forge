@@ -1828,6 +1828,53 @@ public class ElrScenarios extends AITest {
         eq("Gravity Well draws", handBefore + 1, p.getCardsIn(ZoneType.Hand).size());
     }
 
+    void sc_alabaster_lord() {
+        Card lord = bf("Alabaster Lord", p);
+        Card beast = bf("Fallingstar Beast", p);
+        Card land = bf("Maze of Ith", p); // Cannot pay for its own exile.
+        Card enemyLand = bf("Grand Cloister", opp);
+        SpellAbility blink = ability(lord, "Exile target land");
+        blink.setActivatingPlayer(p);
+        phase(PhaseType.MAIN1, opp);
+        check("no activation on their turn", !blink.canPlay(), "");
+        phase(PhaseType.MAIN1, p);
+        check("only a land you control", blink.canTarget(land) && !blink.canTarget(beast) && !blink.canTarget(enemyLand), "");
+        castNoResolve(p, "Opt");
+        check("no activation in response", !blink.canPlay(), "");
+        resolveAll();
+        activate(p, lord, "Exile target land", land);
+        eq("two mana spent", 2, tappedLands(p));
+        check("Lord tapped", cur(lord).isTapped(), "");
+        eq("land exiled", 1, count("Maze of Ith", ZoneType.Exile));
+        kill(lord);
+        phase(PhaseType.MAIN2, p);
+        phase(PhaseType.MAIN1, opp);
+        phase(PhaseType.UPKEEP, p);
+        eq("waits through second main, opposing turn and upkeep", 1, count("Maze of Ith", ZoneType.Exile));
+        eq("no early Starfall", 0, n(cur(beast), CounterEnumType.P1P1));
+        phase(PhaseType.MAIN1, p);
+        eq("land returns even after the Lord dies", 1, count("Maze of Ith", ZoneType.Battlefield));
+        eq("one Starfall from exile", 1, n(cur(beast), CounterEnumType.P1P1));
+    }
+
+    void sc_alabaster_lord_owner() {
+        Card lord = bf("Alabaster Lord", p);
+        Card other = bf("Alabaster Lord", p);
+        Card cloister = bf("Grand Cloister", p);
+        Card land = bf("Radiant Fountain", p);
+        land.setOwner(opp);
+        land.setController(p, game.getNextTimestamp());
+        phase(PhaseType.MAIN2, p);
+        activate(p, lord, "Exile target land", land);
+        activate(p, other, "Exile target land", cloister);
+        phase(PhaseType.MAIN1, opp);
+        eq("the owner's turn is not the activator's turn", 1, count("Radiant Fountain", ZoneType.Exile));
+        phase(PhaseType.MAIN1, p);
+        eq("second Lord returns its own target", 1, count("Grand Cloister", ZoneType.Battlefield));
+        eq("owner controls the returned Fountain and gains life", 22, opp.getLife());
+        eq("activator gains no life", 20, p.getLife());
+    }
+
     void sc_astel() {
         for (int i = 0; i < 3; i++) bf("Runeclaw Bear", opp);
         // The AI chooses to blink a land with an enter trigger over declining the optional target.

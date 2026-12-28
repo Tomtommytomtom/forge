@@ -137,6 +137,33 @@
         "Ainsel River": "2-700b2647"
       }
     },
+    "alabaster-lord": {
+      "script": "custom/cards/elr/alabaster_lord.txt",
+      "pool": true,
+      "id": "dabf689e-c4d5-5ab9-984e-6c9faa3e5ccf",
+      "oracle_id": "ab6bc16c-33c2-5acc-af97-1f55588bc65d",
+      "collector_number": "alabaster-lord",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "afea04d7929ddb36",
+      "fields": [
+        {
+          "name": "Alabaster Lord",
+          "mana_cost": "{1}{U}",
+          "type_line": "Creature — Wizard",
+          "oracle_text": "{2}, {T}: Exile target land you control. Return it to the battlefield under its owner's control at the beginning of your next precombat main phase. Activate only as a sorcery.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "954",
+      "images": {
+        "Alabaster Lord": "2-babede99"
+      }
+    },
     "alecto-black-knife-ringleader": {
       "script": "custom/cards/elr/alecto_black_knife_ringleader.txt",
       "pool": true,
