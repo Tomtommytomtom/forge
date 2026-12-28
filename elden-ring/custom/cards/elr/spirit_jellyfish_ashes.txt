@@ -1,0 +1,9 @@
+Name:Spirit Jellyfish Ashes
+ManaCost:U
+Types:Artifact Ash
+PT:0/3
+A:AB$ PutCounter | Cost$ 1 U | Defined$ Self | SorcerySpeed$ True | IsPresent$ Card.Self+counters_EQ0_P1P1 | CounterType$ P1P1 | CounterNum$ 1 | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_P1P1 | ConditionCompare$ GE1 | Named$ SpiritAshesTuning | PrecostDesc$ Spirit Ashes 1— | CostDesc$ {1}{U} | SpellDescription$ If this artifact has no +1/+1 counters on it, put a +1/+1 counter on it. Activate only as a sorcery and only if this artifact has no +1/+1 counters on it.
+S:Mode$ Continuous | AffectedDefined$ Self | IsPresent$ Card.Self+counters_GE1_P1P1 | AddType$ Creature & Spirit | SetPower$ 0 | SetToughness$ 3 | AddKeyword$ Flying | AddTrigger$ Sting | Description$ As long as this artifact has a +1/+1 counter on it, it's a Spirit artifact creature with flying and “Whenever this creature blocks, put a stun counter on target creature it's blocking.”
+SVar:Sting:Mode$ Blocks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ DBStun | TriggerDescription$ Whenever CARDNAME blocks, put a stun counter on target creature it's blocking.
+SVar:DBStun:DB$ PutCounter | ValidTgts$ Creature.blockedBySource | TgtPrompt$ Select target creature blocked by CARDNAME | CounterType$ STUN | CounterNum$ 1
+Oracle:Spirit Ashes 1—{1}{U} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put one on it.)\nAs long as this artifact has a +1/+1 counter on it, it's a Spirit artifact creature with flying and “Whenever this creature blocks, put a stun counter on target creature it's blocking.”

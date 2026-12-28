@@ -1,0 +1,5 @@
+Name:Grave Glovewort
+ManaCost:1
+Types:Artifact
+A:AB$ PutCounter | Cost$ 1 Sac<1/CARDNAME> | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | TgtPrompt$ Select target artifact or creature you control | CounterType$ P1P1 | CounterNum$ 1 | SpellDescription$ Put a +1/+1 counter on target artifact or creature you control.
+Oracle:{1}, Sacrifice this artifact: Put a +1/+1 counter on target artifact or creature you control.

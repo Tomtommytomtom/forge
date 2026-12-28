@@ -1,0 +1,7 @@
+Name:Ghost Glovewort
+ManaCost:2
+Types:Artifact
+A:AB$ PutCounter | Cost$ 1 Sac<1/CARDNAME> | ValidTgts$ Artifact.YouCtrl,Creature.YouCtrl | TgtPrompt$ Select target artifact or creature you control | CounterType$ P1P1 | CounterNum$ X | SpellDescription$ Put a +1/+1 counter on target artifact or creature you control. If it's legendary, put three +1/+1 counters on it instead.
+SVar:X:Count$Compare Y GE1.3.1
+SVar:Y:Targeted$Valid Card.Legendary
+Oracle:{1}, Sacrifice this artifact: Put a +1/+1 counter on target artifact or creature you control. If it's legendary, put three +1/+1 counters on it instead.

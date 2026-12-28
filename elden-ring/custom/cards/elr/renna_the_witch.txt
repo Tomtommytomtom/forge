@@ -1,0 +1,7 @@
+Name:Renna, the Witch
+ManaCost:2 U
+Types:Legendary Creature Spirit Wizard
+PT:2/3
+T:Mode$ CounterAdded | ValidCard$ Artifact.YouCtrl | TriggerZones$ Battlefield | CounterType$ P1P1 | CounterAmount$ EQ1 | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever the first +1/+1 counter is put on an artifact you control, draw a card. This ability triggers only once each turn.
+SVar:TrigDraw:DB$ Draw | NumCards$ 1
+Oracle:Whenever the first +1/+1 counter is put on an artifact you control, draw a card. This ability triggers only once each turn.

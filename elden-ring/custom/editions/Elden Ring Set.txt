@@ -135,6 +135,24 @@ Type=Custom
 952 C Man-Serpent Ritualist
 953 C Accursed Blood Communion
 954 U Alabaster Lord
+955 R Roderika, Spirit Tuner
+956 R Renna, the Witch
+957 U Spirit Calling Bell
+958 C Grave Glovewort
+959 U Ghost Glovewort
+960 C Spirit Tuning
+961 U Rebirth Monument
+962 R Church of Elleh
+963 R Call Forth the Spirits
+964 C Spirit Jellyfish Ashes
+965 U Ashes of the Lone Wolves
+966 C Godrick Soldier Ashes
+967 R Stormhawk Deenh
+968 R Lhutel, Headless Guardian
+969 R Banished Knight Oleg
+970 U Latenna, Albinauric Archer
+971 R Finlay, Malenia's Guardian
+972 M Mimic Tear Ashes
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier
@@ -270,6 +288,7 @@ Type=Custom
 1202 dragon_illusion_token
 
 [ArtifactTypes]
+Ash:Ashes
 Glintstone:Glintstones
 Tear:Tears
 

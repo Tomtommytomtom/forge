@@ -1,0 +1,9 @@
+Name:Rebirth Monument
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBTap | ReplacementResult$ Updated | Description$ CARDNAME enters tapped.
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigWake | TriggerDescription$ When CARDNAME enters, put a +1/+1 counter on up to one target noncreature artifact you control.
+SVar:TrigWake:DB$ PutCounter | ValidTgts$ Artifact.nonCreature+YouCtrl | TgtPrompt$ Select up to one target noncreature artifact you control | TargetMin$ 0 | TargetMax$ 1 | CounterType$ P1P1 | CounterNum$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo W U | SpellDescription$ Add {W} or {U}.
+Oracle:This land enters tapped.\nWhen this land enters, put a +1/+1 counter on up to one target noncreature artifact you control.\n{T}: Add {W} or {U}.

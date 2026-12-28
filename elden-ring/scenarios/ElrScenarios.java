@@ -2291,6 +2291,332 @@ public class ElrScenarios extends AITest {
         System.out.println("    Elphael with a creature card in hand (AI may reveal): tapped=" + cur(e2).isTapped());
     }
 
+    // ---------------------------------------------------------------- Spirit Tuning (artifact Ashes)
+    void tuningMain() {
+        phase(PhaseType.MAIN1, p);
+        cast(p, "Opt"); // register triggers on cards placed directly on the battlefield
+    }
+
+    boolean canWake(Card ash) {
+        SpellAbility sa = ability(cur(ash), "Spirit Ashes");
+        sa.setActivatingPlayer(p);
+        return sa.canPlay();
+    }
+
+    void sc_tuning_roderika() {
+        Card tuner = bf("Roderika, Spirit Tuner", p);
+        Card oleg = bf("Banished Knight Oleg", p);
+        tuningMain();
+        check("Ash starts as a noncreature artifact", oleg.isArtifact() && !oleg.isCreature(), oleg.getType().toString());
+        check("the first activation is available", canWake(oleg), "");
+        activate(p, tuner, "target permanent", oleg);
+        eq("Roderika wakes a dormant Ash with one counter", 1, n(cur(oleg), CounterEnumType.P1P1));
+        eq("one counter on the printed 0/1", "1/2", pt(cur(oleg)));
+        check("remains an artifact and gains Spirit Knight and double strike", cur(oleg).isArtifact() && cur(oleg).isCreature()
+                && cur(oleg).getType().hasCreatureType("Spirit") && cur(oleg).getType().hasCreatureType("Knight")
+                && cur(oleg).hasKeyword(Keyword.DOUBLE_STRIKE), cur(oleg).getType().toString());
+        check("cannot keep paying the Ash cost", !canWake(oleg), "");
+        tuner.untap();
+        activate(p, tuner, "target permanent", cur(oleg));
+        eq("two more counters on the active Spirit", "3/4", pt(cur(oleg)));
+        tuner.untap();
+        Card land = bf("Plains", opp);
+        activate(p, tuner, "target permanent", land);
+        eq("any permanent, even an opponent's land", 1, n(cur(land), CounterEnumType.P1P1));
+        phase(PhaseType.COMBAT_BEGIN, p);
+        check("vigilance for the Spirit", cur(oleg).hasKeyword(Keyword.VIGILANCE), "");
+        cur(oleg).subtractCounter(CounterEnumType.P1P1, 3, p);
+        resolveAll();
+        check("losing the final counter turns off the creature and double strike", !cur(oleg).isCreature()
+                && !cur(oleg).hasKeyword(Keyword.DOUBLE_STRIKE), cur(oleg).getType().toString());
+        check("no awakening during combat", !canWake(oleg), "");
+        phase(PhaseType.MAIN2, p);
+        check("can wake again at sorcery speed", canWake(oleg), "");
+        activate(p, cur(oleg), "Spirit Ashes");
+        eq("Oleg's own activation makes a 2/3", "2/3", pt(cur(oleg)));
+    }
+
+    void sc_tuning_renna() {
+        bf("Renna, the Witch", p);
+        Card wolves = bf("Ashes of the Lone Wolves", p);
+        Card soldier = bf("Godrick Soldier Ashes", p);
+        Card bell = bf("Spirit Calling Bell", opp);
+        tuningMain();
+        int cards = p.getCardsIn(ZoneType.Hand).size();
+        counters(bell, CounterEnumType.P1P1, 1);
+        eq("no draw for their artifact", cards, p.getCardsIn(ZoneType.Hand).size());
+        activate(p, soldier, "Spirit Ashes");
+        eq("two counters at once still trigger Renna", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("soldier becomes 2/3", "2/3", pt(cur(soldier)));
+        check("vigilance", cur(soldier).hasKeyword(Keyword.VIGILANCE), "");
+        counters(wolves, CounterEnumType.P1P1, 2);
+        eq("second awakening does not draw", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("one source and two tokens form the pack", 3, nonland(c -> c.getType().hasCreatureType("Wolf")
+                && c.getType().hasCreatureType("Spirit")).size());
+        counters(wolves, CounterEnumType.P1P1, 1);
+        eq("no extra wolves from tuning", 2, nonland(c -> c.isToken() && c.getType().hasCreatureType("Wolf")).size());
+    }
+
+    void sc_tuning_cantrip() {
+        Card ash = bf("Spirit Jellyfish Ashes", p);
+        Card bear = bf("Runeclaw Bear", p);
+        tuningMain();
+        int cards = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Spirit Tuning", bear);
+        eq("non-Spirit gets the counter", "3/3", pt(cur(bear)));
+        eq("non-Spirit does not draw", cards, p.getCardsIn(ZoneType.Hand).size());
+        cast(p, "Spirit Tuning", ash);
+        eq("the first counter wakes a 1/4 flyer", "1/4", pt(cur(ash)));
+        check("jellyfish flies", cur(ash).hasKeyword(Keyword.FLYING), "");
+        eq("checks for Spirit after awakening", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        cast(p, "Spirit Tuning", cur(ash));
+        eq("also replaces itself on an active Spirit", cards + 2, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_tuning_lands() {
+        tuningMain();
+        Card first = enter("Church of Elleh", p);
+        check("no artifact, Church enters tapped", cur(first).isTapped(), "");
+        Card oleg = bf("Banished Knight Oleg", p);
+        Card ready = enter("Church of Elleh", p);
+        check("an unawakened Ash is enough", !cur(ready).isTapped(), "");
+        Card monument = enter("Rebirth Monument", p);
+        check("Monument enters tapped", cur(monument).isTapped(), "");
+        eq("Monument awakens an Ash", "1/2", pt(cur(oleg)));
+        enter("Rebirth Monument", p);
+        eq("cannot tune a creature with Monument", 1, n(cur(oleg), CounterEnumType.P1P1));
+        for (Card land : new Card[] {first, monument}) {
+            eq(land + " produces either color", "Combo W U", ability(cur(land), "Add").getParam("Produced"));
+        }
+    }
+
+    void sc_tuning_bell() {
+        tuningMain();
+        Card lhutel = bf("Lhutel, Headless Guardian", p);
+        check("cannot phase out before waking", lhutel.getSpellAbilities().stream().noneMatch(a -> a.getDescription().contains("phases out")), "");
+        enter("Spirit Calling Bell", p);
+        activate(p, lhutel, "Spirit Ashes");
+        eq("Bell reduces the {2}{W} activation by one", 2, tappedLands(p));
+        eq("Lhutel wakes as a 3/3", "3/3", pt(cur(lhutel)));
+        check("first strike", cur(lhutel).hasKeyword(Keyword.FIRST_STRIKE), "");
+        enter("Spirit Calling Bell", p);
+        Card soldier = bf("Godrick Soldier Ashes", p);
+        activate(p, soldier, "Spirit Ashes");
+        eq("two Bells cannot make a mana activation free", 1, tappedLands(p));
+        activate(p, cur(lhutel), "phases out");
+        check("phase out is available with counters", cur(lhutel).isPhasedOut(), "");
+        eq("Bells leave the white mana symbol", 1, tappedLands(p));
+    }
+
+    void sc_tuning_glovewort() {
+        Card oleg = bf("Banished Knight Oleg", p);
+        Card jelly = bf("Spirit Jellyfish Ashes", p);
+        Card ghost = bf("Ghost Glovewort", p);
+        Card ghost2 = bf("Ghost Glovewort", p);
+        Card grave = bf("Grave Glovewort", p);
+        tuningMain();
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_BEGIN, opp);
+        activate(p, ghost, "target artifact", oleg);
+        eq("Ghost grants three on a legendary Ash", "3/4", pt(cur(oleg)));
+        activate(p, ghost2, "target artifact", jelly);
+        eq("only one on a common Ash", "1/4", pt(cur(jelly)));
+        activate(p, grave, "target artifact", cur(oleg));
+        eq("Grave always adds one", "4/5", pt(cur(oleg)));
+        eq("flowers are spent", 3, count("Ghost Glovewort", ZoneType.Graveyard) + count("Grave Glovewort", ZoneType.Graveyard));
+    }
+
+    void sc_tuning_mass() {
+        Card wolf = bf("Ashes of the Lone Wolves", p);
+        Card deenh = bf("Stormhawk Deenh", p);
+        Card oleg = bf("Banished Knight Oleg", p);
+        Card bell = bf("Spirit Calling Bell", p);
+        Card other = bf("Godrick Soldier Ashes", opp);
+        tuningMain();
+        counters(oleg, CounterEnumType.P1P1, 2);
+        int cards = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Call Forth the Spirits");
+        eq("calls both dormant Ashes", 2, n(cur(wolf), CounterEnumType.P1P1) + n(cur(deenh), CounterEnumType.P1P1));
+        eq("includes ordinary artifacts", 1, n(cur(bell), CounterEnumType.P1P1));
+        eq("leaves active Ashes alone", 2, n(cur(oleg), CounterEnumType.P1P1));
+        eq("does not help the opponent", 0, n(cur(other), CounterEnumType.P1P1));
+        eq("replaces itself", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_tuning_jellyfish() {
+        Card jelly = bf("Spirit Jellyfish Ashes", p);
+        Card bear = bf("Runeclaw Bear", opp);
+        Card other = bf("Grizzly Bears", opp);
+        tuningMain();
+        activate(p, jelly, "Spirit Ashes");
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_BLOCKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(bear, p);
+        game.getCombat().addAttacker(other, p);
+        game.getCombat().addBlocker(bear, cur(jelly));
+        Map<AbilityKey, Object> event = AbilityKey.newMap();
+        event.put(AbilityKey.Blocker, cur(jelly));
+        event.put(AbilityKey.Attackers, game.getCombat().getAttackersBlockedBy(cur(jelly)));
+        game.getTriggerHandler().runTrigger(TriggerType.Blocks, event, false);
+        resolveAll();
+        eq("stuns the blocked attacker", 1, n(cur(bear), CounterEnumType.STUN));
+        eq("other attacker is clear", 0, n(cur(other), CounterEnumType.STUN));
+    }
+
+    void sc_tuning_latenna() {
+        tuningMain();
+        Card archer = enter("Latenna, Albinauric Archer", p);
+        eq("investigate even before awakening", 1, nonland(c -> c.isToken() && c.getType().hasSubtype("Clue")).size());
+        check("no shot while dormant", archer.getSpellAbilities().stream().noneMatch(a -> a.getDescription().contains("deals damage")), "");
+        archer.setSickness(false);
+        activate(p, archer, "Spirit Ashes");
+        check("defender and reach", cur(archer).hasKeyword(Keyword.DEFENDER) && cur(archer).hasKeyword(Keyword.REACH), "");
+        Card giant = bf("Hill Giant", opp);
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, opp);
+        game.getPhaseHandler().setCombat(new Combat(opp));
+        game.getCombat().addAttacker(giant, p);
+        activate(p, cur(archer), "deals damage", giant);
+        eq("shoots the attacker for her power", 2, cur(giant).getDamage());
+        check("taps to shoot", cur(archer).isTapped(), "");
+        cur(archer).untap();
+        cur(archer).subtractCounter(CounterEnumType.P1P1, 2, p);
+        resolveAll();
+        check("no ability to fire for zero after losing the last counter",
+                !cur(archer).isCreature() && cur(archer).getSpellAbilities().stream().noneMatch(a -> a.getDescription().contains("deals damage")), "");
+    }
+
+    void sc_tuning_finlay() {
+        Card ally = bf("Runeclaw Bear", p);
+        tuningMain();
+        castNoResolve(opp, "Murder", ally);
+        cast(p, "Finlay, Malenia's Guardian");
+        Card knight = find("Finlay, Malenia's Guardian", ZoneType.Battlefield);
+        check("flash", knight.hasKeyword(Keyword.FLASH), "");
+        check("saves the threatened ally", p.getCardsIn(ZoneType.Hand).contains(ally), "ally missing from hand");
+        check("cannot grant indestructible while dormant",
+                knight.getSpellAbilities().stream().noneMatch(a -> a.getDescription().contains("indestructible")), "");
+        knight.setSickness(false);
+        activate(p, knight, "Spirit Ashes");
+        eq("Finlay awakens", "3/4", pt(cur(knight)));
+        Card other = bf("Grizzly Bears", p);
+        activate(p, cur(knight), "indestructible", other);
+        cast(opp, "Murder", other);
+        check("second ally survives on the battlefield", cur(other).isInPlay(), "");
+        cur(knight).untap();
+        cur(knight).subtractCounter(CounterEnumType.P1P1, 3, p);
+        resolveAll();
+        check("protection disappears with the last counter",
+                cur(knight).getSpellAbilities().stream().noneMatch(a -> a.getDescription().contains("indestructible")), "");
+    }
+
+    void sc_tuning_deenh() {
+        Card hawk = bf("Stormhawk Deenh", p);
+        Card wolves = bf("Ashes of the Lone Wolves", p);
+        Card bear = bf("Runeclaw Bear", p);
+        tuningMain();
+        activate(p, wolves, "Spirit Ashes");
+        counters(hawk, CounterEnumType.P1P1, 1);
+        check("only Deenh flies from the first counter", cur(hawk).hasKeyword(Keyword.FLYING)
+                && !cur(wolves).hasKeyword(Keyword.FLYING), "");
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, p);
+        game.getPhaseHandler().setCombat(new Combat(p));
+        game.getCombat().addAttacker(cur(hawk), opp);
+        game.getCombat().addAttacker(cur(bear), opp);
+        forge.game.combat.CombatUtil.checkDeclaredAttacker(game, cur(hawk), game.getCombat(), true);
+        resolveAll();
+        eq("pumps another attacker", "3/2", pt(cur(bear)));
+        eq("no bonus for a Spirit staying home", "1/1", pt(cur(wolves)));
+        eq("no bonus for Deenh", "1/1", pt(cur(hawk)));
+        counters(hawk, CounterEnumType.P1P1, 4);
+        eq("further tuning increases stats", "5/5", pt(cur(hawk)));
+        eq("no extra unlock at five counters", 0, nonland(c -> c.getType().hasCreatureType("Wolf")
+                && c.hasKeyword(Keyword.FLYING)).size());
+    }
+
+    void sc_tuning_mimic() {
+        Card tear = bf("Mimic Tear Ashes", p);
+        Card renna = bf("Renna, the Witch", p);
+        tuningMain();
+        int life = p.getLife();
+        activate(p, tear, "Spirit Ashes");
+        eq("paid three life", life - 3, p.getLife());
+        eq("awakens as a 1/1", "1/1", pt(cur(tear)));
+        game.getPhaseHandler().devModeSet(PhaseType.COMBAT_DECLARE_ATTACKERS, p);
+        game.getPhaseHandler().setCombat(new Combat(p));
+        game.getCombat().addAttacker(cur(tear), opp);
+        forge.game.combat.CombatUtil.checkDeclaredAttacker(game, cur(tear), game.getCombat(), true);
+        resolveAll();
+        eq("copies another legendary creature", renna.getName(), cur(tear).getName());
+        eq("keeps its counter on top of the copied body", "3/4", pt(cur(tear)));
+        check("nonlegendary Spirit artifact copy", !cur(tear).getType().isLegendary() && cur(tear).isArtifact()
+                && cur(tear).getType().hasCreatureType("Spirit"), cur(tear).getType().toString());
+        game.getEndOfTurn().executeUntil();
+        resolveAll();
+        eq("reverts at end of turn", "Mimic Tear Ashes", cur(tear).getName());
+        eq("still awake", "1/1", pt(cur(tear)));
+    }
+
+    void sc_tuning_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Spirit Tuning.dck"));
+        eq("Forge loads the constructed list", 60, deck.getMain().countAll());
+        eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        eq("16 Ash artifacts", 16, deck.getMain().countAll(c -> c.getRules().getType().hasSubtype("Ash")));
+        eq("every nonbasic resolves to the ELR printing", 44, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+    }
+
+    void sc_tuning_move_counter() {
+        Card grounds = bf("Nesting Grounds", p);
+        Card pack = bf("Ashes of the Lone Wolves", p);
+        Card jelly = bf("Spirit Jellyfish Ashes", p);
+        bf("Renna, the Witch", p);
+        tuningMain();
+        activate(p, pack, "Spirit Ashes");
+        int cards = p.getCardsIn(ZoneType.Hand).size();
+        activate(p, grounds, "Move a counter", cur(pack), cur(jelly));
+        check("moving a counter sleeps one Ash and wakes another", !cur(pack).isCreature()
+                && cur(jelly).isCreature() && cur(jelly).hasKeyword(Keyword.FLYING), "");
+        eq("Renna has already triggered", cards, p.getCardsIn(ZoneType.Hand).size());
+        game.onCleanupPhase();
+        game.getPhaseHandler().devModeSet(PhaseType.MAIN1, opp);
+        counters(jelly, CounterEnumType.P1P1, 1);
+        eq("not the first counter on this artifact", cards, p.getCardsIn(ZoneType.Hand).size());
+        counters(pack, CounterEnumType.P1P1, 1);
+        eq("Renna can trigger on their turn", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("awakening the pack again creates two more tokens", 4,
+                nonland(c -> c.isToken() && c.getType().hasCreatureType("Wolf")).size());
+    }
+
+    void sc_tuning_response() {
+        Card flower = bf("Grave Glovewort", p);
+        Card lhutel = bf("Lhutel, Headless Guardian", p);
+        tuningMain();
+        SpellAbility call = ability(lhutel, "Spirit Ashes");
+        call.setActivatingPlayer(p);
+        untapLands(p);
+        check("put the activation on the stack", ComputerUtil.handlePlayingSpellAbility(p, call, null), "");
+        activate(p, flower, "target artifact", lhutel);
+        eq("checks again on resolution after an instant-speed counter", 1, n(cur(lhutel), CounterEnumType.P1P1));
+        eq("the early counter still woke Lhutel", "1/1", pt(cur(lhutel)));
+    }
+
+    void sc_tuning_ordinary_artifacts() {
+        bf("Renna, the Witch", p);
+        Card bell = bf("Spirit Calling Bell", p);
+        Card thopter = bf("Ornithopter", p);
+        Card bear = bf("Runeclaw Bear", p);
+        tuningMain();
+        int cards = p.getCardsIn(ZoneType.Hand).size();
+        cast(p, "Spirit Tuning", thopter);
+        eq("Renna rewards even an ordinary artifact creature", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("the Thopter gets a counter", "1/3", pt(cur(thopter)));
+        game.onCleanupPhase();
+        cast(p, "Spirit Tuning", cur(bear));
+        eq("no draw for a nonartifact bear", cards + 1, p.getCardsIn(ZoneType.Hand).size());
+        cast(p, "Spirit Tuning", cur(bell));
+        eq("the Bell triggers Renna but stays an artifact", cards + 2, p.getCardsIn(ZoneType.Hand).size());
+        check("ordinary artifacts do not turn into creatures", !cur(bell).isCreature(), "");
+    }
+
     // ---------------------------------------------------------------- Spirit Ashes (Omen King's Vigil precon)
     int tappedLands(Player pl) { int k = 0; for (Card l : pl.getCardsIn(ZoneType.Battlefield)) if (l.isLand() && l.isTapped()) k++; return k; }
     void sc_spirit_ashes_imp() {

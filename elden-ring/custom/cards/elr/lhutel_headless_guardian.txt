@@ -1,0 +1,8 @@
+Name:Lhutel, Headless Guardian
+ManaCost:W
+Types:Legendary Artifact Ash
+PT:0/0
+A:AB$ PutCounter | Cost$ 2 W | Defined$ Self | SorcerySpeed$ True | IsPresent$ Card.Self+counters_EQ0_P1P1 | CounterType$ P1P1 | CounterNum$ 3 | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_P1P1 | ConditionCompare$ GE1 | Named$ SpiritAshesTuning | PrecostDesc$ Spirit Ashes 3— | CostDesc$ {2}{W} | SpellDescription$ If this artifact has no +1/+1 counters on it, put three +1/+1 counters on it. Activate only as a sorcery and only if this artifact has no +1/+1 counters on it.
+S:Mode$ Continuous | AffectedDefined$ Self | IsPresent$ Card.Self+counters_GE1_P1P1 | AddType$ Creature & Spirit & Knight | SetPower$ 0 | SetToughness$ 0 | AddKeyword$ First Strike | AddAbility$ Protect | Description$ As long as Lhutel has a +1/+1 counter on her, she's a Spirit Knight artifact creature with first strike and “{1}{W}: This creature phases out.”
+SVar:Protect:AB$ Phases | Cost$ 1 W | Defined$ Self | SpellDescription$ CARDNAME phases out.
+Oracle:Spirit Ashes 3—{2}{W} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put three on it.)\nAs long as Lhutel has a +1/+1 counter on her, she's a Spirit Knight artifact creature with first strike and “{1}{W}: This creature phases out.”

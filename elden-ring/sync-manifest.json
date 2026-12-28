@@ -325,6 +325,33 @@
         "Ancient Dragons' Lightning Strike": "2-b77ed3d8"
       }
     },
+    "ashes-of-the-lone-wolves": {
+      "script": "custom/cards/elr/ashes_of_the_lone_wolves.txt",
+      "pool": true,
+      "id": "ae99b2c9-8092-561d-bc0c-cf20fb12cade",
+      "oracle_id": "59c56fd2-b523-54ab-b2c8-14aca3106f84",
+      "collector_number": "ashes-of-the-lone-wolves",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "401930906667fabf",
+      "fields": [
+        {
+          "name": "Ashes of the Lone Wolves",
+          "mana_cost": "{W}",
+          "type_line": "Artifact — Ash",
+          "oracle_text": "When the first +1/+1 counter is put on this artifact, create two 1/1 white Wolf Spirit creature tokens.\nSpirit Ashes 1—{1}{W} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put one on it.)\nAs long as this artifact has a +1/+1 counter on it, it's a Wolf Spirit artifact creature.",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "965",
+      "images": {
+        "Ashes of the Lone Wolves": "3-4e3dfa57"
+      }
+    },
     "astel-naturalborn-of-the-void": {
       "script": "custom/cards/elr/astel_naturalborn_of_the_void.txt",
       "pool": true,
@@ -429,6 +456,33 @@
         "Bandit Class": "5-fc6477b8"
       },
       "pool": false
+    },
+    "banished-knight-oleg": {
+      "script": "custom/cards/elr/banished_knight_oleg.txt",
+      "pool": true,
+      "id": "e97fceca-960d-5a18-a854-35b77b66318e",
+      "oracle_id": "c2adca03-c84d-523b-b81c-19766f2f4284",
+      "collector_number": "banished-knight-oleg",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "c969fd999ba4244f",
+      "fields": [
+        {
+          "name": "Banished Knight Oleg",
+          "mana_cost": "{1}{W}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "Spirit Ashes 2—{2}{W} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put two on it.)\nAs long as Oleg has a +1/+1 counter on him, he's a Spirit Knight artifact creature with double strike.",
+          "power": "0",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "969",
+      "images": {
+        "Banished Knight Oleg": "4-6b1516e7"
+      }
     },
     "bewitching-branch": {
       "script": "custom/cards/elr/bewitching_branch.txt",
@@ -918,6 +972,33 @@
         "back": "2-6d4a9650"
       }
     },
+    "call-forth-the-spirits": {
+      "script": "custom/cards/elr/call_forth_the_spirits.txt",
+      "pool": true,
+      "id": "82a85ee5-bf08-5ed2-8b04-a8e67e0091b2",
+      "oracle_id": "8219d642-d4da-5741-b6b7-8b036641540c",
+      "collector_number": "call-forth-the-spirits",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "79e94f49efeceac7",
+      "fields": [
+        {
+          "name": "Call Forth the Spirits",
+          "mana_cost": "{2}{U}",
+          "type_line": "Sorcery",
+          "oracle_text": "Put a +1/+1 counter on each noncreature artifact you control.\nDraw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "963",
+      "images": {
+        "Call Forth the Spirits": "2-0ff6b984"
+      }
+    },
     "cannon-of-haima": {
       "script": "custom/cards/elr/cannon_of_haima.txt",
       "pool": true,
@@ -1181,6 +1262,33 @@
         "Carian Troll Knight": "4-ac4a0588"
       },
       "forge_number": "924"
+    },
+    "church-of-elleh": {
+      "script": "custom/cards/elr/church_of_elleh.txt",
+      "pool": true,
+      "id": "2afc1f38-69b5-512c-b51b-c826c3bcfafa",
+      "oracle_id": "372b263f-d8f0-5471-8eb7-a96ee6598f5d",
+      "collector_number": "church-of-elleh",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "e22348af24e8ed9b",
+      "fields": [
+        {
+          "name": "Church of Elleh",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped unless you control an artifact.\n{T}: Add {W} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "962",
+      "images": {
+        "Church of Elleh": "2-96294d92"
+      }
     },
     "church-of-vows": {
       "script": "custom/cards/elr/church_of_vows.txt",
@@ -2286,6 +2394,33 @@
         "Finlay, Cleanrot Knight": "5-2cba772e"
       }
     },
+    "finlay-malenias-guardian": {
+      "script": "custom/cards/elr/finlay_malenias_guardian.txt",
+      "pool": true,
+      "id": "acee7820-096f-5fae-b2d1-fdca8b687ee8",
+      "oracle_id": "2cf36eed-fcaf-5ae7-861d-1320d9af5c0d",
+      "collector_number": "finlay-malenias-guardian",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "819a54726e808b16",
+      "fields": [
+        {
+          "name": "Finlay, Malenia's Guardian",
+          "mana_cost": "{1}{W}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "Flash\nWhen Finlay enters, you may return another target creature you control to its owner's hand.\nSpirit Ashes 3—{2}{W}\nAs long as Finlay has a +1/+1 counter on her, she's a Spirit Knight artifact creature with vigilance and “{T}: Another target creature you control gains indestructible until end of turn.”",
+          "power": "0",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "971",
+      "images": {
+        "Finlay, Malenia's Guardian": "3-041c4d6b"
+      }
+    },
     "flame-chariot": {
       "script": "custom/cards/elr/flame_chariot.txt",
       "pool": true,
@@ -2420,6 +2555,33 @@
         "Gelmir's Fury": "2-dd3e5153"
       },
       "forge_number": "927"
+    },
+    "ghost-glovewort": {
+      "script": "custom/cards/elr/ghost_glovewort.txt",
+      "pool": true,
+      "id": "0b50c1e4-93fa-5fb5-900e-7719f40765a0",
+      "oracle_id": "77cabd60-01ea-565a-a65e-3db39bd0a783",
+      "collector_number": "ghost-glovewort",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 5,
+      "rules_hash": "4c19c4ea1c231931",
+      "fields": [
+        {
+          "name": "Ghost Glovewort",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "{1}, Sacrifice this artifact: Put a +1/+1 counter on target artifact or creature you control. If it's legendary, put three +1/+1 counters on it instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "959",
+      "images": {
+        "Ghost Glovewort": "5-818761d3"
+      }
     },
     "glintblade": {
       "script": "custom/tokens/elr/glintblade.txt",
@@ -2699,6 +2861,33 @@
       },
       "pool": false
     },
+    "godrick-soldier-ashes": {
+      "script": "custom/cards/elr/godrick_soldier_ashes.txt",
+      "pool": true,
+      "id": "e78c8c34-4951-5e49-a4cf-da4f4b4de1c6",
+      "oracle_id": "a09d53c9-a0e2-5c0a-8d36-ed38471d0c22",
+      "collector_number": "godrick-soldier-ashes",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "246f89b4bdf667df",
+      "fields": [
+        {
+          "name": "Godrick Soldier Ashes",
+          "mana_cost": "{W}",
+          "type_line": "Artifact — Ash",
+          "oracle_text": "Spirit Ashes 2—{2} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put two on it.)\nAs long as this artifact has a +1/+1 counter on it, it's a Soldier Spirit artifact creature with vigilance.",
+          "power": "0",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "966",
+      "images": {
+        "Godrick Soldier Ashes": "3-f7493d82"
+      }
+    },
     "godricks-great-rune": {
       "script": "custom/cards/elr/godricks_great_rune.txt",
       "id": "64a02ae0-56a1-5723-afd4-0d549794d306",
@@ -2884,6 +3073,33 @@
       "forge_number": "949",
       "images": {
         "Grand Cloister": "2-64a962c7"
+      }
+    },
+    "grave-glovewort": {
+      "script": "custom/cards/elr/grave_glovewort.txt",
+      "pool": true,
+      "id": "0381ad10-f05d-5523-8b8e-e713bbaaa5c8",
+      "oracle_id": "cd4d80fd-008b-5f18-be77-2b1784919083",
+      "collector_number": "grave-glovewort",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "8910aa92fdb96eef",
+      "fields": [
+        {
+          "name": "Grave Glovewort",
+          "mana_cost": "{1}",
+          "type_line": "Artifact",
+          "oracle_text": "{1}, Sacrifice this artifact: Put a +1/+1 counter on target artifact or creature you control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "958",
+      "images": {
+        "Grave Glovewort": "4-061636ad"
       }
     },
     "grave-warden-duelist": {
@@ -3434,6 +3650,33 @@
         "Ancient Dragon Lansseax": "6-2fe5a0fd"
       }
     },
+    "latenna-albinauric-archer": {
+      "script": "custom/cards/elr/latenna_albinauric_archer.txt",
+      "pool": true,
+      "id": "dae7501f-6b05-592d-8519-d931c57e1279",
+      "oracle_id": "4941dac3-61ec-5345-a54a-8b7b41a7cc81",
+      "collector_number": "latenna-albinauric-archer",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "ec8337cc1fe6f028",
+      "fields": [
+        {
+          "name": "Latenna, Albinauric Archer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "When Latenna enters, investigate.\nSpirit Ashes 2—{1}{W}\nAs long as Latenna has a +1/+1 counter on her, she's a Spirit Archer artifact creature with defender, reach, and “{T}: This creature deals damage equal to its power to target attacking or blocking creature.”",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "970",
+      "images": {
+        "Latenna, Albinauric Archer": "4-dee77c96"
+      }
+    },
     "latenna-the-albinauric": {
       "script": "custom/cards/elr/latenna_the_albinauric.txt",
       "pool": true,
@@ -3726,6 +3969,33 @@
         "Leyndell Soldier": "7-1eb059ab"
       },
       "pool": false
+    },
+    "lhutel-headless-guardian": {
+      "script": "custom/cards/elr/lhutel_headless_guardian.txt",
+      "pool": true,
+      "id": "64381ae8-53f3-5c9a-832d-f31ee110df06",
+      "oracle_id": "82a019b6-4948-504d-97a7-051e111ec567",
+      "collector_number": "lhutel-headless-guardian",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "bb092c412528acb6",
+      "fields": [
+        {
+          "name": "Lhutel, Headless Guardian",
+          "mana_cost": "{W}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "Spirit Ashes 3—{2}{W} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put three on it.)\nAs long as Lhutel has a +1/+1 counter on her, she's a Spirit Knight artifact creature with first strike and “{1}{W}: This creature phases out.”",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "968",
+      "images": {
+        "Lhutel, Headless Guardian": "4-dadce588"
+      }
     },
     "lhutel-the-headless": {
       "script": "custom/cards/elr/lhutel_the_headless.txt",
@@ -4348,6 +4618,33 @@
         "Mimic Tear": "7-b6c4644b"
       },
       "pool": false
+    },
+    "mimic-tear-ashes": {
+      "script": "custom/cards/elr/mimic_tear_ashes.txt",
+      "pool": true,
+      "id": "263f3248-06c8-5135-b4f4-90b2aef6446a",
+      "oracle_id": "0dd45fb5-c750-59ff-a480-9bc44259a538",
+      "collector_number": "mimic-tear-ashes",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "2a28a0fb8bed652d",
+      "fields": [
+        {
+          "name": "Mimic Tear Ashes",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "Spirit Ashes 1—Pay 3 life\nAs long as this artifact has a +1/+1 counter on it, it's a Spirit artifact creature with “Whenever this creature attacks, you may have it become a copy of another target creature you control until end of turn, except it isn't legendary and it's a Spirit artifact in addition to its other types.”",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "972",
+      "images": {
+        "Mimic Tear Ashes": "3-f97caf3e"
+      }
     },
     "miquella-the-kind": {
       "script": "custom/cards/elr/miquella_the_kind.txt",
@@ -5433,6 +5730,33 @@
         "Raya Lucaria Grand Library": "2-1a5fd321"
       }
     },
+    "rebirth-monument": {
+      "script": "custom/cards/elr/rebirth_monument.txt",
+      "pool": true,
+      "id": "978b614d-e93b-5d52-a9d3-2aa5935857ff",
+      "oracle_id": "a5f41285-3c6a-577c-896b-74943cce2d3e",
+      "collector_number": "rebirth-monument",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "67802c3d409045ba",
+      "fields": [
+        {
+          "name": "Rebirth Monument",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, put a +1/+1 counter on up to one target noncreature artifact you control.\n{T}: Add {W} or {U}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "961",
+      "images": {
+        "Rebirth Monument": "3-0b5c8d4f"
+      }
+    },
     "recusant-bernahl": {
       "script": "custom/cards/elr/recusant_bernahl.txt",
       "pool": true,
@@ -5541,6 +5865,33 @@
         "Rellana, Twin Moon Knight": "8-fc3045fa"
       }
     },
+    "renna-the-witch": {
+      "script": "custom/cards/elr/renna_the_witch.txt",
+      "pool": true,
+      "id": "b547b246-c301-50a0-b166-601e949814cc",
+      "oracle_id": "8c46885d-555a-52e8-ab27-7de18a172c88",
+      "collector_number": "renna-the-witch",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "0d7690a37aaf5d54",
+      "fields": [
+        {
+          "name": "Renna, the Witch",
+          "mana_cost": "{2}{U}",
+          "type_line": "Legendary Creature — Spirit Wizard",
+          "oracle_text": "Whenever the first +1/+1 counter is put on an artifact you control, draw a card. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "956",
+      "images": {
+        "Renna, the Witch": "3-614df84e"
+      }
+    },
     "rennala-queen-of-the-full-moon": {
       "script": "custom/cards/elr/rennala_queen_of_the_full_moon.txt",
       "pool": true,
@@ -5593,6 +5944,33 @@
       "forge_number": "946",
       "images": {
         "Rock Sling": "2-a19989ad"
+      }
+    },
+    "roderika-spirit-tuner": {
+      "script": "custom/cards/elr/roderika_spirit_tuner.txt",
+      "pool": true,
+      "id": "f62d322d-0f34-5d2c-8b09-2a89d40c056b",
+      "oracle_id": "42b991a0-ae97-5b04-a9e8-f17372a7ddc0",
+      "collector_number": "roderika-spirit-tuner",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "1c404ebf9ea3220c",
+      "fields": [
+        {
+          "name": "Roderika, Spirit Tuner",
+          "mana_cost": "{1}{W}",
+          "type_line": "Legendary Creature — Human Artificer",
+          "oracle_text": "At the beginning of combat on your turn, up to one target Spirit you control gains vigilance until end of turn.\n{T}: Put a +1/+1 counter on target permanent. If it's a Spirit, put two +1/+1 counters on it instead. Activate only as a sorcery.",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "955",
+      "images": {
+        "Roderika, Spirit Tuner": "3-82f57738"
       }
     },
     "romina-saint-of-the-bud": {
@@ -6298,6 +6676,87 @@
       },
       "pool": false
     },
+    "spirit-calling-bell": {
+      "script": "custom/cards/elr/spirit_calling_bell.txt",
+      "pool": true,
+      "id": "2961f098-de5a-52f1-814b-1365be8c6145",
+      "oracle_id": "baba671a-4208-5a6a-ba85-14d84b977240",
+      "collector_number": "spirit-calling-bell",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "30a0c61c6da5f9dd",
+      "fields": [
+        {
+          "name": "Spirit Calling Bell",
+          "mana_cost": "{2}",
+          "type_line": "Artifact",
+          "oracle_text": "When this artifact enters, scry 2.\nActivated abilities of artifacts you control cost {1} less to activate. This effect can't reduce the mana in that cost to less than one mana.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "957",
+      "images": {
+        "Spirit Calling Bell": "3-91689f68"
+      }
+    },
+    "spirit-jellyfish-ashes": {
+      "script": "custom/cards/elr/spirit_jellyfish_ashes.txt",
+      "pool": true,
+      "id": "c987e49f-5115-5938-af81-d0f513e6f595",
+      "oracle_id": "2d172305-4660-53e3-a859-2f8e7fe0bb31",
+      "collector_number": "spirit-jellyfish-ashes",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "2c81e98deac7e7c2",
+      "fields": [
+        {
+          "name": "Spirit Jellyfish Ashes",
+          "mana_cost": "{U}",
+          "type_line": "Artifact — Ash",
+          "oracle_text": "Spirit Ashes 1—{1}{U} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put one on it.)\nAs long as this artifact has a +1/+1 counter on it, it's a Spirit artifact creature with flying and “Whenever this creature blocks, put a stun counter on target creature it's blocking.”",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "964",
+      "images": {
+        "Spirit Jellyfish Ashes": "4-c4e21f51"
+      }
+    },
+    "spirit-tuning": {
+      "script": "custom/cards/elr/spirit_tuning.txt",
+      "pool": true,
+      "id": "b62f88ac-a831-5003-8390-e0170f486d45",
+      "oracle_id": "21c6407b-9d82-5630-9b40-5016b0c520c1",
+      "collector_number": "spirit-tuning",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "2f2c4aae5c9bd053",
+      "fields": [
+        {
+          "name": "Spirit Tuning",
+          "mana_cost": "{W}",
+          "type_line": "Sorcery",
+          "oracle_text": "Put a +1/+1 counter on target artifact or creature you control. If that permanent is a Spirit, draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "960",
+      "images": {
+        "Spirit Tuning": "3-fa7b579e"
+      }
+    },
     "spiritcaller-snail": {
       "script": "custom/cards/elr/spiritcaller_snail.txt",
       "pool": true,
@@ -6458,6 +6917,33 @@
         "Starscourge Radahn": "8-686147b5"
       },
       "pool": false
+    },
+    "stormhawk-deenh": {
+      "script": "custom/cards/elr/stormhawk_deenh.txt",
+      "pool": true,
+      "id": "63ad7246-14bc-528c-8e6f-1b4af3038aa1",
+      "oracle_id": "4b608397-6990-551e-b6a6-e87d55da892f",
+      "collector_number": "stormhawk-deenh",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "78273263da594d8e",
+      "fields": [
+        {
+          "name": "Stormhawk Deenh",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Artifact — Ash",
+          "oracle_text": "Spirit Ashes 2—{1}{U}\nAs long as Deenh has a +1/+1 counter on it, it's a Bird Spirit artifact creature with flying and “Whenever this creature attacks, other attacking creatures you control get +1/+0 until end of turn.”",
+          "power": "0",
+          "toughness": "0",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "967",
+      "images": {
+        "Stormhawk Deenh": "3-9c34269d"
+      }
     },
     "strip-grace": {
       "script": "custom/cards/elr/strip_grace.txt",

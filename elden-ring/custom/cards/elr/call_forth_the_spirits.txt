@@ -1,0 +1,6 @@
+Name:Call Forth the Spirits
+ManaCost:2 U
+Types:Sorcery
+A:SP$ PutCounterAll | ValidCards$ Artifact.nonCreature+YouCtrl | CounterType$ P1P1 | CounterNum$ 1 | SubAbility$ DBDraw | SpellDescription$ Put a +1/+1 counter on each noncreature artifact you control.
+SVar:DBDraw:DB$ Draw | NumCards$ 1 | SpellDescription$ Draw a card.
+Oracle:Put a +1/+1 counter on each noncreature artifact you control.\nDraw a card.

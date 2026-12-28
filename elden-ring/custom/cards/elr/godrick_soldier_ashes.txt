@@ -1,0 +1,7 @@
+Name:Godrick Soldier Ashes
+ManaCost:W
+Types:Artifact Ash
+PT:0/1
+A:AB$ PutCounter | Cost$ 2 | Defined$ Self | SorcerySpeed$ True | IsPresent$ Card.Self+counters_EQ0_P1P1 | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_P1P1 | ConditionCompare$ GE1 | Named$ SpiritAshesTuning | PrecostDesc$ Spirit Ashes 2— | CostDesc$ {2} | SpellDescription$ If this artifact has no +1/+1 counters on it, put two +1/+1 counters on it. Activate only as a sorcery and only if this artifact has no +1/+1 counters on it.
+S:Mode$ Continuous | AffectedDefined$ Self | IsPresent$ Card.Self+counters_GE1_P1P1 | AddType$ Creature & Spirit & Soldier | SetPower$ 0 | SetToughness$ 1 | AddKeyword$ Vigilance | Description$ As long as this artifact has a +1/+1 counter on it, it's a Soldier Spirit artifact creature with vigilance.
+Oracle:Spirit Ashes 2—{2} (If this artifact has no +1/+1 counters on it, you may pay this cost as a sorcery to put two on it.)\nAs long as this artifact has a +1/+1 counter on it, it's a Soldier Spirit artifact creature with vigilance.

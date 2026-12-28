@@ -9,7 +9,7 @@ holds the approved precon lists. This fork's `master` branch holds the Forge imp
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/pics/ELR/helpers/<slug>/` rules reference images, named `front.png` and optionally `back.png` (downloaded)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons (`ELR Precon - <name>.dck`): Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult and Prince of Death;
+- `decks/constructed/` the 60-card precons (`ELR Precon - <name>.dck`): Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult, Prince of Death and [Spirit Tuning](decks/constructed/ELR%20Precon%20-%20Spirit%20Tuning.dck)
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
@@ -18,6 +18,11 @@ holds the approved precon lists. This fork's `master` branch holds the Forge imp
 `./run-web.sh` does the same for [MostCromulent's browser UI](../forge-gui-web/README.md)
 and prints a link for that session. Guests need a network route to the host.
 Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
+
+**Spirit Tuning** uses artifact Ashes. The first +1/+1 counter from any source wakes an Ash.
+Apply its printed base stats, keep the artifact type and turn on the abilities under 1+.
+Removing the last counter reverses the change. The Spirit Ashes activation itself requires
+zero +1/+1 counters and sorcery timing. Omen King's Vigil retains its graveyard ability.
 
 Headless check that a deck loads and plays (AI vs AI):
 

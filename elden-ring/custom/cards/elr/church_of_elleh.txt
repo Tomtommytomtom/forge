@@ -1,0 +1,7 @@
+Name:Church of Elleh
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplaceWith$ DBTap | ReplacementResult$ Updated | Description$ CARDNAME enters tapped unless you control an artifact.
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True | ConditionPresent$ Artifact.YouCtrl | ConditionCompare$ EQ0
+A:AB$ Mana | Cost$ T | Produced$ Combo W U | SpellDescription$ Add {W} or {U}.
+Oracle:This land enters tapped unless you control an artifact.\n{T}: Add {W} or {U}.

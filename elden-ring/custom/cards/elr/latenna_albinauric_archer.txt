@@ -1,0 +1,11 @@
+Name:Latenna, Albinauric Archer
+ManaCost:1 W
+Types:Legendary Artifact Ash
+PT:0/0
+A:AB$ PutCounter | Cost$ 1 W | Defined$ Self | SorcerySpeed$ True | IsPresent$ Card.Self+counters_EQ0_P1P1 | CounterType$ P1P1 | CounterNum$ 2 | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_P1P1 | ConditionCompare$ GE1 | Named$ SpiritAshesTuning | PrecostDesc$ Spirit Ashes 2— | CostDesc$ {1}{W} | SpellDescription$ If this artifact has no +1/+1 counters on it, put two +1/+1 counters on it. Activate only as a sorcery and only if this artifact has no +1/+1 counters on it.
+S:Mode$ Continuous | AffectedDefined$ Self | IsPresent$ Card.Self+counters_GE1_P1P1 | AddType$ Creature & Spirit & Archer | SetPower$ 0 | SetToughness$ 0 | AddKeyword$ Defender & Reach | AddAbility$ Cover | Description$ As long as Latenna has a +1/+1 counter on her, she's a Spirit Archer artifact creature with defender, reach, and “{T}: This creature deals damage equal to its power to target attacking or blocking creature.”
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigClue | TriggerDescription$ When CARDNAME enters, investigate.
+SVar:TrigClue:DB$ Investigate
+SVar:Cover:AB$ DealDamage | Cost$ T | ValidTgts$ Creature.attacking,Creature.blocking | TgtPrompt$ Select target attacking or blocking creature | NumDmg$ X | SpellDescription$ CARDNAME deals damage equal to her power to target attacking or blocking creature.
+SVar:X:Count$CardPower
+Oracle:When Latenna enters, investigate.\nSpirit Ashes 2—{1}{W}\nAs long as Latenna has a +1/+1 counter on her, she's a Spirit Archer artifact creature with defender, reach, and “{T}: This creature deals damage equal to its power to target attacking or blocking creature.”
