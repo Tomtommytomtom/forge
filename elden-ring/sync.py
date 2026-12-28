@@ -362,7 +362,9 @@ def write_edition(manifest):
         lines += [row for _, row in sorted(token_rows)]
     for section in sorted(custom_types):
         lines += ["", "[" + section + "]"]
-        lines += ["%s:%ss" % (name, name) for name in sorted(custom_types[section])]
+        for name in sorted(custom_types[section]):
+            plural = "Ashes" if name == "Ash" else name + "s"
+            lines.append(f"{name}:{plural}")
     os.makedirs(os.path.dirname(EDITION_FILE), exist_ok=True)
     with open(EDITION_FILE, "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")

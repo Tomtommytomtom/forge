@@ -16,6 +16,18 @@ PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4
 VERSION = "3-" + hashlib.sha256(PNG).hexdigest()[:8]
 
 
+class EditionTest(unittest.TestCase):
+    def test_artifact_subtypes_have_singular_and_plural_names(self):
+        card = {"collector_number": "1", "rarity": "common",
+                "fields": [{"name": "Example", "type_line": "Artifact — Ash Bell"}]}
+        with tempfile.TemporaryDirectory() as directory:
+            edition = Path(directory, "edition.txt")
+            with patch.multiple(sync, EDITION_FILE=str(edition), TOKENS_DIR=directory), \
+                    patch.object(sync, "known_subtypes", return_value=set()):
+                sync.write_edition({"cards": {"example": card}})
+            self.assertIn("[ArtifactTypes]\nAsh:Ashes\nBell:Bells\n", edition.read_text())
+
+
 class ImageSyncTest(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
