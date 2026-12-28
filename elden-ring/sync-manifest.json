@@ -856,6 +856,41 @@
         "Bolt of Gransax": "6-416e65b1"
       }
     },
+    "boss-encounter": {
+      "helper": true,
+      "pool": false,
+      "id": "f1b2b6ff-13af-5bdc-86a7-0d7080a809ae",
+      "oracle_id": "5dcb45e9-791e-54c9-88b1-f2e5f8075991",
+      "collector_number": "81",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5f8566c2d4b288aa",
+      "fields": [
+        {
+          "name": "Boss Encounter",
+          "mana_cost": "",
+          "type_line": "Helper",
+          "oracle_text": "Any player can attack a boss on their turn.\nPlayers who aren’t attacking can block for the boss.\nDamage to a boss removes that many defense counters.\nWhen the last counter is removed, the boss transforms. The player who removed it gains control of it.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        },
+        {
+          "name": "Fighting a Boss",
+          "mana_cost": "",
+          "type_line": "Helper",
+          "oracle_text": "A boss is a battle with no designated protector.\nYou can attack a boss even if you control it.\nOther players may block creatures attacking the boss.\nDamage removes defense counters one for one.\nWhoever removes the final counter gains control of the transformed boss.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "images": {
+        "front": "2-46d2f278",
+        "back": "2-6d4a9650"
+      }
+    },
     "cannon-of-haima": {
       "script": "custom/cards/elr/cannon_of_haima.txt",
       "pool": true,
@@ -5585,6 +5620,31 @@
       "forge_number": "1263",
       "images": {
         "Roots of the Haligtree": "2-6dff2728"
+      }
+    },
+    "rot-counters": {
+      "helper": true,
+      "pool": false,
+      "id": "5c908d65-e0e4-52ef-a664-091e699f2e75",
+      "oracle_id": "b69d8836-bf5f-5472-9574-7d89c1a27f5a",
+      "collector_number": "80",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "febcd718e6fb8575",
+      "fields": [
+        {
+          "name": "Rot Counters",
+          "mana_cost": "",
+          "type_line": "Helper",
+          "oracle_text": "At the beginning of each player's end step, that player loses life equal to the total number of rot counters on untapped permanents they control.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "images": {
+        "front": "2-6bda13c4"
       }
     },
     "rot-pot": {

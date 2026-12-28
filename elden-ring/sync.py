@@ -2,8 +2,8 @@
 """Sync Elden Ring cards from the design tool into Forge custom content.
 
 The design tool is the source of truth for what a card says. This script keeps
-a manifest (sync-manifest.json) that maps every tool card to its Forge script
-and records the tool revision the script was last written against.
+a manifest (sync-manifest.json) that maps playable cards and tokens to their
+Forge scripts and tracks the images of rules helpers separately.
 
 Commands:
   status            Compare the tool with the manifest. Changes nothing.
@@ -16,7 +16,7 @@ Commands:
                     a script skeleton; keyword-only cards are complete at once.
                     Tokens of the set are tracked the same way: their scripts go
                     to custom/tokens/elr/<slug>.txt and are used by cards through
-                    "TokenScript$ <slug>".
+                    "TokenScript$ <slug>". Helpers only download the reference images.
   done slug [...]   Mark the abilities of a card as reviewed for its pulled revision.
   show slug         Print what changed in the tool since the script was reviewed.
   skip slug reason  Record that a card is deliberately not implemented for now.
@@ -247,25 +247,30 @@ def matches_render(data, version):
 def pending_images(slug, card, entry):
     token = is_token(card)
     versions = entry.get("images", {})
-    for face in faces_of(card):
+    for index, face in enumerate(faces_of(card)):
         if not face["image"]:
             continue
-        if token:
+        key = face["name"]
+        if entry.get("helper"):
+            # A reference may reuse a card's name, or the same title on both sides.
+            key = "back" if index else "front"
+            target = os.path.join(PICS_DIR, "helpers", slug, key + ".png")
+        elif token:
             # Forge looks token pictures up as <collector number>_<token script>
             number = entry.get("forge_number") if entry.get("pool") else card["collector_number"]
             target = os.path.join(TOKEN_PICS_DIR, number + "_" + script_name(slug) + ".png")
         else:
             target = os.path.join(PICS_DIR, face["name"] + ".fullborder.png")
         version = image_version(face["image"])
-        if versions.get(face["name"]) == version and os.path.isfile(target):
+        if versions.get(key) == version and os.path.isfile(target):
             with open(target, "rb") as handle:
                 if matches_render(handle.read(), version):
                     continue
-        yield face, target, version
+        yield face, target, version, key
 
 
 def sync_images(slug, card, entry):
-    for face, target, version in pending_images(slug, card, entry):
+    for face, target, version, key in pending_images(slug, card, entry):
         req = urllib.request.Request(face["image"], headers={"User-Agent": "forge-elden-sync"})
         with urllib.request.urlopen(req, timeout=120) as resp:
             data = resp.read()
@@ -275,7 +280,7 @@ def sync_images(slug, card, entry):
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "wb") as handle:
             handle.write(data)
-        entry.setdefault("images", {})[face["name"]] = version
+        entry.setdefault("images", {})[key] = version
         print("  image  " + face["name"])
 
 
@@ -301,22 +306,23 @@ def type_section(type_line):
 
 
 def write_edition(manifest):
-    """The edition lists every tracked card; new subtypes are declared in the same file."""
+    """Only scripted cards and tokens belong in the edition."""
+    scripted = {slug: entry for slug, entry in manifest["cards"].items() if not entry.get("helper")}
     known = known_subtypes()
     custom_types = {}
     rows = []
     token_rows = []
     # Pool cards have no collector number in the tool; they get a stable one from 901 on.
-    taken = {entry.get("forge_number") for entry in manifest["cards"].values()}
-    for slug in sorted(manifest["cards"]):
-        entry = manifest["cards"][slug]
+    taken = {entry.get("forge_number") for entry in scripted.values()}
+    for slug in sorted(scripted):
+        entry = scripted[slug]
         if entry.get("pool") and not entry.get("forge_number"):
             number = POOL_FIRST_NUMBER
             while str(number) in taken:
                 number += 1
             entry["forge_number"] = str(number)
             taken.add(str(number))
-    for slug, entry in manifest["cards"].items():
+    for slug, entry in scripted.items():
         number = entry.get("forge_number") if entry.get("pool") else entry["collector_number"]
         sort_key = (int(re.sub(r"\D", "", number) or 0), number)
         if entry.get("token"):
@@ -340,7 +346,7 @@ def write_edition(manifest):
                     if word not in MAIN_TYPES and word not in known:
                         custom_types.setdefault(section, set()).add(word)
     # Subtypes a script grants with AddType$ (Preceptor Seluvis's Puppets) are declared as creature types.
-    for entry in manifest["cards"].values():
+    for entry in scripted.values():
         path = os.path.join(HERE, entry.get("script", ""))
         if not os.path.isfile(path):
             continue
@@ -383,6 +389,8 @@ def classify(entry, card):
     """State of one tracked card compared with the tool."""
     if card is None:
         return "removed"
+    if entry.get("helper", False) != (card.get("layout") == "helper"):
+        return "layout changed"
     if card["custom"]["rev"] != entry["rev"]:
         if rules_hash(rules_snapshot(card)) != entry["rules_hash"]:
             return "rules changed"
@@ -463,6 +471,7 @@ def cmd_status(manifest, remote, _args):
 
 def cmd_pull(manifest, remote, args):
     slugs = args or sorted(manifest["cards"])
+    update_edition = False
     for slug in slugs:
         entry = manifest["cards"].get(slug)
         card = remote.get(slug)
@@ -472,6 +481,13 @@ def cmd_pull(manifest, remote, args):
         if state == "removed":
             print("removed in tool, kept in Forge: " + slug)
             continue
+        if state == "layout changed":
+            sys.exit("%s changed between a helper and a scripted card. Review the conversion manually." % slug)
+        if entry.get("helper"):
+            record(entry, card)
+            sync_images(slug, card, entry)
+            continue
+        update_edition = True
         if state == "rules changed":
             entry.setdefault("reviewed_fields", entry["fields"])
             entry["needs_script"] = True
@@ -482,7 +498,8 @@ def cmd_pull(manifest, remote, args):
         record(entry, card)
         write_script(slug, card, create=False)
         sync_images(slug, card, entry)
-    write_edition(manifest)
+    if update_edition:
+        write_edition(manifest)
 
 
 def cmd_add(manifest, remote, args):
@@ -498,6 +515,13 @@ def cmd_add(manifest, remote, args):
         if slug in manifest.get("skipped", {}):
             sys.exit("%s is marked as skipped (%s), use: sync.py unskip %s" % (
                 slug, manifest["skipped"][slug]["reason"], slug))
+        if card.get("layout") == "helper":
+            entry = {"helper": True}
+            record(entry, card)
+            manifest["cards"][slug] = entry
+            sync_images(slug, card, entry)
+            print("helper         " + slug)
+            continue
         path = script_path(slug, is_token(card))
         existed = os.path.exists(path)
         entry = {"script": os.path.relpath(path, HERE)}
@@ -510,7 +534,6 @@ def cmd_add(manifest, remote, args):
         write_edition(manifest)  # assigns the pool number a token picture is named after
         sync_images(slug, card, entry)
         print("%-14s %s" % ("needs script" if entry["needs_script"] else "ready", slug))
-    write_edition(manifest)
 
 
 def cmd_done(manifest, _remote, args):
@@ -518,6 +541,8 @@ def cmd_done(manifest, _remote, args):
         entry = manifest["cards"].get(slug)
         if entry is None:
             sys.exit("not tracked: " + slug)
+        if entry.get("helper"):
+            sys.exit("helper has no script to review: " + slug)
         entry["needs_script"] = False
         entry.pop("reviewed_fields", None)
         print("reviewed at rev %s: %s" % (entry["rev"], slug))
@@ -528,6 +553,9 @@ def cmd_show(manifest, _remote, args):
         entry = manifest["cards"].get(slug)
         if entry is None:
             sys.exit("not tracked: " + slug)
+        if entry.get("helper"):
+            print(slug + ": reference images only, rev %s" % entry["rev"])
+            continue
         if not entry.get("needs_script"):
             print(slug + ": script is reviewed for rev %s" % entry["rev"])
             continue

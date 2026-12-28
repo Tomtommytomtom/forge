@@ -1,4 +1,4 @@
-"""Offline tests for card and token render syncing."""
+"""Offline tests for card, token and rules helper syncing."""
 import base64
 import hashlib
 import io
@@ -85,3 +85,45 @@ class ImageSyncTest(unittest.TestCase):
         self.pull(PNG)
         self.assertEqual(target.read_bytes(), PNG)
         self.assertIn("1 in sync", self.status())
+
+    def test_helper_tracks_each_side_without_a_script_or_edition_entry(self):
+        manifest = {"cards": {}}
+        self.card.update(id="printing", oracle_id="oracle", layout="helper", set="elden",
+                         collector_number="1", rarity="common", card_faces=[
+                             {"name": "Example", "oracle_text": "Front"},
+                             {"name": "Example", "oracle_text": "Back"}])
+        self.card["custom"]["status"] = "draft"
+        remote = {"guide": self.card}
+        folder = self.picture.parent / "helpers" / "guide"
+        edition = self.picture.parent / "edition.txt"
+        self.picture.write_bytes(b"existing playable card")
+        with patch.object(sync, "EDITION_FILE", str(edition)), patch.object(sync, "write_script") as script, \
+                patch("urllib.request.urlopen", side_effect=lambda *a, **kw: io.BytesIO(PNG)) as fetch, \
+                redirect_stdout(io.StringIO()):
+            sync.cmd_add(manifest, remote, ["guide"])
+            entry = manifest["cards"]["guide"]
+            self.assertEqual(entry["images"], {"front": VERSION, "back": VERSION})
+            self.assertEqual((folder / "front.png").read_bytes(), PNG)
+            self.assertEqual((folder / "back.png").read_bytes(), PNG)
+            self.assertEqual(self.picture.read_bytes(), b"existing playable card")
+            self.assertNotIn("script", entry)
+            self.card["custom"]["rev"] += 1
+            self.card["card_faces"][1]["oracle_text"] = "Revised back"
+            (folder / "back.png").write_bytes(b"invalid")
+            sync.cmd_pull(manifest, remote, ["guide"])
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual((folder / "back.png").read_bytes(), PNG)
+            self.assertEqual(entry["fields"][1]["oracle_text"], "Revised back")
+            self.assertEqual(sync.classify(entry, self.card), "in sync")
+            self.assertNotIn("needs_script", entry)
+            script.assert_not_called()
+            self.assertFalse(edition.exists())
+            sync.write_edition(manifest)
+            self.assertNotIn("Example", edition.read_text())
+            self.assertNotIn("forge_number", entry)
+
+    def test_layout_conversion_never_rewrites_a_script_as_a_helper(self):
+        self.card["layout"] = "helper"
+        with patch.object(sync, "write_script") as script, self.assertRaisesRegex(SystemExit, "helper"):
+            sync.cmd_pull({"cards": {"example": self.entry}}, {"example": self.card}, ["example"])
+        script.assert_not_called()

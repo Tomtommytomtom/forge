@@ -7,6 +7,7 @@ holds the approved precon lists. This fork's `master` branch holds the Forge imp
 - `custom/editions/Elden Ring Set.txt` the edition (code `ELR`, type Custom)
 - `custom/tokens/elr/` token scripts, used by cards through `TokenScript$ <file name>`
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
+- `custom/pics/ELR/helpers/<slug>/` rules reference images, named `front.png` and optionally `back.png` (downloaded)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
 - `decks/constructed/` the 60-card precons (`ELR Precon - <name>.dck`): Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult and Prince of Death;
   `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
@@ -28,8 +29,11 @@ For all precons against each other (matchup matrix, live results page, per-card 
 
 ## Syncing with the design tool
 
-`sync.py` reads the tool's public API and keeps `sync-manifest.json`, which maps each tool card (slug, ids)
-to its Forge script and records the tool revision the script was written against.
+`sync.py` reads the tool's public API and keeps `sync-manifest.json`, which records the synced revision
+of each card and maps playable cards and tokens to their Forge scripts.
+
+Rules helpers such as Rot Counters and Boss Encounter use the same `add` and `pull` commands.
+They sync as reference images only. They never receive a script, an edition entry or a deck slot.
 
 For one card, read its live design and history first. If the design already changed, sync that
 revision directly. For a new design change, save it in the tool with a reason before syncing.
