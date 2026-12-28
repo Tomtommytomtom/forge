@@ -145,7 +145,7 @@
       "collector_number": "alabaster-lord",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 3,
       "rules_hash": "afea04d7929ddb36",
       "fields": [
         {
@@ -161,7 +161,7 @@
       "needs_script": false,
       "forge_number": "954",
       "images": {
-        "Alabaster Lord": "2-babede99"
+        "Alabaster Lord": "3-c1d9fe85"
       }
     },
     "alecto-black-knife-ringleader": {

@@ -37,6 +37,10 @@ They sync as reference images only. They never receive a script, an edition entr
 
 For one card, read its live design and history first. If the design already changed, sync that
 revision directly. For a new design change, save it in the tool with a reason before syncing.
+
+Do not use AI-generated card art. Prefer an in-game Elden Ring screenshot when a card needs art.
+Keep the source and credit in the design tool and check the cropped image before syncing.
+
 Run the following commands from `elden-ring/` as appropriate.
 
     ./sync.py status          # what changed in the tool since the last sync
