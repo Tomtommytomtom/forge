@@ -1,0 +1,9 @@
+Name:Vyke, a Lord Denied
+ManaCost:3 B
+Types:Legendary Creature Human Knight
+PT:4/3
+K:Menace
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigReturn | TriggerDescription$ When CARDNAME dies, return up to one target instant, sorcery, or enchantment card from your graveyard to your hand.
+SVar:TrigReturn:DB$ ChangeZone | Origin$ Graveyard | Destination$ Hand | ValidTgts$ Instant.YouOwn,Sorcery.YouOwn,Enchantment.YouOwn | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target instant, sorcery, or enchantment card in your graveyard
+DeckHints:Ability$Mill|Graveyard
+Oracle:Menace\nWhen Vyke dies, return up to one target instant, sorcery, or enchantment card from your graveyard to your hand.

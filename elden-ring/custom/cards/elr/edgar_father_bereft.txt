@@ -1,0 +1,13 @@
+Name:Edgar, Father Bereft
+ManaCost:2 B
+Types:Legendary Creature Human Knight
+PT:2/3
+K:Lifelink
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ Whenever CARDNAME enters or attacks, each player mills two cards.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigMill | Secondary$ True | TriggerDescription$ Whenever CARDNAME enters or attacks, each player mills two cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 2
+S:Mode$ Continuous | AffectedDefined$ Self | AddPower$ 2 | IsPresent$ Card.YouOwn | PresentZone$ Graveyard | PresentCompare$ GE10 | Description$ CARDNAME gets +2/+0 as long as there are ten or more cards in your graveyard.
+SVar:HasAttackEffect:TRUE
+DeckHas:Ability$Mill|LifeGain
+DeckHints:Ability$Mill
+Oracle:Lifelink\nWhenever Edgar enters or attacks, each player mills two cards.\nEdgar gets +2/+0 as long as there are ten or more cards in your graveyard.

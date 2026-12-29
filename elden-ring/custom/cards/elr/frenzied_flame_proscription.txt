@@ -1,0 +1,8 @@
+Name:Frenzied Flame Proscription
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped unless there are three or more cards in your graveyard.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True | ConditionPresent$ Card.YouOwn | ConditionZone$ Graveyard | ConditionCompare$ LT3
+A:AB$ Mana | Cost$ T | Produced$ Combo U B | SpellDescription$ Add {U} or {B}.
+DeckHints:Ability$Mill
+Oracle:This land enters tapped unless there are three or more cards in your graveyard.\n{T}: Add {U} or {B}.

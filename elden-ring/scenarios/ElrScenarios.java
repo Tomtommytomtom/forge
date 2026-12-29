@@ -3267,4 +3267,159 @@ public class ElrScenarios extends AITest {
         eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
         eq("26 creatures", 26, deck.getMain().countAll(c -> c.getRules().getType().isCreature()));
     }
+
+    // ----------------------------------------------------------- Frenzied Flame #3, The One Great
+    void sc_pilgrimage_threshold() {
+        Card church = enter("Church of Inhibition", p);
+        check("the church enters tapped", church.isTapped(), "");
+        eq("church mills two of mine", 18, p.getCardsIn(ZoneType.Library).size());
+        eq("church mills two of theirs", 18, opp.getCardsIn(ZoneType.Library).size());
+        Card shut = enter("Frenzied Flame Proscription", p);
+        check("door stays shut at two", shut.isTapped(), "");
+        addCardToZone("Island", p, ZoneType.Graveyard);
+        Card open = enter("Frenzied Flame Proscription", p);
+        check("door opens at three", !open.isTapped(), "");
+        check("the other player's two do not suffice", enter("Frenzied Flame Proscription", opp).isTapped(), "");
+        for (Card land : Arrays.asList(church, open)) {
+            eq(land + " produces either color", "Combo U B", ability(cur(land), "Add").getParam("Produced"));
+        }
+    }
+    void sc_pilgrimage_rats_and_truth() {
+        Card rats = enter("Yellow-Eyed Rats", p);
+        check("rats have deathtouch", rats.hasKeyword("Deathtouch"), "");
+        kill(rats);
+        eq("rats mill three of mine", 17, p.getCardsIn(ZoneType.Library).size());
+        eq("rats mill three of theirs", 17, opp.getCardsIn(ZoneType.Library).size());
+        Card target = enter("Craw Wurm", opp);
+        cast(p, "What the Grapes Were", target);
+        check("three milled cards plus the rats kill a 6/4", target.getOwner().getCardsIn(ZoneType.Graveyard).contains(target), "");
+    }
+    void sc_pilgrimage_offering() {
+        p.getZone(ZoneType.Library).add(createCard("Island", p), 0);
+        cast(p, "Offer a Shabriri Grape");
+        eq("the gift draws the top card before milling", 1, count("Island", ZoneType.Hand));
+        eq("the card drawn does not land in the graveyard", 0, count("Island", ZoneType.Graveyard));
+        eq("the giver draws and mills three", 17, p.getCardsIn(ZoneType.Library).size());
+        eq("the opponent only mills three", 17, opp.getCardsIn(ZoneType.Library).size());
+    }
+    void sc_pilgrimage_light() {
+        String light = "Follow the Distant Light";
+        cast(p, light);
+        eq("first glimpse", 12, opp.getCardsIn(ZoneType.Library).size());
+        Card c = find(light, ZoneType.Graveyard);
+        SpellAbility flashback = GameActionUtil.getAlternativeCosts(spellOf(c, p), p, false).stream()
+                .filter(SpellAbility::isFlashback).findFirst().orElseThrow();
+        int before = untappedLands(p);
+        check("cast for flashback", ComputerUtil.handlePlayingSpellAbility(p, flashback, null), "");
+        resolveAll();
+        eq("flashback costs four", before - 4, untappedLands(p));
+        eq("both glimpses cost sixteen cards", 4, p.getCardsIn(ZoneType.Library).size());
+        eq("both players pay", 4, opp.getCardsIn(ZoneType.Library).size());
+        eq("the light is exiled", 1, count(light, ZoneType.Exile));
+    }
+    void sc_pilgrimage_hyetta() {
+        enter("Hyetta, Lightseeker", p);
+        Card group = enter("Tower Congregation", p);
+        check("the congregation stays on the tower", group.hasKeyword("Defender"), "");
+        eq("the congregation mills four", 16, opp.getCardsIn(ZoneType.Library).size());
+        eq("one creature from a batch of four", 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("three remain in our graveyard", 3, p.getCardsIn(ZoneType.Graveyard).size());
+        eq("the other player's creatures stay buried", 4, opp.getCardsIn(ZoneType.Graveyard).size());
+        phase(PhaseType.END_OF_TURN, p);
+        eq("the pilgrimage mills three more", 13, p.getCardsIn(ZoneType.Library).size());
+        eq("one return per turn even after a second batch", 1, p.getCardsIn(ZoneType.Hand).size());
+        game.onCleanupPhase();
+        phase(PhaseType.MAIN1, opp);
+        enter("Tower Congregation", opp);
+        eq("a new turn allows one more return", 2, p.getCardsIn(ZoneType.Hand).size());
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("no advance at their end step", 9, opp.getCardsIn(ZoneType.Library).size());
+    }
+    void sc_pilgrimage_blind_spot() {
+        enter("Hyetta, Lightseeker", p);
+        for (int i = 0; i < 3; i++) p.getZone(ZoneType.Library).add(createCard("Island", p), 0);
+        phase(PhaseType.END_OF_TURN, p);
+        eq("other players' creatures and one's own lands give no return", 0, count("Runeclaw Bear", ZoneType.Hand));
+        eq("Hyetta mills lands as well", 3, count("Island", ZoneType.Graveyard));
+    }
+    void sc_pilgrimage_eye() {
+        Card visitor = bf("Craw Wurm", p);
+        enter("Eye of the Watchtower", opp);
+        check("the gaze taps a visitor", visitor.isTapped(), "");
+        eq("the gaze stuns the visitor", 1, n(visitor, CounterEnumType.STUN));
+        Card a = bf("Runeclaw Bear", p), b = bf("Runeclaw Bear", p);
+        attackReal(a);
+        attackReal(b);
+        eq("each attacker mills its controller twice", 16, p.getCardsIn(ZoneType.Library).size());
+        eq("the tower's controller mills nothing", 20, opp.getCardsIn(ZoneType.Library).size());
+    }
+    void sc_pilgrimage_edgar() {
+        for (int i = 0; i < 7; i++) addCardToZone("Island", p, ZoneType.Graveyard);
+        Card edgar = enter("Edgar, Father Bereft", p);
+        eq("entry brings the graveyard to nine", 9, p.getCardsIn(ZoneType.Graveyard).size());
+        eq("nine is short of the bonus", "2/3", pt(edgar));
+        attackReal(edgar);
+        eq("attack crosses the threshold", "4/3", pt(edgar));
+        eq("entry and attack mill the opponent too", 16, opp.getCardsIn(ZoneType.Library).size());
+        check("Edgar has lifelink", edgar.hasKeyword("Lifelink"), "");
+    }
+    void sc_pilgrimage_vyke() {
+        String embrace = "Embrace of the Three Fingers";
+        addCardToZone(embrace, p, ZoneType.Graveyard);
+        Card vyke = enter("Vyke, a Lord Denied", p);
+        check("Vyke has menace", vyke.hasKeyword("Menace"), "");
+        kill(vyke);
+        eq("Vyke's last gift recovers a milled ending", 1, count(embrace, ZoneType.Hand));
+        eq("Vyke cannot return himself", 1, count("Vyke, a Lord Denied", ZoneType.Graveyard));
+    }
+    void sc_pilgrimage_one_great() {
+        enter("Yellow-Eyed Rats", p);
+        enter("Craw Wurm", opp);
+        enter("Eye of the Watchtower", p);
+        cast(p, "Return to the One Great");
+        eq("both armies disappear", 0, nonland(Card::isCreature).size());
+        eq("the eye survives", 1, count("Eye of the Watchtower", ZoneType.Battlefield));
+        eq("six cards plus three from the rats", 11, p.getCardsIn(ZoneType.Library).size());
+        eq("both libraries pay", 11, opp.getCardsIn(ZoneType.Library).size());
+    }
+    void sc_pilgrimage_embrace() {
+        fillLibrary(opp, 5);
+        enter("Embrace of the Three Fingers", p);
+        eq("half of twenty milled", 10, p.getCardsIn(ZoneType.Library).size());
+        eq("half of twenty-five rounds up independently", 12, opp.getCardsIn(ZoneType.Library).size());
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("the opponent's end step is safe", 12, opp.getCardsIn(ZoneType.Library).size());
+        enter("Tower Congregation", p);
+        phase(PhaseType.END_OF_TURN, p);
+        eq("one library is down to three", 3, p.getCardsIn(ZoneType.Library).size());
+        eq("the other still has five", 5, opp.getCardsIn(ZoneType.Library).size());
+        check("one library at three cannot win", !game.isGameOver(), "");
+        phase(PhaseType.END_OF_TURN, p);
+        check("zero and two win together", p.hasWon() && game.isGameOver(), "");
+    }
+    void sc_pilgrimage_three_each() {
+        enter("Embrace of the Three Fingers", p);
+        enter("Tower Congregation", p);
+        eq("six cards before the trigger", 6, p.getCardsIn(ZoneType.Library).size());
+        phase(PhaseType.END_OF_TURN, p);
+        check("checks after milling and includes exactly three", p.hasWon() && game.isGameOver(), "");
+    }
+    void sc_pilgrimage_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Frenzied Flame #3.dck"));
+        eq("The One Great loads all cards", 60, deck.getMain().countAll());
+        eq("all nonbasics use the custom printing", 44, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        eq("16 creatures to find", 16, deck.getMain().countAll(c -> c.getRules().getType().isCreature()));
+    }
+    void sc_pilgrimage_last_draw() {
+        cast(p, "Follow the Distant Light");
+        cast(p, "Follow the Distant Light");
+        enter("Tower Congregation", p);
+        eq("no cards left for either player", 0, game.getCardsIn(ZoneType.Library).size());
+        check("empty libraries alone do not end the game", !game.isGameOver(), "");
+        opp.drawCard();
+        resolveAll();
+        check("without an Embrace the next player to draw loses", opp.hasLost() && p.hasWon(), "");
+    }
 }

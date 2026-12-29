@@ -1,0 +1,10 @@
+Name:Church of Inhibition
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME enters, each player mills two cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 2
+A:AB$ Mana | Cost$ T | Produced$ Combo U B | SpellDescription$ Add {U} or {B}.
+DeckHas:Ability$Mill
+Oracle:This land enters tapped.\nWhen this land enters, each player mills two cards.\n{T}: Add {U} or {B}.

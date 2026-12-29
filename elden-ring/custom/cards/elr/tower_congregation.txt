@@ -1,0 +1,9 @@
+Name:Tower Congregation
+ManaCost:1 U
+Types:Creature Human Cleric
+PT:0/4
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME enters, each player mills four cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 4
+DeckHas:Ability$Mill
+Oracle:Defender\nWhen this creature enters, each player mills four cards.

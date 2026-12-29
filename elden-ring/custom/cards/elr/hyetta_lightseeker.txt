@@ -1,0 +1,11 @@
+Name:Hyetta, Lightseeker
+ManaCost:1 U B
+Types:Legendary Creature Human Cleric
+PT:1/4
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your end step, each player mills three cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 3
+T:Mode$ ChangesZoneAll | ValidCards$ Creature.YouOwn | Origin$ Library | Destination$ Graveyard | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigReturn | TriggerDescription$ Whenever one or more creature cards are put into your graveyard from your library, return one of them to your hand. This ability triggers only once each turn.
+SVar:TrigReturn:DB$ ChangeZone | ChooseFromDefined$ TriggeredCards | ChangeNum$ 1 | Mandatory$ True | Hidden$ True | Origin$ Graveyard | Destination$ Hand
+DeckHas:Ability$Mill
+DeckHints:Ability$Mill
+Oracle:At the beginning of your end step, each player mills three cards.\nWhenever one or more creature cards are put into your graveyard from your library, return one of them to your hand. This ability triggers only once each turn.

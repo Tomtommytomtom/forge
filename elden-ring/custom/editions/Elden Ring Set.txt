@@ -164,6 +164,19 @@ Type=Custom
 981 R The Caravan's Last Cry
 982 C Caravan Encampment
 983 R Grave of the Forsaken
+984 C Yellow-Eyed Rats
+985 C Offer a Shabriri Grape
+986 C Tower Congregation
+987 U What the Grapes Were
+988 U Follow the Distant Light
+989 R Hyetta, Lightseeker
+990 U Eye of the Watchtower
+991 R Edgar, Father Bereft
+992 R Vyke, a Lord Denied
+993 M Embrace of the Three Fingers
+994 R Return to the One Great
+995 C Church of Inhibition
+996 U Frenzied Flame Proscription
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier

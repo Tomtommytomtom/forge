@@ -1,0 +1,9 @@
+Name:Yellow-Eyed Rats
+ManaCost:B
+Types:Creature Rat
+PT:1/1
+K:Deathtouch
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigMill | TriggerDescription$ When CARDNAME dies, each player mills three cards.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 3
+DeckHas:Ability$Mill
+Oracle:Deathtouch\nWhen this creature dies, each player mills three cards.

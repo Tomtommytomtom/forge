@@ -1,0 +1,7 @@
+Name:Return to the One Great
+ManaCost:3 U B
+Types:Sorcery
+A:SP$ DestroyAll | ValidCards$ Creature | SubAbility$ DBMill | SpellDescription$ Destroy all creatures. Each player mills six cards.
+SVar:DBMill:DB$ Mill | Defined$ Player | NumCards$ 6
+DeckHas:Ability$Mill
+Oracle:Destroy all creatures. Each player mills six cards.

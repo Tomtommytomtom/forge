@@ -1317,6 +1317,33 @@
         "Church of Elleh": "2-96294d92"
       }
     },
+    "church-of-inhibition": {
+      "script": "custom/cards/elr/church_of_inhibition.txt",
+      "pool": true,
+      "id": "161b4e9b-cb8d-5235-8eba-3370919462fc",
+      "oracle_id": "6c70b3ce-4504-5585-8601-2ea9971b82c7",
+      "collector_number": "church-of-inhibition",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5a9c0a4283635c08",
+      "fields": [
+        {
+          "name": "Church of Inhibition",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, each player mills two cards.\n{T}: Add {U} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "995",
+      "images": {
+        "Church of Inhibition": "2-395fc87c"
+      }
+    },
     "church-of-vows": {
       "script": "custom/cards/elr/church_of_vows.txt",
       "pool": true,
@@ -2098,6 +2125,33 @@
         "Eclipse Shotel": "2-c1fcc2f3"
       }
     },
+    "edgar-father-bereft": {
+      "script": "custom/cards/elr/edgar_father_bereft.txt",
+      "pool": true,
+      "id": "b67b5b85-8e9e-55ff-bf4e-7b758020c81b",
+      "oracle_id": "5afa9864-8fa9-516b-90f0-d3f7e6d78d1e",
+      "collector_number": "edgar-father-bereft",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "00f2322f2e52cebb",
+      "fields": [
+        {
+          "name": "Edgar, Father Bereft",
+          "mana_cost": "{2}{B}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Lifelink\nWhenever Edgar enters or attacks, each player mills two cards.\nEdgar gets +2/+0 as long as there are ten or more cards in your graveyard.",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "991",
+      "images": {
+        "Edgar, Father Bereft": "2-974ad1fe"
+      }
+    },
     "electrify-armament": {
       "script": "custom/cards/elr/electrify_armament.txt",
       "pool": true,
@@ -2150,6 +2204,33 @@
       "forge_number": "1115",
       "images": {
         "Elphael, Brace of the Haligtree": "2-b2b325e9"
+      }
+    },
+    "embrace-of-the-three-fingers": {
+      "script": "custom/cards/elr/embrace_of_the_three_fingers.txt",
+      "pool": true,
+      "id": "d3cefac1-2c38-5b95-b73d-f982e61d429c",
+      "oracle_id": "e5348b9c-d931-5aac-b721-5cabad0f3bdf",
+      "collector_number": "embrace-of-the-three-fingers",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "368a88789364f524",
+      "fields": [
+        {
+          "name": "Embrace of the Three Fingers",
+          "mana_cost": "{2}{B}{B}",
+          "type_line": "Legendary Enchantment",
+          "oracle_text": "When Embrace of the Three Fingers enters, each player mills half their library, rounded up.\nAt the beginning of your end step, each player mills three cards. Then if each player has three or fewer cards in their library, you win the game.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "993",
+      "images": {
+        "Embrace of the Three Fingers": "2-1136ee38"
       }
     },
     "entombed-musician": {
@@ -2257,6 +2338,33 @@
       "forge_number": "1152",
       "images": {
         "Erdtree Burial Watchdog": "5-84039cae"
+      }
+    },
+    "eye-of-the-watchtower": {
+      "script": "custom/cards/elr/eye_of_the_watchtower.txt",
+      "pool": true,
+      "id": "b6608ce9-3481-5fae-9796-4be77fb9ee9a",
+      "oracle_id": "958eba0e-b709-5f09-8637-9b98fc2e5d2d",
+      "collector_number": "eye-of-the-watchtower",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "b703ebceb8ea1c85",
+      "fields": [
+        {
+          "name": "Eye of the Watchtower",
+          "mana_cost": "{2}{U}",
+          "type_line": "Enchantment",
+          "oracle_text": "When this enchantment enters, tap up to one target creature and put a stun counter on it.\nWhenever a creature attacks you, its controller mills two cards.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "990",
+      "images": {
+        "Eye of the Watchtower": "2-c4a5c811"
       }
     },
     "fallingstar-beast": {
@@ -2529,6 +2637,33 @@
       },
       "forge_number": "904"
     },
+    "follow-the-distant-light": {
+      "script": "custom/cards/elr/follow_the_distant_light.txt",
+      "pool": true,
+      "id": "56e63c63-94a2-5958-920b-f96bc1153304",
+      "oracle_id": "28640aa8-659f-5f24-a007-ba6b781978f4",
+      "collector_number": "follow-the-distant-light",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "a5ccc59e4742ab4f",
+      "fields": [
+        {
+          "name": "Follow the Distant Light",
+          "mana_cost": "{1}{U}",
+          "type_line": "Sorcery",
+          "oracle_text": "Each player mills eight cards.\nFlashback {3}{U}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "988",
+      "images": {
+        "Follow the Distant Light": "3-de4004c6"
+      }
+    },
     "formless-mother": {
       "script": "custom/cards/elr/formless_mother.txt",
       "pool": true,
@@ -2554,6 +2689,33 @@
       "forge_number": "953",
       "images": {
         "Accursed Blood Communion": "3-7b0dc15a"
+      }
+    },
+    "frenzied-flame-proscription": {
+      "script": "custom/cards/elr/frenzied_flame_proscription.txt",
+      "pool": true,
+      "id": "6552de28-a181-5bd1-9c91-cb7cd81c2d66",
+      "oracle_id": "fe869926-4747-52d3-8777-ee989bab93ac",
+      "collector_number": "frenzied-flame-proscription",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4d0de562f5d5ed88",
+      "fields": [
+        {
+          "name": "Frenzied Flame Proscription",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped unless there are three or more cards in your graveyard.\n{T}: Add {U} or {B}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "996",
+      "images": {
+        "Frenzied Flame Proscription": "2-b55146b1"
       }
     },
     "frenzied-outcast": {
@@ -3558,6 +3720,33 @@
       "forge_number": "933",
       "images": {
         "Human Serpent": "2-1cb74de9"
+      }
+    },
+    "hyetta-lightseeker": {
+      "script": "custom/cards/elr/hyetta_lightseeker.txt",
+      "pool": true,
+      "id": "30f399ee-572a-5204-97f2-0ccf489e2df4",
+      "oracle_id": "b729e54a-b4f8-514e-9da3-1acf82f62bf1",
+      "collector_number": "hyetta-lightseeker",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "2e3ee4e346e21442",
+      "fields": [
+        {
+          "name": "Hyetta, Lightseeker",
+          "mana_cost": "{1}{U}{B}",
+          "type_line": "Legendary Creature — Human Cleric",
+          "oracle_text": "At the beginning of your end step, each player mills three cards.\nWhenever one or more creature cards are put into your graveyard from your library, return one of them to your hand. This ability triggers only once each turn.",
+          "power": "1",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "989",
+      "images": {
+        "Hyetta, Lightseeker": "2-00bf0142"
       }
     },
     "igon-drake-warrior": {
@@ -5349,6 +5538,33 @@
       },
       "pool": false
     },
+    "offer-a-shabriri-grape": {
+      "script": "custom/cards/elr/offer_a_shabriri_grape.txt",
+      "pool": true,
+      "id": "7fe5768d-04cc-5066-8c09-6ec00612dee7",
+      "oracle_id": "cdb98041-a349-591c-9cc0-21fb5e3632e8",
+      "collector_number": "offer-a-shabriri-grape",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "788c2a94a7fc91b5",
+      "fields": [
+        {
+          "name": "Offer a Shabriri Grape",
+          "mana_cost": "{U}",
+          "type_line": "Sorcery",
+          "oracle_text": "Draw a card. Each player mills three cards.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "985",
+      "images": {
+        "Offer a Shabriri Grape": "3-0d58aa23"
+      }
+    },
     "oracle-envoy": {
       "script": "custom/cards/elr/oracle_envoy.txt",
       "pool": true,
@@ -6160,6 +6376,33 @@
       "forge_number": "1209",
       "images": {
         "Rennala, Queen of the Full Moon": "6-0c1a6ba9"
+      }
+    },
+    "return-to-the-one-great": {
+      "script": "custom/cards/elr/return_to_the_one_great.txt",
+      "pool": true,
+      "id": "4cdb519d-12c5-5798-838a-b80ea888637f",
+      "oracle_id": "8f966a90-43e0-5fad-a9a4-a4e39e5da1f0",
+      "collector_number": "return-to-the-one-great",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "bf61b97e74788683",
+      "fields": [
+        {
+          "name": "Return to the One Great",
+          "mana_cost": "{3}{U}{B}",
+          "type_line": "Sorcery",
+          "oracle_text": "Destroy all creatures. Each player mills six cards.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "994",
+      "images": {
+        "Return to the One Great": "2-7eba5a07"
       }
     },
     "roadside-peddler": {
@@ -7533,6 +7776,33 @@
         "Tibia Mariner": "3-d69e0f09"
       }
     },
+    "tower-congregation": {
+      "script": "custom/cards/elr/tower_congregation.txt",
+      "pool": true,
+      "id": "9a901680-d4ec-5de7-a876-4bd9620de6c2",
+      "oracle_id": "f4bf620c-1502-547d-8885-b734bf5937f7",
+      "collector_number": "tower-congregation",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "362f971917a496fc",
+      "fields": [
+        {
+          "name": "Tower Congregation",
+          "mana_cost": "{1}{U}",
+          "type_line": "Creature — Human Cleric",
+          "oracle_text": "Defender\nWhen this creature enters, each player mills four cards.",
+          "power": "0",
+          "toughness": "4",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "986",
+      "images": {
+        "Tower Congregation": "2-eeeff21f"
+      }
+    },
     "tree-sentinel": {
       "script": "custom/cards/elr/tree_sentinel.txt",
       "pool": true,
@@ -7749,6 +8019,33 @@
       },
       "forge_number": "928"
     },
+    "vyke-a-lord-denied": {
+      "script": "custom/cards/elr/vyke_a_lord_denied.txt",
+      "pool": true,
+      "id": "dde43599-5a89-536f-bb54-46559fcbf44c",
+      "oracle_id": "f12e1c56-d93f-52b9-b86d-40fce5c91276",
+      "collector_number": "vyke-a-lord-denied",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "3708e391187518e3",
+      "fields": [
+        {
+          "name": "Vyke, a Lord Denied",
+          "mana_cost": "{3}{B}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Menace\nWhen Vyke dies, return up to one target instant, sorcery, or enchantment card from your graveyard to your hand.",
+          "power": "4",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "992",
+      "images": {
+        "Vyke, a Lord Denied": "2-09bc4ca4"
+      }
+    },
     "wailing-dunes": {
       "script": "custom/cards/elr/wailing_dunes.txt",
       "pool": true,
@@ -7829,6 +8126,33 @@
       },
       "pool": false
     },
+    "what-the-grapes-were": {
+      "script": "custom/cards/elr/what_the_grapes_were.txt",
+      "pool": true,
+      "id": "804dd3aa-e189-5320-96df-8f176be7a298",
+      "oracle_id": "a277312e-2ee6-516c-959c-bcf18809f7b7",
+      "collector_number": "what-the-grapes-were",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "0a47b00e07b676bd",
+      "fields": [
+        {
+          "name": "What the Grapes Were",
+          "mana_cost": "{1}{B}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature gets -X/-X until end of turn, where X is the number of cards in your graveyard.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "987",
+      "images": {
+        "What the Grapes Were": "2-6f8a3cb8"
+      }
+    },
     "white-mask-varre": {
       "script": "custom/cards/elr/white_mask_varre.txt",
       "id": "9546faf3-4e2e-5541-9e77-ee2b8b2cf6d3",
@@ -7880,6 +8204,33 @@
       "forge_number": "1352",
       "images": {
         "Wormface": "3-8c77c9d6"
+      }
+    },
+    "yellow-eyed-rats": {
+      "script": "custom/cards/elr/yellow_eyed_rats.txt",
+      "pool": true,
+      "id": "6de5fdc3-56fc-5ef6-b6a9-7143ab661228",
+      "oracle_id": "88910408-681f-56e8-aa27-4a7702c0769a",
+      "collector_number": "yellow-eyed-rats",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "cadaedf4f87d6533",
+      "fields": [
+        {
+          "name": "Yellow-Eyed Rats",
+          "mana_cost": "{B}",
+          "type_line": "Creature — Rat",
+          "oracle_text": "Deathtouch\nWhen this creature dies, each player mills three cards.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "984",
+      "images": {
+        "Yellow-Eyed Rats": "2-cfebb4d3"
       }
     }
   },

@@ -1,0 +1,7 @@
+Name:Offer a Shabriri Grape
+ManaCost:U
+Types:Sorcery
+A:SP$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBMill | SpellDescription$ Draw a card. Each player mills three cards.
+SVar:DBMill:DB$ Mill | Defined$ Player | NumCards$ 3
+DeckHas:Ability$Mill
+Oracle:Draw a card. Each player mills three cards.

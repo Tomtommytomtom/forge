@@ -1,0 +1,7 @@
+Name:Follow the Distant Light
+ManaCost:1 U
+Types:Sorcery
+A:SP$ Mill | Defined$ Player | NumCards$ 8 | SpellDescription$ Each player mills eight cards.
+K:Flashback:3 U
+DeckHas:Ability$Mill|Graveyard
+Oracle:Each player mills eight cards.\nFlashback {3}{U}

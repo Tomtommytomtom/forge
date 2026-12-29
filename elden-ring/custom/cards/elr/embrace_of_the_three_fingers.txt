@@ -1,0 +1,14 @@
+Name:Embrace of the Three Fingers
+ManaCost:2 B B
+Types:Legendary Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigHalve | TriggerDescription$ When CARDNAME enters, each player mills half their library, rounded up.
+SVar:TrigHalve:DB$ RepeatEach | RepeatPlayers$ Player | RepeatSubAbility$ DBHalve
+SVar:DBHalve:DB$ Mill | Defined$ Player.IsRemembered | NumCards$ Half
+SVar:Half:PlayerCountRemembered$CardsInLibrary/HalfUp
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of your end step, each player mills three cards. Then if each player has three or fewer cards in their library, you win the game.
+SVar:TrigMill:DB$ Mill | Defined$ Player | NumCards$ 3 | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionCheckSVar$ LargestLibrary | ConditionSVarCompare$ LE3
+SVar:LargestLibrary:PlayerCountPlayers$HighestCardsInLibrary
+DeckHas:Ability$Mill
+DeckHints:Ability$Mill
+Oracle:When Embrace of the Three Fingers enters, each player mills half their library, rounded up.\nAt the beginning of your end step, each player mills three cards. Then if each player has three or fewer cards in their library, you win the game.
