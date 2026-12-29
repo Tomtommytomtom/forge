@@ -3681,6 +3681,20 @@ public class ElrScenarios extends AITest {
         eq("no bonus on combat damage", 13, opp.getLife());
     }
 
+    void sc_channel_two_seals() {
+        String seal = "Frenzied Flame Seal";
+        cast(p, seal);
+        cast(p, seal);
+        eq("both Seals stay on the battlefield", 2, count(seal, ZoneType.Battlefield));
+        payForFrenzy(0);
+        cast(p, "Unendurable Frenzy");
+        eq("both Seals boost the shot to four and the release to three", 13, opp.getLife());
+        eq("neither Seal increases the pilot's wounds", 18, p.getLife());
+        cast(opp, "Disenchant", find(seal, ZoneType.Battlefield));
+        cast(p, "Unendurable Frenzy");
+        eq("one remaining Seal boosts the shot to three and the release to two", 8, opp.getLife());
+    }
+
     void sc_channel_pierce() {
         Card bear = bf("Grizzly Bears", opp);
         cast(p, "Frenzied Burst", bear);

@@ -2807,13 +2807,13 @@
       "collector_number": "frenzied-flame-seal",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "3b5ed78289311a01",
+      "rev": 4,
+      "rules_hash": "a37cf5851ec37cf6",
       "fields": [
         {
           "name": "Frenzied Flame Seal",
           "mana_cost": "{1}{R}",
-          "type_line": "Legendary Enchantment",
+          "type_line": "Enchantment",
           "oracle_text": "If a red source you control would deal noncombat damage to an opponent, it deals that much damage plus 1 to that player instead.",
           "power": "",
           "toughness": "",
@@ -2823,7 +2823,7 @@
       "needs_script": false,
       "forge_number": "1021",
       "images": {
-        "Frenzied Flame Seal": "3-ecf43417"
+        "Frenzied Flame Seal": "4-267d9fb4"
       }
     },
     "frenzied-flame-village": {
