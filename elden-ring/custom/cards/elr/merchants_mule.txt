@@ -1,0 +1,10 @@
+Name:Merchant's Mule
+ManaCost:W
+Types:Creature Horse
+PT:0/3
+K:Defender
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When CARDNAME enters, you gain 2 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 2
+K:Cycling:1
+DeckHas:Ability$LifeGain
+Oracle:Defender\nWhen this creature enters, you gain 2 life.\nCycling {1}

@@ -1,0 +1,7 @@
+Name:Howling Nomad
+ManaCost:2 R
+Types:Creature Human Nomad
+PT:3/1
+K:Menace
+K:Cycling:PayLife<2>
+Oracle:Menace\nCycling—Pay 2 life.

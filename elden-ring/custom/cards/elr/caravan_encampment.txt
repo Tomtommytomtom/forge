@@ -1,0 +1,10 @@
+Name:Caravan Encampment
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap | Description$ CARDNAME enters tapped.
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigGain | TriggerDescription$ When CARDNAME enters, you gain 1 life.
+SVar:TrigGain:DB$ GainLife | Defined$ You | LifeAmount$ 1
+A:AB$ Mana | Cost$ T | Produced$ Combo R W | SpellDescription$ Add {R} or {W}.
+DeckHas:Ability$LifeGain
+Oracle:This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.

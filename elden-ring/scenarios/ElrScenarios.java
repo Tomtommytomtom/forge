@@ -3134,4 +3134,137 @@ public class ElrScenarios extends AITest {
         activate(p, cur(s2), "Draw a card", cur(k));
         check("Swamp of Aeonia sacrificed a rotten creature and drew", p.getCardsIn(ZoneType.Hand).size() >= hand + 1, "");
     }
+
+    // The Great Caravan. A discard is not necessarily a cycle.
+    void sc_caravan_road() {
+        phase(PhaseType.MAIN1, p);
+        int start = p.getLife();
+        Card mule = enter("Merchant's Mule", p);
+        check("the mule guards camp", mule.hasKeyword(Keyword.DEFENDER), pt(mule));
+        eq("provisions offset one life payment", start + 2, p.getLife());
+        Card keeper = enter("Keeper of the Code", p);
+        Card outcast = enter("Frenzied Outcast", p);
+        enter("Kalé, Voice of the Caravan", p);
+        enter("Entombed Musician", p);
+        Card blocker = enter("Craw Wurm", opp);
+        SpellAbility removal = spellOf(hand("Condemned for Heresy", p), p);
+        check("an untapped blocker is safe", !removal.canTarget(blocker), "");
+        discard(hand("Roadside Peddler", p));
+        eq("discarding doesn't grow the Keeper", 0, n(cur(keeper), CounterEnumType.P1P1));
+        activate(opp, hand("Merchant's Mule", opp), "Cycling");
+        eq("an opponent's cycle makes no Treasure", 0, count("Treasure Token", ZoneType.Battlefield));
+        check("the opponent's cycle leaves the blocker untapped", !cur(blocker).isTapped(), "");
+        check("no life lost, no double strike", !cur(outcast).hasKeyword(Keyword.DOUBLE_STRIKE), "");
+        int library = p.getCardsIn(ZoneType.Library).size();
+        activate(p, hand("Frenzied Outcast", p), "Cycling");
+        eq("the Outcast charges 2 life", start, p.getLife());
+        eq("cycling draws a replacement", library - 1, p.getCardsIn(ZoneType.Library).size());
+        eq("the cycled Outcast went underground", 1, count("Frenzied Outcast", ZoneType.Graveyard));
+        eq("first cycle gives Kalé one Treasure", 1, count("Treasure Token", ZoneType.Battlefield));
+        eq("first cycle grows the Keeper", "2/4", pt(cur(keeper)));
+        check("life gained earlier doesn't cancel Frenzy", cur(outcast).hasKeyword(Keyword.DOUBLE_STRIKE), "");
+        check("the musician opens the way for exile", cur(blocker).isTapped() && removal.canTarget(cur(blocker)), "");
+        Card next = enter("Hill Giant", opp);
+        activate(p, hand("Howling Nomad", p), "Cycling");
+        eq("cycling the Nomad spends another 2 life", start - 2, p.getLife());
+        eq("second cycle also grows the Keeper", "3/5", pt(cur(keeper)));
+        eq("only the first cycle pays Kalé", 1, count("Treasure Token", ZoneType.Battlefield));
+        check("only the first cycle taps a blocker", !cur(next).isTapped(), "");
+        cast(p, "Condemned for Heresy", cur(blocker));
+        eq("the tapped creature is exiled", 1, count("Craw Wurm", ZoneType.Exile));
+    }
+
+    void sc_caravan_last_cry() {
+        phase(PhaseType.MAIN1, p);
+        Card stay = enter("Keeper of the Code", p);
+        for (String name : new String[] {"Kalé, Voice of the Caravan", "Frenzied Outcast", "Howling Nomad", "Hill Giant", "Condemned for Heresy"})
+            addCardToZone(name, p, ZoneType.Graveyard);
+        addCardToZone("Grizzly Bears", opp, ZoneType.Graveyard);
+        int mine = p.getLife(), theirs = opp.getLife();
+        castNoResolve(p, "The Caravan's Last Cry");
+        eq("last cry charges life when cast", mine - 2, p.getLife());
+        resolveAll();
+        eq("four mana is too much", 1, count("Hill Giant", ZoneType.Graveyard));
+        eq("only creatures return", 1, count("Condemned for Heresy", ZoneType.Graveyard));
+        eq("only my graveyard", 1, count("Grizzly Bears", ZoneType.Graveyard));
+        check("permanent companions have no haste", !cur(stay).hasKeyword(Keyword.HASTE), "");
+        Card outcast = find("Frenzied Outcast", ZoneType.Battlefield);
+        check("the Outcast feels the life payment before it returned", outcast != null && outcast.hasKeyword(Keyword.DOUBLE_STRIKE), "");
+        for (String name : new String[] {"Kalé, Voice of the Caravan", "Frenzied Outcast", "Howling Nomad"}) {
+            Card returned = find(name, ZoneType.Battlefield);
+            check(name + " can attack now", returned != null && returned.hasKeyword(Keyword.HASTE), "");
+        }
+        combat();
+        eq("Kalé rallies the double striker and the Nomad for 4 + 6 + 4", theirs - 14, opp.getLife());
+        eq("the Keeper stayed behind", "1/3", pt(cur(stay)));
+        phase(PhaseType.END_OF_TURN, p);
+        for (String name : new String[] {"Kalé, Voice of the Caravan", "Frenzied Outcast", "Howling Nomad"})
+            eq(name + " leaves at the next end step", 1, count(name, ZoneType.Exile));
+        eq("the Keeper stays on the battlefield", 1, count("Keeper of the Code", ZoneType.Battlefield));
+    }
+
+    void sc_caravan_trade() {
+        phase(PhaseType.MAIN1, p);
+        Card keeper = enter("Keeper of the Code", p);
+        int start = p.getLife();
+        Card camp = enter("Caravan Encampment", p);
+        check("camp enters tapped", camp.isTapped(), "");
+        eq("camp restores 1 life", start + 1, p.getLife());
+        Card grave = enter("Grave of the Forsaken", p);
+        eq("only an untapped grave costs 2 life", grave.isTapped() ? start + 1 : start - 1, p.getLife());
+        int before = p.getCardsIn(ZoneType.Library).size();
+        for (int i = 0; i < 3; i++) hand("Mountain", p);
+        enter("Roadside Peddler", p);
+        eq("rummaging draws a card", before - 1, p.getCardsIn(ZoneType.Library).size());
+        eq("a trade does not count as a cycle", 0, n(cur(keeper), CounterEnumType.P1P1));
+        eq("one of the spare lands went to the graveyard", 1, count("Mountain", ZoneType.Graveyard));
+        p.setLife(1, null);
+        check("the grave enters tapped when its cost cannot be paid", enter("Grave of the Forsaken", p).isTapped(), "");
+        eq("the player keeps the last point of life", 1, p.getLife());
+    }
+
+    void sc_caravan_no_frenzy() {
+        Card outcast = bf("Frenzied Outcast", p);
+        bf("Kalé, Voice of the Caravan", p);
+        phase(PhaseType.MAIN1, p);
+        p.setLife(p.getLife() - 1, null);
+        game.getAction().checkStaticAbilities();
+        check("one life is short of Frenzy", !cur(outcast).hasKeyword(Keyword.DOUBLE_STRIKE), "");
+        int before = opp.getLife();
+        combat();
+        eq("no rally or double strike", before - 5, opp.getLife());
+    }
+
+    void sc_caravan_punish() {
+        phase(PhaseType.MAIN1, p);
+        addCardToZone("Merchant's Mule", p, ZoneType.Graveyard);
+        addCardToZone("Howling Nomad", p, ZoneType.Graveyard);
+        cast(p, "The Caravan's Last Cry");
+        Card victim = find("Howling Nomad", ZoneType.Battlefield);
+        kill(victim);
+        enter("Howling Nomad", p);
+        phase(PhaseType.END_OF_TURN, p);
+        eq("a death gets through to the graveyard", 1, count("Howling Nomad", ZoneType.Graveyard));
+        eq("another permanent with the same name is safe", 1, count("Howling Nomad", ZoneType.Battlefield));
+        eq("only the surviving returnee is exiled", 1, count("Merchant's Mule", ZoneType.Exile));
+    }
+
+    void sc_caravan_countered() {
+        phase(PhaseType.MAIN1, p);
+        addCardToZone("Merchant's Mule", p, ZoneType.Graveyard);
+        int start = p.getLife();
+        castNoResolve(p, "The Caravan's Last Cry");
+        cast(opp, "Counterspell", game.getStack().peekAbility());
+        eq("countering doesn't refund life", start - 2, p.getLife());
+        eq("the Mule remains buried", 1, count("Merchant's Mule", ZoneType.Graveyard));
+    }
+
+    void sc_caravan_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Frenzied Flame #2.dck"));
+        eq("The Great Caravan loads all cards", 60, deck.getMain().countAll());
+        eq("all nonbasics use the custom printing", 44, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        eq("26 creatures", 26, deck.getMain().countAll(c -> c.getRules().getType().isCreature()));
+    }
 }

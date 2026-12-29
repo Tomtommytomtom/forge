@@ -1,0 +1,9 @@
+Name:Entombed Musician
+ManaCost:2 W
+Types:Creature Human Bard
+PT:2/3
+T:Mode$ Cycled | ValidCard$ Card.Other | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield | Execute$ TrigTap | TriggerDescription$ Whenever you cycle another card for the first time each turn, tap up to one target creature an opponent controls.
+SVar:TrigTap:DB$ Tap | ValidTgts$ Creature.OppCtrl | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target creature an opponent controls
+K:Cycling:1
+DeckHints:Keyword$Cycling
+Oracle:Whenever you cycle another card for the first time each turn, tap up to one target creature an opponent controls.\nCycling {1}

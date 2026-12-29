@@ -1,0 +1,10 @@
+Name:Keeper of the Code
+ManaCost:1 W
+Types:Creature Human Nomad
+PT:1/3
+T:Mode$ Cycled | ValidCard$ Card.Other | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigGrow | TriggerDescription$ Whenever you cycle another card, put a +1/+1 counter on CARDNAME.
+SVar:TrigGrow:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | CounterNum$ 1
+K:Cycling:1
+DeckHas:Ability$Counters
+DeckHints:Keyword$Cycling
+Oracle:Whenever you cycle another card, put a +1/+1 counter on this creature.\nCycling {1}

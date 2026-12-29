@@ -1,0 +1,10 @@
+Name:Roadside Peddler
+ManaCost:1 R
+Types:Creature Human Nomad
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigTrade | TriggerDescription$ When CARDNAME enters, you may discard a card. If you do, draw a card.
+SVar:TrigTrade:AB$ Draw | Cost$ Discard<1/Card> | NumCards$ 1
+K:Cycling:1
+DeckHas:Ability$Discard
+DeckHints:Keyword$Madness
+Oracle:When this creature enters, you may discard a card. If you do, draw a card.\nCycling {1}

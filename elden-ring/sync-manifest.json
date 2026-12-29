@@ -1026,6 +1026,33 @@
         "Cannon of Haima": "2-1cbc6e8a"
       }
     },
+    "caravan-encampment": {
+      "script": "custom/cards/elr/caravan_encampment.txt",
+      "pool": true,
+      "id": "0e5291e6-b978-5947-b1e4-ae01350cf5ec",
+      "oracle_id": "4a557ae5-f1bc-5f7f-94c7-dc422f682ccd",
+      "collector_number": "caravan-encampment",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4f6aa4b7ec62e91a",
+      "fields": [
+        {
+          "name": "Caravan Encampment",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you gain 1 life.\n{T}: Add {R} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "982",
+      "images": {
+        "Caravan Encampment": "2-6e4e315b"
+      }
+    },
     "caria-manor": {
       "script": "custom/cards/elr/caria_manor.txt",
       "pool": true,
@@ -1396,6 +1423,33 @@
       "forge_number": "1215",
       "images": {
         "Comet Azur": "3-54b3f8f7"
+      }
+    },
+    "condemned-for-heresy": {
+      "script": "custom/cards/elr/condemned_for_heresy.txt",
+      "pool": true,
+      "id": "35b5dc66-c6e5-543e-966a-b710eec4619d",
+      "oracle_id": "27ebd62e-4502-5c1b-9b0b-841c8d65d9f2",
+      "collector_number": "condemned-for-heresy",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "6ae4b128489c3cfb",
+      "fields": [
+        {
+          "name": "Condemned for Heresy",
+          "mana_cost": "{1}{W}",
+          "type_line": "Instant",
+          "oracle_text": "Exile target tapped creature.\nCycling {2}",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "980",
+      "images": {
+        "Condemned for Heresy": "2-694b0b6d"
       }
     },
     "crimson-tear": {
@@ -2098,6 +2152,33 @@
         "Elphael, Brace of the Haligtree": "2-b2b325e9"
       }
     },
+    "entombed-musician": {
+      "script": "custom/cards/elr/entombed_musician.txt",
+      "pool": true,
+      "id": "3280ca81-71a9-521b-92df-8de6fe47bbbb",
+      "oracle_id": "39829f3b-243b-54bd-94c9-301bfb9703b6",
+      "collector_number": "entombed-musician",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "79bc87c0d8c28d31",
+      "fields": [
+        {
+          "name": "Entombed Musician",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Human Bard",
+          "oracle_text": "Whenever you cycle another card for the first time each turn, tap up to one target creature an opponent controls.\nCycling {1}",
+          "power": "2",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "977",
+      "images": {
+        "Entombed Musician": "2-ada06ec4"
+      }
+    },
     "erdtree-avatar": {
       "script": "custom/cards/elr/erdtree_avatar.txt",
       "pool": true,
@@ -2473,6 +2554,33 @@
       "forge_number": "953",
       "images": {
         "Accursed Blood Communion": "3-7b0dc15a"
+      }
+    },
+    "frenzied-outcast": {
+      "script": "custom/cards/elr/frenzied_outcast.txt",
+      "pool": true,
+      "id": "d94f44d4-c1a6-5a7c-b143-b0d9ccfa2c6b",
+      "oracle_id": "5a0459c9-c3e0-5225-9f46-984e38be377f",
+      "collector_number": "frenzied-outcast",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "bd70141b5a3449a2",
+      "fields": [
+        {
+          "name": "Frenzied Outcast",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human Nomad",
+          "oracle_text": "Frenzy — As long as you've lost 2 or more life this turn, this creature has double strike.\nCycling—{R}, Pay 2 life.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "976",
+      "images": {
+        "Frenzied Outcast": "2-e070d3be"
       }
     },
     "full-grown-fallingstar-beast": {
@@ -3102,6 +3210,33 @@
         "Grave Glovewort": "4-061636ad"
       }
     },
+    "grave-of-the-forsaken": {
+      "script": "custom/cards/elr/grave_of_the_forsaken.txt",
+      "pool": true,
+      "id": "b0c5b36d-7335-5ea3-bac5-1e4960b048f2",
+      "oracle_id": "168164f1-9570-5ed4-a3db-d8185650ee93",
+      "collector_number": "grave-of-the-forsaken",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "9538177dd48697e1",
+      "fields": [
+        {
+          "name": "Grave of the Forsaken",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "As this land enters, you may pay 2 life. If you don't, it enters tapped.\n{T}: Add {R} or {W}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "983",
+      "images": {
+        "Grave of the Forsaken": "2-1b439b04"
+      }
+    },
     "grave-warden-duelist": {
       "script": "custom/cards/elr/grave_warden_duelist.txt",
       "pool": true,
@@ -3370,6 +3505,33 @@
       },
       "pool": false
     },
+    "howling-nomad": {
+      "script": "custom/cards/elr/howling_nomad.txt",
+      "pool": true,
+      "id": "ad73a595-ce0c-547e-b194-ef902435a58c",
+      "oracle_id": "16867aaf-79b5-582f-b881-0d690f126ac4",
+      "collector_number": "howling-nomad",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "f317d302fff95c0b",
+      "fields": [
+        {
+          "name": "Howling Nomad",
+          "mana_cost": "{2}{R}",
+          "type_line": "Creature — Human Nomad",
+          "oracle_text": "Menace\nCycling—Pay 2 life.",
+          "power": "3",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "979",
+      "images": {
+        "Howling Nomad": "2-cf344727"
+      }
+    },
     "human-serpent-token": {
       "script": "custom/tokens/elr/human_serpent_token.txt",
       "token": true,
@@ -3476,6 +3638,60 @@
       "forge_number": "1203",
       "images": {
         "Juvenile Scholar": "2-5d2b5ead"
+      }
+    },
+    "kale-voice-of-the-caravan": {
+      "script": "custom/cards/elr/kale_voice_of_the_caravan.txt",
+      "pool": true,
+      "id": "8acc87f5-5051-5ef5-8c46-cb5877583222",
+      "oracle_id": "8c3a809d-bd77-52fa-9f89-e57119c043ca",
+      "collector_number": "kale-voice-of-the-caravan",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "bc90080eec0f7dfc",
+      "fields": [
+        {
+          "name": "Kalé, Voice of the Caravan",
+          "mana_cost": "{1}{R}{W}",
+          "type_line": "Legendary Creature — Human Nomad",
+          "oracle_text": "Whenever you cycle a card for the first time each turn, create a Treasure token.\nFrenzy — Whenever Kalé attacks, if you lost 2 or more life this turn, attacking creatures you control get +1/+0 until end of turn.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "978",
+      "images": {
+        "Kalé, Voice of the Caravan": "2-ead3b5c2"
+      }
+    },
+    "keeper-of-the-code": {
+      "script": "custom/cards/elr/keeper_of_the_code.txt",
+      "pool": true,
+      "id": "3548cce1-f055-558b-bab8-beb63a24b16f",
+      "oracle_id": "063611ff-8689-5aab-87c5-46368ac511c1",
+      "collector_number": "keeper-of-the-code",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "70919fcc73896807",
+      "fields": [
+        {
+          "name": "Keeper of the Code",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Nomad",
+          "oracle_text": "Whenever you cycle another card, put a +1/+1 counter on this creature.\nCycling {1}",
+          "power": "1",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "975",
+      "images": {
+        "Keeper of the Code": "2-5004d3ce"
       }
     },
     "kindness-of-gold": {
@@ -4513,6 +4729,33 @@
         "Mausoleum Knight": "6-2f3f639c"
       },
       "pool": false
+    },
+    "merchants-mule": {
+      "script": "custom/cards/elr/merchants_mule.txt",
+      "pool": true,
+      "id": "e47e833d-aa02-5eff-8833-0478a7efe04c",
+      "oracle_id": "d83360a3-0935-5bb2-9dfc-9030e6fe58c0",
+      "collector_number": "merchants-mule",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "e24296508031ecd4",
+      "fields": [
+        {
+          "name": "Merchant's Mule",
+          "mana_cost": "{W}",
+          "type_line": "Creature — Horse",
+          "oracle_text": "Defender\nWhen this creature enters, you gain 2 life.\nCycling {1}",
+          "power": "0",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "973",
+      "images": {
+        "Merchant's Mule": "3-119a8ee0"
+      }
     },
     "metyr-mother-of-fingers": {
       "script": "custom/cards/elr/metyr_mother_of_fingers.txt",
@@ -5919,6 +6162,33 @@
         "Rennala, Queen of the Full Moon": "6-0c1a6ba9"
       }
     },
+    "roadside-peddler": {
+      "script": "custom/cards/elr/roadside_peddler.txt",
+      "pool": true,
+      "id": "9eb3081c-f5ec-5814-aa78-b0b429d86dc7",
+      "oracle_id": "4dda672e-2774-53df-b31b-8cdbfab97ce6",
+      "collector_number": "roadside-peddler",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "11c7daf64a50f590",
+      "fields": [
+        {
+          "name": "Roadside Peddler",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human Nomad",
+          "oracle_text": "When this creature enters, you may discard a card. If you do, draw a card.\nCycling {1}",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "974",
+      "images": {
+        "Roadside Peddler": "3-d21bf20a"
+      }
+    },
     "rock-sling": {
       "script": "custom/cards/elr/rock_sling.txt",
       "pool": true,
@@ -7077,6 +7347,33 @@
         "The Battle of Aeonia": "5-c73c4416"
       },
       "pool": false
+    },
+    "the-caravans-last-cry": {
+      "script": "custom/cards/elr/the_caravans_last_cry.txt",
+      "pool": true,
+      "id": "e9f904d2-69f4-57c0-ab38-93c9d014d5ff",
+      "oracle_id": "55fa95aa-2aa0-5d88-8d40-c0933537a832",
+      "collector_number": "the-caravans-last-cry",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "843338a6e2b7c36f",
+      "fields": [
+        {
+          "name": "The Caravan's Last Cry",
+          "mana_cost": "{3}{R}{W}",
+          "type_line": "Sorcery",
+          "oracle_text": "As an additional cost to cast this spell, pay 2 life.\nReturn all creature cards with mana value 3 or less from your graveyard to the battlefield. They gain haste until end of turn. Exile them at the beginning of the next end step.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "981",
+      "images": {
+        "The Caravan's Last Cry": "2-f011d0ce"
+      }
     },
     "the-flame-of-frenzy": {
       "script": "custom/cards/elr/the_flame_of_frenzy.txt",

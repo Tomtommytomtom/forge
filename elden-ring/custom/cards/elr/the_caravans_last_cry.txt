@@ -1,0 +1,10 @@
+Name:The Caravan's Last Cry
+ManaCost:3 R W
+Types:Sorcery
+A:SP$ ChangeZoneAll | Cost$ 3 R W PayLife<2> | CostDesc$ As an additional cost to cast this spell, pay 2 life. | Origin$ Graveyard | Destination$ Battlefield | ChangeType$ Creature.YouOwn+cmcLE3 | RememberChanged$ True | SubAbility$ DBHaste | StackDescription$ SpellDescription | SpellDescription$ Return all creature cards with mana value 3 or less from your graveyard to the battlefield. They gain haste until end of turn. Exile them at the beginning of the next end step.
+SVar:DBHaste:DB$ PumpAll | ValidCards$ Card.IsRemembered | KW$ Haste | AtEOT$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:PlayMain1:TRUE
+SVar:Eligible:Count$ValidGraveyard Creature.YouOwn+cmcLE3
+SVar:NeedsToPlayVar:Eligible GE2
+Oracle:As an additional cost to cast this spell, pay 2 life.\nReturn all creature cards with mana value 3 or less from your graveyard to the battlefield. They gain haste until end of turn. Exile them at the beginning of the next end step.

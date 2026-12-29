@@ -1,0 +1,12 @@
+Name:Kalé, Voice of the Caravan
+ManaCost:1 R W
+Types:Legendary Creature Human Nomad
+PT:3/3
+T:Mode$ Cycled | ValidPlayer$ You | FirstTime$ True | TriggerZones$ Battlefield | Execute$ TrigTreasure | TriggerDescription$ Whenever you cycle a card for the first time each turn, create a Treasure token.
+SVar:TrigTreasure:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | CheckSVar$ X | SVarCompare$ GE2 | Execute$ TrigRally | TriggerDescription$ Frenzy — Whenever NICKNAME attacks, if you lost 2 or more life this turn, attacking creatures you control get +1/+0 until end of turn.
+SVar:TrigRally:DB$ PumpAll | ValidCards$ Creature.attacking+YouCtrl | NumAtt$ +1
+SVar:X:Count$LifeYouLostThisTurn
+DeckHas:Ability$Token
+DeckHints:Keyword$Cycling
+Oracle:Whenever you cycle a card for the first time each turn, create a Treasure token.\nFrenzy — Whenever Kalé attacks, if you lost 2 or more life this turn, attacking creatures you control get +1/+0 until end of turn.

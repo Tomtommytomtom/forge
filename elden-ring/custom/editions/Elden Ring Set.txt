@@ -153,6 +153,17 @@ Type=Custom
 970 U Latenna, Albinauric Archer
 971 R Finlay, Malenia's Guardian
 972 M Mimic Tear Ashes
+973 C Merchant's Mule
+974 C Roadside Peddler
+975 U Keeper of the Code
+976 U Frenzied Outcast
+977 U Entombed Musician
+978 M Kalé, Voice of the Caravan
+979 R Howling Nomad
+980 C Condemned for Heresy
+981 R The Caravan's Last Cry
+982 C Caravan Encampment
+983 R Grave of the Forsaken
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier

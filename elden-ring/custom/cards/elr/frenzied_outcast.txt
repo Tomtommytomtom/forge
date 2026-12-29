@@ -1,0 +1,8 @@
+Name:Frenzied Outcast
+ManaCost:1 R
+Types:Creature Human Nomad
+PT:2/1
+S:Mode$ Continuous | AffectedDefined$ Self | CheckSVar$ X | SVarCompare$ GE2 | AddKeyword$ Double Strike | Description$ Frenzy — As long as you've lost 2 or more life this turn, CARDNAME has double strike.
+SVar:X:Count$LifeYouLostThisTurn
+K:Cycling:R PayLife<2>
+Oracle:Frenzy — As long as you've lost 2 or more life this turn, this creature has double strike.\nCycling—{R}, Pay 2 life.
