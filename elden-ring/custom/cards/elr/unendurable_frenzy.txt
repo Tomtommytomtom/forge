@@ -1,0 +1,14 @@
+Name:Unendurable Frenzy
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ DBWave | TriggerDescription$ When CARDNAME enters, put a flame counter on it. It deals 1 damage to you. Then sacrifice it unless you pay {R}.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ DBWave | TriggerDescription$ At the beginning of your upkeep, put a flame counter on it. It deals 1 damage to you. Then sacrifice it unless you pay {R}.
+SVar:DBWave:DB$ PutCounter | Defined$ Self | CounterType$ FLAME | CounterNum$ 1 | SubAbility$ DBPulse
+SVar:DBPulse:DB$ DealDamage | Defined$ You | NumDmg$ 1 | SubAbility$ DBRelease
+T:Mode$ CounterAddedOnce | ValidCard$ Card.Self | TriggerZones$ Battlefield | CounterType$ FLAME | Execute$ DBBeam | TriggerDescription$ Whenever one or more flame counters are put on CARDNAME, it deals 2 damage to any target.
+SVar:DBBeam:DB$ DealDamage | ValidTgts$ Any | NumDmg$ 2 | TgtPrompt$ Select any target
+SVar:DBRelease:DB$ Sacrifice | SacValid$ Self | UnlessCost$ R | UnlessPayer$ You
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.Self | Execute$ DBBurst | TriggerDescription$ When CARDNAME leaves the battlefield, it deals damage equal to the number of flame counters on it to each creature and each player.
+SVar:DBBurst:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ X
+SVar:X:TriggeredCard$CardCounters.FLAME
+Oracle:When this enchantment enters and at the beginning of your upkeep, put a flame counter on it. It deals 1 damage to you. Then sacrifice it unless you pay {R}.\nWhenever one or more flame counters are put on this enchantment, it deals 2 damage to any target.\nWhen this enchantment leaves the battlefield, it deals damage equal to the number of flame counters on it to each creature and each player.

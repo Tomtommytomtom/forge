@@ -1,0 +1,6 @@
+Name:May Chaos Take the World
+ManaCost:3 R R
+Types:Sorcery
+A:SP$ Sacrifice | Defined$ Player | SacValid$ Land | Amount$ 2 | SubAbility$ DBEnd | SpellDescription$ Each player sacrifices two lands of their choice. CARDNAME deals 4 damage to each creature and each player.
+SVar:DBEnd:DB$ DamageAll | ValidCards$ Creature | ValidPlayers$ Player | NumDmg$ 4
+Oracle:Each player sacrifices two lands of their choice. May Chaos Take the World deals 4 damage to each creature and each player.

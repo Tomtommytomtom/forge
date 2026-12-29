@@ -1,0 +1,22 @@
+Name:Midra, Enduring Sage
+ManaCost:2 BR R
+Types:Legendary Creature Human Wizard
+PT:1/5
+K:Defender
+T:Mode$ DamageDone | ValidTarget$ Card.Self | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigEndure | TriggerDescription$ Whenever NICKNAME is dealt damage, draw a card and lose 1 life. This ability triggers only once each turn.
+SVar:TrigEndure:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLose
+SVar:DBLose:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+T:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | TriggerZones$ Battlefield | LifeTotal$ You | LifeAmount$ LE10 | Execute$ TrigLord | TriggerDescription$ At the beginning of your end step, if you have 10 or less life, transform NICKNAME.
+SVar:TrigLord:DB$ SetState | Defined$ Self | Mode$ Transform
+AlternateMode:DoubleFaced
+Oracle:Defender\nWhenever Midra is dealt damage, draw a card and lose 1 life. This ability triggers only once each turn.\nAt the beginning of your end step, if you have 10 or less life, transform Midra.
+ALTERNATE
+Name:Midra, Lord of Frenzied Flame
+ManaCost:no cost
+Colors:black,red
+Types:Legendary Creature Avatar Horror
+PT:5/5
+K:Menace
+T:Mode$ Transformed | ValidCard$ Card.Self | Execute$ TrigEruption | TriggerDescription$ When this creature transforms into CARDNAME, he deals 3 damage to each other creature and each player.
+SVar:TrigEruption:DB$ DamageAll | ValidCards$ Creature.Other | ValidPlayers$ Player | NumDmg$ 3
+Oracle:Menace\nWhen this creature transforms into Midra, Lord of Frenzied Flame, he deals 3 damage to each other creature and each player.

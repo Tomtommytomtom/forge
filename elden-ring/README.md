@@ -9,8 +9,8 @@ holds the approved precon lists. This fork's `master` branch holds the Forge imp
 - `custom/pics/ELR/` rendered card images, named `<Card Name>.fullborder.png` (downloaded, not committed)
 - `custom/pics/ELR/helpers/<slug>/` rules reference images, named `front.png` and optionally `back.png` (downloaded)
 - `custom/tokenpics/ELR/` rendered token images, named `<collector number>_<token script>.png` (downloaded)
-- `decks/constructed/` the 60-card precons (`ELR Precon - <name>.dck`): Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult, Prince of Death and [Spirit Tuning](decks/constructed/ELR%20Precon%20-%20Spirit%20Tuning.dck)
-  `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
+- `decks/constructed/` holds the 60-card precons (`ELR Precon - <name>.dck`). The decks include Volcano Manor, Raya Lucaria, Mohgwyn Dynasty, Astel Starfall, Night of the Black Knives, Starscourge, Haligtree Sanctuary, Omen King's Vigil, Glintstone Academy, Scarlet Rot, Dragon Cult, Prince of Death, [Spirit Tuning](decks/constructed/ELR%20Precon%20-%20Spirit%20Tuning.dck) and the three Frenzied Flame lists below.
+- `decks/commander/` is empty for now (the earlier `ELR Test - ...` decks were removed, see git history)
 - `scenarios/` scripted checks of single cards against the real engine
 
 `./install.sh` symlinks all of this into the local Forge user and cache folders and turns on
@@ -23,6 +23,12 @@ Add `--rebuild` after Java changes. Card script edits only need a Forge restart.
 Apply its printed base stats, keep the artifact type and turn on the abilities under 1+.
 Removing the last counter reverses the change. The Spirit Ashes activation itself requires
 zero +1/+1 counters and sorcery timing. Omen King's Vigil retains its graveyard ability.
+
+The three **Frenzied Flame** prototypes use the same numbering as the Cube Editor. Each is a separate deck.
+
+- [Frenzied Flame](decks/constructed/ELR%20Precon%20-%20Frenzied%20Flame.dck) · **One More Pulse**. Hold [Unendurable Frenzy](https://elden.tomtommytom.com/cards/#card=unendurable-frenzy) for another shot or release the stored damage. Mountains can cast every spell, including Midra.
+- [Frenzied Flame #2](decks/constructed/ELR%20Precon%20-%20Frenzied%20Flame%20%232.dck) · **The Great Caravan**. Cycle nomads, spend life to activate Frenzy and bring the buried caravan back for one attack with [Kalé](https://elden.tomtommytom.com/cards/#card=kale-voice-of-the-caravan).
+- [Frenzied Flame #3](decks/constructed/ELR%20Precon%20-%20Frenzied%20Flame%20%233.dck) · **The One Great**. Follow [Hyetta](https://elden.tomtommytom.com/cards/#card=hyetta-lightseeker) as both libraries shrink. Choose who draws first or win through Embrace of the Three Fingers.
 
 Headless check that a deck loads and plays (AI vs AI):
 

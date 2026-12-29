@@ -2502,6 +2502,33 @@
         "Fell Twins": "4-3b6ce7d1"
       }
     },
+    "festering-fingerprint-vyke": {
+      "script": "custom/cards/elr/festering_fingerprint_vyke.txt",
+      "pool": true,
+      "id": "3e3862a9-b40e-56c1-850c-072659de44fd",
+      "oracle_id": "5f2efc3c-fa95-53d5-87b7-c06ca4aac478",
+      "collector_number": "festering-fingerprint-vyke",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "280ca9ad2a4ad979",
+      "fields": [
+        {
+          "name": "Festering Fingerprint Vyke",
+          "mana_cost": "{2}{R}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Whenever Festering Fingerprint Vyke attacks, he deals 1 damage to each other creature and each player.",
+          "power": "3",
+          "toughness": "3",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1017",
+      "images": {
+        "Festering Fingerprint Vyke": "2-d45ec2e7"
+      }
+    },
     "fia-consort-of-the-dead": {
       "script": "custom/cards/elr/fia_consort_of_the_dead.txt",
       "pool": true,
@@ -2691,6 +2718,60 @@
         "Accursed Blood Communion": "3-7b0dc15a"
       }
     },
+    "frenzied-burst": {
+      "script": "custom/cards/elr/frenzied_burst.txt",
+      "pool": true,
+      "id": "127e31bf-b066-563a-9c29-d62297910085",
+      "oracle_id": "5843221a-b90a-532b-984b-70d4b0ab3eef",
+      "collector_number": "frenzied-burst",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "32cbb6a893ddeb7b",
+      "fields": [
+        {
+          "name": "Frenzied Burst",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "oracle_text": "Frenzied Burst deals 4 damage to target creature. Excess damage is dealt to that creature's controller instead. Frenzied Burst deals 2 damage to you.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1022",
+      "images": {
+        "Frenzied Burst": "2-64b00788"
+      }
+    },
+    "frenzied-commoner": {
+      "script": "custom/cards/elr/frenzied_commoner.txt",
+      "pool": true,
+      "id": "30b76e59-6aea-59ee-a5e0-c6bb9d059b49",
+      "oracle_id": "91de867b-54a1-5236-8ec8-ddd52c5a2ee5",
+      "collector_number": "frenzied-commoner",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "a14ec33f1c85c811",
+      "fields": [
+        {
+          "name": "Frenzied Commoner",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Human Peasant",
+          "oracle_text": "Whenever a source you control deals damage to you, this creature gets +2/+0 and gains menace until end of turn. This ability triggers only once each turn.",
+          "power": "1",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "997",
+      "images": {
+        "Frenzied Commoner": "3-f6629685"
+      }
+    },
     "frenzied-flame-proscription": {
       "script": "custom/cards/elr/frenzied_flame_proscription.txt",
       "pool": true,
@@ -2718,6 +2799,60 @@
         "Frenzied Flame Proscription": "2-b55146b1"
       }
     },
+    "frenzied-flame-seal": {
+      "script": "custom/cards/elr/frenzied_flame_seal.txt",
+      "pool": true,
+      "id": "48a50665-8069-565a-97cc-a755bfe8b5c8",
+      "oracle_id": "b1b1db9c-b442-5f5c-82cd-23a80991af53",
+      "collector_number": "frenzied-flame-seal",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "3b5ed78289311a01",
+      "fields": [
+        {
+          "name": "Frenzied Flame Seal",
+          "mana_cost": "{1}{R}",
+          "type_line": "Legendary Enchantment",
+          "oracle_text": "If a red source you control would deal noncombat damage to an opponent, it deals that much damage plus 1 to that player instead.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1021",
+      "images": {
+        "Frenzied Flame Seal": "3-ecf43417"
+      }
+    },
+    "frenzied-flame-village": {
+      "script": "custom/cards/elr/frenzied_flame_village.txt",
+      "pool": true,
+      "id": "c2c29c83-270b-5973-863e-bfe2894dcd01",
+      "oracle_id": "a74fd107-b4f2-56b1-a0df-ee0e258b88fc",
+      "collector_number": "frenzied-flame-village",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "5066a375c24b6aa5",
+      "fields": [
+        {
+          "name": "Frenzied Flame Village",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\n{T}: Add {R}.\n{1}{R}, {T}: This land deals 1 damage to each player. Activate only as a sorcery.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1024",
+      "images": {
+        "Frenzied Flame Village": "2-e86c8e20"
+      }
+    },
     "frenzied-outcast": {
       "script": "custom/cards/elr/frenzied_outcast.txt",
       "pool": true,
@@ -2743,6 +2878,33 @@
       "forge_number": "976",
       "images": {
         "Frenzied Outcast": "2-e070d3be"
+      }
+    },
+    "frenzied-rat": {
+      "script": "custom/cards/elr/frenzied_rat.txt",
+      "pool": true,
+      "id": "3fb1f5a6-09d7-56d4-8757-e4708626bb8f",
+      "oracle_id": "567eb0a0-6cd5-555a-91a5-5b84cd07a9a1",
+      "collector_number": "frenzied-rat",
+      "rarity": "common",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "6fe1f9f4dcceaa05",
+      "fields": [
+        {
+          "name": "Frenzied Rat",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Rat",
+          "oracle_text": "When this creature dies, it deals 1 damage to each player.",
+          "power": "1",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "998",
+      "images": {
+        "Frenzied Rat": "3-a96d5064"
       }
     },
     "full-grown-fallingstar-beast": {
@@ -4866,6 +5028,33 @@
         "Manor Recusant": "3-2be10124"
       }
     },
+    "manse-shadow": {
+      "script": "custom/cards/elr/manse_shadow.txt",
+      "pool": true,
+      "id": "7466637e-114f-52bd-81ce-e4c3fb4db74c",
+      "oracle_id": "f24ff430-1e3d-584f-ae9a-d723fa6afc23",
+      "collector_number": "manse-shadow",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4dee4e1b4a150549",
+      "fields": [
+        {
+          "name": "Manse Shadow",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Spirit",
+          "oracle_text": "Whenever a source you control deals damage to you, exile the top card of your library. You may play that card until the end of your next turn. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "999",
+      "images": {
+        "Manse Shadow": "2-6c149d41"
+      }
+    },
     "margit-the-fell-omen": {
       "script": "custom/cards/elr/margit_the_fell_omen.txt",
       "pool": true,
@@ -4919,6 +5108,33 @@
       },
       "pool": false
     },
+    "may-chaos-take-the-world": {
+      "script": "custom/cards/elr/may_chaos_take_the_world.txt",
+      "pool": true,
+      "id": "5157fd52-aadd-566c-8d73-fe80fd3ab740",
+      "oracle_id": "ae02d780-46cd-5f18-bab0-ed7d1ead841f",
+      "collector_number": "may-chaos-take-the-world",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "39a27776845a619c",
+      "fields": [
+        {
+          "name": "May Chaos Take the World",
+          "mana_cost": "{3}{R}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "Each player sacrifices two lands of their choice. May Chaos Take the World deals 4 damage to each creature and each player.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1023",
+      "images": {
+        "May Chaos Take the World": "3-537fd2fe"
+      }
+    },
     "merchants-mule": {
       "script": "custom/cards/elr/merchants_mule.txt",
       "pool": true,
@@ -4971,6 +5187,43 @@
         "Metyr, Mother of Fingers": "4-e4a63d1d"
       },
       "pool": false
+    },
+    "midra-enduring-sage": {
+      "script": "custom/cards/elr/midra_enduring_sage.txt",
+      "pool": true,
+      "id": "df0e5443-35ca-5cbc-ae66-7571515959dd",
+      "oracle_id": "ccf8160a-10b4-5af8-9839-dacbe89fc25f",
+      "collector_number": "midra-enduring-sage",
+      "rarity": "mythic",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "dee8f3ea40c9691a",
+      "fields": [
+        {
+          "name": "Midra, Enduring Sage",
+          "mana_cost": "{2}{B/R}{R}",
+          "type_line": "Legendary Creature — Human Wizard",
+          "oracle_text": "Defender\nWhenever Midra is dealt damage, draw a card and lose 1 life. This ability triggers only once each turn.\nAt the beginning of your end step, if you have 10 or less life, transform Midra.",
+          "power": "1",
+          "toughness": "5",
+          "loyalty": ""
+        },
+        {
+          "name": "Midra, Lord of Frenzied Flame",
+          "mana_cost": "",
+          "type_line": "Legendary Creature — Avatar Horror",
+          "oracle_text": "Menace\nWhen this creature transforms into Midra, Lord of Frenzied Flame, he deals 3 damage to each other creature and each player.",
+          "power": "5",
+          "toughness": "5",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1018",
+      "images": {
+        "Midra, Enduring Sage": "3-4253eddd",
+        "Midra, Lord of Frenzied Flame": "3-3f976e1a"
+      }
     },
     "midras-flame-of-frenzy": {
       "script": "custom/cards/elr/midras_flame_of_frenzy.txt",
@@ -5431,6 +5684,33 @@
         "Morgott's Great Rune": "2-3b5b1771"
       },
       "pool": false
+    },
+    "nanaya-lady-of-the-manse": {
+      "script": "custom/cards/elr/nanaya_lady_of_the_manse.txt",
+      "pool": true,
+      "id": "bfe6325d-67f9-56cf-9ce4-da7b521a9ee0",
+      "oracle_id": "e13e7a0c-f2d5-5a09-aa96-8030f1d11ec0",
+      "collector_number": "nanaya-lady-of-the-manse",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "47d39cf90915462d",
+      "fields": [
+        {
+          "name": "Nanaya, Lady of the Manse",
+          "mana_cost": "{1}{R}",
+          "type_line": "Legendary Creature — Human Noble",
+          "oracle_text": "{T}: Sacrifice an enchantment. If you do, target creature you control gets +3/+2 until end of turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1016",
+      "images": {
+        "Nanaya, Lady of the Manse": "2-a38bffff"
+      }
     },
     "nepheli-loux-warrior": {
       "script": "custom/cards/elr/nepheli_loux_warrior.txt",
@@ -6914,6 +7194,33 @@
       },
       "pool": false
     },
+    "shabriris-whisper": {
+      "script": "custom/cards/elr/shabriris_whisper.txt",
+      "pool": true,
+      "id": "abeda6a3-06ed-56b0-bb14-17edac1bf122",
+      "oracle_id": "ba17c4f6-fc9e-5782-8e92-bf9ff0b2f098",
+      "collector_number": "shabriris-whisper",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "0ad0f8f309f090bb",
+      "fields": [
+        {
+          "name": "Shabriri's Whisper",
+          "mana_cost": "{1}{R}",
+          "type_line": "Enchantment",
+          "oracle_text": "At the beginning of your upkeep, this enchantment deals 1 damage to each player. Then discard a card. If you do, draw a card.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1020",
+      "images": {
+        "Shabriri's Whisper": "4-fb24553b"
+      }
+    },
     "sheltered-misbegotten": {
       "script": "custom/cards/elr/sheltered_misbegotten.txt",
       "pool": true,
@@ -7963,6 +8270,33 @@
       "forge_number": "1117",
       "images": {
         "Unalloyed Gold Needle": "3-d88fb1ea"
+      }
+    },
+    "unendurable-frenzy": {
+      "script": "custom/cards/elr/unendurable_frenzy.txt",
+      "pool": true,
+      "id": "ecd560f0-0913-57ed-8af6-e1f1ddf77ad8",
+      "oracle_id": "75f319ca-5af0-5464-8554-4e2e1b8effcc",
+      "collector_number": "unendurable-frenzy",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 4,
+      "rules_hash": "cd754b297c54c586",
+      "fields": [
+        {
+          "name": "Unendurable Frenzy",
+          "mana_cost": "{1}{R}",
+          "type_line": "Enchantment",
+          "oracle_text": "When this enchantment enters and at the beginning of your upkeep, put a flame counter on it. It deals 1 damage to you. Then sacrifice it unless you pay {R}.\nWhenever one or more flame counters are put on this enchantment, it deals 2 damage to any target.\nWhen this enchantment leaves the battlefield, it deals damage equal to the number of flame counters on it to each creature and each player.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1019",
+      "images": {
+        "Unendurable Frenzy": "4-c42290fa"
       }
     },
     "unseen-form": {

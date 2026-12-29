@@ -1,0 +1,7 @@
+Name:Frenzied Rat
+ManaCost:R
+Types:Creature Rat
+PT:1/1
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Graveyard | ValidCard$ Card.Self | Execute$ TrigBite | TriggerDescription$ When CARDNAME dies, it deals 1 damage to each player.
+SVar:TrigBite:DB$ DamageAll | ValidPlayers$ Player | NumDmg$ 1
+Oracle:When this creature dies, it deals 1 damage to each player.

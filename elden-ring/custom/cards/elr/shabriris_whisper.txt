@@ -1,0 +1,11 @@
+Name:Shabriri's Whisper
+ManaCost:1 R
+Types:Enchantment
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigWhisper | TriggerDescription$ At the beginning of your upkeep, CARDNAME deals 1 damage to each player. Then discard a card. If you do, draw a card.
+SVar:TrigWhisper:DB$ DamageAll | ValidPlayers$ Player | NumDmg$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Defined$ You | Mode$ TgtChoose | RememberDiscarded$ True | SubAbility$ DBDraw
+SVar:DBDraw:DB$ Draw | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Discard
+DeckHints:Keyword$Madness
+Oracle:At the beginning of your upkeep, this enchantment deals 1 damage to each player. Then discard a card. If you do, draw a card.

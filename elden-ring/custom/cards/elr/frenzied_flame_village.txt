@@ -1,0 +1,8 @@
+Name:Frenzied Flame Village
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ DBTap | Description$ CARDNAME enters tapped.
+SVar:DBTap:DB$ Tap | Defined$ Self | ETB$ True
+A:AB$ Mana | Cost$ T | Produced$ R | SpellDescription$ Add {R}.
+A:AB$ DamageAll | Cost$ 1 R T | ValidPlayers$ Player | NumDmg$ 1 | SorcerySpeed$ True | SpellDescription$ CARDNAME deals 1 damage to each player. Activate only as a sorcery.
+Oracle:This land enters tapped.\n{T}: Add {R}.\n{1}{R}, {T}: This land deals 1 damage to each player. Activate only as a sorcery.

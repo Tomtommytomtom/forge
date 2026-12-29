@@ -1,0 +1,8 @@
+Name:Frenzied Flame Seal
+ManaCost:1 R
+Types:Legendary Enchantment
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidSource$ Card.RedSource+YouCtrl | ValidTarget$ Player.Opponent | IsCombat$ False | ReplaceWith$ DmgPlus | Description$ If a red source you control would deal noncombat damage to an opponent, it deals that much damage plus 1 to that player instead.
+SVar:DmgPlus:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ X
+SVar:X:ReplaceCount$DamageAmount/Plus.1
+SVar:PlayMain1:TRUE
+Oracle:If a red source you control would deal noncombat damage to an opponent, it deals that much damage plus 1 to that player instead.

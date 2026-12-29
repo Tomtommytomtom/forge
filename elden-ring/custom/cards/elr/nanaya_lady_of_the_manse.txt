@@ -1,0 +1,9 @@
+Name:Nanaya, Lady of the Manse
+ManaCost:1 R
+Types:Legendary Creature Human Noble
+PT:2/2
+A:AB$ Sacrifice | Cost$ T | Defined$ You | SacValid$ Enchantment | RememberSacrificed$ True | SubAbility$ DBEndure | SpellDescription$ Sacrifice an enchantment. If you do, target creature you control gets +3/+2 until end of turn.
+SVar:DBEndure:DB$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | ConditionDefined$ Remembered | ConditionPresent$ Card | ConditionCompare$ GE1 | NumAtt$ +3 | NumDef$ +2 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHints:Type$Enchantment
+Oracle:{T}: Sacrifice an enchantment. If you do, target creature you control gets +3/+2 until end of turn.

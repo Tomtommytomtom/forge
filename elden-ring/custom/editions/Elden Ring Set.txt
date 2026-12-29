@@ -177,6 +177,9 @@ Type=Custom
 994 R Return to the One Great
 995 C Church of Inhibition
 996 U Frenzied Flame Proscription
+997 U Frenzied Commoner
+998 C Frenzied Rat
+999 U Manse Shadow
 1000 C Silver Tear
 1001 C Black Knife Assassin
 1002 U Sorcerer Rogier
@@ -193,6 +196,15 @@ Type=Custom
 1013 R Ranni's Rise
 1014 U Black Knife Catacombs
 1015 U Black Knifeprint
+1016 R Nanaya, Lady of the Manse
+1017 R Festering Fingerprint Vyke
+1018 M Midra, Enduring Sage
+1019 R Unendurable Frenzy
+1020 U Shabriri's Whisper
+1021 R Frenzied Flame Seal
+1022 U Frenzied Burst
+1023 R May Chaos Take the World
+1024 U Frenzied Flame Village
 1050 R Leonard, Radahn's Steed
 1051 C Demi-Human Pack
 1052 C Monstrous Dog

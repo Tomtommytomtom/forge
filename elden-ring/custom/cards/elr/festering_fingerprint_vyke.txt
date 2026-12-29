@@ -1,0 +1,7 @@
+Name:Festering Fingerprint Vyke
+ManaCost:2 R
+Types:Legendary Creature Human Knight
+PT:3/3
+T:Mode$ Attacks | ValidCard$ Card.Self | TriggerZones$ Battlefield | Execute$ TrigThrust | TriggerDescription$ Whenever CARDNAME attacks, he deals 1 damage to each other creature and each player.
+SVar:TrigThrust:DB$ DamageAll | ValidCards$ Creature.Other | ValidPlayers$ Player | NumDmg$ 1
+Oracle:Whenever Festering Fingerprint Vyke attacks, he deals 1 damage to each other creature and each player.

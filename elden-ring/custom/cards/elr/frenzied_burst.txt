@@ -1,0 +1,6 @@
+Name:Frenzied Burst
+ManaCost:1 R
+Types:Instant
+A:SP$ DealDamage | ValidTgts$ Creature | NumDmg$ 4 | ExcessDamage$ TargetedController | SubAbility$ DBScorch | SpellDescription$ CARDNAME deals 4 damage to target creature. Excess damage is dealt to that creature's controller instead. CARDNAME deals 2 damage to you.
+SVar:DBScorch:DB$ DealDamage | Defined$ You | NumDmg$ 2
+Oracle:Frenzied Burst deals 4 damage to target creature. Excess damage is dealt to that creature's controller instead. Frenzied Burst deals 2 damage to you.

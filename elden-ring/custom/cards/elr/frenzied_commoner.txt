@@ -1,0 +1,7 @@
+Name:Frenzied Commoner
+ManaCost:R
+Types:Creature Human Peasant
+PT:1/2
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl,Emblem.YouCtrl | ValidTarget$ You | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigRage | TriggerDescription$ Whenever a source you control deals damage to you, CARDNAME gets +2/+0 and gains menace until end of turn. This ability triggers only once each turn.
+SVar:TrigRage:DB$ Pump | Defined$ Self | NumAtt$ +2 | KW$ Menace
+Oracle:Whenever a source you control deals damage to you, this creature gets +2/+0 and gains menace until end of turn. This ability triggers only once each turn.

@@ -156,13 +156,19 @@ public class ElrScenarios extends AITest {
         resolveAll();
     }
     void phase(PhaseType ph, Player active) {
+        beginPhase(ph, active);
+        resolveAll();
+    }
+    /** Stop before the first trigger resolves, so a player can respond to it. */
+    void beginPhase(PhaseType ph, Player active) {
         game.getPhaseHandler().devModeSet(ph, active);
         try {
             java.lang.reflect.Method m = forge.game.phase.PhaseHandler.class.getDeclaredMethod("onPhaseBegin");
             m.setAccessible(true);
             m.invoke(game.getPhaseHandler());
         } catch (Exception e) { throw new RuntimeException(e); }
-        resolveAll();
+        game.getAction().checkStateEffects(true);
+        game.getStack().addAllTriggeredAbilitiesToStack();
     }
     Card find(String name, ZoneType zone) {
         for (Card c : game.getCardsIn(zone)) if (c.getName().equals(name)) return c;
@@ -3421,5 +3427,373 @@ public class ElrScenarios extends AITest {
         opp.drawCard();
         resolveAll();
         check("without an Embrace the next player to draw loses", opp.hasLost() && p.hasWon(), "");
+    }
+
+    // ------------------------------------------------------- Frenzied Flame, channel and release
+    // A player can stop paying while still holding open mana. Use the real payment for every chosen pulse.
+    void payForFrenzy(int payments) {
+        chooseFrenzy(payments, false);
+    }
+
+    void chooseFrenzy(int payments, boolean shotFirst) {
+        p.dangerouslySetController(new forge.ai.PlayerControllerAi(game, p, p.getLobbyPlayer()) {
+            int remaining = payments;
+
+            @Override
+            public List<SpellAbility> orderSimultaneousSa(List<SpellAbility> spells) {
+                // The last ability placed on the stack resolves first.
+                if (spells.size() == 2 && spells.stream().allMatch(sa -> sa.getHostCard().getName().equals("Unendurable Frenzy"))) {
+                    spells.sort(Comparator.comparing(sa -> (sa.getApi() == forge.game.ability.ApiType.DealDamage) == shotFirst));
+                    return spells;
+                }
+                // Put the channel above the Whisper so both wounds precede Madness.
+                if (spells.size() == 2 && spells.stream().anyMatch(sa -> sa.getHostCard().getName().equals("Shabriri's Whisper"))
+                        && spells.stream().anyMatch(sa -> sa.getHostCard().getName().equals("Unendurable Frenzy"))) {
+                    spells.sort(Comparator.comparing(sa -> sa.getHostCard().getName().equals("Unendurable Frenzy")));
+                    return spells;
+                }
+                return super.orderSimultaneousSa(spells);
+            }
+
+            @Override
+            public boolean payCostToPreventEffect(forge.game.cost.Cost cost, SpellAbility sa, boolean paid,
+                                                  forge.util.collect.FCollectionView<Player> payers) {
+                if (!sa.getHostCard().getName().equals("Unendurable Frenzy")) {
+                    return super.payCostToPreventEffect(cost, sa, paid, payers);
+                }
+                return remaining-- > 0 && new forge.game.cost.CostPayment(cost, sa)
+                        .payComputerCosts(new forge.ai.AiCostDecision(p, sa, true));
+            }
+        });
+    }
+
+    void sc_channel_release() {
+        payForFrenzy(0);
+        cast(p, "Unendurable Frenzy");
+        eq("only the casting cost was paid", 23, untappedLands(p));
+        eq("declining immediately puts it in the graveyard", 1, count("Unendurable Frenzy", ZoneType.Graveyard));
+        eq("one wound and a one-counter release", 18, p.getLife());
+        eq("the shot still fires for two before or after the release", 17, opp.getLife());
+    }
+
+    void sc_channel_upkeep() {
+        payForFrenzy(1);
+        cast(p, "Unendurable Frenzy");
+        Card c = find("Unendurable Frenzy", ZoneType.Battlefield);
+        eq("the first payment is due on entry", 22, untappedLands(p));
+        eq("the channel is live", 1, n(c, CounterEnumType.FLAME));
+        eq("casting burns the pilot", 19, p.getLife());
+        eq("first shot", 18, opp.getLife());
+        phase(PhaseType.UPKEEP, opp);
+        eq("no pulse on their upkeep", 1, n(cur(c), CounterEnumType.FLAME));
+        untapLands(p);
+        phase(PhaseType.UPKEEP, p);
+        eq("the player declined with mana open", 25, untappedLands(p));
+        eq("the second pulse and the stored two both hurt", 16, p.getLife());
+        eq("two shots and a two-counter release", 14, opp.getLife());
+        eq("the channel is gone", 1, count("Unendurable Frenzy", ZoneType.Graveyard));
+    }
+
+    void sc_channel_exile() {
+        payForFrenzy(1);
+        cast(p, "Unendurable Frenzy");
+        Card c = find("Unendurable Frenzy", ZoneType.Battlefield);
+        counters(c, CounterEnumType.FLAME, 2);
+        eq("two counters in one event give one shot", 16, opp.getLife());
+        eq("added counters don't cause an extra payment or wound", 19, p.getLife());
+        bf("Hill Giant", p);
+        bf("Craw Wurm", opp);
+        exileCard(cur(c));
+        eq("exile uses the last known three counters", 16, p.getLife());
+        eq("the opponent is hit too", 13, opp.getLife());
+        eq("an ally dies in the blast", 1, count("Hill Giant", ZoneType.Graveyard));
+        eq("a large enemy survives with damage", 3, find("Craw Wurm", ZoneType.Battlefield).getDamage());
+    }
+
+    void sc_channel_countered() {
+        castNoResolve(p, "Unendurable Frenzy");
+        cast(opp, "Counterspell", game.getStack().peekAbility());
+        eq("countering the spell stops the wound", 20, p.getLife());
+        eq("no entry or exit when countered", 20, opp.getLife());
+        eq("the spell went to the graveyard", 1, count("Unendurable Frenzy", ZoneType.Graveyard));
+    }
+
+    void sc_channel_dodge() {
+        payForFrenzy(1);
+        Card lion = bf("Savannah Lions", opp);
+        castNoResolve(p, "Unendurable Frenzy");
+        for (int i = 0; i < 2; i++) {
+            game.getStack().resolveStack();
+            game.getAction().checkStateEffects(true);
+            game.getStack().addAllTriggeredAbilitiesToStack();
+        }
+        check("the shot targets the creature", game.getStack().peekAbility().getTargets().contains(cur(lion)), "");
+        cast(opp, "Unsummon", cur(lion));
+        eq("returning the target saves it", 1, count("Savannah Lions", ZoneType.Hand));
+        eq("dodging the shot leaves the self-damage intact", 19, p.getLife());
+        eq("no shot went to the opponent", 20, opp.getLife());
+        cast(opp, "Disenchant", find("Unendurable Frenzy", ZoneType.Battlefield));
+        eq("removal forces a small release", 19, opp.getLife());
+        eq("the pilot takes the same release", 18, p.getLife());
+    }
+
+    void sc_channel_nanaya() {
+        Card lady = bf("Nanaya, Lady of the Manse", p);
+        Card ally = bf("Grizzly Bears", p);
+        payForFrenzy(2);
+        cast(p, "Unendurable Frenzy");
+        untapLands(p);
+        phase(PhaseType.UPKEEP, p);
+        eq("both shots before Nanaya acts", 16, opp.getLife());
+        activate(p, lady, "Sacrifice an enchantment", ally);
+        eq("Nanaya lets go of the channel", 1, count("Unendurable Frenzy", ZoneType.Graveyard));
+        eq("the boost resolves before the release", "5/4", pt(cur(ally)));
+        eq("the survivor took the full blast", 2, cur(ally).getDamage());
+        eq("Nanaya herself fell", 1, count("Nanaya, Lady of the Manse", ZoneType.Graveyard));
+        eq("the opponent takes two more", 14, opp.getLife());
+        eq("the pilot paid for two pulses and a release", 16, p.getLife());
+    }
+
+    void sc_channel_nanaya_response() {
+        Card lady = bf("Nanaya, Lady of the Manse", p);
+        Card ally = bf("Grizzly Bears", p);
+        bf("Unendurable Frenzy", p);
+        SpellAbility sa = ability(lady, "Sacrifice an enchantment");
+        sa.setActivatingPlayer(p);
+        target(sa, ally);
+        check("Nanaya chooses the Bears", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "");
+        cast(opp, "Unsummon", cur(ally));
+        eq("losing the target stops the sacrifice", 1, count("Unendurable Frenzy", ZoneType.Battlefield));
+        eq("the Bears escaped", 1, count("Grizzly Bears", ZoneType.Hand));
+    }
+
+    // Stop at the first state-based loss. Resolving the other trigger would change the puzzle.
+    void checkLastPulse(int startingLife, boolean shotFirst, boolean expectWin) {
+        p.setLife(startingLife, null);
+        opp.setLife(2, null);
+        chooseFrenzy(0, shotFirst);
+        castNoResolve(p, "Unendurable Frenzy");
+        for (int i = 0; i < 3 && !game.isGameOver(); i++) {
+            game.getStack().resolveStack();
+            game.getAction().checkStateEffects(true);
+            if (!game.isGameOver()) game.getStack().addAllTriggeredAbilitiesToStack();
+        }
+        check("one player already lost", game.isGameOver(), "");
+        eq("did the pilot win?", expectWin, p.hasWon());
+        eq("did the opponent win?", !expectWin, opp.hasWon());
+    }
+
+    void sc_channel_shot_first() {
+        checkLastPulse(2, true, true);
+    }
+
+    void sc_channel_blast_first() {
+        checkLastPulse(2, false, false);
+    }
+
+    void sc_channel_too_late() {
+        checkLastPulse(1, true, false);
+        eq("the pilot dies before the shot", 2, opp.getLife());
+    }
+
+    void sc_channel_midra() {
+        String sage = "Midra, Enduring Sage";
+        SpellAbility spell = spellOf(hand(sage, p), p);
+        for (Card land : p.getCardsIn(ZoneType.Battlefield)) {
+            if (!land.getName().equals("Mountain")) land.setTapped(true);
+        }
+        check("cast Midra using only Mountains", ComputerUtil.handlePlayingSpellAbility(p, spell, null), "");
+        resolveAll();
+        eq("four red mana were spent", 1, untappedLands(p));
+        Card midra = find(sage, ZoneType.Battlefield);
+        check("the sage is red and black", midra.getColor().hasRed() && midra.getColor().hasBlack(), "");
+        check("the sage has defender", midra.hasKeyword(Keyword.DEFENDER), "");
+        p.setLife(11, null);
+        phase(PhaseType.END_OF_TURN, p);
+        eq("the sage endures at eleven", 1, count(sage, ZoneType.Battlefield));
+        int hand = p.getCardsIn(ZoneType.Hand).size();
+        cast(opp, "Shock", cur(midra));
+        cast(opp, "Shock", cur(midra));
+        eq("two blows give one card", hand + 1, p.getCardsIn(ZoneType.Hand).size());
+        eq("one life paid for knowledge", 10, p.getLife());
+        bf("Grizzly Bears", p);
+        bf("Hill Giant", opp);
+        phase(PhaseType.END_OF_TURN, opp);
+        eq("their end step does not transform him", sage, cur(midra).getName());
+        phase(PhaseType.END_OF_TURN, p);
+        Card lord = cur(midra);
+        eq("ten life brings the Lord", "Midra, Lord of Frenzied Flame", lord.getName());
+        eq("the Lord is a 5/5", "5/5", pt(lord));
+        check("both colors survive the transformation", lord.getColor().hasRed() && lord.getColor().hasBlack(), "");
+        check("defender became menace", lord.hasKeyword(Keyword.MENACE) && !lord.hasKeyword(Keyword.DEFENDER), "");
+        eq("the blast leaves only Midra", 1, nonland(Card::isCreature).size());
+        eq("both players take three", List.of(7, 17), List.of(p.getLife(), opp.getLife()));
+    }
+
+    void sc_channel_vyke() {
+        phase(PhaseType.MAIN1, p);
+        Card commoner = enter("Frenzied Commoner", p);
+        Card shadow = enter("Manse Shadow", p);
+        Card vyke = bf("Festering Fingerprint Vyke", p);
+        bf("Frenzied Rat", p);
+        bf("Savannah Lions", opp);
+        cast(opp, "Shock", p);
+        eq("their source gives no power", "1/2", pt(cur(commoner)));
+        eq("their source reveals no page", 0, p.getCardsIn(ZoneType.Exile).size());
+        attackReal(vyke);
+        eq("the rat dies", 1, count("Frenzied Rat", ZoneType.Graveyard));
+        eq("the lion dies", 1, count("Savannah Lions", ZoneType.Graveyard));
+        eq("the lance spares Vyke", 0, cur(vyke).getDamage());
+        eq("an ally is hit", 1, cur(shadow).getDamage());
+        eq("two wounds grant one boost", "3/2", pt(cur(commoner)));
+        check("the commoner needs two blockers", cur(commoner).hasKeyword(Keyword.MENACE), "");
+        eq("both the attack and the death burn each player", List.of(16, 18), List.of(p.getLife(), opp.getLife()));
+        eq("only one page for the turn", 1, p.getCardsIn(ZoneType.Exile).size());
+        Card page = p.getCardsIn(ZoneType.Exile).get(0);
+        check("the exiled card can be played", !page.mayPlay(p).isEmpty(), "");
+        game.onCleanupPhase();
+        phase(PhaseType.MAIN1, opp);
+        kill(enter("Frenzied Rat", p));
+        eq("another page on their turn", 2, p.getCardsIn(ZoneType.Exile).size());
+    }
+
+    void sc_channel_seal() {
+        phase(PhaseType.MAIN1, p);
+        enter("Frenzied Flame Seal", p);
+        Card village = enter("Frenzied Flame Village", p);
+        check("the Village enters tapped", village.isTapped(), "");
+        eq("the Village produces red", "R", ability(village, "Add").getParam("Produced"));
+        activate(p, village, "deals 1 damage");
+        eq("a colorless land hits equally", List.of(19, 19), List.of(p.getLife(), opp.getLife()));
+        eq("the Village and two lands tapped", 23, untappedLands(p));
+        phase(PhaseType.MAIN1, opp);
+        SpellAbility burn = ability(cur(village), "deals 1 damage");
+        burn.setActivatingPlayer(p);
+        untapLands(p);
+        check("the Village cannot fire on their turn", !burn.canPlay(), "");
+        phase(PhaseType.MAIN1, p);
+        payForFrenzy(0);
+        cast(p, "Unendurable Frenzy");
+        eq("no bonus against the caster", 17, p.getLife());
+        eq("a bonus on both the two and the one", 14, opp.getLife());
+        bf("Raging Goblin", p);
+        combat();
+        eq("no bonus on combat damage", 13, opp.getLife());
+    }
+
+    void sc_channel_pierce() {
+        Card bear = bf("Grizzly Bears", opp);
+        cast(p, "Frenzied Burst", bear);
+        eq("the bear dies", 1, count("Grizzly Bears", ZoneType.Graveyard));
+        eq("two excess and two to the pilot", List.of(18, 18), List.of(p.getLife(), opp.getLife()));
+        Card other = bf("Grizzly Bears", opp);
+        castNoResolve(p, "Frenzied Burst", other);
+        cast(opp, "Giant Growth", cur(other));
+        eq("the pump saves the target", 4, cur(other).getDamage());
+        eq("no excess but still a cost to the pilot", List.of(16, 18), List.of(p.getLife(), opp.getLife()));
+    }
+
+    void sc_channel_world() {
+        bf("Frenzied Rat", p);
+        bf("Craw Wurm", opp);
+        Card large = bf("Shivan Dragon", p);
+        cast(p, "May Chaos Take the World");
+        for (Player player : game.getPlayers()) {
+            eq("two lands sacrificed by " + player, 23L, player.getCardsIn(ZoneType.Battlefield).stream().filter(Card::isLand).count());
+        }
+        eq("only the large body remains", 1, nonland(Card::isCreature).size());
+        eq("the dragon also burns", 4, cur(large).getDamage());
+        eq("four plus the rat on each side", List.of(15, 15), List.of(p.getLife(), opp.getLife()));
+    }
+
+    void sc_channel_whisper() {
+        enter("Shabriri's Whisper", p);
+        hand("Mountain", p);
+        int before = p.getCardsIn(ZoneType.Library).size();
+        phase(PhaseType.UPKEEP, p);
+        eq("both players take one", List.of(19, 19), List.of(p.getLife(), opp.getLife()));
+        eq("the only card was discarded", 1, count("Mountain", ZoneType.Graveyard));
+        eq("one replacement card", before - 1, p.getCardsIn(ZoneType.Library).size());
+        discard(p.getCardsIn(ZoneType.Hand).get(0));
+        phase(PhaseType.UPKEEP, p);
+        eq("an empty hand buys no draw", before - 1, p.getCardsIn(ZoneType.Library).size());
+        eq("no cards still means a burn", List.of(18, 18), List.of(p.getLife(), opp.getLife()));
+    }
+
+    void sc_channel_madness() {
+        phase(PhaseType.MAIN1, p);
+        enter("Shabriri's Whisper", p);
+        kill(enter("Frenzied Rat", p));
+        hand("The Flame of Frenzy", p);
+        phase(PhaseType.UPKEEP, p);
+        eq("the Whisper supplies the second wound", 18, p.getLife());
+        eq("the spell is cast for its Madness cost", 23, untappedLands(p));
+        eq("two pulses plus six damage", 12, opp.getLife());
+        eq("a Madness discard also gives a replacement", 1, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_channel_response() {
+        Card victim = bf("Grizzly Bears", opp);
+        castNoResolve(p, "Frenzied Burst", victim);
+        cast(opp, "Unsummon", cur(victim));
+        eq("no legal target means no self-damage on the Burst", 20, p.getLife());
+        eq("there is no excess either", 20, opp.getLife());
+    }
+
+    void sc_channel_midra_loss() {
+        Card commoner = enter("Frenzied Commoner", p);
+        Card midra = enter("Midra, Enduring Sage", p);
+        cast(opp, "Shock", midra);
+        eq("Midra's knowledge costs a life", 19, p.getLife());
+        eq("losing life this way is not damage", "1/2", pt(cur(commoner)));
+        game.onCleanupPhase();
+        phase(PhaseType.MAIN1, p);
+        cast(opp, "Shock", cur(midra));
+        eq("a second turn gives another card", 2, p.getCardsIn(ZoneType.Hand).size());
+    }
+
+    void sc_channel_interrupt() {
+        payForFrenzy(1);
+        cast(p, "Unendurable Frenzy");
+        beginPhase(PhaseType.UPKEEP, p);
+        check("the next pulse is waiting", !game.getStack().isEmpty() && game.getStack().peekAbility().isTrigger(), "");
+        cast(opp, "Disenchant", find("Unendurable Frenzy", ZoneType.Battlefield));
+        eq("only the first counter was available at release", 17, opp.getLife());
+        eq("the waiting pulse still wounds its caster", 17, p.getLife());
+        eq("no counter can be placed in the graveyard", 0, n(find("Unendurable Frenzy", ZoneType.Graveyard), CounterEnumType.FLAME));
+    }
+
+    void sc_channel_midra_response() {
+        Card midra = bf("Midra, Enduring Sage", p);
+        p.setLife(10, null);
+        beginPhase(PhaseType.END_OF_TURN, p);
+        check("at ten the transformation has triggered", !game.getStack().isEmpty() && game.getStack().peekAbility().isTrigger(), "");
+        cast(p, "Whitesun's Passage");
+        eq("the life condition is checked again on resolution", "Midra, Enduring Sage", cur(midra).getName());
+        eq("neither player was burned", List.of(15, 20), List.of(p.getLife(), opp.getLife()));
+    }
+
+    void sc_channel_whisper_order() {
+        phase(PhaseType.MAIN1, p);
+        payForFrenzy(1);
+        bf("Shabriri's Whisper", p);
+        bf("Unendurable Frenzy", p);
+        hand("The Flame of Frenzy", p);
+        phase(PhaseType.UPKEEP, p);
+        eq("both upkeep wounds matter", 18, p.getLife());
+        eq("the channel and the Madness spell cost three mana", 22, untappedLands(p));
+        eq("the shot, Whisper and the full six", 11, opp.getLife());
+        eq("the channel is still in play", 1, count("Unendurable Frenzy", ZoneType.Battlefield));
+    }
+
+    void sc_channel_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Frenzied Flame.dck"));
+        eq("Frenzied Flame loads all cards", 60, deck.getMain().countAll());
+        eq("all nonbasics use the custom printing", 40, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("23 lands", 23, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        eq("18 creatures", 18, deck.getMain().countAll(c -> c.getRules().getType().isCreature()));
+        eq("all three copies of Midra have a back face", 3, deck.getMain().countAll(c -> c.getRules().getOtherPart() != null
+                && "Midra, Lord of Frenzied Flame".equals(c.getRules().getOtherPart().getName())));
     }
 }
