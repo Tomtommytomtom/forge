@@ -1,10 +1,12 @@
 Name:Audience with the Lord of Blood
 ManaCost:X B
 Types:Sorcery
-A:SP$ ChangeZone | Cost$ X B Sac<Y/Blood.token/Blood token> | Announce$ Y | AnnounceTitle$ how many Blood tokens to sacrifice | Origin$ Library | Destination$ Hand | ChangeType$ Creature.cmcEQX | ChangeNum$ 1 | Reveal$ True | Mandatory$ True | AdditionalDesc$ This spell costs {1} less to cast for each Blood token sacrificed this way. | SpellDescription$ Search your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.
+A:SP$ ChangeZone | Cost$ X B Sac<Y/Blood.token/Blood token> | Announce$ Y | AnnounceTitle$ how many Blood tokens to sacrifice | Origin$ Library | Destination$ Hand | ChangeType$ Creature.cmcEQX | ChangeNum$ 1 | Reveal$ True | Mandatory$ True | AdditionalDesc$ This spell costs {1} less to cast for each Blood token sacrificed this way and {1} less to cast for each other Blood token you've sacrificed this turn. | SpellDescription$ Search your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.
 S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ Z | EffectZone$ All | Relative$ True
+S:Mode$ ReduceCost | ValidCard$ Card.Self | Type$ Spell | Amount$ EarlierBlood | EffectZone$ All
 SVar:X:Count$xPaid
 SVar:Y:Number$0
 SVar:Z:SVar$Y
+SVar:EarlierBlood:PlayerCountPropertyYou$SacrificedThisTurn Blood.token
 DeckNeeds:Type$Blood
-Oracle:As an additional cost to cast this spell, you may sacrifice any number of Blood tokens. This spell costs {1} less to cast for each Blood token sacrificed this way.\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.
+Oracle:As an additional cost to cast this spell, you may sacrifice any number of Blood tokens. This spell costs {1} less to cast for each Blood token sacrificed this way and {1} less to cast for each other Blood token you've sacrificed this turn.\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.

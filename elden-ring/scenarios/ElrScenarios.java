@@ -354,34 +354,64 @@ public class ElrScenarios extends AITest {
         check("Mohg fetched", find("Mohg, Nihil Ascendant", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
         check("Medal and Blood gone", find("Pureblood Knight's Medal", ZoneType.Battlefield) == null && count("Blood Token", ZoneType.Battlefield) == 0, "still there");
     }
+    void checkAudience(String target, int x, int blood, int mana) {
+        addCardToZone(target, p, ZoneType.Library);
+        Card a = hand("Audience with the Lord of Blood", p);
+        SpellAbility sa = spellOf(a, p);
+        int lands = untappedLands(p);
+        sa.setXManaCostPaid(x);
+        if (blood > 0) {
+            sa.setSVar("Y", String.valueOf(blood));
+            a.setSVar("Y", String.valueOf(blood));
+        }
+        boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
+        resolveAll();
+        check("cast with X=" + x + " and " + blood + " Blood", ok, "could not be cast");
+        check("found " + target, find(target, ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
+        eq("mana paid for X=" + x, mana, lands - untappedLands(p));
+    }
     void sc_audience() {
         enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
-        addCardToZone("Sanguine Noble", p, ZoneType.Library);
         phase(PhaseType.MAIN1, p);
-        untapLands(p); int lands = untappedLands(p);
-        Card a = hand("Audience with the Lord of Blood", p);
-        SpellAbility sa = spellOf(a, p);
-        sa.setXManaCostPaid(3);
-        sa.setSVar("Y", "2"); a.setSVar("Y", "2"); // what a player announces: X = 3, two Blood sacrificed
-        boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
-        resolveAll();
-        check("cast with X=3 and two Blood", ok, "could not be cast");
-        check("found the three-drop", find("Sanguine Noble", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
+        checkAudience("Sanguine Noble", 3, 2, 2);
         eq("two Blood sacrificed, one kept", 1, count("Blood Token", ZoneType.Battlefield));
-        eq("two lands pay the rest of X=3 plus B", 2, lands - untappedLands(p));
     }
     void sc_audience_no_blood() {
-        addCardToZone("Sir Ansbach, Pureblood Knight", p, ZoneType.Library);
         phase(PhaseType.MAIN1, p);
-        untapLands(p); int lands = untappedLands(p);
-        Card a = hand("Audience with the Lord of Blood", p);
-        SpellAbility sa = spellOf(a, p);
-        sa.setXManaCostPaid(2);
-        boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
-        resolveAll();
-        check("cast with X=2, no Blood", ok, "could not be cast");
-        check("found the two-drop", find("Sir Ansbach, Pureblood Knight", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
-        eq("three lands", 3, lands - untappedLands(p));
+        checkAudience("Sir Ansbach, Pureblood Knight", 2, 0, 3);
+    }
+    void sc_audience_mixed_blood() {
+        phase(PhaseType.MAIN1, p);
+        Card ansbach = enter("Sir Ansbach, Pureblood Knight", p);
+        Card finger = enter("Bloody Finger", p);
+        bf("Memnite", opp); bf("Memnite", opp);
+        activate(p, cur(finger), "gets +2/+0", cur(ansbach));
+        eq("Finger spends the first Blood", 1, count("Blood Token", ZoneType.Battlefield));
+        checkAudience("Sanguine Noble", 3, 1, 2);
+        eq("Audience spends the other Blood", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("both sacrifices trigger Ansbach", 0, count("Memnite", ZoneType.Battlefield));
+    }
+    void sc_audience_earlier_blood() {
+        phase(PhaseType.MAIN1, p);
+        enter("Bloody Albinauric", opp);
+        sac(find("Blood Token", ZoneType.Battlefield));
+        sac(bf("Memnite", p));
+        enter("Bloody Albinauric", p);
+        sac(find("Blood Token", ZoneType.Battlefield));
+        // Only our Blood counts, even when we pay no Blood as part of the spell.
+        checkAudience("Sanguine Noble", 3, 0, 3);
+    }
+    void sc_audience_discount_expires() {
+        phase(PhaseType.MAIN1, p);
+        for (int i = 0; i < 3; i++) {
+            enter("Bloody Albinauric", p);
+            sac(find("Blood Token", ZoneType.Battlefield));
+        }
+        // The discount cannot pay the black pip or carry over into another turn.
+        checkAudience("Sir Ansbach, Pureblood Knight", 2, 0, 1);
+        game.onCleanupPhase();
+        phase(PhaseType.MAIN1, p);
+        checkAudience("Sanguine Noble", 3, 0, 4);
     }
     void sc_mohg_attack() {
         Card m = bf("Mohg, Nihil Ascendant", p);
