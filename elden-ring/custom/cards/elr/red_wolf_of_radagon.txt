@@ -1,9 +1,10 @@
 Name:Red Wolf
 ManaCost:2 W
 Types:Creature Wolf
-PT:3/2
-T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever CARDNAME attacks, it summons 1 Glintblade.
-SVar:TrigToken:DB$ Token | TokenAmount$ 1 | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
+PT:2/2
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ Whenever CARDNAME attacks, it summons X Glintblades, where X is its power.
+SVar:TrigToken:DB$ Token | TokenAmount$ X | TokenScript$ glintblade | TokenOwner$ You | AttachedTo$ Self
+SVar:X:Count$CardPower
 SVar:HasAttackEffect:TRUE
 DeckHas:Ability$Token
-Oracle:Whenever this creature attacks, it summons 1 Glintblade.
+Oracle:Whenever this creature attacks, it summons X Glintblades, where X is its power.

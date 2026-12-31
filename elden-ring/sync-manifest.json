@@ -6594,11 +6594,28 @@
       "id": "563e4069-d6e2-5171-83a4-a5e0fc60fe8a",
       "oracle_id": "c7d47a68-a587-5170-b3c1-5caab4f9fe54",
       "collector_number": "red-wolf-of-radagon",
-      "rarity": "uncommon",
+      "rarity": "rare",
       "status": "draft",
-      "rev": 5,
-      "rules_hash": "62f1ee4c92ea344e",
+      "rev": 6,
+      "rules_hash": "f28f392c8e059932",
       "fields": [
+        {
+          "name": "Red Wolf",
+          "mana_cost": "{2}{W}",
+          "type_line": "Creature — Wolf",
+          "oracle_text": "Whenever this creature attacks, it summons X Glintblades, where X is its power.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Red Wolf of Radagon": "4-acf0d67b",
+        "Red Wolf": "6-b91e352b"
+      },
+      "forge_number": "916",
+      "reviewed_fields": [
         {
           "name": "Red Wolf",
           "mana_cost": "{2}{W}",
@@ -6608,13 +6625,7 @@
           "toughness": "2",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Red Wolf of Radagon": "4-acf0d67b",
-        "Red Wolf": "5-a8d3dd3c"
-      },
-      "forge_number": "916"
+      ]
     },
     "regal-omen-bairn": {
       "script": "custom/cards/elr/regal_omen_bairn.txt",
