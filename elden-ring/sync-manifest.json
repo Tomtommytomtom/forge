@@ -1271,9 +1271,25 @@
       "collector_number": "carian-sword-sorcerer",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 7,
-      "rules_hash": "575d0a7768011806",
+      "rev": 8,
+      "rules_hash": "00b157a09c0b03fa",
       "fields": [
+        {
+          "name": "Carian Sword Sorcerer",
+          "mana_cost": "{1}{W}",
+          "type_line": "Creature — Human Knight Wizard",
+          "oracle_text": "Whenever this creature becomes tapped, it summons 1 Glintblade. This ability triggers only once each turn.\nSacrifice a Glintblade: Target creature you control gains your choice of first strike or vigilance until end of turn.",
+          "power": "2",
+          "toughness": "1",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Carian Sword Sorcerer": "8-361dfa43"
+      },
+      "forge_number": "932",
+      "reviewed_fields": [
         {
           "name": "Carian Sword Sorcerer",
           "mana_cost": "{1}{W}",
@@ -1283,12 +1299,7 @@
           "toughness": "1",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Carian Sword Sorcerer": "7-d392a057"
-      },
-      "forge_number": "932"
+      ]
     },
     "carian-troll-knight": {
       "script": "custom/cards/elr/carian_troll_knight.txt",
