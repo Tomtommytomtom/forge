@@ -910,6 +910,33 @@
         "Bloody Finger": "2-9ecbba77"
       }
     },
+    "bloody-finger-okina": {
+      "script": "custom/cards/elr/bloody_finger_okina.txt",
+      "pool": true,
+      "id": "145391fc-96d7-561c-8369-5d6c6fdd75bf",
+      "oracle_id": "0e671f3c-cfe5-56b9-b24c-54c7db8126b3",
+      "collector_number": "bloody-finger-okina",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "ab82f1c1b88155c5",
+      "fields": [
+        {
+          "name": "Bloody Finger Okina",
+          "mana_cost": "{1}{B}{R}",
+          "type_line": "Legendary Creature — Human Samurai",
+          "oracle_text": "Okina can't be blocked by more than one creature.\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent, each opponent loses 2 life.",
+          "power": "3",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1027",
+      "images": {
+        "Bloody Finger Okina": "3-9f433acb"
+      }
+    },
     "bolt-of-gransax": {
       "script": "custom/cards/elr/bolt_of_gransax.txt",
       "pool": true,
@@ -5696,6 +5723,33 @@
       },
       "pool": false
     },
+    "nameless-white-mask": {
+      "script": "custom/cards/elr/nameless_white_mask.txt",
+      "pool": true,
+      "id": "15831330-a522-594b-bcd4-77ec56e633f6",
+      "oracle_id": "acd3dc68-e01e-5ad0-9a63-931a8ac470c6",
+      "collector_number": "nameless-white-mask",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 3,
+      "rules_hash": "3de6c1de564c7bcc",
+      "fields": [
+        {
+          "name": "Nameless White Mask",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Human Cleric",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent, exile the top card of your library. You may play that card until the end of your next turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1026",
+      "images": {
+        "Nameless White Mask": "3-9debf956"
+      }
+    },
     "nanaya-lady-of-the-manse": {
       "script": "custom/cards/elr/nanaya_lady_of_the_manse.txt",
       "pool": true,
@@ -7053,14 +7107,14 @@
       "collector_number": "73",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "4c4353ee04b1bf90",
+      "rev": 3,
+      "rules_hash": "50b831f06bb456d3",
       "fields": [
         {
           "name": "Sanguine Noble",
           "mana_cost": "{1}{B}{R}",
           "type_line": "Creature — Human Rogue",
-          "oracle_text": "Menace\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, create a Blood token.",
+          "oracle_text": "Menace\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent, create a Blood token.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -7068,7 +7122,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Sanguine Noble": "2-f28ce51b"
+        "Sanguine Noble": "3-a41ed04f"
       }
     },
     "scarlet-aeonia": {
@@ -8532,14 +8586,14 @@
       "collector_number": "28",
       "rarity": "rare",
       "status": "draft",
-      "rev": 10,
-      "rules_hash": "8fe19b64e25f69c9",
+      "rev": 11,
+      "rules_hash": "90294b1dc0d66603",
       "fields": [
         {
           "name": "White Mask Varré",
           "mana_cost": "{2}{B}{R}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent during your turn, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing damage to an opponent during your turn causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing damage to an opponent causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
           "power": "2",
           "toughness": "4",
           "loyalty": ""
@@ -8547,7 +8601,7 @@
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "10-85ff2412"
+        "White Mask Varré": "11-d856e323"
       },
       "pool": false
     },

@@ -16,6 +16,7 @@ import forge.item.PaperCard;
 import forge.model.FModel;
 import forge.card.CardStateName;
 import forge.game.combat.Combat;
+import forge.game.combat.CombatUtil;
 import forge.game.keyword.Keyword;
 
 /**
@@ -226,7 +227,84 @@ public class ElrScenarios extends AITest {
         eq("3 damage on my turn makes a Blood", 1, count("Blood Token", ZoneType.Battlefield));
         phase(PhaseType.MAIN1, opp);
         cast(p, "Lightning Bolt", opp);
-        eq("not on the opponent's turn", 1, count("Blood Token", ZoneType.Battlefield));
+        eq("another Blood on the opponent's turn", 2, count("Blood Token", ZoneType.Battlefield));
+    }
+    void sc_mohgwyn_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Mohgwyn Dynasty.dck"));
+        eq("Mohgwyn Dynasty loads all cards", 60, deck.getMain().countAll());
+        eq("all 36 spells use ELR", 36, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        for (String name : List.of("Nameless White Mask", "Bloody Finger Okina")) {
+            eq("two copies of " + name, 2, deck.getMain().countAll(c -> name.equals(c.getName())));
+        }
+    }
+    void sc_blood_loss_payoffs() {
+        phase(PhaseType.MAIN1, p);
+        Card mask = enter("Nameless White Mask", p);
+        enter("Bloody Finger Okina", p);
+        int life = opp.getLife();
+        cast(p, "Shock", opp);
+        eq("two damage gives no card", 0, p.getCardsIn(ZoneType.Exile).size());
+        eq("two damage gives no extra life loss", life - 2, opp.getLife());
+        for (int hit = 1; hit <= 2; hit++) {
+            cast(p, "Lightning Bolt", opp);
+            eq("one card per hit", hit, p.getCardsIn(ZoneType.Exile).size());
+            eq("each Bolt costs another two life", life - 2 - 5 * hit, opp.getLife());
+        }
+        phase(PhaseType.CLEANUP, p);
+        phase(PhaseType.MAIN1, opp);
+        cast(p, "Lightning Bolt", opp);
+        eq("Okina also triggers on their turn", life - 17, opp.getLife());
+        eq("the Mask also triggers on their turn", 3, p.getCardsIn(ZoneType.Exile).size());
+        kill(mask);
+        phase(PhaseType.CLEANUP, opp);
+        phase(PhaseType.MAIN1, p);
+        eq("all three cards remain in exile", 3, p.getCardsIn(ZoneType.Exile).size());
+        for (Card card : p.getCardsIn(ZoneType.Exile)) {
+            check("permission outlasts the Mask through the next turn", !card.mayPlay(p).isEmpty(), card.toString());
+        }
+        phase(PhaseType.CLEANUP, p);
+        for (Card card : p.getCardsIn(ZoneType.Exile)) {
+            check("permission expires at next cleanup", card.mayPlay(p).isEmpty(), card.toString());
+        }
+    }
+    void sc_blood_loss_opposing_turn() {
+        phase(PhaseType.MAIN1, opp);
+        enter("Sanguine Noble", p);
+        enter("Nameless White Mask", p);
+        enter("Bloody Finger Okina", p);
+        enter("White Mask Varré", p);
+        Card corpse = enter("Putrid Corpse", p);
+        cast(opp, "Lightning Bolt", p);
+        cast(p, "Shock", opp);
+        cast(p, "Shock", opp);
+        eq("their source and two small hits give no Blood", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("no cards from separate small hits", 0, p.getCardsIn(ZoneType.Exile).size());
+        eq("no counters from separate small hits", 0, p1p1Total(p));
+        int life = opp.getLife();
+        activate(p, corpse, "deals 3 damage", opp);
+        eq("Putrid Corpse plus two Okina triggers", life - 7, opp.getLife());
+        eq("Varré doubles the Noble on their turn", 2, count("Blood Token", ZoneType.Battlefield));
+        eq("Varré doubles the Mask on their turn", 2, p.getCardsIn(ZoneType.Exile).size());
+        eq("Varré doubles his own trigger on their turn", 2, p1p1Total(p));
+    }
+    void sc_okina_duel() {
+        phase(PhaseType.MAIN1, p);
+        Card okina = bf("Bloody Finger Okina", p);
+        enter("Nameless White Mask", p);
+        enter("White Mask Varré", p);
+        Card finger = enter("Bloody Finger", p);
+        bf("Runeclaw Bear", opp);
+        bf("Runeclaw Bear", opp);
+        check("one creature can block Okina", CombatUtil.canAttackerBeBlockedWithAmount(okina, 1, opp), "");
+        check("two creatures cannot block Okina", !CombatUtil.canAttackerBeBlockedWithAmount(okina, 2, opp), "");
+        activate(p, cur(finger), "gets +2/+0", cur(okina));
+        check("menace rules out a single blocker", !CombatUtil.canAttackerBeBlockedWithAmount(cur(okina), 1, opp), "");
+        check("the duel still rules out two blockers", !CombatUtil.canAttackerBeBlockedWithAmount(cur(okina), 2, opp), "");
+        int life = opp.getLife();
+        combat();
+        eq("Okina hits for five and Varré doubles the loss of two", life - 9, opp.getLife());
+        eq("Varré doubles the Mask on the same hit", 2, p.getCardsIn(ZoneType.Exile).size());
     }
     void sc_varre() {
         bf("White Mask Varré", p);
@@ -320,7 +398,7 @@ public class ElrScenarios extends AITest {
             sac(find("Blood Token", ZoneType.Battlefield));
         }
         eq("Nihil also deals damage on their turn", life - 3, opp.getLife());
-        eq("Blood loss only applies on our turn", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("the Noble replaces one Blood on their turn", 1, count("Blood Token", ZoneType.Battlefield));
     }
     void sc_mohg_affinity() {
         enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
