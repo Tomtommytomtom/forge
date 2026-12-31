@@ -2,9 +2,9 @@ Name:Nameless White Mask
 ManaCost:1 R
 Types:Creature Human Cleric
 PT:2/2
-T:Mode$ DamageDone | ValidSource$ Card.YouCtrl,Emblem.YouCtrl | ValidTarget$ Opponent | DamageAmount$ GE3 | TriggerZones$ Battlefield | Named$ BloodLoss | Execute$ TrigImpulse | TriggerDescription$ Blood loss — Whenever a source you control deals 3 or more damage to an opponent, exile the top card of your library. You may play that card until the end of your next turn.
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl,Emblem.YouCtrl | ValidTarget$ Player | DamageAmount$ GE3 | TriggerZones$ Battlefield | Named$ BloodLoss | Execute$ TrigImpulse | TriggerDescription$ Blood loss — Whenever a source you control deals 3 or more damage to a player, exile the top card of your library. You may play that card until the end of your next turn.
 SVar:TrigImpulse:DB$ Dig | Defined$ You | DigNum$ 1 | ChangeNum$ All | DestinationZone$ Exile | RememberChanged$ True | SubAbility$ DBEffect
 SVar:DBEffect:DB$ Effect | RememberObjects$ RememberedCard | StaticAbilities$ STPlay | SubAbility$ DBCleanup | ForgetOnMoved$ Exile | Duration$ UntilTheEndOfYourNextTurn
 SVar:STPlay:Mode$ Continuous | MayPlay$ True | Affected$ Card.IsRemembered | AffectedZone$ Exile | Description$ You may play that card until the end of your next turn.
 SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
-Oracle:Blood loss — Whenever a source you control deals 3 or more damage to an opponent, exile the top card of your library. You may play that card until the end of your next turn.
+Oracle:Blood loss — Whenever a source you control deals 3 or more damage to a player, exile the top card of your library. You may play that card until the end of your next turn.

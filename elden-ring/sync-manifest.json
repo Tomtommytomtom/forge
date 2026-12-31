@@ -918,14 +918,14 @@
       "collector_number": "bloody-finger-okina",
       "rarity": "rare",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "ab82f1c1b88155c5",
+      "rev": 4,
+      "rules_hash": "39ca08658682b1c9",
       "fields": [
         {
           "name": "Bloody Finger Okina",
           "mana_cost": "{1}{B}{R}",
           "type_line": "Legendary Creature — Human Samurai",
-          "oracle_text": "Okina can't be blocked by more than one creature.\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent, each opponent loses 2 life.",
+          "oracle_text": "Okina can't be blocked by more than one creature.\nBlood loss — Whenever a source you control deals 3 or more damage to a player, each opponent loses 2 life.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -934,7 +934,7 @@
       "needs_script": false,
       "forge_number": "1027",
       "images": {
-        "Bloody Finger Okina": "3-9f433acb"
+        "Bloody Finger Okina": "4-a9f73832"
       }
     },
     "bolt-of-gransax": {
@@ -5769,14 +5769,14 @@
       "collector_number": "nameless-white-mask",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "3de6c1de564c7bcc",
+      "rev": 4,
+      "rules_hash": "bd308978b53e058c",
       "fields": [
         {
           "name": "Nameless White Mask",
           "mana_cost": "{1}{R}",
           "type_line": "Creature — Human Cleric",
-          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent, exile the top card of your library. You may play that card until the end of your next turn.",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to a player, exile the top card of your library. You may play that card until the end of your next turn.",
           "power": "2",
           "toughness": "2",
           "loyalty": ""
@@ -5785,7 +5785,7 @@
       "needs_script": false,
       "forge_number": "1026",
       "images": {
-        "Nameless White Mask": "3-9debf956"
+        "Nameless White Mask": "4-8c2b298f"
       }
     },
     "nanaya-lady-of-the-manse": {
@@ -7183,14 +7183,14 @@
       "collector_number": "73",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 3,
-      "rules_hash": "50b831f06bb456d3",
+      "rev": 4,
+      "rules_hash": "f5856f1fef871536",
       "fields": [
         {
           "name": "Sanguine Noble",
           "mana_cost": "{1}{B}{R}",
           "type_line": "Creature — Human Rogue",
-          "oracle_text": "Menace\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent, create a Blood token.",
+          "oracle_text": "Menace\nBlood loss — Whenever a source you control deals 3 or more damage to a player, create a Blood token.",
           "power": "3",
           "toughness": "2",
           "loyalty": ""
@@ -7198,7 +7198,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Sanguine Noble": "3-a41ed04f"
+        "Sanguine Noble": "4-9f15b05c"
       }
     },
     "scarlet-aeonia": {
@@ -8662,14 +8662,14 @@
       "collector_number": "28",
       "rarity": "rare",
       "status": "draft",
-      "rev": 11,
-      "rules_hash": "90294b1dc0d66603",
+      "rev": 12,
+      "rules_hash": "5b9404d8b5239e4d",
       "fields": [
         {
           "name": "White Mask Varré",
           "mana_cost": "{2}{B}{R}",
           "type_line": "Legendary Creature — Human Cleric",
-          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to an opponent, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing damage to an opponent causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
+          "oracle_text": "Blood loss — Whenever a source you control deals 3 or more damage to a player, put a +1/+1 counter on another target creature you control.\nIf a source you control dealing damage to a player causes a triggered ability of a permanent you control to trigger, that ability triggers an additional time.",
           "power": "2",
           "toughness": "4",
           "loyalty": ""
@@ -8677,7 +8677,7 @@
       ],
       "needs_script": false,
       "images": {
-        "White Mask Varré": "11-d856e323"
+        "White Mask Varré": "12-e0aadf0f"
       },
       "pool": false
     },

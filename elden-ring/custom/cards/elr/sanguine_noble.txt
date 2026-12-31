@@ -3,7 +3,7 @@ ManaCost:1 B R
 Types:Creature Human Rogue
 PT:3/2
 K:Menace
-T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ Opponent | DamageAmount$ GE3 | TriggerZones$ Battlefield | Named$ BloodLoss | Execute$ TrigBlood | TriggerDescription$ Blood loss — Whenever a source you control deals 3 or more damage to an opponent, create a Blood token.
+T:Mode$ DamageDone | ValidSource$ Card.YouCtrl | ValidTarget$ Player | DamageAmount$ GE3 | TriggerZones$ Battlefield | Named$ BloodLoss | Execute$ TrigBlood | TriggerDescription$ Blood loss — Whenever a source you control deals 3 or more damage to a player, create a Blood token.
 SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
 DeckHas:Ability$Token|Sacrifice & Type$Blood
-Oracle:Menace\nBlood loss — Whenever a source you control deals 3 or more damage to an opponent, create a Blood token.
+Oracle:Menace\nBlood loss — Whenever a source you control deals 3 or more damage to a player, create a Blood token.

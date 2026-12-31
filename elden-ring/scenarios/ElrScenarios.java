@@ -279,6 +279,37 @@ public class ElrScenarios extends AITest {
         check("the AI declines lethal damage", cur(second).isTapped(), "");
         eq("declining costs no life", 3, p.getLife());
     }
+    void sc_blood_loss_lake() {
+        phase(PhaseType.MAIN1, p);
+        enter("Sanguine Noble", p);
+        enter("Nameless White Mask", p);
+        enter("Bloody Finger Okina", p);
+        enter("White Mask Varré", p);
+        int mine = p.getLife(), theirs = opp.getLife();
+        Card lake = enter("Lake of Blood", p);
+        check("we untap the Lake", !cur(lake).isTapped(), "");
+        eq("only the Lake damages us", mine - 3, p.getLife());
+        eq("Okina costs only the opponent four life", theirs - 4, opp.getLife());
+        eq("Varré doubles the Noble on self-damage", 2, count("Blood Token", ZoneType.Battlefield));
+        eq("Varré doubles the Mask on self-damage", 2, p.getCardsIn(ZoneType.Exile).size());
+        eq("Varré also doubles his own trigger", 2, p1p1Total(p));
+    }
+    void sc_blood_loss_sources() {
+        phase(PhaseType.MAIN1, p);
+        enter("Sanguine Noble", p);
+        int life = p.getLife();
+        activate(p, bf("Treasonous Ogre", p), "Add");
+        eq("paid three life", life - 3, p.getLife());
+        eq("life payment is not damage", 0, count("Blood Token", ZoneType.Battlefield));
+        cast(opp, "Lightning Bolt", p);
+        cast(p, "Shock", p);
+        eq("their source and our small hit do not count", 0, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Flame Rift");
+        eq("one qualifying hit per player", 2, count("Blood Token", ZoneType.Battlefield));
+        phase(PhaseType.MAIN1, opp);
+        cast(p, "Lightning Bolt", p);
+        eq("our own damage also counts on their turn", 3, count("Blood Token", ZoneType.Battlefield));
+    }
     void sc_blood_loss_payoffs() {
         phase(PhaseType.MAIN1, p);
         Card mask = enter("Nameless White Mask", p);
