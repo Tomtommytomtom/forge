@@ -1,0 +1,11 @@
+Name:Seppuku
+ManaCost:R
+Types:Instant
+A:SP$ Pump | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | KW$ First Strike | SubAbility$ DBDamage | SpellDescription$ Target creature you control gains first strike until end of turn. It deals damage equal to its power to you. Create a number of Blood tokens equal to the damage dealt this way.
+SVar:DBDamage:DB$ DealDamage | Defined$ You | DamageSource$ Targeted | NumDmg$ X | RememberAmount$ True | SubAbility$ DBBlood
+SVar:X:Targeted$CardPower
+SVar:DBBlood:DB$ Token | TokenAmount$ Y | TokenScript$ c_a_blood_draw | TokenOwner$ You | SubAbility$ DBCleanup
+SVar:Y:Count$RememberedNumber
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+DeckHas:Ability$Token|Sacrifice & Type$Blood
+Oracle:Target creature you control gains first strike until end of turn. It deals damage equal to its power to you. Create a number of Blood tokens equal to the damage dealt this way.

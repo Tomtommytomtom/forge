@@ -7281,6 +7281,33 @@
       },
       "pool": false
     },
+    "seppuku": {
+      "script": "custom/cards/elr/seppuku.txt",
+      "pool": true,
+      "id": "9b5b064a-4e9b-5212-bcb7-6b8c62db0bbf",
+      "oracle_id": "ea226300-6761-583a-8217-32c5a709144a",
+      "collector_number": "seppuku",
+      "rarity": "uncommon",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4a9bdefd45ad6637",
+      "fields": [
+        {
+          "name": "Seppuku",
+          "mana_cost": "{R}",
+          "type_line": "Instant",
+          "oracle_text": "Target creature you control gains first strike until end of turn. It deals damage equal to its power to you. Create a number of Blood tokens equal to the damage dealt this way.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1030",
+      "images": {
+        "Seppuku": "2-3c2a01ea"
+      }
+    },
     "serpent-token-variable": {
       "script": "custom/tokens/elr/serpent_token_variable.txt",
       "token": true,

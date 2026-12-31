@@ -210,6 +210,7 @@ Type=Custom
 1027 R Bloody Finger Okina
 1028 R Lake of Blood
 1029 R Rose Church
+1030 U Seppuku
 1050 R Leonard, Radahn's Steed
 1051 C Demi-Human Pack
 1052 C Monstrous Dog

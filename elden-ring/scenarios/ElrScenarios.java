@@ -235,12 +235,29 @@ public class ElrScenarios extends AITest {
         eq("Mohgwyn Dynasty loads all cards", 60, deck.getMain().countAll());
         eq("all 44 nonbasics use ELR", 44, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
         eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
-        for (String name : List.of("Lake of Blood", "Rose Church")) {
+        for (String name : List.of("Lake of Blood", "Rose Church", "Seppuku")) {
             eq("four copies of " + name, 4, deck.getMain().countAll(c -> name.equals(c.getName())));
         }
         for (String name : List.of("Nameless White Mask", "Bloody Finger Okina")) {
             eq("two copies of " + name, 2, deck.getMain().countAll(c -> name.equals(c.getName())));
         }
+    }
+    void sc_seppuku() {
+        phase(PhaseType.MAIN1, p);
+        Card albinauric = enter("Bloody Albinauric", p);
+        Card noble = enter("Sanguine Noble", p);
+        int life = p.getLife();
+        cast(p, "Seppuku", albinauric);
+        eq("no power boost", "2/1", pt(cur(albinauric)));
+        check("first strike", cur(albinauric).hasKeyword(Keyword.FIRST_STRIKE), "");
+        eq("Albinauric deals two", life - 2, p.getLife());
+        eq("one on entry plus two from Seppuku", 3, count("Blood Token", ZoneType.Battlefield));
+        cast(p, "Seppuku", noble);
+        eq("Noble deals three", life - 5, p.getLife());
+        eq("three more Blood plus one from the Noble", 7, count("Blood Token", ZoneType.Battlefield));
+        activate(p, bf("Samite Healer", p), "Prevent the next 1 damage", p);
+        cast(p, "Seppuku", noble);
+        eq("only unprevented damage makes Blood", 9, count("Blood Token", ZoneType.Battlefield));
     }
     void sc_rose_church() {
         phase(PhaseType.MAIN1, p);

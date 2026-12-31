@@ -1,13 +1,13 @@
 [metadata]
 Name=ELR Precon - Mohgwyn Dynasty
-Description=Black-red Blood precon. Blood tokens fuel Mohg, Sir Ansbach and Bloody Finger. Hits of 3 or more on any turn trigger Blood loss for extra cards with Nameless White Mask and extra life loss with Bloody Finger Okina. Face card: Mohg, Nihil Ascendant.
+Description=Black-red Blood precon. Seppuku turns creature power into Blood for Mohg and Sir Ansbach. Hits of 3 or more on any turn trigger Blood loss for extra cards with Nameless White Mask and extra life loss with Bloody Finger Okina. Face card: Mohg, Nihil Ascendant.
 Deck Type=constructed
 
 [Main]
-4 Putrid Corpse|ELR
+3 Putrid Corpse|ELR
+4 Seppuku|ELR
 4 Bloody Albinauric|ELR
 4 Bloodflame Talons|ELR
-3 Bloody Finger|ELR
 3 Sir Ansbach, Pureblood Knight|ELR
 2 Nameless White Mask|ELR
 2 Audience with the Lord of Blood|ELR
