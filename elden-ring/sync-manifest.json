@@ -413,14 +413,14 @@
       "collector_number": "79",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "0e73e1c6946bff55",
+      "rev": 5,
+      "rules_hash": "ab3e75d80dd82124",
       "fields": [
         {
           "name": "Audience with the Lord of Blood",
           "mana_cost": "{X}{B}",
           "type_line": "Sorcery",
-          "oracle_text": "As an additional cost to cast this spell, you may sacrifice any number of Blood tokens. This spell costs {1} less to cast for each Blood token sacrificed this way and {1} less to cast for each other Blood token you've sacrificed this turn.\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.",
+          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nSearch your library for a creature card with mana value X, reveal it, put it into your hand, then shuffle.",
           "power": "",
           "toughness": "",
           "loyalty": ""
@@ -428,7 +428,7 @@
       ],
       "needs_script": false,
       "images": {
-        "Audience with the Lord of Blood": "4-0dca17c1"
+        "Audience with the Lord of Blood": "5-ca4b1e81"
       }
     },
     "bandit-class": {
@@ -5497,14 +5497,14 @@
       "collector_number": "mohg-nihil-ascendant",
       "rarity": "mythic",
       "status": "draft",
-      "rev": 4,
-      "rules_hash": "50d5811a1aabf013",
+      "rev": 5,
+      "rules_hash": "46de236a4b78fa3e",
       "fields": [
         {
           "name": "Mohg, Nihil Ascendant",
           "mana_cost": "{3}{B}{B}{R}",
           "type_line": "Legendary Creature — Demigod",
-          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nWhenever Mohg attacks, you may sacrifice up to three Blood tokens.\nWhenever you sacrifice a Blood token, Mohg deals 1 damage to each opponent and you gain 1 life. If this is the third time this ability has resolved this turn, put three +1/+1 counters and a flying counter on Mohg.",
+          "oracle_text": "Affinity for Blood (This spell costs {1} less to cast for each Blood you control.)\nActivated abilities of Blood tokens you control cost {1} less to activate.\nWhenever you sacrifice a Blood token, you gain 1 life. If this is the third time this ability has resolved this turn, Mohg deals 3 damage to each opponent and you put three +1/+1 counters and a flying counter on him.",
           "power": "3",
           "toughness": "3",
           "loyalty": ""
@@ -5513,7 +5513,7 @@
       "needs_script": false,
       "forge_number": "935",
       "images": {
-        "Mohg, Nihil Ascendant": "4-d170b4d7"
+        "Mohg, Nihil Ascendant": "5-3be6a822"
       }
     },
     "mohgs-great-rune": {

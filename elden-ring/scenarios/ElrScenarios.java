@@ -253,21 +253,74 @@ public class ElrScenarios extends AITest {
     }
     void sc_mohg_nihil() {
         Card m = bf("Mohg, Nihil Ascendant", p);
+        bf("Sanguine Noble", p);
         phase(PhaseType.MAIN1, p);
         cast(p, "Opt");
         enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
         eq("three Blood from three Albinaurics", 3, count("Blood Token", ZoneType.Battlefield));
         int life = opp.getLife(), mine = p.getLife(), hand0 = p.getCardsIn(ZoneType.Hand).size();
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("first: 1 damage", life - 1, opp.getLife()); eq("first: gain 1", mine + 1, p.getLife());
+        eq("first: no damage", life, opp.getLife());
+        eq("first: gain 1", mine + 1, p.getLife());
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("second: 1 more damage", life - 2, opp.getLife());
-        eq("second: no card any more", hand0, p.getCardsIn(ZoneType.Hand).size());
+        eq("second: no damage", life, opp.getLife());
+        eq("second: gained 2 in total", mine + 2, p.getLife());
+        eq("second: no bonus draw", hand0, p.getCardsIn(ZoneType.Hand).size());
         eq("second: no counters yet", 0, n(cur(m), CounterEnumType.P1P1));
         sac(find("Blood Token", ZoneType.Battlefield));
-        eq("third: 1 more damage", life - 3, opp.getLife()); eq("third: gained 3 in total", mine + 3, p.getLife());
+        eq("third: one hit triggers the Noble's Blood loss", 1, count("Blood Token", ZoneType.Battlefield));
+        eq("third: 3 damage", life - 3, opp.getLife());
+        eq("third: gained 3 in total", mine + 3, p.getLife());
         eq("third: three +1/+1 counters", 3, n(cur(m), CounterEnumType.P1P1));
         check("third: flying", cur(m).hasKeyword("Flying"), "" + cur(m).getKeywords());
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("fourth: still gains life", mine + 4, p.getLife());
+        eq("fourth: no extra damage", life - 3, opp.getLife());
+        eq("fourth: no extra counters", 3, n(cur(m), CounterEnumType.P1P1));
+    }
+    void sc_mohg_two_blood() {
+        phase(PhaseType.MAIN1, p);
+        enter("Mohg, Nihil Ascendant", p);
+        enter("Sir Ansbach, Pureblood Knight", p);
+        enter("Bloody Albinauric", p);
+        bf("Runeclaw Bear", opp);
+        hand("Mountain", p);
+        untapLands(p);
+        int lands = untappedLands(p), mine = p.getLife(), life = opp.getLife();
+        int cards = p.getCardsIn(ZoneType.Hand).size(), library = p.getCardsIn(ZoneType.Library).size();
+        for (int i = 1; i <= 2; i++) {
+            activate(p, find("Blood Token", ZoneType.Battlefield), "Draw a card");
+            eq("Blood " + i + " costs no mana", lands, untappedLands(p));
+            eq("discard and replace one card", cards, p.getCardsIn(ZoneType.Hand).size());
+            eq("draw from the library", library - i, p.getCardsIn(ZoneType.Library).size());
+        }
+        eq("spent both Blood", 0, count("Blood Token", ZoneType.Battlefield));
+        eq("Ansbach removes the 2/2 before combat", 0, count("Runeclaw Bear", ZoneType.Battlefield));
+        eq("two activations gain 2 life", mine + 2, p.getLife());
+        eq("two activations deal no damage", life, opp.getLife());
+        game.onCleanupPhase();
+        phase(PhaseType.MAIN1, opp);
+        enter("Bloody Albinauric", p);
+        sac(find("Blood Token", ZoneType.Battlefield));
+        eq("a new turn starts at one", life, opp.getLife());
+    }
+    void sc_mohg_opposing_turn() {
+        phase(PhaseType.MAIN1, opp);
+        enter("Mohg, Nihil Ascendant", p);
+        enter("Sanguine Noble", p);
+        enter("Bloody Albinauric", opp);
+        hand("Forest", opp);
+        untapLands(opp);
+        int lands = untappedLands(opp), mine = p.getLife(), life = opp.getLife();
+        activate(opp, find("Blood Token", ZoneType.Battlefield), "Draw a card");
+        eq("opponent still pays for Blood", lands - 1, untappedLands(opp));
+        eq("opponent's sacrifice does not trigger Mohg", mine, p.getLife());
+        for (int i = 0; i < 3; i++) {
+            enter("Bloody Albinauric", p);
+            sac(find("Blood Token", ZoneType.Battlefield));
+        }
+        eq("Nihil also deals damage on their turn", life - 3, opp.getLife());
+        eq("Blood loss only applies on our turn", 0, count("Blood Token", ZoneType.Battlefield));
     }
     void sc_mohg_affinity() {
         enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
@@ -354,76 +407,42 @@ public class ElrScenarios extends AITest {
         check("Mohg fetched", find("Mohg, Nihil Ascendant", ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
         check("Medal and Blood gone", find("Pureblood Knight's Medal", ZoneType.Battlefield) == null && count("Blood Token", ZoneType.Battlefield) == 0, "still there");
     }
-    void checkAudience(String target, int x, int blood, int mana) {
+    void checkAudience(String target, int x, int mana) {
         addCardToZone(target, p, ZoneType.Library);
-        Card a = hand("Audience with the Lord of Blood", p);
-        SpellAbility sa = spellOf(a, p);
-        int lands = untappedLands(p);
+        SpellAbility sa = spellOf(hand("Audience with the Lord of Blood", p), p);
+        int lands = untappedLands(p), blood = count("Blood Token", ZoneType.Battlefield);
         sa.setXManaCostPaid(x);
-        if (blood > 0) {
-            sa.setSVar("Y", String.valueOf(blood));
-            a.setSVar("Y", String.valueOf(blood));
-        }
         boolean ok = ComputerUtil.handlePlayingSpellAbility(p, sa, null);
         resolveAll();
-        check("cast with X=" + x + " and " + blood + " Blood", ok, "could not be cast");
+        check("cast with X=" + x, ok, "could not be cast");
         check("found " + target, find(target, ZoneType.Hand) != null, "hand " + p.getCardsIn(ZoneType.Hand));
         eq("mana paid for X=" + x, mana, lands - untappedLands(p));
+        eq("affinity preserves Blood", blood, count("Blood Token", ZoneType.Battlefield));
     }
     void sc_audience() {
-        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
         phase(PhaseType.MAIN1, p);
-        checkAudience("Sanguine Noble", 3, 2, 2);
-        eq("two Blood sacrificed, one kept", 1, count("Blood Token", ZoneType.Battlefield));
+        enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
+        checkAudience("Mohg, Nihil Ascendant", 6, 4);
+        Card mohg = find("Mohg, Nihil Ascendant", ZoneType.Hand);
+        SpellAbility sa = spellOf(mohg, p);
+        int lands = untappedLands(p);
+        check("cast the tutored Mohg", ComputerUtil.handlePlayingSpellAbility(p, sa, null), "cast failed");
+        resolveAll();
+        eq("same three Blood reduce Mohg to BBR", 3, lands - untappedLands(p));
+        eq("all three Blood remain for Nihil", 3, count("Blood Token", ZoneType.Battlefield));
     }
     void sc_audience_no_blood() {
         phase(PhaseType.MAIN1, p);
-        checkAudience("Sir Ansbach, Pureblood Knight", 2, 0, 3);
-    }
-    void sc_audience_mixed_blood() {
-        phase(PhaseType.MAIN1, p);
-        Card ansbach = enter("Sir Ansbach, Pureblood Knight", p);
-        Card finger = enter("Bloody Finger", p);
-        bf("Memnite", opp); bf("Memnite", opp);
-        activate(p, cur(finger), "gets +2/+0", cur(ansbach));
-        eq("Finger spends the first Blood", 1, count("Blood Token", ZoneType.Battlefield));
-        checkAudience("Sanguine Noble", 3, 1, 2);
-        eq("Audience spends the other Blood", 0, count("Blood Token", ZoneType.Battlefield));
-        eq("both sacrifices trigger Ansbach", 0, count("Memnite", ZoneType.Battlefield));
-    }
-    void sc_audience_earlier_blood() {
-        phase(PhaseType.MAIN1, p);
-        enter("Bloody Albinauric", opp);
-        sac(find("Blood Token", ZoneType.Battlefield));
-        sac(bf("Memnite", p));
         enter("Bloody Albinauric", p);
         sac(find("Blood Token", ZoneType.Battlefield));
-        // Only our Blood counts, even when we pay no Blood as part of the spell.
-        checkAudience("Sanguine Noble", 3, 0, 3);
+        enter("Bloody Albinauric", opp);
+        // Neither the Blood already spent nor the opponent's Blood discounts the tutor.
+        checkAudience("Sir Ansbach, Pureblood Knight", 2, 3);
     }
-    void sc_audience_discount_expires() {
+    void sc_audience_mana_floor() {
         phase(PhaseType.MAIN1, p);
-        for (int i = 0; i < 3; i++) {
-            enter("Bloody Albinauric", p);
-            sac(find("Blood Token", ZoneType.Battlefield));
-        }
-        // The discount cannot pay the black pip or carry over into another turn.
-        checkAudience("Sir Ansbach, Pureblood Knight", 2, 0, 1);
-        game.onCleanupPhase();
-        phase(PhaseType.MAIN1, p);
-        checkAudience("Sanguine Noble", 3, 0, 4);
-    }
-    void sc_mohg_attack() {
-        Card m = bf("Mohg, Nihil Ascendant", p);
         enter("Bloody Albinauric", p); enter("Bloody Albinauric", p); enter("Bloody Albinauric", p);
-        phase(PhaseType.MAIN1, p);
-        cast(p, "Opt");
-        int life = opp.getLife();
-        combat();
-        int left = count("Blood Token", ZoneType.Battlefield);
-        System.out.println("    Blood left " + left + ", opp life " + life + " -> " + opp.getLife() + ", Mohg counters " + n(cur(m), CounterEnumType.P1P1));
-        check("AI sacrificed Blood on attack", left < 3, "kept all three");
-        if (left == 0) eq("three sacrifices: counters", 3, n(cur(m), CounterEnumType.P1P1));
+        checkAudience("Sir Ansbach, Pureblood Knight", 2, 1);
     }
     void sc_putrid_corpse() {
         Card c = bf("Putrid Corpse", p);
