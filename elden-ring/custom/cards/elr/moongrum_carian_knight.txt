@@ -2,8 +2,9 @@ Name:Moongrum, Carian Knight
 ManaCost:1 U
 Types:Legendary Creature Human Knight
 PT:2/2
+A:AB$ Pump | Cost$ Sac<1/Glintblade> | ValidTgts$ Creature.YouCtrl | TgtPrompt$ Select target creature you control | NumDef$ +2 | SpellDescription$ Target creature you control gets +0/+2 until end of turn.
 T:Mode$ Sacrificed | ValidCard$ Aura.YouCtrl | TriggerZones$ Battlefield | ActivationLimit$ 1 | Execute$ TrigDraw | TriggerDescription$ Whenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.
 SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1
 SVar:EnchantMe:Once
 DeckHints:Type$Aura
-Oracle:Whenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.
+Oracle:Sacrifice a Glintblade: Target creature you control gets +0/+2 until end of turn.\nWhenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.

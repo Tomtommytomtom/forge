@@ -5577,9 +5577,25 @@
       "collector_number": "moongrum-carian-knight",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
-      "rules_hash": "10bfb5e1cb4f0dff",
+      "rev": 3,
+      "rules_hash": "39ab0d8fa319eaf0",
       "fields": [
+        {
+          "name": "Moongrum, Carian Knight",
+          "mana_cost": "{1}{U}",
+          "type_line": "Legendary Creature — Human Knight",
+          "oracle_text": "Sacrifice a Glintblade: Target creature you control gets +0/+2 until end of turn.\nWhenever you sacrifice an Aura, draw a card. This ability triggers only once each turn.",
+          "power": "2",
+          "toughness": "2",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": true,
+      "images": {
+        "Moongrum, Carian Knight": "3-32e0d03c"
+      },
+      "forge_number": "931",
+      "reviewed_fields": [
         {
           "name": "Moongrum, Carian Knight",
           "mana_cost": "{1}{U}",
@@ -5589,12 +5605,7 @@
           "toughness": "2",
           "loyalty": ""
         }
-      ],
-      "needs_script": false,
-      "images": {
-        "Moongrum, Carian Knight": "2-b34b9da1"
-      },
-      "forge_number": "931"
+      ]
     },
     "moonrithyll-carian-knight": {
       "script": "custom/cards/elr/moonrithyll_carian_knight.txt",
