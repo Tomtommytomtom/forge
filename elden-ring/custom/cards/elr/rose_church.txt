@@ -1,0 +1,9 @@
+Name:Rose Church
+ManaCost:no cost
+Types:Land
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigBlood | TriggerDescription$ When this land enters, create a Blood token.
+SVar:TrigBlood:DB$ Token | TokenAmount$ 1 | TokenScript$ c_a_blood_draw | TokenOwner$ You
+A:AB$ Mana | Cost$ T | Produced$ C | SpellDescription$ Add {C}.
+A:AB$ Mana | Cost$ T | Produced$ Combo B R | IsPresent$ Blood.token+YouCtrl | SpellDescription$ Add {B} or {R}. Activate only if you control a Blood token.
+DeckHas:Ability$Token|Sacrifice & Type$Blood
+Oracle:When this land enters, create a Blood token.\n{T}: Add {C}.\n{T}: Add {B} or {R}. Activate only if you control a Blood token.

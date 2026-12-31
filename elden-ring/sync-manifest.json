@@ -4218,6 +4218,33 @@
       },
       "forge_number": "907"
     },
+    "lake-of-blood": {
+      "script": "custom/cards/elr/lake_of_blood.txt",
+      "pool": true,
+      "id": "39280c55-864a-5c5d-a361-83d1ddf75dc4",
+      "oracle_id": "96d5ea59-183d-5e7b-8ade-d9286b809ad0",
+      "collector_number": "lake-of-blood",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "36823d9c792ba39c",
+      "fields": [
+        {
+          "name": "Lake of Blood",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "This land enters tapped.\nWhen this land enters, you may untap it. If you do, it deals 3 damage to you.\n{T}: Add {B} or {R}.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1028",
+      "images": {
+        "Lake of Blood": "2-5d2ac2e3"
+      }
+    },
     "lansseax-dragon-priestess": {
       "script": "custom/cards/elr/lansseax_dragon_priestess.txt",
       "pool": true,
@@ -6905,6 +6932,33 @@
       "forge_number": "1263",
       "images": {
         "Roots of the Haligtree": "2-3de87717"
+      }
+    },
+    "rose-church": {
+      "script": "custom/cards/elr/rose_church.txt",
+      "pool": true,
+      "id": "6c10493b-b81a-5e2c-85ec-30baba5224b6",
+      "oracle_id": "57bf8c5b-6e69-51f4-bfe4-ce9f2457686a",
+      "collector_number": "rose-church",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "159d2a7d6ed46ec9",
+      "fields": [
+        {
+          "name": "Rose Church",
+          "mana_cost": "",
+          "type_line": "Land",
+          "oracle_text": "When this land enters, create a Blood token.\n{T}: Add {C}.\n{T}: Add {B} or {R}. Activate only if you control a Blood token.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1029",
+      "images": {
+        "Rose Church": "2-7cb07bc6"
       }
     },
     "rot-counters": {

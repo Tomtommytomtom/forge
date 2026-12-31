@@ -233,10 +233,51 @@ public class ElrScenarios extends AITest {
         forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
                 new java.io.File("../elden-ring/decks/constructed/ELR Precon - Mohgwyn Dynasty.dck"));
         eq("Mohgwyn Dynasty loads all cards", 60, deck.getMain().countAll());
-        eq("all 36 spells use ELR", 36, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("all 44 nonbasics use ELR", 44, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("24 lands", 24, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        for (String name : List.of("Lake of Blood", "Rose Church")) {
+            eq("four copies of " + name, 4, deck.getMain().countAll(c -> name.equals(c.getName())));
+        }
         for (String name : List.of("Nameless White Mask", "Bloody Finger Okina")) {
             eq("two copies of " + name, 2, deck.getMain().countAll(c -> name.equals(c.getName())));
         }
+    }
+    void sc_rose_church() {
+        phase(PhaseType.MAIN1, p);
+        Card church = enter("Rose Church", p);
+        check("Rose Church enters untapped", !cur(church).isTapped(), "");
+        eq("one Blood on entry", 1, count("Blood Token", ZoneType.Battlefield));
+        SpellAbility dual = ability(cur(church), "Activate only if you control a Blood token");
+        dual.setActivatingPlayer(p);
+        eq("black or red", "Combo B R", dual.getParam("Produced"));
+        check("its own Blood enables both colors", dual.canPlay(), "");
+        sac(find("Blood Token", ZoneType.Battlefield));
+        enter("Bloody Albinauric", opp);
+        check("their Blood cannot enable our Church", !dual.canPlay(), "");
+        SpellAbility colorless = ability(cur(church), "Add {C}");
+        colorless.setActivatingPlayer(p);
+        check("colorless remains available", colorless.canPlay(), "");
+        enter("Bloody Albinauric", p);
+        check("new Blood restores the colors", dual.canPlay(), "");
+    }
+    void sc_lake_of_blood() {
+        phase(PhaseType.MAIN1, p);
+        enter("Manse Shadow", p);
+        int life = p.getLife();
+        Card lake = game.getAction().moveToPlay(hand("Lake of Blood", p), null, zp());
+        table.triggerChangesZoneAll(game, null);
+        game.getStack().addAllTriggeredAbilitiesToStack();
+        check("the Lake starts tapped", cur(lake).isTapped(), "");
+        eq("no damage before the choice", life, p.getLife());
+        resolveAll();
+        check("the Lake can untap on entry", !cur(lake).isTapped(), "");
+        eq("untapping deals three", life - 3, p.getLife());
+        eq("Manse Shadow sees actual damage", 1, p.getCardsIn(ZoneType.Exile).size());
+        eq("the Lake produces black or red", "Combo B R", ability(cur(lake), "Add").getParam("Produced"));
+        p.setLife(3, null);
+        Card second = enter("Lake of Blood", p);
+        check("the AI declines lethal damage", cur(second).isTapped(), "");
+        eq("declining costs no life", 3, p.getLife());
     }
     void sc_blood_loss_payoffs() {
         phase(PhaseType.MAIN1, p);

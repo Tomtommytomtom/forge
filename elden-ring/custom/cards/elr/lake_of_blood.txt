@@ -1,0 +1,10 @@
+Name:Lake of Blood
+ManaCost:no cost
+Types:Land
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ This land enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | OptionalDecider$ You | Execute$ TrigUntap | TriggerDescription$ When this land enters, you may untap it. If you do, it deals 3 damage to you.
+SVar:TrigUntap:DB$ Untap | Defined$ Self | SubAbility$ DBDamage
+SVar:DBDamage:DB$ DealDamage | Defined$ You | NumDmg$ 3
+A:AB$ Mana | Cost$ T | Produced$ Combo B R | SpellDescription$ Add {B} or {R}.
+Oracle:This land enters tapped.\nWhen this land enters, you may untap it. If you do, it deals 3 damage to you.\n{T}: Add {B} or {R}.
