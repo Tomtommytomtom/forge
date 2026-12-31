@@ -6981,6 +6981,33 @@
       },
       "forge_number": "910"
     },
+    "rykards-rancor": {
+      "script": "custom/cards/elr/rykards_rancor.txt",
+      "pool": true,
+      "id": "36b7bfcb-bfeb-526f-baef-db3cb2357234",
+      "oracle_id": "b41179c5-f332-594a-aef1-65f76d6e1674",
+      "collector_number": "rykards-rancor",
+      "rarity": "rare",
+      "status": "draft",
+      "rev": 2,
+      "rules_hash": "4234d9f23850109e",
+      "fields": [
+        {
+          "name": "Rykard's Rancor",
+          "mana_cost": "{X}{B}{R}",
+          "type_line": "Sorcery",
+          "oracle_text": "You may cast this spell as though it had flash if you sacrificed a creature this turn.\nDestroy target creature. Rykard's Rancor deals X damage to that creature's controller.",
+          "power": "",
+          "toughness": "",
+          "loyalty": ""
+        }
+      ],
+      "needs_script": false,
+      "forge_number": "1025",
+      "images": {
+        "Rykard's Rancor": "2-edbaa8e9"
+      }
+    },
     "samurai-class": {
       "script": "custom/cards/elr/samurai_class.txt",
       "id": "c0b29b35-301d-5eea-93db-fd7246131610",

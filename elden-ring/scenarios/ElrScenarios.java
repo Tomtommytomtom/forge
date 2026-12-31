@@ -1233,6 +1233,52 @@ public class ElrScenarios extends AITest {
         if (w != null) check("attached to the same creature", w.getEquipping() == cur(bear), "" + w.getEquipping());
         log();
     }
+    void sc_volcano_manor_deck() {
+        forge.deck.Deck deck = forge.deck.io.DeckSerializer.fromFile(
+                new java.io.File("../elden-ring/decks/constructed/ELR Precon - Volcano Manor.dck"));
+        eq("Volcano Manor loads all cards", 60, deck.getMain().countAll());
+        eq("all nonbasics use ELR", 45, deck.getMain().countAll(c -> "ELR".equals(c.getEdition())));
+        eq("23 lands", 23, deck.getMain().countAll(c -> c.getRules().getType().isLand()));
+        eq("24 creatures", 24, deck.getMain().countAll(c -> c.getRules().getType().isCreature()));
+        for (String name : List.of("Abductor Virgin", "Rykard's Rancor")) {
+            eq("two copies of " + name, 2, deck.getMain().countAll(c -> name.equals(c.getName())));
+        }
+    }
+    void sc_rancor_zero() {
+        phase(PhaseType.MAIN1, p);
+        Card giant = bf("Hill Giant", opp);
+        SpellAbility spell = spellOf(hand("Rykard's Rancor", p), p, giant);
+        spell.setXManaCostPaid(0);
+        int lands = untappedLands(p), life = opp.getLife();
+        check("X=0 is legal at sorcery speed", spell.canPlay(), "");
+        check("cast for BR", ComputerUtil.handlePlayingSpellAbility(p, spell, null), "");
+        resolveAll();
+        eq("two mana spent", 2, lands - untappedLands(p));
+        eq("creature destroyed", 1, count("Hill Giant", ZoneType.Graveyard));
+        eq("no damage at X=0", life, opp.getLife());
+    }
+    void sc_rancor_blasphemy() {
+        Card rykard = bf("Rykard, Lord of Blasphemy", p);
+        bf("Prison Town Captive", p);
+        Card giant = bf("Hill Giant", opp);
+        startCombat();
+        SpellAbility spell = spellOf(hand("Rykard's Rancor", p), p, giant);
+        spell.setXManaCostPaid(3);
+        check("no flash before a sacrifice", !spell.canPlay(), "");
+        sac(bf("Taker's Cameo", p));
+        sac(bf("Runeclaw Bear", opp));
+        check("neither a noncreature nor an opponent's sacrifice grants flash", !spell.canPlay(), "");
+        attackReal(rykard);
+        eq("Blasphemy adds one black", 1, p.getManaPool().getAmountOfColor(forge.card.MagicColor.BLACK));
+        check("Rancor can be cast before blockers", spell.canPlay(), "");
+        int lands = untappedLands(p), life = opp.getLife();
+        check("cast during combat", ComputerUtil.handlePlayingSpellAbility(p, spell, null), "");
+        resolveAll();
+        eq("Rykard pays one of the five mana", 4, lands - untappedLands(p));
+        eq("blocker destroyed", 1, count("Hill Giant", ZoneType.Graveyard));
+        eq("controller takes X", life - 3, opp.getLife());
+        eq("spent mana no longer pumps Rykard", "4/4", pt(cur(rykard)));
+    }
     void sc_abductor() {
         Card a = bf("Abductor Virgin", p);
         Card g = bf("Hill Giant", opp);

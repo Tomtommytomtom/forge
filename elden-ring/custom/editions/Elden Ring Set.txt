@@ -205,6 +205,7 @@ Type=Custom
 1022 U Frenzied Burst
 1023 R May Chaos Take the World
 1024 U Frenzied Flame Village
+1025 R Rykard's Rancor
 1050 R Leonard, Radahn's Steed
 1051 C Demi-Human Pack
 1052 C Monstrous Dog

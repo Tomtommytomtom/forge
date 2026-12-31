@@ -1,0 +1,9 @@
+Name:Rykard's Rancor
+ManaCost:X B R
+Types:Sorcery
+S:Mode$ CastWithFlash | ValidCard$ Card.Self | ValidSA$ Spell | Caster$ You | EffectZone$ All | CheckSVar$ SacCount | SVarCompare$ GE1 | Description$ You may cast this spell as though it had flash if you sacrificed a creature this turn.
+SVar:SacCount:PlayerCountPropertyYou$SacrificedThisTurn Creature
+A:SP$ Destroy | ValidTgts$ Creature | SubAbility$ DBDamage | SpellDescription$ Destroy target creature. CARDNAME deals X damage to that creature's controller.
+SVar:DBDamage:DB$ DealDamage | Defined$ TargetedController | NumDmg$ X
+SVar:X:Count$xPaid
+Oracle:You may cast this spell as though it had flash if you sacrificed a creature this turn.\nDestroy target creature. Rykard's Rancor deals X damage to that creature's controller.
