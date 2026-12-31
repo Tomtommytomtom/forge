@@ -7289,7 +7289,7 @@
       "collector_number": "seppuku",
       "rarity": "uncommon",
       "status": "draft",
-      "rev": 2,
+      "rev": 4,
       "rules_hash": "4a9bdefd45ad6637",
       "fields": [
         {
@@ -7305,7 +7305,7 @@
       "needs_script": false,
       "forge_number": "1030",
       "images": {
-        "Seppuku": "2-3c2a01ea"
+        "Seppuku": "4-55f5189a"
       }
     },
     "serpent-token-variable": {
